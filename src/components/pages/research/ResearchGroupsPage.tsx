@@ -1,5 +1,5 @@
 // ============================================================
-// research/ResearchGroupsPage.tsx  — imgUrl fix
+// research/ResearchGroupsPage.tsx  — with anchor IDs for CTA nav
 // ============================================================
 import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
@@ -124,19 +124,47 @@ function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
 }
 
 // ── Accordion Item ────────────────────────────────────────────
-function GroupAccordion({ group, index, defaultOpen }: { group: ResearchGroup; index: number; defaultOpen?: boolean }) {
+function GroupAccordion({
+  group,
+  index,
+  defaultOpen,
+}: {
+  group: ResearchGroup;
+  index: number;
+  defaultOpen?: boolean;
+}) {
   const [open, setOpen] = useState(defaultOpen ?? false);
 
   return (
-    <div className={`rg-accordion ${open ? "rg-accordion--open" : ""}`}>
-      <button className="rg-accordion-trigger" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <span className="rg-accordion-num" aria-hidden="true">{String(index).padStart(2, "0")}</span>
+    // ── id="rg-{id}" allows anchor scroll from ResearchPage CTA ──
+    <div
+      id={`rg-${group.id}`}
+      className={`rg-accordion ${open ? "rg-accordion--open" : ""}`}
+    >
+      <button
+        className="rg-accordion-trigger"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
+        <span className="rg-accordion-num" aria-hidden="true">
+          {String(index).padStart(2, "0")}
+        </span>
         <span className="rg-accordion-labels">
           <span className="rg-accordion-abbr">{group.abbr}</span>
           <span className="rg-accordion-title">{group.name}</span>
         </span>
-        <svg className="rg-accordion-chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-          <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <svg
+          className="rg-accordion-chevron"
+          viewBox="0 0 12 8"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M1 1l5 5 5-5"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
 
@@ -177,8 +205,18 @@ function GroupAccordion({ group, index, defaultOpen }: { group: ResearchGroup; i
 export function ResearchGroupsPage({ onNavigate }: PageProps) {
   return (
     <div>
-      <Breadcrumb items={[{ label: "Research", page: "research" }, { label: "Research Groups", page: "" }]} onNavigate={onNavigate} />
-      <PageHero kicker="Research" title="Research Groups" subtitle="Empat Kelompok Keahlian yang mendorong riset geospasial kelas dunia di Teknik Geodesi dan Geomatika ITB." />
+      <Breadcrumb
+        items={[
+          { label: "Research", page: "research" },
+          { label: "Research Groups", page: "" },
+        ]}
+        onNavigate={onNavigate}
+      />
+      <PageHero
+        kicker="Research"
+        title="Research Groups"
+        subtitle="Empat Kelompok Keahlian yang mendorong riset geospasial kelas dunia di Teknik Geodesi dan Geomatika ITB."
+      />
       <section className="gd-page-section">
         <div className="gd-container">
           <p className="gd-section-kicker">Kelompok Keahlian</p>
@@ -186,14 +224,24 @@ export function ResearchGroupsPage({ onNavigate }: PageProps) {
           <div className="gd-section-divider" />
           <div className="rg-accordion-list">
             {RESEARCH_GROUPS.map((group, i) => (
-              <GroupAccordion key={group.id} group={group} index={i + 1} defaultOpen={i === 0} />
+              <GroupAccordion
+                key={group.id}
+                group={group}
+                index={i + 1}
+                defaultOpen={i === 0}
+              />
             ))}
           </div>
         </div>
       </section>
       <div style={{ paddingBottom: "56px" }}>
         <div className="gd-container">
-          <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("research")}>← Back to Research</button>
+          <button
+            className="gd-btn gd-btn--outline"
+            onClick={() => onNavigate("research")}
+          >
+            ← Back to Research
+          </button>
         </div>
       </div>
     </div>
