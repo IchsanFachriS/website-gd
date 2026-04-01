@@ -1,10 +1,11 @@
 import "./styles/main.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { BannerSlider } from "./components/sections/BannerSlider";
 import { WhatIsSection } from "./components/sections/WhatIs";
 import { HistorySection } from "./components/sections/History";
+import { updateSEO } from "./utils/seo";
 
 // ── Profile pages ──────────────────────────────────────────────
 import {
@@ -247,8 +248,11 @@ export default function App() {
       window.history.pushState(null, "", url);
     }
     setCurrentPage(page);
+    updateSEO(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {updateSEO(currentPage);}, []);
 
   return (
     <>
