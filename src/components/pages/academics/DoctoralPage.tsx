@@ -1,12 +1,7 @@
-// ============================================================
-// academics/DoctoralPage.tsx
-// Program Doktoral (S3) — Wajib + Pilihan, accordion per semester
-// ============================================================
 import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
 
-// ── Types ────────────────────────────────────────────────────
 interface Course {
   kode: string;
   nama: string;
@@ -14,7 +9,6 @@ interface Course {
   semester: number;
 }
 
-// ── Data placeholder ─────────────────────────────────────────
 const MK_WAJIB: Course[] = [
   { kode: "WI7001", nama: "Literasi Digital, AI, dan Etika Akademik",  sks: 2,  semester: 1 },
   { kode: "GD7101", nama: "Metodologi Penelitian",        sks: 3,  semester: 1 },
@@ -46,7 +40,6 @@ const MK_PILIHAN: Course[] = [
   { kode: "GD8105", nama: "Pemodelan Geodesi",      sks: 4, semester: 5 },
 ];
 
-// ── Helpers ──────────────────────────────────────────────────
 function groupBySemester(courses: Course[]): [number, Course[]][] {
   const map = new Map<number, Course[]>();
   for (const c of courses) {
@@ -282,7 +275,6 @@ function SemesterAccordion({
   );
 }
 
-// ── Main component ────────────────────────────────────────────
 export function DoctoralPage({ onNavigate }: PageProps) {
   return (
     <div style={{ fontFamily: "Inter, sans-serif" }}>

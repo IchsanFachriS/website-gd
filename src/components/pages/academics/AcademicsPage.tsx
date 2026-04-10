@@ -1,12 +1,7 @@
-// ============================================================
-// academics/AcademicsPage.tsx
-// Scientific-Editorial redesign — Nature/NatGeo meets precision engineering
-// ============================================================
 import { useState, useEffect, useRef } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
 
-// ── Scroll-triggered reveal hook ──────────────────────────────
 function useReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);

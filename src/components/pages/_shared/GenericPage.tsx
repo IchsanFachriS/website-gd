@@ -1,9 +1,6 @@
-// ============================================================
-// _shared/GenericPage.tsx
-// Coming-soon placeholder for pages not yet built
-// ============================================================
 import { Breadcrumb, PageHero } from "./PageShell";
 import type { PageProps } from "./PageShell";
+import { useLanguage } from "../../../i18n";
 
 interface GenericPageProps extends PageProps {
   title: string;
@@ -11,6 +8,8 @@ interface GenericPageProps extends PageProps {
 }
 
 export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
+  const { t } = useLanguage();
+
   const breadItems = parent
     ? [
         { label: parent, page: parent.toLowerCase().replace(/\s+/g, "-") },
@@ -21,7 +20,7 @@ export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
   return (
     <div>
       <Breadcrumb items={breadItems} onNavigate={onNavigate} />
-      <PageHero kicker={parent || "Section"} title={title} />
+      <PageHero kicker={parent || t("generic.section")} title={title} />
 
       <section className="gd-coming-soon">
         <div className="gd-container">
@@ -35,13 +34,11 @@ export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
                 <line x1="3" y1="22" x2="41" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.2" />
               </svg>
             </div>
-            <p className="gd-section-kicker">{parent || "Section"}</p>
+            <p className="gd-section-kicker">{parent || t("generic.section")}</p>
             <h2 className="gd-coming-soon-title">{title}</h2>
-            <p className="gd-coming-soon-body">
-              This section is currently being developed. Please check back later for updates!
-            </p>
+            <p className="gd-coming-soon-body">{t("generic.body")}</p>
             <button className="gd-btn gd-btn--primary" onClick={() => onNavigate("home")}>
-              Back to Home
+              {t("generic.backToHome")}
             </button>
           </div>
         </div>

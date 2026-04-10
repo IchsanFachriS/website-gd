@@ -1,8 +1,4 @@
-// ============================================================
-// _shared/PageShell.tsx
-// Shared primitives — PageHero, Breadcrumb, PageProps
-// Import from here in every page component
-// ============================================================
+import { useLanguage } from "../../../i18n";
 
 export interface PageProps {
   onNavigate: (page: string) => void;
@@ -35,16 +31,15 @@ export function Breadcrumb({
   items: { label: string; page: string }[];
   onNavigate: (page: string) => void;
 }) {
+  const { t } = useLanguage();
+
   return (
     <div className="gd-page-hero" style={{ paddingBottom: 0, paddingTop: "16px" }}>
       <div className="gd-container">
         <div className="gd-breadcrumb" style={{ marginBottom: 0 }}>
           <button onClick={() => onNavigate("home")}>Home</button>
           {items.map((item, i) => (
-            <span
-              key={item.label}
-              style={{ display: "flex", alignItems: "center", gap: "8px" }}
-            >
+            <span key={item.label} style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span>›</span>
               {i === items.length - 1 ? (
                 <span style={{ color: "rgba(255,255,255,0.7)" }}>{item.label}</span>

@@ -6,6 +6,7 @@ import { BannerSlider } from "./components/sections/BannerSlider";
 import { WhatIsSection } from "./components/sections/WhatIs";
 import { HistorySection } from "./components/sections/History";
 import { updateSEO } from "./utils/seo";
+import { LanguageProvider, translations } from "./i18n";
 
 // ── Profile pages ──────────────────────────────────────────────
 import {
@@ -27,38 +28,27 @@ import { GenericPage } from "./components/pages/_shared/GenericPage";
 import { pageUrl } from "./utils/basePath";
 
 // ── URL map: page key → URL path segment ─────────────────────
-// Profile parent & children → root level (tanpa prefix "profile/")
-// Semua menu lain → parent/child
 const PAGE_URL_MAP: Record<string, string> = {
-  // Home / Profile → root
   "home":                    "",
   "profile":                 "",
-
-  // Profile children → langsung di root, tanpa prefix
   "what-is-geodesy":         "what-is-geodesy",
   "our-history":             "our-history",
   "vision-mission":          "vision-mission",
   "vision-&-mission":        "vision-mission",
-
-  // Academics
   "academics":               "academics",
   "undergraduate-s1":        "academics/undergraduate-s1",
   "master-s2":               "academics/master-s2",
   "doctoral-s3":             "academics/doctoral-s3",
   "professional":            "academics/professional",
-  "iup":                         "academics/iup",
+  "iup":                     "academics/iup",
   "international-undergraduate-program": "academics/iup",
   "international-undergraduate": "academics/iup",
-
-  // Research
   "research":                "research",
   "research-groups":         "research/research-groups",
   "community-services":      "research/community-services",
   "publications":            "research/publications",
   "laboratories":            "research/laboratories",
   "collaboration":           "research/collaboration",
-
-  // Student Affairs
   "student-affairs":         "student-affairs",
   "student-organizations":   "student-affairs/student-organizations",
   "scholarships":            "student-affairs/scholarships",
@@ -72,8 +62,6 @@ const PAGE_URL_MAP: Record<string, string> = {
   "career-alumni":           "student-affairs/career-alumni",
   "career-&-alumni":         "student-affairs/career-alumni",
   "student-facilities":      "student-affairs/student-facilities",
-
-  // Contact
   "contact-us":              "contact-us",
   "contact":                 "contact-us",
 };
@@ -232,16 +220,10 @@ function PageRouter({
   }
 }
 
-// ── App ────────────────────────────────────────────────────────
-export default function App() {
+// ── Inner App (inside LanguageProvider) ───────────────────────
+function AppInner() {
   const [currentPage, setCurrentPage] = useState("home");
 
-  /**
-   * Single source of truth untuk navigasi.
-   * Semua sumber (CTA, footer, breadcrumb, dll) memanggil ini.
-   * Header.tsx sudah push URL sendiri — pushState duplikat tidak masalah
-   * karena kita cek dulu apakah pathname sudah sama.
-   */
   const handleNavigate = (page: string) => {
     const url = getUrlForPage(page);
     if (window.location.pathname !== url) {
@@ -252,11 +234,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  useEffect(() => {updateSEO(currentPage);}, []);
+  useEffect(() => { updateSEO(currentPage); }, []);
 
   return (
     <>
-      {/* Skip to main content */}
       <a
         href="#main-content"
         style={{
@@ -286,5 +267,14 @@ export default function App() {
         <Footer onNavigate={handleNavigate} />
       </div>
     </>
+  );
+}
+
+// ── App root — wraps everything in LanguageProvider ───────────
+export default function App() {
+  return (
+    <LanguageProvider translations={translations}>
+      <AppInner />
+    </LanguageProvider>
   );
 }

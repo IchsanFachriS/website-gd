@@ -1,8 +1,3 @@
-// ============================================================
-// academics/UndergraduatePage.tsx
-// Full S1 page — Overview, Kurikulum, Admission
-// Redesigned: Inter font, no emojis, specialization electives
-// ============================================================
 import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
@@ -63,7 +58,6 @@ const mandatoryCourses = [
   { code: "WI2023", name: "Manajemen Bisnis dan Kewirausahaan",       credits: 2, semester: 8 },
 ];
 
-// ── Specialization elective packages ───────────────────────
 const specializationPackages = [
   {
     id: "hidro",
@@ -133,7 +127,6 @@ const specializationPackages = [
   },
 ];
 
-// ── Non-specialization electives ────────────────────────────
 const generalElectives = [
   { code: "GD3106", name: "Ekonomi Hidrografi",                            credits: 2 },
   { code: "GD3205", name: "Batas Laut",                            credits: 3 },
@@ -144,7 +137,6 @@ const generalElectives = [
 
 ];
 
-// ── Semester accordion ───────────────────────────────────────
 function SemesterRow({
   semester,
   courses,
@@ -301,7 +293,6 @@ function SemesterRow({
   );
 }
 
-// ── Specialization card ──────────────────────────────────────
 function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) {
   const [open, setOpen] = useState(false);
 
@@ -599,7 +590,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
             <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
               {[
                 { title: "Ekskursi Lapangan", desc: "Pengukuran dan survei di berbagai medan nyata di lapangan." },
-                { title: "Magang (Kerja Praktik)", desc: "Pengalaman kerja di instansi pemerintah atau industri selama minimum dua bulan." },
+                { title: "Magang (Kerja Praktik)", desc: "Pengalaman kerja di industri atau instansi pemerintah selama minimum dua minggu." },
                 { title: "Kemah Kerja", desc: "Praktik terpadu multi-disiplin mengintegrasikan semua ilmu yang telah dipelajari." },
               ].map((item, i, arr) => (
                 <div

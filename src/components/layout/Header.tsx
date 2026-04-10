@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { NAV_ITEMS } from "../../utils/data";
 import { imgUrl, pageUrl, BASE } from "../../utils/basePath";
 import type { NavItem } from "../../types";
+import { useLanguage, type Lang } from "../../i18n";
 
 interface HeaderProps {
   onNavigate: (page: string) => void;
@@ -22,6 +22,30 @@ const PROFILE_CHILD_PATHS = [
   "vision-mission",
 ];
 
+const PAGE_KEYS: Record<string, string> = {
+  profile: "profile",
+  "what-is-geodesy": "what-is-geodesy",
+  "our-history": "our-history",
+  "vision-mission": "vision-mission",
+  academics: "academics",
+  "undergraduate-s1": "undergraduate-s1",
+  "master-s2": "master-s2",
+  "doctoral-s3": "doctoral-s3",
+  professional: "professional",
+  iup: "iup",
+  research: "research",
+  "research-groups": "research-groups",
+  "community-services": "community-services",
+  laboratories: "laboratories",
+  collaboration: "collaboration",
+  "student-affairs": "student-affairs",
+  scholarships: "scholarships",
+  "student-achievements": "student-achievements",
+  "student-activities": "student-activities",
+  "student-data": "student-data",
+  "contact-us": "contact-us",
+};
+
 function buildUrl(parentPath: string | undefined, childPath?: string): string {
   if (!parentPath || parentPath === "profile") {
     if (!childPath) return pageUrl("");
@@ -40,51 +64,17 @@ function resolvePageFromPathname(pathname: string): string {
     clean = clean.slice(base.length);
   }
   clean = clean.replace(/^\//, "").replace(/\/$/, "");
-
   if (!clean) return "home";
-
-  if (PROFILE_CHILD_PATHS.includes(clean)) {
-    return clean;
-  }
-
-  for (const item of NAV_ITEMS) {
-    if (item.path && item.path === clean) {
-      return labelToPageKey(item.label);
-    }
-  }
-
-  for (const item of NAV_ITEMS) {
-    if (item.children) {
-      for (const child of item.children) {
-        if (child.path) {
-          const fullPath = item.path === "profile"
-            ? child.path
-            : `${item.path}/${child.path}`;
-          if (fullPath === clean) {
-            return labelToPageKey(child.label);
-          }
-        }
-      }
-    }
-  }
-
+  if (PROFILE_CHILD_PATHS.includes(clean)) return clean;
   const segments = clean.split("/");
-  return segments[segments.length - 1];
+  return segments[segments.length - 1] || "home";
 }
-
-// ── Flag SVGs ─────────────────────────────────────────────────
 
 function FlagUK() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 60 30"
-      style={{ width: "20px", height: "13px", display: "block", flexShrink: 0 }}
-      aria-hidden="true"
-    >
-      <clipPath id="uk-clip">
-        <path d="M0 0v30h60V0z" />
-      </clipPath>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30"
+      style={{ width: "20px", height: "13px", display: "block", flexShrink: 0 }} aria-hidden="true">
+      <clipPath id="uk-clip"><path d="M0 0v30h60V0z" /></clipPath>
       <path d="M0 0v30h60V0z" fill="#012169" />
       <path d="M0 0l60 30m0-30L0 30" stroke="#fff" strokeWidth="6" />
       <path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" strokeWidth="4" clipPath="url(#uk-clip)" />
@@ -96,60 +86,35 @@ function FlagUK() {
 
 function FlagID() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 60 40"
-      style={{ width: "20px", height: "13px", display: "block", flexShrink: 0 }}
-      aria-hidden="true"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"
+      style={{ width: "20px", height: "13px", display: "block", flexShrink: 0 }} aria-hidden="true">
       <rect width="60" height="20" fill="#CE1126" />
       <rect y="20" width="60" height="20" fill="#fff" />
     </svg>
   );
 }
 
-// ── Language Switcher ─────────────────────────────────────────
-// Shows only the active flag + code. Click to toggle EN ↔ ID.
-
-type Lang = "en" | "id";
-
 function LangSwitcher() {
-  const [lang, setLang] = useState<Lang>("id");
+  const { lang, setLang } = useLanguage();
   const next: Lang = lang === "id" ? "en" : "id";
+  const label = lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
 
   return (
-    <button
-      onClick={() => setLang(next)}
-      title={lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
-      aria-label={lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
+    <button onClick={() => setLang(next)} title={label} aria-label={label}
       style={{
-        display: "flex",
-        alignItems: "center",
-        gap: "6px",
-        padding: "3px 0",
-        background: "transparent",
-        border: "none",
-        cursor: "pointer",
-      }}
-    >
+        display: "flex", alignItems: "center", gap: "6px",
+        padding: "3px 0", background: "transparent", border: "none", cursor: "pointer",
+      }}>
       <span style={{
-        display: "flex",
-        alignItems: "center",
+        display: "flex", alignItems: "center",
         border: "1px solid rgba(255,255,255,0.22)",
-        lineHeight: 0,
-        borderRadius: "1px",
-        overflow: "hidden",
-        flexShrink: 0,
+        lineHeight: 0, borderRadius: "1px", overflow: "hidden", flexShrink: 0,
       }}>
         {lang === "id" ? <FlagID /> : <FlagUK />}
       </span>
       <span style={{
-        fontFamily: "var(--font-display)",
-        fontSize: "12.5px",
-        fontWeight: 700,
-        letterSpacing: "0.08em",
-        color: "rgba(255,255,255,0.65)",
-        lineHeight: 1,
+        fontFamily: "var(--font-display)", fontSize: "12.5px", fontWeight: 700,
+        letterSpacing: "0.08em", color: "rgba(255,255,255,0.65)", lineHeight: 1,
       }}>
         {lang.toUpperCase()}
       </span>
@@ -157,46 +122,28 @@ function LangSwitcher() {
   );
 }
 
-// ── Navbar inline lang switcher (mobile only) ────────────────
-// Compact version: just flag + code, no extra chrome
 function NavbarLangSwitcher() {
-  const [lang, setLang] = useState<Lang>("id");
+  const { lang, setLang } = useLanguage();
   const next: Lang = lang === "id" ? "en" : "id";
+  const label = lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
 
   return (
-    <button
-      onClick={() => setLang(next)}
-      title={lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
-      aria-label={lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
+    <button onClick={() => setLang(next)} title={label} aria-label={label}
       style={{
-        display: "flex",
-        alignItems: "center",
-        gap: "5px",
-        padding: "6px 8px",
-        background: "rgba(255,255,255,0.1)",
-        border: "1px solid rgba(255,255,255,0.2)",
-        cursor: "pointer",
-        borderRadius: "2px",
-      }}
-    >
+        display: "flex", alignItems: "center", gap: "5px",
+        padding: "6px 8px", background: "rgba(255,255,255,0.1)",
+        border: "1px solid rgba(255,255,255,0.2)", cursor: "pointer", borderRadius: "2px",
+      }}>
       <span style={{
-        display: "flex",
-        alignItems: "center",
+        display: "flex", alignItems: "center",
         border: "1px solid rgba(255,255,255,0.25)",
-        lineHeight: 0,
-        borderRadius: "1px",
-        overflow: "hidden",
-        flexShrink: 0,
+        lineHeight: 0, borderRadius: "1px", overflow: "hidden", flexShrink: 0,
       }}>
         {lang === "id" ? <FlagID /> : <FlagUK />}
       </span>
       <span style={{
-        fontFamily: "var(--font-display)",
-        fontSize: "11px",
-        fontWeight: 700,
-        letterSpacing: "0.08em",
-        color: "rgba(255,255,255,0.85)",
-        lineHeight: 1,
+        fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700,
+        letterSpacing: "0.08em", color: "rgba(255,255,255,0.85)", lineHeight: 1,
       }}>
         {lang.toUpperCase()}
       </span>
@@ -204,30 +151,50 @@ function NavbarLangSwitcher() {
   );
 }
 
-// ── Topbar ────────────────────────────────────────────────────
+function MobileLangSwitcher() {
+  const { lang, setLang } = useLanguage();
+  const next: Lang = lang === "id" ? "en" : "id";
+  const label = lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia";
+
+  return (
+    <button onClick={() => setLang(next)} title={label}
+      style={{
+        display: "flex", alignItems: "center", gap: "8px",
+        background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.15)",
+        padding: "7px 12px", cursor: "pointer", borderRadius: "2px",
+      }}>
+      <span style={{
+        display: "flex", alignItems: "center",
+        border: "1px solid rgba(255,255,255,0.2)",
+        lineHeight: 0, borderRadius: "1px", overflow: "hidden",
+      }}>
+        {lang === "id" ? <FlagID /> : <FlagUK />}
+      </span>
+      <span style={{
+        fontFamily: "var(--font-display)", fontSize: "12px",
+        fontWeight: 700, letterSpacing: "0.1em", color: "rgba(255,255,255,0.65)",
+      }}>{lang.toUpperCase()}</span>
+    </button>
+  );
+}
 
 export function Topbar() {
+  const { t } = useLanguage();
   return (
     <div className="gd-topbar">
       <div className="gd-container">
         <nav className="gd-topbar-nav" aria-label="auxiliary navigation">
           <ul>
-            {/* Language switcher — first, separated by right border */}
             <li style={{ paddingRight: "16px", marginRight: "8px", borderRight: "1px solid rgba(255,255,255,0.15)", display: "flex", alignItems: "center" }}>
               <LangSwitcher />
             </li>
-            <li><a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">ITB Website</a></li>
+            <li><a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.itbWebsite")}</a></li>
             <li><a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer">FITB</a></li>
-            <li><a href={pageUrl("student-affairs")}>Mahasiswa</a></li>
-            <li><a href="https://digilib.itb.ac.id" target="_blank" rel="noreferrer">Library</a></li>
+            <li><a href={pageUrl("student-affairs")}>{t("nav.mahasiswa")}</a></li>
+            <li><a href="https://digilib.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.library")}</a></li>
             <li className="gd-topbar-admission">
-              <a
-                href="https://admission.itb.ac.id"
-                target="_blank"
-                rel="noreferrer"
-                className="gd-topbar-admission-link"
-              >
-                Admission
+              <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-topbar-admission-link">
+                {t("nav.admission")}
               </a>
             </li>
           </ul>
@@ -237,20 +204,73 @@ export function Topbar() {
   );
 }
 
-// ── Navbar ────────────────────────────────────────────────────
+function useNavItems() {
+  const { t } = useLanguage();
+
+  const navItems: NavItem[] = [
+    {
+      label: t("nav.profile"),
+      href: "#profile",
+      path: "profile",
+      children: [
+        { label: t("nav.whatIsGeodesy"),   href: "#what-is",       path: "what-is-geodesy" },
+        { label: t("nav.ourHistory"),       href: "#history",        path: "our-history" },
+        { label: t("nav.visionMission"),    href: "#vision-mission", path: "vision-mission" },
+      ],
+    },
+    {
+      label: t("nav.academics"),
+      href: "#academics",
+      path: "academics",
+      children: [
+        { label: t("nav.undergraduateS1"), href: "#s1",           path: "undergraduate-s1" },
+        { label: t("nav.masterS2"),        href: "#s2",           path: "master-s2" },
+        { label: t("nav.doctoralS3"),      href: "#s3",           path: "doctoral-s3" },
+        { label: t("nav.professional"),    href: "#professional", path: "professional" },
+        { label: t("nav.iup"),             href: "#iup",          path: "iup" },
+      ],
+    },
+    {
+      label: t("nav.research"),
+      href: "#research",
+      path: "research",
+      children: [
+        { label: t("nav.researchGroups"),    href: "#research-groups",    path: "research-groups" },
+        { label: t("nav.communityServices"), href: "#community-services", path: "community-services" },
+        { label: t("nav.laboratories"),      href: "#labs",               path: "laboratories" },
+        { label: t("nav.collaboration"),     href: "#collaboration",      path: "collaboration" },
+      ],
+    },
+    {
+      label: t("nav.studentAffairs"),
+      href: "#student-affairs",
+      path: "student-affairs",
+      children: [
+        { label: t("nav.scholarships"),         href: "#scholarships",  path: "scholarships" },
+        { label: t("nav.studentAchievements"),  href: "#achievements",  path: "student-achievements" },
+        { label: t("nav.studentActivities"),    href: "#activities",    path: "student-activities" },
+        { label: t("nav.studentData"),          href: "#data",          path: "student-data" },
+      ],
+    },
+    { label: t("nav.contactUs"), href: "#contact", path: "contact-us" },
+  ];
+
+  return navItems;
+}
 
 export function Navbar({ onNavigate }: HeaderProps) {
   const [scrolled, setScrolled]     = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
+  const NAV_ITEMS = useNavItems();
 
   useEffect(() => {
     const page = resolvePageFromPathname(window.location.pathname);
     if (page !== "home") {
       onNavigate(page);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -294,11 +314,10 @@ export function Navbar({ onNavigate }: HeaderProps) {
   const handleNavClick = (item: NavItem) => {
     const url = buildUrl(item.path);
     window.history.pushState(null, "", url);
-
     if (!item.path || item.path === "profile" || item.label.toLowerCase() === "home") {
       onNavigate("home");
     } else {
-      onNavigate(labelToPageKey(item.label));
+      onNavigate(item.path ? (PAGE_KEYS[item.path] || labelToPageKey(item.label)) : labelToPageKey(item.label));
     }
     setActiveMenu(null);
     setMobileOpen(false);
@@ -307,7 +326,7 @@ export function Navbar({ onNavigate }: HeaderProps) {
   const handleChildClick = (child: NavItem, parent: NavItem) => {
     const url = buildUrl(parent.path, child.path);
     window.history.pushState(null, "", url);
-    onNavigate(labelToPageKey(child.label));
+    onNavigate(child.path ? (PAGE_KEYS[child.path] || labelToPageKey(child.label)) : labelToPageKey(child.label));
     setActiveMenu(null);
     setMobileOpen(false);
   };
@@ -327,20 +346,11 @@ export function Navbar({ onNavigate }: HeaderProps) {
         <div className="gd-header-inner">
 
           {/* ── Logo ── */}
-          <button
-            className="gd-logo"
-            onClick={handleHomeClick}
-            aria-label="GD ITB Home"
-            style={{ background: "none", border: "none", cursor: "pointer" }}
-          >
+          <button className="gd-logo" onClick={handleHomeClick} aria-label="GD ITB Home"
+            style={{ background: "none", border: "none", cursor: "pointer" }}>
             <div className="gd-logo-mark">
-              <img
-                src={imgUrl("img/logo.png")}
-                alt="Logo ITB"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).style.display = "none";
-                }}
-              />
+              <img src={imgUrl("img/logo.png")} alt="Logo ITB"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
             </div>
             <div className="gd-logo-text" style={{ alignItems: "flex-start", textAlign: "left" }}>
               <span className="gd-logo-dept" style={{ fontWeight: 600 }}>
@@ -355,56 +365,28 @@ export function Navbar({ onNavigate }: HeaderProps) {
           {/* ── Desktop Nav ── */}
           <nav className="gd-nav" aria-label="primary navigation">
             {NAV_ITEMS.map((item) => (
-              <div
-                key={item.label}
-                className={[
-                  "gd-nav-item",
-                  item.children ? "has-dropdown" : "",
-                  activeMenu === item.label ? "active" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                onMouseEnter={() => item.children && setActiveMenu(item.label)}
-                onMouseLeave={() => setActiveMenu(null)}
-              >
-                <button
-                  className="gd-nav-link"
+              <div key={item.path || item.label}
+                className={["gd-nav-item", item.children ? "has-dropdown" : "", activeMenu === (item.path || item.label) ? "active" : ""].filter(Boolean).join(" ")}
+                onMouseEnter={() => item.children && setActiveMenu(item.path || item.label)}
+                onMouseLeave={() => setActiveMenu(null)}>
+                <button className="gd-nav-link"
                   onClick={() => {
                     handleNavClick(item);
-                    if (item.children) {
-                      setActiveMenu(activeMenu === item.label ? null : item.label);
-                    }
-                  }}
-                >
+                    if (item.children) setActiveMenu(activeMenu === (item.path || item.label) ? null : (item.path || item.label));
+                  }}>
                   {item.label}
                   {item.children && (
-                    <svg
-                      className="gd-nav-chevron"
-                      viewBox="0 0 12 8"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M1 1l5 5 5-5"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
+                    <svg className="gd-nav-chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                      <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                     </svg>
                   )}
                 </button>
-
                 {item.children && (
-                  <div
-                    className="gd-dropdown"
-                    aria-hidden={activeMenu !== item.label}
-                  >
+                  <div className="gd-dropdown" aria-hidden={activeMenu !== (item.path || item.label)}>
                     <ul>
                       {item.children.map((child) => (
-                        <li key={child.label}>
-                          <button onClick={() => handleChildClick(child, item)}>
-                            {child.label}
-                          </button>
+                        <li key={child.path || child.label}>
+                          <button onClick={() => handleChildClick(child, item)}>{child.label}</button>
                         </li>
                       ))}
                     </ul>
@@ -416,17 +398,15 @@ export function Navbar({ onNavigate }: HeaderProps) {
 
           {/* ── Actions ── */}
           <div className="gd-header-actions">
-            {/* Lang switcher — visible only on mobile, sits left of burger */}
             <div className="gd-mobile-lang-btn">
               <NavbarLangSwitcher />
             </div>
             <button
               className={`gd-burger ${mobileOpen ? "active" : ""}`}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? t("common.closeMenu") : t("common.openMenu")}
               aria-expanded={mobileOpen}
               aria-controls="gd-mobile-menu"
-              onClick={() => setMobileOpen(!mobileOpen)}
-            >
+              onClick={() => setMobileOpen(!mobileOpen)}>
               <span /><span /><span />
             </button>
           </div>
@@ -434,29 +414,15 @@ export function Navbar({ onNavigate }: HeaderProps) {
 
         {/* ── Mobile overlay ── */}
         {mobileOpen && (
-          <div
-            className="gd-mobile-overlay"
-            aria-hidden="true"
-            onClick={closeMobileMenu}
-          />
+          <div className="gd-mobile-overlay" aria-hidden="true" onClick={closeMobileMenu} />
         )}
 
         {/* ── Mobile menu ── */}
-        <div
-          id="gd-mobile-menu"
+        <div id="gd-mobile-menu"
           className={`gd-mobile-menu ${mobileOpen ? "open" : ""}`}
-          aria-hidden={!mobileOpen}
-          role="dialog"
-          aria-label="Mobile navigation"
-        >
+          aria-hidden={!mobileOpen} role="dialog" aria-label="Mobile navigation">
           <div className="gd-mobile-inner">
-
-            {/* ── Close button ── */}
-            <button
-              className="gd-mobile-close"
-              onClick={closeMobileMenu}
-              aria-label="Close menu"
-            >
+            <button className="gd-mobile-close" onClick={closeMobileMenu} aria-label={t("common.closeMenu")}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
@@ -464,21 +430,15 @@ export function Navbar({ onNavigate }: HeaderProps) {
 
             <nav aria-label="mobile navigation">
               {NAV_ITEMS.map((item) => (
-                <div key={item.label} className="gd-mobile-item">
-                  <button
-                    className="gd-mobile-link"
-                    onClick={() => handleNavClick(item)}
-                  >
+                <div key={item.path || item.label} className="gd-mobile-item">
+                  <button className="gd-mobile-link" onClick={() => handleNavClick(item)}>
                     {item.label}
                   </button>
-
                   {item.children && (
                     <ul className="gd-mobile-sub">
                       {item.children.map((child) => (
-                        <li key={child.label}>
-                          <button onClick={() => handleChildClick(child, item)}>
-                            {child.label}
-                          </button>
+                        <li key={child.path || child.label}>
+                          <button onClick={() => handleChildClick(child, item)}>{child.label}</button>
                         </li>
                       ))}
                     </ul>
@@ -488,37 +448,15 @@ export function Navbar({ onNavigate }: HeaderProps) {
             </nav>
 
             <div className="gd-mobile-aux">
-              <a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">
-                ITB Website
-              </a>
-              <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer">
-                FITB
-              </a>
-              <button
-                onClick={() => {
-                  window.history.pushState(null, "", pageUrl("student-affairs"));
-                  onNavigate("student-affairs");
-                  setMobileOpen(false);
-                }}
-              >
-                Mahasiswa
+              <a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.itbWebsite")}</a>
+              <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer">FITB</a>
+              <button onClick={() => { window.history.pushState(null, "", pageUrl("student-affairs")); onNavigate("student-affairs"); setMobileOpen(false); }}>
+                {t("nav.mahasiswa")}
               </button>
-              <a
-                href="https://admission.itb.ac.id"
-                target="_blank"
-                rel="noreferrer"
-                className="gd-mobile-admission"
-              >
-                Admission
+              <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-mobile-admission">
+                {t("nav.admission")}
               </a>
-
-              {/* Mobile language switcher */}
-              <div style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                paddingTop: "4px",
-              }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", paddingTop: "4px" }}>
                 <MobileLangSwitcher />
               </div>
             </div>
@@ -526,40 +464,5 @@ export function Navbar({ onNavigate }: HeaderProps) {
         </div>
       </header>
     </div>
-  );
-}
-
-// ── Mobile-friendly lang switcher (used inside mobile menu) ───
-function MobileLangSwitcher() {
-  const [lang, setLang] = useState<Lang>("id");
-  const next: Lang = lang === "id" ? "en" : "id";
-
-  return (
-    <button
-      onClick={() => setLang(next)}
-      title={lang === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: "8px",
-        background: "rgba(255,255,255,0.07)",
-        border: "1px solid rgba(255,255,255,0.15)",
-        padding: "7px 12px",
-        cursor: "pointer",
-        borderRadius: "2px",
-      }}
-    >
-      <span style={{
-        display: "flex", alignItems: "center",
-        border: "1px solid rgba(255,255,255,0.2)",
-        lineHeight: 0, borderRadius: "1px", overflow: "hidden",
-      }}>
-        {lang === "id" ? <FlagID /> : <FlagUK />}
-      </span>
-      <span style={{
-        fontFamily: "var(--font-display)", fontSize: "12px",
-        fontWeight: 700, letterSpacing: "0.1em", color: "rgba(255,255,255,0.65)",
-      }}>{lang.toUpperCase()}</span>
-    </button>
   );
 }
