@@ -14,7 +14,7 @@ const TAB_IMAGES = [
 ];
 
 export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(2); // Default: Career Paths (index 2)
   const { t } = useLanguage();
 
   const tabs = TAB_IMAGES.map((img, i) => ({
