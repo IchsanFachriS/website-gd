@@ -41,8 +41,8 @@ const IUP_SLIDES = [
 const SLIDE_IMAGES = [
   "img/banner/banner-4.jpg",
   "img/banner/banner-2.jpeg",
-  "img/banner/banner-3.jpeg",
-  "img/banner/banner-1.jpg",
+  "img/banner/banner-3.png",
+  "img/banner/banner-1.png",
   "img/banner/banner-5.jpg",
 ];
 
