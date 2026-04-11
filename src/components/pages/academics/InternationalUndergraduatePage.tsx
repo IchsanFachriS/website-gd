@@ -3,15 +3,16 @@ import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
 import { imgUrl } from "../../../utils/basePath";
 
-// ── Sub-nav tabs ─────────────────────────────────────────────
+// ── Sub-nav tabs (reordered) ──────────────────────────────────
 const SUB_TABS = [
   { id: "overview",    label: "Overview" },
-  { id: "curriculum",  label: "Curriculum" },
   { id: "learning",    label: "Learning Experience" },
   { id: "partners",    label: "International Partners" },
   { id: "career",      label: "Career" },
-  { id: "admission",   label: "Admission" },
   { id: "tuition",     label: "Tuition" },
+  { id: "timeline",    label: "Admission Timeline" },
+  { id: "curriculum",  label: "Curriculum" },
+  { id: "admission",   label: "Admission" },
 ];
 
 // ── Curriculum data ──────────────────────────────────────────
@@ -88,12 +89,12 @@ const PARTNERS = [
   {
     abbr: "TUM",
     name: "Technische Universität München",
-    country: "Germany 🇩🇪",
+    country: "Germany",
     program: "Geodesy and Geoinformation",
     desc: "Ranked #22 in QS World University Rankings 2026, particularly strong in Engineering (19th globally) and Natural Sciences. TUM works in alliances with international partners to address global challenges.",
     tuition: "€0",
     living: "€950–1,000 / month",
-    logo: null,
+    logo: "img/partner/tum-germany.svg",
     accent: "var(--navy)",
     sample: ["Satellite Altimetry and Physical Oceanography", "Integrated Land and Water Management", "Hydrogeodesy: Monitoring Surface Waters from Space", "Advanced GIS for Environmental Engineering", "Entrepreneurship"],
     social: ["English widely used; basic German helpful for daily life", "Munich is highly international — English works in most urban areas", "Punctuality (Pünktlichkeit) is a key cultural value", "Easy weekend trips to Austria, Switzerland, northern Italy"],
@@ -102,12 +103,12 @@ const PARTNERS = [
   {
     abbr: "TUHH",
     name: "Technische Universität Hamburg",
-    country: "Germany 🇩🇪",
+    country: "Germany",
     program: "Geo-Hydroinformatics",
     desc: "A young and dynamic technical university anchored in excellent research and innovation. TUHH's strategic mission: Engineering to Face Climate Change.",
     tuition: "€0",
     living: "€950–1,000 / month",
-    logo: null,
+    logo: "img/partner/tuhh-germany.png",
     accent: "var(--blue)",
     sample: ["Emerging Trends in Environmental Engineering", "Introduction to Climate-Informed Engineering (GNSS & Remote Sensing Applications)", "Geo-Information Systems in Water Management", "Advanced Topics in Management and HRM"],
     social: ["Germans may appear serious but are polite and open when approached respectfully", "Timing matters in social interactions", "Halal restaurants widely available; Turkish/Arab grocery stores"],
@@ -116,12 +117,12 @@ const PARTNERS = [
   {
     abbr: "HCU",
     name: "HafenCity University Hamburg",
-    country: "Germany 🇩🇪",
+    country: "Germany",
     program: "Geodesy and Geoinformatics",
     desc: "A specialized public university focused on architecture, civil engineering, and urban development. Practice-integrated study model with strong cooperation partners.",
     tuition: "€0",
     living: "€950–1,000 / month",
-    logo: null,
+    logo: "img/partner/hcu-germany.svg",
     accent: "#0e7490",
     sample: ["Geodesy & Geoinformatics core courses", "Urban development & infrastructure", "BIM and digital construction", "Spatial analysis"],
     social: ["Hamburg is an international port city with rich cultural life", "ESN connects students across multiple universities in Hamburg", "Regular international events build global networks"],
@@ -130,12 +131,12 @@ const PARTNERS = [
   {
     abbr: "UTM",
     name: "Universiti Teknologi Malaysia",
-    country: "Malaysia 🇲🇾",
+    country: "Malaysia",
     program: "Geoinformation",
     desc: "Ranked #153 globally and #25 in Asia (QS 2026). Offers strong hands-on learning, comprehensive laboratory facilities, and affordable cost of living.",
     tuition: "€0",
     living: "Rp 5,000,000–10,000,000 / month",
-    logo: null,
+    logo: "img/partner/utm-malaysia.png",
     accent: "#4a7c59",
     sample: ["Industrial Survey", "Terrestrial Laser Scanning (TLS)", "Tidal Processing and Analysis", "Digital Photogrammetry", "Satellite Positioning II"],
     social: ["Malay is close to Indonesian — communication is seamless", "Lecturers and peers show curiosity toward Indonesian students", "The pre-university system means many local students are older"],
@@ -147,7 +148,7 @@ const PARTNERS = [
 const HIGHLIGHTS = [
   {
     title: "International Exposure",
-    desc: "Minimum one semester of outbound exchange to partner universities in Germany or Malaysia.",
+    desc: "Minimum one semester of outbound exchange to partner universities.",
     color: "var(--orange)",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}>
@@ -224,6 +225,28 @@ const ADMISSION_REQS = [
   { label: "Selection test", value: "Pass ITB Academic Qualification Test (English & Sciences)" },
   { label: "Interview", value: "Conducted in English" },
   { label: "International applicants", value: "Additional document verification by ITB International Office" },
+];
+
+// ── Admission Timeline (Batch 2) ─────────────────────────────
+const ADMISSION_STEPS = [
+  { step: "Step 1", label: "Account Registration & Online Form Submission" },
+  { step: "Step 2", label: "ITB-AQ Test (Optional)" },
+  { step: "Step 3", label: "ITB-ELQ Test (Optional)" },
+  { step: "Step 4", label: "Drawing Test for Architecture, Art, and Design" },
+  { step: "Step 5", label: "Announcement of Selection Results" },
+  { step: "Step 6", label: "Re-Registration" },
+];
+
+// Batch 2 schedule table data
+const BATCH2_SCHEDULE = [
+  { activity: "Selection Registration", date: "Apr 13 – May 15, 2026" },
+  { activity: "ITB AQ & ELQ Simulation", date: "Will be informed later" },
+  { activity: "ITB ELQ Test", date: "19 May 2026" },
+  { activity: "Drawing Test for Architecture", date: "May 20, 2026" },
+  { activity: "Drawing Test for Art and Design (FSRD)", date: "May 20, 2026" },
+  { activity: "ITB AQ Test", date: "May 21, 2026" },
+  { activity: "Announcement of Selection Results", date: "June 9, 2026" },
+  { activity: "Re-registration", date: "June 10 – 19, 2026" },
 ];
 
 // ── Semester accordion ────────────────────────────────────────
@@ -317,6 +340,37 @@ function SemesterRow({ semester }: { semester: Semester }) {
   );
 }
 
+// ── Partner Logo ──────────────────────────────────────────────
+function PartnerLogo({ partner }: { partner: typeof PARTNERS[0] }) {
+  const [imgError, setImgError] = useState(false);
+  return (
+    <div style={{
+      width: "72px", height: "48px",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      background: "var(--white)",
+      border: "1px solid var(--gray-200)",
+      borderRadius: "2px",
+      overflow: "hidden",
+      flexShrink: 0,
+    }}>
+      {!imgError ? (
+        <img
+          src={imgUrl(partner.logo)}
+          alt={`${partner.abbr} logo`}
+          onError={() => setImgError(true)}
+          style={{ maxWidth: "60px", maxHeight: "38px", objectFit: "contain" }}
+        />
+      ) : (
+        <span style={{
+          fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 800,
+          color: partner.accent, letterSpacing: "0.04em", textAlign: "center" as const,
+          lineHeight: 1.2, padding: "4px",
+        }}>{partner.abbr}</span>
+      )}
+    </div>
+  );
+}
+
 // ── Partner card ──────────────────────────────────────────────
 function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
   const [open, setOpen] = useState(false);
@@ -336,16 +390,9 @@ function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
           cursor: "pointer", gap: "16px", textAlign: "left" as const,
         }}
       >
-        {/* Abbr badge */}
-        <div style={{
-          flexShrink: 0, width: "52px", height: "52px",
-          background: partner.accent, color: "var(--white)",
-          fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 800,
-          letterSpacing: "0.04em", display: "flex", alignItems: "center",
-          justifyContent: "center", textAlign: "center" as const,
-        }}>
-          {partner.abbr}
-        </div>
+        {/* Logo */}
+        <PartnerLogo partner={partner} />
+
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
             fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
@@ -450,6 +497,167 @@ function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
   );
 }
 
+// ── Admission Timeline Section ────────────────────────────────
+function AdmissionTimeline() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
+      {/* Left: step-by-step timeline */}
+      <div>
+        <p style={{
+          fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+          letterSpacing: "0.14em", textTransform: "uppercase" as const,
+          color: "var(--orange)", marginBottom: "24px",
+        }}>
+          Selection Process
+        </p>
+
+        <div style={{ position: "relative" }}>
+          {/* Vertical line */}
+          <div style={{
+            position: "absolute", left: "52px", top: "8px", bottom: "8px",
+            width: "1px",
+            background: "linear-gradient(to bottom, var(--blue) 0%, var(--gray-200) 100%)",
+          }} />
+
+          {ADMISSION_STEPS.map((item, i) => (
+            <div key={i} style={{
+              display: "flex", alignItems: "flex-start", gap: "0",
+              marginBottom: i < ADMISSION_STEPS.length - 1 ? "0" : "0",
+              position: "relative",
+            }}>
+              {/* Step label */}
+              <div style={{
+                flexShrink: 0, width: "52px",
+                fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+                color: "var(--blue)", letterSpacing: "0.06em",
+                paddingTop: "14px", paddingBottom: "14px",
+                lineHeight: 1.2,
+              }}>
+                {item.step.split(" ")[0]}<br />{item.step.split(" ")[1]}
+              </div>
+
+              {/* Dot */}
+              <div style={{
+                flexShrink: 0, width: "9px", height: "9px", borderRadius: "50%",
+                background: "var(--white)",
+                border: "2px solid var(--blue)",
+                marginTop: "17px", marginLeft: "-4px", marginRight: "0",
+                position: "relative", zIndex: 1,
+              }} />
+
+              {/* Content */}
+              <div style={{
+                flex: 1, paddingLeft: "16px",
+                paddingTop: "12px", paddingBottom: "12px",
+                borderBottom: i < ADMISSION_STEPS.length - 1 ? "1px solid var(--gray-200)" : "none",
+              }}>
+                <span style={{
+                  fontFamily: "Inter, sans-serif", fontSize: "14px",
+                  color: "var(--navy)", fontWeight: 500, lineHeight: 1.5,
+                }}>
+                  {item.label}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Right: Batch 2 schedule table */}
+      <div>
+        <p style={{
+          fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+          letterSpacing: "0.14em", textTransform: "uppercase" as const,
+          color: "var(--orange)", marginBottom: "16px",
+        }}>
+          IUP Batch 2 Schedule
+        </p>
+
+        {/* Batch badge */}
+        <div style={{
+          display: "inline-flex", alignItems: "center", gap: "8px",
+          background: "var(--navy)", padding: "6px 14px",
+          marginBottom: "16px",
+        }}>
+          <span style={{
+            fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+            letterSpacing: "0.1em", textTransform: "uppercase" as const,
+            color: "rgba(255,255,255,0.6)",
+          }}>Batch</span>
+          <span style={{
+            fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 800,
+            color: "var(--white)",
+          }}>2 — 2026</span>
+        </div>
+
+        <div style={{ border: "1px solid var(--gray-200)", overflow: "hidden" }}>
+          {/* Table header */}
+          <div style={{
+            display: "grid", gridTemplateColumns: "1fr auto",
+            background: "var(--navy)",
+            padding: "10px 16px",
+            borderBottom: "2px solid var(--blue)",
+          }}>
+            <span style={{
+              fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+              letterSpacing: "0.1em", textTransform: "uppercase" as const,
+              color: "rgba(255,255,255,0.55)",
+            }}>Activity</span>
+            <span style={{
+              fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+              letterSpacing: "0.1em", textTransform: "uppercase" as const,
+              color: "rgba(255,255,255,0.55)", textAlign: "right" as const,
+            }}>Date</span>
+          </div>
+
+          {BATCH2_SCHEDULE.map((row, i) => {
+            const isLast = i === BATCH2_SCHEDULE.length - 1;
+            const isSecondLast = i === BATCH2_SCHEDULE.length - 2;
+            const isHighlighted = isLast || isSecondLast;
+            return (
+              <div key={i} style={{
+                display: "grid", gridTemplateColumns: "1fr auto",
+                padding: "11px 16px",
+                background: isHighlighted
+                  ? "rgba(253,83,8,0.04)"
+                  : i % 2 === 0 ? "var(--white)" : "var(--off-white)",
+                borderBottom: i < BATCH2_SCHEDULE.length - 1 ? "1px solid var(--gray-200)" : "none",
+                borderLeft: isHighlighted ? "3px solid var(--orange)" : "3px solid transparent",
+                gap: "12px",
+                alignItems: "center",
+              }}>
+                <span style={{
+                  fontFamily: "Inter, sans-serif", fontSize: "13px",
+                  color: isHighlighted ? "var(--navy)" : "var(--gray-600)",
+                  fontWeight: isHighlighted ? 600 : 400,
+                  lineHeight: 1.4,
+                }}>
+                  {row.activity}
+                </span>
+                <span style={{
+                  fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700,
+                  color: isHighlighted ? "var(--orange)" : "var(--navy)",
+                  whiteSpace: "nowrap" as const, textAlign: "right" as const,
+                }}>
+                  {row.date}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <p style={{
+          fontFamily: "Inter, sans-serif", fontSize: "11px",
+          color: "var(--gray-400)", fontStyle: "italic" as const,
+          marginTop: "10px", lineHeight: 1.6,
+        }}>
+          * Schedule subject to change. Check the official ITB Admission website for the latest updates.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 // ── Main Page ─────────────────────────────────────────────────
 export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
   const [activeTab, setActiveTab] = useState("overview");
@@ -509,7 +717,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       </div>
 
       {/* ════════════════════════════════
-          OVERVIEW
+          1. OVERVIEW
       ════════════════════════════════ */}
       <section id="iup-overview" className="gd-page-section">
         <div className="gd-container">
@@ -549,7 +757,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                 The International Undergraduate Program (IUP) provides a competitive educational experience of international quality, fostering a global learning atmosphere for all students. The program is open to both Indonesian and foreign nationals from non-national curriculum high schools.
               </p>
               <p style={{ fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
-                The curriculum prepares students for global competitiveness, <strong>requiring a minimum of one semester of outbound exchange</strong> to ITB's partner universities abroad — TUM, TUHH, HCU (Germany), or UTM (Malaysia). All academic activities are delivered entirely in <strong>English</strong>.
+                The curriculum prepares students for global competitiveness, <strong>requiring a minimum of one semester of outbound exchange</strong> to ITB's partner universities abroad. All academic activities are delivered entirely in <strong>English</strong>.
               </p>
             </div>
 
@@ -579,45 +787,9 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       </section>
 
       {/* ════════════════════════════════
-          CURRICULUM
+          2. LEARNING EXPERIENCE
       ════════════════════════════════ */}
-      <section id="iup-curriculum" className="gd-page-section-alt">
-        <div className="gd-container">
-          <p className="gd-section-kicker">Curriculum Structure</p>
-          <h2 className="gd-section-title">Course by Semester</h2>
-          <div className="gd-section-divider" />
-
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "8px", maxWidth: "680px" }}>
-            The curriculum consists of <strong>8 semesters (144 credits)</strong>. Semester 1 is the Common First Year (TPB). Semesters 2–8 cover core and specialization courses, culminating in a Capstone Project.
-          </p>
-          <div style={{
-            display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1px",
-            background: "var(--gray-200)", border: "1px solid var(--gray-200)",
-            marginBottom: "32px",
-          }}>
-            {[
-              { label: "Common First Year",   value: "18 credits" },
-              { label: "Compulsory Courses",   value: "34 credits" },
-              { label: "Core Courses",         value: "83 credits" },
-              { label: "Elective Courses",     value: "27 credits" },
-            ].map((item) => (
-              <div key={item.label} style={{ background: "var(--white)", padding: "16px", textAlign: "center" as const }}>
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.value}</span>
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", color: "var(--gray-400)", letterSpacing: "0.06em", textTransform: "uppercase" as const }}>{item.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column" as const }}>
-            {SEMESTERS.map((sem) => <SemesterRow key={sem.sem} semester={sem} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          LEARNING EXPERIENCE
-      ════════════════════════════════ */}
-      <section id="iup-learning" className="gd-page-section">
+      <section id="iup-learning" className="gd-page-section-alt">
         <div className="gd-container">
           <p className="gd-section-kicker">Learning Experience</p>
           <h2 className="gd-section-title">How You Will Learn</h2>
@@ -629,12 +801,11 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                 Students learn through lectures, tutorials, laboratory work, group projects, and independent study. The program emphasizes analytical thinking, problem-solving, and collaborative learning — supported by close academic supervision.
               </p>
 
-              {/* Learning modes */}
               {[
                 { title: "Lectures & Tutorials", desc: "Theory-based instruction delivered fully in English, covering all geodesy and geomatics disciplines." },
                 { title: "Laboratory Practice", desc: "Hands-on work with precision geodetic instruments, UAVs, sonar equipment, and GIS software." },
                 { title: "Group Projects & Capstone", desc: "Collaborative design projects culminating in a final Capstone Project presented to academic panels." },
-                { title: "International Exchange", desc: "At least one semester at a partner university in Germany or Malaysia. Exchange typically in Semester 7 or 8." },
+                { title: "International Exchange", desc: "At least one semester at a partner university. Exchange typically in Semester 7 or 8." },
               ].map((item, i) => (
                 <div key={i} style={{
                   display: "flex", gap: "14px", alignItems: "flex-start",
@@ -689,13 +860,69 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       </section>
 
       {/* ════════════════════════════════
-          INTERNATIONAL PARTNERS
+          3. INTERNATIONAL PARTNERS
       ════════════════════════════════ */}
-      <section id="iup-partners" className="gd-page-section-alt">
+      <section id="iup-partners" className="gd-page-section">
         <div className="gd-container">
           <p className="gd-section-kicker">International Exposure</p>
           <h2 className="gd-section-title">Partner Universities</h2>
           <div className="gd-section-divider" />
+
+          {/* Partner logo strip */}
+          <div style={{
+            display: "grid", gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "1px", background: "var(--gray-200)",
+            border: "1px solid var(--gray-200)", marginBottom: "32px",
+          }}>
+            {PARTNERS.map((p) => {
+              const [logoError, setLogoError] = useState(false);
+              return (
+                <div key={p.abbr} style={{
+                  background: "var(--white)",
+                  display: "flex", flexDirection: "column" as const,
+                  alignItems: "center", justifyContent: "center",
+                  gap: "10px", padding: "20px 16px",
+                }}>
+                  <div style={{
+                    width: "80px", height: "52px",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                  }}>
+                    {!logoError ? (
+                      <img
+                        src={imgUrl(p.logo)}
+                        alt={`${p.abbr} logo`}
+                        onError={() => setLogoError(true)}
+                        style={{ maxWidth: "80px", maxHeight: "52px", objectFit: "contain" }}
+                      />
+                    ) : (
+                      <div style={{
+                        width: "80px", height: "52px",
+                        background: "var(--off-white)",
+                        border: "1px dashed var(--gray-200)",
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        borderRadius: "2px",
+                      }}>
+                        <span style={{
+                          fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 800,
+                          color: p.accent, letterSpacing: "0.04em",
+                        }}>{p.abbr}</span>
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ textAlign: "center" as const }}>
+                    <span style={{
+                      fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+                      color: p.accent, display: "block", letterSpacing: "0.08em",
+                    }}>{p.abbr}</span>
+                    <span style={{
+                      fontFamily: "Inter, sans-serif", fontSize: "10px",
+                      color: "var(--gray-400)", display: "block", marginTop: "2px",
+                    }}>{p.country.split(" ")[1] || p.country}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "32px", maxWidth: "680px" }}>
             IUP students complete at least one semester abroad at one of ITB's four official partner universities. Exchange is typically conducted in <strong>Semester 7 or 8</strong>. Click each partner to see sample courses, cultural notes, and cost of living.
@@ -708,9 +935,9 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       </section>
 
       {/* ════════════════════════════════
-          CAREER
+          4. CAREER
       ════════════════════════════════ */}
-      <section id="iup-career" className="gd-page-section">
+      <section id="iup-career" className="gd-page-section-alt">
         <div className="gd-container">
           <p className="gd-section-kicker">Career & Future Pathways</p>
           <h2 className="gd-section-title">Where IUP Graduates Go</h2>
@@ -768,7 +995,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                   Graduate Study Abroad
                 </p>
                 <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.75, color: "var(--gray-600)" }}>
-                  Many IUP graduates continue to master's programs at partner universities in Germany and Malaysia, leveraging the relationships built during exchange semesters.
+                  Many IUP graduates continue to master's programs at partner universities, leveraging the relationships built during exchange semesters.
                 </p>
               </div>
             </div>
@@ -777,7 +1004,110 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       </section>
 
       {/* ════════════════════════════════
-          ADMISSION
+          5. TUITION
+      ════════════════════════════════ */}
+      <section id="iup-tuition" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Tuition & Costs</p>
+          <h2 className="gd-section-title">Tuition & Estimated Living Cost</h2>
+          <div className="gd-section-divider" />
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
+            ITB IUP tuition is paid to ITB directly. Partner universities charge <strong>€0 additional tuition</strong> during the exchange semester. Students are responsible for their own living costs abroad. Actual expenses may vary.
+          </p>
+
+          <div style={{ overflow: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "560px" }}>
+              <thead>
+                <tr style={{ background: "var(--navy)" }}>
+                  {["Partner University", "Country", "Exchange Tuition", "Est. Living Cost / Month"].map((h) => (
+                    <th key={h} style={{
+                      fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
+                      letterSpacing: "0.12em", textTransform: "uppercase" as const,
+                      color: "rgba(255,255,255,0.7)", padding: "14px 20px", textAlign: "left" as const,
+                      borderBottom: "2px solid var(--orange)",
+                    }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PARTNERS.map((p, i) => (
+                  <tr key={p.abbr} style={{ background: i % 2 === 0 ? "var(--white)" : "var(--off-white)" }}>
+                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "14px 20px" }}>
+                      <span style={{
+                        display: "inline-block", background: p.accent, color: "var(--white)",
+                        fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 800,
+                        padding: "2px 7px", marginRight: "8px", verticalAlign: "middle",
+                        letterSpacing: "0.06em",
+                      }}>{p.abbr}</span>
+                      {p.name}
+                    </td>
+                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", padding: "14px 20px" }}>{p.country}</td>
+                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "#22c55e", padding: "14px 20px" }}>{p.tuition}</td>
+                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", padding: "14px 20px" }}>{p.living}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic", marginTop: "12px" }}>
+            * Actual living expenses may vary depending on individual circumstances. ITB program tuition (paid to ITB) is not included above.
+          </p>
+
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          6. ADMISSION TIMELINE
+      ════════════════════════════════ */}
+      <section id="iup-timeline" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Selection Schedule</p>
+          <h2 className="gd-section-title">Admission Timeline</h2>
+          <div className="gd-section-divider" />
+          <AdmissionTimeline />
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          7. CURRICULUM
+      ════════════════════════════════ */}
+      <section id="iup-curriculum" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Curriculum Structure</p>
+          <h2 className="gd-section-title">Course by Semester</h2>
+          <div className="gd-section-divider" />
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "8px", maxWidth: "680px" }}>
+            The curriculum consists of <strong>8 semesters (144 credits)</strong>. Semester 1 is the Common First Year (TPB). Semesters 2–8 cover core and specialization courses, culminating in a Capstone Project.
+          </p>
+          <div style={{
+            display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1px",
+            background: "var(--gray-200)", border: "1px solid var(--gray-200)",
+            marginBottom: "32px",
+          }}>
+            {[
+              { label: "Common First Year",   value: "18 credits" },
+              { label: "Compulsory Courses",   value: "34 credits" },
+              { label: "Core Courses",         value: "83 credits" },
+              { label: "Elective Courses",     value: "27 credits" },
+            ].map((item) => (
+              <div key={item.label} style={{ background: "var(--white)", padding: "16px", textAlign: "center" as const }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.value}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", color: "var(--gray-400)", letterSpacing: "0.06em", textTransform: "uppercase" as const }}>{item.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column" as const }}>
+            {SEMESTERS.map((sem) => <SemesterRow key={sem.sem} semester={sem} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          8. ADMISSION
       ════════════════════════════════ */}
       <section id="iup-admission" className="gd-page-section-alt">
         <div className="gd-container">
@@ -929,88 +1259,6 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                   </a>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          TUITION
-      ════════════════════════════════ */}
-      <section id="iup-tuition" className="gd-page-section">
-        <div className="gd-container">
-          <p className="gd-section-kicker">Tuition & Costs</p>
-          <h2 className="gd-section-title">Tuition & Estimated Living Cost</h2>
-          <div className="gd-section-divider" />
-
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
-            ITB IUP tuition is paid to ITB directly. Partner universities charge <strong>€0 additional tuition</strong> during the exchange semester. Students are responsible for their own living costs abroad. Actual expenses may vary.
-          </p>
-
-          <div style={{ overflow: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "560px" }}>
-              <thead>
-                <tr style={{ background: "var(--navy)" }}>
-                  {["Partner University", "Country", "Exchange Tuition", "Est. Living Cost / Month"].map((h) => (
-                    <th key={h} style={{
-                      fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
-                      letterSpacing: "0.12em", textTransform: "uppercase" as const,
-                      color: "rgba(255,255,255,0.7)", padding: "14px 20px", textAlign: "left" as const,
-                      borderBottom: "2px solid var(--orange)",
-                    }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {PARTNERS.map((p, i) => (
-                  <tr key={p.abbr} style={{ background: i % 2 === 0 ? "var(--white)" : "var(--off-white)" }}>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "14px 20px" }}>
-                      <span style={{
-                        display: "inline-block", background: p.accent, color: "var(--white)",
-                        fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 800,
-                        padding: "2px 7px", marginRight: "8px", verticalAlign: "middle",
-                        letterSpacing: "0.06em",
-                      }}>{p.abbr}</span>
-                      {p.name}
-                    </td>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", padding: "14px 20px" }}>{p.country}</td>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "#22c55e", padding: "14px 20px" }}>{p.tuition}</td>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", padding: "14px 20px" }}>{p.living}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic", marginTop: "12px" }}>
-            * Actual living expenses may vary depending on individual circumstances. ITB program tuition (paid to ITB) is not included above.
-          </p>
-
-          {/* Contact box */}
-          <div style={{
-            marginTop: "40px", background: "var(--off-white)",
-            border: "1px solid var(--gray-200)", padding: "28px",
-            borderLeft: "4px solid var(--orange)",
-          }}>
-            <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "8px" }}>
-              Contact & Enquiry
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
-              {[
-                { label: "Address",   value: "Labtek IX-C, Jl. Ganesa No. 10, Bandung" },
-                { label: "Phone",     value: "+62 (22) 2530701" },
-                { label: "Email",     value: "undergrad_tgg@itb.ac.id" },
-                { label: "Instagram", value: "@geodesigeomatika.itb" },
-              ].map((item) => (
-                <div key={item.label}>
-                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", display: "block", marginBottom: "2px" }}>
-                    {item.label}
-                  </span>
-                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", fontWeight: 500 }}>
-                    {item.value}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
         </div>
