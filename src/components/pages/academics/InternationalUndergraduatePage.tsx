@@ -1006,55 +1006,84 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       {/* ════════════════════════════════
           5. TUITION
       ════════════════════════════════ */}
+{/* ════════════════════════════════
+          5. TUITION
+      ════════════════════════════════ */}
       <section id="iup-tuition" className="gd-page-section">
         <div className="gd-container">
           <p className="gd-section-kicker">Tuition & Costs</p>
-          <h2 className="gd-section-title">Tuition & Estimated Living Cost</h2>
+          <h2 className="gd-section-title">Tuition & Institutional Development Contribution</h2>
           <div className="gd-section-divider" />
 
           <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
-            ITB IUP tuition is paid to ITB directly. Partner universities charge <strong>€0 additional tuition</strong> during the exchange semester. Students are responsible for their own living costs abroad. Actual expenses may vary.
+            The following tuition fees apply to the IUP Geodesy and Geomatics Engineering program at ITB.
+            Partner universities charge <strong>€0 additional tuition</strong> during the exchange semester.
+            Students are responsible for their own living costs abroad.
           </p>
 
-          <div style={{ overflow: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: "560px" }}>
+          <div style={{ overflow: "auto", marginBottom: "12px" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "480px" }}>
               <thead>
                 <tr style={{ background: "var(--navy)" }}>
-                  {["Partner University", "Country", "Exchange Tuition", "Est. Living Cost / Month"].map((h) => (
-                    <th key={h} style={{
+                  {[
+                    { label: "Study Program", w: "auto"  },
+                    { label: "Concentration", w: "220px" },
+                    { label: "Tuition (UKT)", w: "180px" },
+                    { label: "IPI / IPI-2",   w: "180px" },
+                  ].map((h) => (
+                    <th key={h.label} style={{
                       fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
                       letterSpacing: "0.12em", textTransform: "uppercase" as const,
-                      color: "rgba(255,255,255,0.7)", padding: "14px 20px", textAlign: "left" as const,
+                      color: "rgba(255,255,255,0.7)", padding: "14px 20px",
+                      textAlign: "left" as const,
                       borderBottom: "2px solid var(--orange)",
-                    }}>{h}</th>
+                      width: h.w,
+                    }}>{h.label}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {PARTNERS.map((p, i) => (
-                  <tr key={p.abbr} style={{ background: i % 2 === 0 ? "var(--white)" : "var(--off-white)" }}>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "14px 20px" }}>
-                      <span style={{
-                        display: "inline-block", background: p.accent, color: "var(--white)",
-                        fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 800,
-                        padding: "2px 7px", marginRight: "8px", verticalAlign: "middle",
-                        letterSpacing: "0.06em",
-                      }}>{p.abbr}</span>
-                      {p.name}
-                    </td>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", padding: "14px 20px" }}>{p.country}</td>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "#22c55e", padding: "14px 20px" }}>{p.tuition}</td>
-                    <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", padding: "14px 20px" }}>{p.living}</td>
-                  </tr>
-                ))}
+                <tr style={{ background: "var(--white)" }}>
+                  <td style={{
+                    fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700,
+                    color: "var(--navy)", padding: "18px 20px",
+                    borderBottom: "1px solid var(--gray-200)",
+                  }}>
+                    Geodesy and Geomatics Engineering
+                  </td>
+                  <td style={{
+                    fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)",
+                    padding: "18px 20px", lineHeight: 1.6,
+                    borderBottom: "1px solid var(--gray-200)",
+                  }}>
+                    Geoinformatics
+                  </td>
+                  <td style={{
+                    fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700,
+                    color: "var(--navy)", padding: "18px 20px",
+                    borderBottom: "1px solid var(--gray-200)",
+                  }}>
+                    Rp30.000.000,-
+                  </td>
+                  <td style={{
+                    fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700,
+                    color: "var(--navy)", padding: "18px 20px",
+                    borderBottom: "1px solid var(--gray-200)",
+                  }}>
+                    Rp50.000.000,-
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
 
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic", marginTop: "12px" }}>
-            * Actual living expenses may vary depending on individual circumstances. ITB program tuition (paid to ITB) is not included above.
+          <p style={{
+            fontFamily: "Inter, sans-serif", fontSize: "12px",
+            color: "var(--gray-400)", fontStyle: "italic" as const, marginTop: "8px",
+          }}>
+            * UKT (Uang Kuliah Tunggal) is the semester tuition fee. IPI (Iuran Pengembangan Institusi)
+            is a one-time institutional development contribution paid upon enrollment.
           </p>
-
         </div>
       </section>
 
