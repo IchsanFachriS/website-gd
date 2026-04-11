@@ -79,11 +79,11 @@ const PAGE_SEO: Record<string, SEOData> = {
     path: "/academics/doctoral-s3",
   },
   iup: {
-    title: "International Undergraduate Program (IUP) | Geodesi ITB",
+    title: "IUP Geodesi ITB — International Undergraduate Program Geodesy & Geomatics",
     description:
-      "Program sarjana internasional berbahasa Inggris di Teknik Geodesi dan Geomatika ITB. Terbuka untuk mahasiswa Indonesia dan internasional.",
+      "IUP GD ITB: International Undergraduate Program Teknik Geodesi dan Geomatika ITB. Program sarjana internasional berbahasa Inggris, ASIIN-accredited, dengan wajib satu semester exchange ke universitas mitra di Jerman dan Malaysia. Pendaftaran Batch 2 dibuka April–Mei 2026.",
     keywords:
-      "IUP ITB, international program geodesi, English program ITB, kuliah internasional bandung",
+      "IUP geodesi ITB, IUP GD ITB, IUP geomatics ITB, international undergraduate program geodesi, IUP FITB ITB, kuliah internasional geodesi ITB, geodesy international program ITB, program sarjana internasional geodesi, IUP teknik geodesi, IUP geomatika ITB, english program geodesi bandung, exchange geodesi ITB, TUM geodesi, TUHH geodesi, UTM Malaysia geodesi, ASIIN geodesi ITB, IUP batch 2 geodesi 2026, daftar IUP geodesi ITB, admission IUP geodesi, biaya IUP geodesi ITB, UKT IUP geodesi",
     path: "/academics/iup",
   },
   research: {
@@ -349,12 +349,55 @@ function getCourseSchema(pageKey: string): object {
     },
     iup: {
       "@type": "Course",
-      name: "International Undergraduate Program — Geodesy and Geomatics Engineering",
-      description: "English-medium undergraduate program in Geodesy and Geomatics Engineering at ITB",
+      name: "IUP Geodesi ITB — International Undergraduate Program Geodesy and Geomatics Engineering",
+      alternateName: [
+        "IUP GD ITB",
+        "IUP Geodesi Geomatika ITB",
+        "Program Sarjana Internasional Geodesi ITB",
+        "International Undergraduate Program Geodesy ITB",
+      ],
+      description:
+        "Program sarjana internasional berbahasa Inggris di Teknik Geodesi dan Geomatika ITB (IUP GD ITB). Terbuka untuk mahasiswa Indonesia dan internasional. Wajib satu semester exchange ke universitas mitra: TUM Jerman, TUHH Jerman, HCU Hamburg, atau UTM Malaysia. Terakreditasi ASIIN internasional.",
       provider: { "@id": `${BASE_URL}/#organization` },
       educationalLevel: "Bachelor",
       timeRequired: "P4Y",
       inLanguage: "en",
+      availableLanguage: "en",
+      url: `${BASE_URL}/academics/iup`,
+      courseCode: "IUP-GD-ITB",
+      teaches: [
+        "Geodesy",
+        "Geomatics Engineering",
+        "Remote Sensing",
+        "Geographic Information Systems",
+        "Hydrography",
+        "GNSS Surveying",
+        "Photogrammetry",
+        "Cadastre",
+      ],
+      offers: {
+        "@type": "Offer",
+        price: "30000000",
+        priceCurrency: "IDR",
+        description: "UKT per semester — IUP Geodesi dan Geomatika ITB",
+      },
+      hasCourseInstance: {
+        "@type": "CourseInstance",
+        courseMode: "onsite",
+        courseWorkload: "PT40H",
+        location: {
+          "@type": "Place",
+          name: "Labtek IX-C, Institut Teknologi Bandung",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Jl. Ganesha No. 10",
+            addressLocality: "Bandung",
+            addressRegion: "Jawa Barat",
+            postalCode: "40132",
+            addressCountry: "ID",
+          },
+        },
+      },
     },
   };
 
