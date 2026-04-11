@@ -18,6 +18,20 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
 
   return (
     <div>
+      <style>{`
+        .sa-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 48px;
+        }
+        @media (max-width: 900px) {
+          .sa-grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+        @media (max-width: 480px) {
+          .sa-grid { gap: 28px; }
+        }
+      `}</style>
+
       <Breadcrumb items={[{ label: t("studentAffairs.title"), page: "student-affairs" }]} onNavigate={onNavigate} />
       <PageHero
         kicker={t("studentAffairs.kicker")}
@@ -27,7 +41,7 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
 
       <section className="gd-page-section-alt">
         <div className="gd-container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "48px" }}>
+          <div className="sa-grid">
             <div>
               <p className="gd-section-kicker">{t("studentAffairs.scholarships.kicker")}</p>
               <h2 className="gd-section-title">{t("studentAffairs.scholarships.title")}</h2>

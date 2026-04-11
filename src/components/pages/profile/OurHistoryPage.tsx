@@ -21,6 +21,52 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
 
   return (
     <div>
+      <style>{`
+        .history-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 80px;
+          align-items: start;
+        }
+        .history-stats-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+          padding-top: 28px;
+          border-top: 1px solid var(--gray-200);
+          margin-top: 32px;
+        }
+        @media (max-width: 900px) {
+          .history-layout { grid-template-columns: 1fr; gap: 40px; }
+        }
+        @media (max-width: 480px) {
+          .history-stats-grid { gap: 14px; }
+        }
+        .history-timeline { position: relative; }
+        .history-timeline-line {
+          position: absolute;
+          left: 15px; top: 0; bottom: 0;
+          width: 1px;
+          background: linear-gradient(to bottom, var(--orange), var(--gray-200));
+        }
+        .history-timeline-item { position: relative; padding-left: 48px; }
+        @media (max-width: 640px) {
+          .history-timeline-item { padding-left: 40px; }
+          .history-timeline-line { left: 12px; }
+        }
+        .history-timeline-dot {
+          position: absolute;
+          left: -33px; top: 20px;
+          width: 10px; height: 10px;
+          border-radius: 50%;
+          background: var(--orange);
+          border: 2px solid var(--orange);
+        }
+        @media (max-width: 640px) {
+          .history-timeline-dot { left: -28px; }
+        }
+      `}</style>
+
       <Breadcrumb
         items={[
           { label: t("nav.profile"), page: "profile" },
@@ -36,7 +82,7 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
 
       <section className="gd-page-section">
         <div className="gd-container">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "start" }}>
+          <div className="history-layout">
             {/* Intro */}
             <div>
               <p className="gd-section-kicker">{t("profile.ourHistory.about.kicker")}</p>
@@ -48,10 +94,10 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
               <p style={{ fontSize: "15px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "32px" }}>
                 {t("profile.ourHistory.about.body2")}
               </p>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", paddingTop: "28px", borderTop: "1px solid var(--gray-200)" }}>
+              <div className="history-stats-grid">
                 {stats.map((s) => (
                   <div key={s.label}>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "34px", fontWeight: 700, color: "var(--blue)", display: "block", lineHeight: 1 }}>{s.value}</span>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, color: "var(--blue)", display: "block", lineHeight: 1 }}>{s.value}</span>
                     <span style={{ fontFamily: "var(--font-display)", fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "var(--gray-400)", marginTop: "4px", display: "block" }}>{s.label}</span>
                   </div>
                 ))}
@@ -59,13 +105,13 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
             </div>
 
             {/* Timeline */}
-            <div style={{ position: "relative" }}>
-              <div style={{ position: "absolute", left: "15px", top: 0, bottom: 0, width: "1px", background: "linear-gradient(to bottom, var(--orange), var(--gray-200))" }} />
+            <div className="history-timeline">
+              <div className="history-timeline-line" />
               {timeline.map((item, i) => (
-                <div key={i} style={{ position: "relative", paddingLeft: "48px", marginBottom: "4px" }}>
+                <div key={i} className="history-timeline-item">
+                  <div className="history-timeline-dot" />
                   <div style={{ paddingTop: "14px", paddingBottom: "14px", borderBottom: "1px solid var(--gray-200)" }}>
-                    <div style={{ position: "absolute", left: "-33px", top: "20px", width: "10px", height: "10px", borderRadius: "50%", background: "var(--orange)", border: "2px solid var(--orange)" }} />
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.year}</span>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(16px, 3vw, 18px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.year}</span>
                     <p style={{ fontSize: "14px", lineHeight: 1.65, color: "var(--gray-600)" }}>{item.event}</p>
                   </div>
                 </div>

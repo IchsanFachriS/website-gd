@@ -67,9 +67,9 @@ const specializationPackages = [
     accent: "var(--blue)",
     courses: [
       { code: "GD4110", name: "Dasar-Dasar Ilmu Nautika",           credits: 3 },
-      { code: "GD4111", name: "Penentuan Posisi Lepas Pantai",                       credits: 3 },
-      { code: "GD4207", name: "Analisis Met-Osean",   credits: 3 },
-      { code: "GD4208", name: "Praktik-Praktik Hidrografi",                credits: 3 },
+      { code: "GD4111", name: "Penentuan Posisi Lepas Pantai",       credits: 3 },
+      { code: "GD4207", name: "Analisis Met-Osean",                  credits: 3 },
+      { code: "GD4208", name: "Praktik-Praktik Hidrografi",          credits: 3 },
     ],
   },
   {
@@ -79,62 +79,61 @@ const specializationPackages = [
     description: "Spesialisasi ini difokuskan untuk kompetensi dalam pengembangan ekstraksi data dan pemodelan geospasial berbasiskan penginderaan jauh dan sistem informasi geografis untuk analisis lingkungan (environmental).",
     accent: "var(--orange)",
     courses: [
-      { code: "GD4118", name: "Analisis Kuanitatif Spasial",              credits: 3 },
+      { code: "GD4118", name: "Analisis Kuantitatif Spasial",        credits: 3 },
       { code: "GD4119", name: "Penginderaan Jauh Lingkungan",        credits: 3 },
-      { code: "GD4215", name: "Pemodelan Sistem Informasi Geografis",                credits: 3 },
-      { code: "GD4120", name: "Fotogrametri Lanjut",        credits: 3 },
+      { code: "GD4215", name: "Pemodelan Sistem Informasi Geografis", credits: 3 },
+      { code: "GD4120", name: "Fotogrametri Lanjut",                 credits: 3 },
     ],
   },
   {
     id: "srig",
     abbr: "SRIG",
     name: "Sains, Rekayasa dan Inovasi Geodesi (9 SKS)",
-    description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi bumi dan geodinamik, dan penentuan posisi dan implikasinya dengan mempelajari pengukuran dan perepresentasian bentuk dan ukuran bumi yang berubah dengan waktu, penentuan posisi yang teliti dari semua unsur yang ada di bumi, pencitraan dan monitoring bumi, menghasilkan data geospasial 3-dimensi dengan resolusi dan ketelitian tinggi yang selanjutnya dikelola sebagai sistem informasi geospasial untuk berbagai aplikasi keilmuan ataupun rekayasa lainnya.",
+    description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi bumi dan geodinamik, dan penentuan posisi serta implikasinya dengan mempelajari pengukuran dan perepresentasian bentuk dan ukuran bumi yang berubah dengan waktu.",
     accent: "var(--navy)",
     courses: [
-      { code: "GD4105", name: "Geodesi Fisis Lanjut",                    credits: 3 },
-      { code: "GD4106", name: "Geokinematik",          credits: 3 },
-      { code: "GD4107", name: "Geodesi Kelautan",            credits: 2 },
-      { code: "GD4108", name: "Survei Teliti",                   credits: 3 },
-      { code: "GD4217", name: "Aplikasi-Aplikasi GNSS",                       credits: 2 },
-      { code: "GD4109", name: "Survei Batas Pengelolaan Energi dan Sumber Daya",                    credits: 2 },
-      { code: "GD4203", name: "Pengantar Statistik Spasial",          credits: 2 },
+      { code: "GD4105", name: "Geodesi Fisis Lanjut",                credits: 3 },
+      { code: "GD4106", name: "Geokinematik",                        credits: 3 },
+      { code: "GD4107", name: "Geodesi Kelautan",                    credits: 2 },
+      { code: "GD4108", name: "Survei Teliti",                       credits: 3 },
+      { code: "GD4217", name: "Aplikasi-Aplikasi GNSS",              credits: 2 },
+      { code: "GD4109", name: "Survei Batas Pengelolaan Energi dan Sumber Daya", credits: 2 },
+      { code: "GD4203", name: "Pengantar Statistik Spasial",         credits: 2 },
       { code: "GD4204", name: "Pengantar Sistem Spasial",            credits: 2 },
-      { code: "GD4205", name: "Intelijen Geospasial",                   credits: 2 },
-      { code: "GD4206", name: "Sistem Monitoring Geodesi untuk Infrastruktur",                       credits: 3 },
+      { code: "GD4205", name: "Intelijen Geospasial",                credits: 2 },
+      { code: "GD4206", name: "Sistem Monitoring Geodesi untuk Infrastruktur", credits: 3 },
     ],
   },
   {
     id: "siska",
     abbr: "SISKA",
     name: "Sistem Spasial dan Kadaster (9 SKS)",
-    description: "Spesialisasi Sistem Spasial dan Kadaster terdiri dari 4 fokus, yaitu: - Kebencanaan Spesialisasi ini berfokus pada pengamatan, analisis spasial, dan manajemen risiko bencana dengan menggunakan teknologi dan metode geodesi - Administrasi Pertanahan/Kadaster Spesialisasi ini berfokus pada aspek teknis dan legal untuk fungsi fiskal, tenure, dan pengembangan lahan - Infrastruktur Data Spasial Perkotaan Spesialisasi ini berfokus pada survei, pemodelan, manajemen, dan sistem informasi tiga dimensi untuk perkotaan - Survei Jalan dan Drainase Spesialisasi ini berfokus pada aspek teknis untuk pemodelan dan pemetaan utilitas.",
+    description: "Spesialisasi Sistem Spasial dan Kadaster terdiri dari 4 fokus: Kebencanaan, Administrasi Pertanahan/Kadaster, Infrastruktur Data Spasial Perkotaan, dan Survei Jalan dan Drainase.",
     accent: "#4a7c59",
     courses: [
-      { code: "GD4112", name: "Aspek Teknis Kadaster 3-Dimensi",               credits: 2 },
-      { code: "GD4113", name: "Penilaian Lahan",              credits: 2 },
-      { code: "GD4114", name: "Pengamatan Geodetik untuk Perubahan Iklim",                   credits: 3 },
-      { code: "GD4115", name: "Geodesi Kebencanaan",        credits: 3 },
-      { code: "GD4116", name: "Pemodelan Geodesi untuk Kebencanaan",            credits: 3 },
-      { code: "GD4212", name: "Sistem Informasi Geospasial untuk Kota Cerdas",               credits: 3 },
-      { code: "GD4213", name: "Pemetaan Kota Tiga Dimensi (3D) dengan Drone",              credits: 3 },
-      { code: "GD4214", name: "Survei dan Pemetaan Drainase",                   credits: 3 },
-      { code: "GD4117", name: "Survei Jalan dan Basis Data Jalan (Leger)",        credits: 3 },
-      { code: "GD4209", name: "Survei Kadaster",            credits: 3 },
-      { code: "GD4210", name: "Pemodelan Digital Tiga Dimensi (3D) Kota",               credits: 3 },
-      { code: "GD4211", name: "Survei Jaringan Pipa dan Terowongan",              credits: 3 },
+      { code: "GD4112", name: "Aspek Teknis Kadaster 3-Dimensi",     credits: 2 },
+      { code: "GD4113", name: "Penilaian Lahan",                     credits: 2 },
+      { code: "GD4114", name: "Pengamatan Geodetik untuk Perubahan Iklim", credits: 3 },
+      { code: "GD4115", name: "Geodesi Kebencanaan",                 credits: 3 },
+      { code: "GD4116", name: "Pemodelan Geodesi untuk Kebencanaan", credits: 3 },
+      { code: "GD4212", name: "Sistem Informasi Geospasial untuk Kota Cerdas", credits: 3 },
+      { code: "GD4213", name: "Pemetaan Kota Tiga Dimensi (3D) dengan Drone", credits: 3 },
+      { code: "GD4214", name: "Survei dan Pemetaan Drainase",        credits: 3 },
+      { code: "GD4117", name: "Survei Jalan dan Basis Data Jalan (Leger)", credits: 3 },
+      { code: "GD4209", name: "Survei Kadaster",                     credits: 3 },
+      { code: "GD4210", name: "Pemodelan Digital Tiga Dimensi (3D) Kota", credits: 3 },
+      { code: "GD4211", name: "Survei Jaringan Pipa dan Terowongan", credits: 3 },
     ],
   },
 ];
 
 const generalElectives = [
-  { code: "GD3106", name: "Ekonomi Hidrografi",                            credits: 2 },
-  { code: "GD3205", name: "Batas Laut",                            credits: 3 },
-  { code: "GD3206", name: "Hidroinformatika",                       credits: 3 },
+  { code: "GD3106", name: "Ekonomi Hidrografi",                      credits: 2 },
+  { code: "GD3205", name: "Batas Laut",                              credits: 3 },
+  { code: "GD3206", name: "Hidroinformatika",                        credits: 3 },
   { code: "GD3207", name: "Survei Deformasi",                        credits: 3 },
-  { code: "GD4001", name: "Penelitian Mandiri",                            credits: 3 },
-  { code: "GD4002", name: "Pengenalan Profesi Surveyor",                       credits: 2 },
-
+  { code: "GD4001", name: "Penelitian Mandiri",                      credits: 3 },
+  { code: "GD4002", name: "Pengenalan Profesi Surveyor",             credits: 2 },
 ];
 
 function SemesterRow({
@@ -161,10 +160,10 @@ function SemesterRow({
           display: "flex",
           width: "100%",
           alignItems: "center",
-          padding: "14px 20px",
+          padding: "14px 16px",
           background: open ? "var(--off-white)" : "var(--white)",
           cursor: "pointer",
-          gap: "14px",
+          gap: "12px",
           border: "none",
           transition: "background 0.2s",
         }}
@@ -184,12 +183,13 @@ function SemesterRow({
         }}>
           {semester}
         </div>
-        <div style={{ flex: 1, textAlign: "left", display: "flex", alignItems: "center", gap: "10px" }}>
+        <div style={{ flex: 1, textAlign: "left", display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
           <span style={{
             fontFamily: "Inter, sans-serif",
             fontSize: "14px",
             fontWeight: 700,
             color: "var(--navy)",
+            whiteSpace: "nowrap",
           }}>
             Semester {semester}
           </span>
@@ -201,8 +201,9 @@ function SemesterRow({
               letterSpacing: "0.1em",
               background: "var(--navy)",
               color: "var(--white)",
-              padding: "2px 7px",
+              padding: "2px 6px",
               textTransform: "uppercase" as const,
+              flexShrink: 0,
             }}>
               TPB
             </span>
@@ -213,8 +214,9 @@ function SemesterRow({
           fontSize: "12px",
           fontWeight: 700,
           color: "var(--blue)",
-          marginRight: "10px",
+          marginRight: "8px",
           letterSpacing: "0.04em",
+          flexShrink: 0,
         }}>
           {total} SKS
         </span>
@@ -235,12 +237,13 @@ function SemesterRow({
       </button>
 
       {open && (
-        <div style={{ borderTop: "1px solid var(--gray-200)" }}>
+        <div style={{ borderTop: "1px solid var(--gray-200)", overflowX: "auto" }}>
           <div style={{
             display: "grid",
-            gridTemplateColumns: "80px 1fr 56px",
-            padding: "8px 20px 4px 66px",
+            gridTemplateColumns: "72px 1fr 48px",
+            padding: "8px 16px 4px 60px",
             borderBottom: "1px solid var(--gray-100)",
+            minWidth: "280px",
           }}>
             <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Kode</span>
             <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Mata Kuliah</span>
@@ -251,12 +254,13 @@ function SemesterRow({
               key={c.code}
               style={{
                 display: "grid",
-                gridTemplateColumns: "80px 1fr 56px",
+                gridTemplateColumns: "72px 1fr 48px",
                 alignItems: "center",
-                padding: "10px 20px",
-                paddingLeft: "66px",
+                padding: "10px 16px",
+                paddingLeft: "60px",
                 borderBottom: i < courses.length - 1 ? "1px solid var(--gray-100)" : "none",
                 background: i % 2 === 0 ? "var(--white)" : "var(--off-white)",
+                minWidth: "280px",
               }}
             >
               <span style={{
@@ -301,7 +305,6 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
       border: "1px solid var(--gray-200)",
       borderTop: `3px solid ${pkg.accent}`,
       background: "var(--white)",
-      transition: "box-shadow 0.2s",
     }}>
       <button
         onClick={() => setOpen(!open)}
@@ -309,24 +312,24 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
           display: "flex",
           width: "100%",
           alignItems: "flex-start",
-          padding: "20px 24px",
+          padding: "18px 20px",
           background: "none",
           border: "none",
           cursor: "pointer",
-          gap: "16px",
+          gap: "14px",
           textAlign: "left" as const,
         }}
       >
         <div style={{
           flexShrink: 0,
-          width: "40px",
-          height: "40px",
+          width: "36px",
+          height: "36px",
           background: pkg.accent,
           color: "var(--white)",
           fontFamily: "Inter, sans-serif",
-          fontSize: "10px",
+          fontSize: "9px",
           fontWeight: 800,
-          letterSpacing: "0.06em",
+          letterSpacing: "0.04em",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -344,13 +347,13 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
             letterSpacing: "0.14em",
             textTransform: "uppercase" as const,
             color: pkg.accent,
-            marginBottom: "4px",
+            marginBottom: "3px",
           }}>
             Paket Spesialisasi
           </div>
           <div style={{
             fontFamily: "Inter, sans-serif",
-            fontSize: "15px",
+            fontSize: "14px",
             fontWeight: 700,
             color: "var(--navy)",
             lineHeight: 1.25,
@@ -361,45 +364,39 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
           <p style={{
             fontFamily: "Inter, sans-serif",
             fontSize: "12px",
-            lineHeight: 1.65,
+            lineHeight: 1.6,
             color: "var(--gray-400)",
             margin: 0,
           }}>
             {pkg.description}
           </p>
         </div>
-        <div style={{ flexShrink: 0, display: "flex", flexDirection: "column" as const, alignItems: "flex-end", gap: "6px" }}>
-          <span style={{
-            fontFamily: "Inter, sans-serif",
-            fontSize: "13px",
-            fontWeight: 700,
-            color: "var(--blue)",
-          }}>
-          </span>
-          <svg
-            viewBox="0 0 12 8"
-            fill="none"
-            style={{
-              width: "12px",
-              height: "8px",
-              color: "var(--gray-400)",
-              transform: open ? "rotate(180deg)" : "none",
-              transition: "transform 0.2s",
-            }}
-          >
-            <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
+        <svg
+          viewBox="0 0 12 8"
+          fill="none"
+          style={{
+            width: "12px",
+            height: "8px",
+            color: "var(--gray-400)",
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform 0.2s",
+            flexShrink: 0,
+            marginTop: "4px",
+          }}
+        >
+          <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
       </button>
 
       {open && (
-        <div style={{ borderTop: "1px solid var(--gray-200)" }}>
+        <div style={{ borderTop: "1px solid var(--gray-200)", overflowX: "auto" }}>
           <div style={{
             display: "grid",
-            gridTemplateColumns: "80px 1fr 56px",
-            padding: "8px 24px 4px",
+            gridTemplateColumns: "72px 1fr 48px",
+            padding: "8px 20px 4px",
             borderBottom: "1px solid var(--gray-100)",
             background: "var(--off-white)",
+            minWidth: "280px",
           }}>
             <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Kode</span>
             <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Mata Kuliah</span>
@@ -410,39 +407,17 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
               key={c.code}
               style={{
                 display: "grid",
-                gridTemplateColumns: "80px 1fr 56px",
+                gridTemplateColumns: "72px 1fr 48px",
                 alignItems: "center",
-                padding: "10px 24px",
+                padding: "10px 20px",
                 borderBottom: i < pkg.courses.length - 1 ? "1px solid var(--gray-100)" : "none",
                 background: i % 2 === 0 ? "var(--white)" : "var(--off-white)",
+                minWidth: "280px",
               }}
             >
-              <span style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                color: pkg.accent,
-              }}>
-                {c.code}
-              </span>
-              <span style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "13px",
-                color: "var(--navy)",
-                fontWeight: 500,
-              }}>
-                {c.name}
-              </span>
-              <span style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "13px",
-                fontWeight: 600,
-                color: "var(--gray-400)",
-                textAlign: "right" as const,
-              }}>
-                {c.credits}
-              </span>
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", color: pkg.accent }}>{c.code}</span>
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--gray-400)", textAlign: "right" as const }}>{c.credits}</span>
             </div>
           ))}
         </div>
@@ -470,6 +445,26 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
 
   return (
     <div style={{ fontFamily: "Inter, sans-serif" }}>
+
+      {/* Responsive style overrides */}
+      <style>{`
+        @media (max-width: 900px) {
+          .s1-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
+        }
+        @media (max-width: 768px) {
+          .s1-spec-packages { grid-template-columns: 1fr !important; }
+          .s1-stats-5col { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+        @media (max-width: 480px) {
+          .s1-stats-5col { grid-template-columns: 1fr 1fr !important; }
+          .s1-subnav-btn { padding: 13px 12px !important; font-size: 11px !important; }
+        }
+        @media (max-width: 640px) {
+          .s1-gen-electives-header { grid-template-columns: 60px 1fr 44px !important; }
+          .s1-gen-electives-row    { grid-template-columns: 60px 1fr 44px !important; }
+        }
+      `}</style>
+
       {/* ── Breadcrumb ── */}
       <Breadcrumb
         items={[
@@ -497,6 +492,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
             {SUB_TABS.map((tab) => (
               <button
                 key={tab.id}
+                className="s1-subnav-btn"
                 onClick={() => scrollTo(tab.id)}
                 style={{
                   flexShrink: 0,
@@ -512,6 +508,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                   borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
                   cursor: "pointer",
                   transition: "color 0.2s, border-color 0.2s",
+                  whiteSpace: "nowrap" as const,
                 }}
               >
                 {tab.label}
@@ -531,13 +528,13 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           <div className="gd-section-divider" />
 
           {/* Stats strip */}
-          <div style={{
+          <div className="s1-stats-5col" style={{
             display: "grid",
             gridTemplateColumns: "repeat(5, 1fr)",
             gap: "1px",
             background: "var(--gray-200)",
             border: "1px solid var(--gray-200)",
-            marginBottom: "52px",
+            marginBottom: "48px",
           }}>
             {[
               { label: "Gelar",      value: "S.T." },
@@ -548,12 +545,12 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
             ].map((item) => (
               <div key={item.label} style={{
                 background: "var(--white)",
-                padding: "24px 16px",
+                padding: "20px 12px",
                 textAlign: "center" as const,
               }}>
                 <span style={{
                   fontFamily: "Inter, sans-serif",
-                  fontSize: "18px",
+                  fontSize: "clamp(14px, 2vw, 18px)",
                   fontWeight: 700,
                   color: "var(--blue)",
                   display: "block",
@@ -577,7 +574,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           </div>
 
           {/* Two-column description */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
+          <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
             <div>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
                 Program sarjana adalah pendidikan akademik selama <strong>8 semester (4 tahun)</strong> yang mengarah ke gelar <strong>Sarjana Teknik (S.T.)</strong>. Program ini terdiri dari <strong>144 SKS</strong>, di mana <strong>18 SKS</strong> merupakan program dalam <strong>Tahap Persiapan Bersama (TPB)</strong> pada tahun pertama.
@@ -603,28 +600,12 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                     borderBottom: i < arr.length - 1 ? "1px solid var(--gray-200)" : "none",
                   }}
                 >
-                  <div style={{
-                    flexShrink: 0,
-                    width: "6px",
-                    height: "6px",
-                    borderRadius: "50%",
-                    background: "var(--orange)",
-                    marginTop: "8px",
-                  }} />
+                  <div style={{ flexShrink: 0, width: "6px", height: "6px", borderRadius: "50%", background: "var(--orange)", marginTop: "8px" }} />
                   <div>
-                    <strong style={{
-                      fontFamily: "Inter, sans-serif",
-                      fontSize: "13px",
-                      fontWeight: 700,
-                      color: "var(--navy)",
-                      display: "block",
-                      marginBottom: "4px",
-                    }}>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>
                       {item.title}
                     </strong>
-                    <p style={{ fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>
-                      {item.desc}
-                    </p>
+                    <p style={{ fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -644,7 +625,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">Kurikulum Wajib</h2>
           <div className="gd-section-divider" />
 
-          <div style={{ display: "flex", flexDirection: "column" as const, marginBottom: "64px" }}>
+          <div style={{ display: "flex", flexDirection: "column" as const, marginBottom: "60px" }}>
             {bySemester.map((courses, si) =>
               courses.length === 0 ? null : (
                 <SemesterRow key={si} semester={si + 1} courses={courses} />
@@ -669,25 +650,13 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
 
           {/* ── Specialization packages ── */}
           <div style={{ marginBottom: "16px" }}>
-            <div style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              marginBottom: "16px",
-            }}>
-              <div style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase" as const,
-                color: "var(--navy)",
-              }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+              <div style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--navy)" }}>
                 Paket Spesialisasi
               </div>
               <div style={{ flex: 1, height: "1px", background: "var(--gray-200)" }} />
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px", background: "var(--gray-200)" }}>
+            <div className="s1-spec-packages" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px", background: "var(--gray-200)" }}>
               {specializationPackages.map((pkg) => (
                 <SpecializationCard key={pkg.id} pkg={pkg} />
               ))}
@@ -696,45 +665,22 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
 
           {/* ── General electives ── */}
           <div style={{ marginTop: "32px" }}>
-            <div style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              marginBottom: "16px",
-            }}>
-              <div style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase" as const,
-                color: "var(--navy)",
-              }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+              <div style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--navy)" }}>
                 Pilihan Umum
               </div>
               <div style={{ flex: 1, height: "1px", background: "var(--gray-200)" }} />
             </div>
-            <p style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "13px",
-              lineHeight: 1.65,
-              color: "var(--gray-600)",
-              marginBottom: "12px",
-            }}>
+            <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", marginBottom: "12px" }}>
               Mata kuliah berikut dapat diambil oleh seluruh mahasiswa tanpa terikat paket spesialisasi tertentu.
             </p>
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))",
-              gap: "1px",
-              background: "var(--gray-200)",
-              border: "1px solid var(--gray-200)",
-            }}>
-              <div style={{
+            <div style={{ border: "1px solid var(--gray-200)", overflowX: "auto" as const }}>
+              <div className="s1-gen-electives-header" style={{
                 display: "grid",
-                gridTemplateColumns: "80px 1fr 60px",
-                padding: "8px 20px",
+                gridTemplateColumns: "72px 1fr 52px",
+                padding: "8px 16px",
                 background: "var(--navy)",
+                minWidth: "280px",
               }}>
                 <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>Kode</span>
                 <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>Mata Kuliah</span>
@@ -743,41 +689,20 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
               {generalElectives.map((c, i) => (
                 <div
                   key={c.code}
+                  className="s1-gen-electives-row"
                   style={{
                     display: "grid",
-                    gridTemplateColumns: "80px 1fr 60px",
+                    gridTemplateColumns: "72px 1fr 52px",
                     alignItems: "center",
-                    padding: "12px 20px",
+                    padding: "12px 16px",
                     background: i % 2 === 0 ? "var(--white)" : "var(--off-white)",
-                    gridColumn: "1 / -1",
+                    borderBottom: i < generalElectives.length - 1 ? "1px solid var(--gray-100)" : "none",
+                    minWidth: "280px",
                   }}
                 >
-                  <span style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    letterSpacing: "0.06em",
-                    color: "var(--orange)",
-                  }}>
-                    {c.code}
-                  </span>
-                  <span style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                    color: "var(--navy)",
-                  }}>
-                    {c.name}
-                  </span>
-                  <span style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    color: "var(--gray-400)",
-                    textAlign: "right" as const,
-                  }}>
-                    {c.credits}
-                  </span>
+                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", color: "var(--orange)" }}>{c.code}</span>
+                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 500, color: "var(--navy)" }}>{c.name}</span>
+                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--gray-400)", textAlign: "right" as const }}>{c.credits}</span>
                 </div>
               ))}
             </div>
@@ -794,83 +719,22 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">Admission</h2>
           <div className="gd-section-divider" />
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
+          <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
             <div>
-              <p style={{
-                fontSize: "15px",
-                lineHeight: 1.8,
-                color: "var(--gray-600)",
-                marginBottom: "28px",
-                fontFamily: "Inter, sans-serif",
-              }}>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", fontFamily: "Inter, sans-serif" }}>
                 Penerimaan mahasiswa baru program sarjana dikelola secara terpusat oleh <strong>Institut Teknologi Bandung</strong> melalui berbagai jalur seleksi nasional maupun mandiri.
               </p>
-
               <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
                 {[
-                  {
-                    jalur: "SNBP",
-                    full: "Seleksi Nasional Berdasarkan Prestasi",
-                    desc: "Seleksi berdasarkan nilai rapor dan prestasi akademik serta non-akademik siswa.",
-                    color: "var(--navy)",
-                  },
-                  {
-                    jalur: "SNBT",
-                    full: "Seleksi Nasional Berdasarkan Tes",
-                    desc: "Seleksi berdasarkan hasil Ujian Tulis Berbasis Komputer (UTBK) dari SNPMB.",
-                    color: "var(--blue)",
-                  },
-                  {
-                    jalur: "SM-ITB",
-                    full: "Seleksi Mandiri ITB",
-                    desc: "Seleksi mandiri ITB untuk calon mahasiswa yang belum lolos jalur nasional.",
-                    color: "var(--orange)",
-                  },
+                  { jalur: "SNBP", full: "Seleksi Nasional Berdasarkan Prestasi", desc: "Seleksi berdasarkan nilai rapor dan prestasi akademik serta non-akademik siswa.", color: "var(--navy)" },
+                  { jalur: "SNBT", full: "Seleksi Nasional Berdasarkan Tes", desc: "Seleksi berdasarkan hasil Ujian Tulis Berbasis Komputer (UTBK) dari SNPMB.", color: "var(--blue)" },
+                  { jalur: "SM-ITB", full: "Seleksi Mandiri ITB", desc: "Seleksi mandiri ITB untuk calon mahasiswa yang belum lolos jalur nasional.", color: "var(--orange)" },
                 ].map((item) => (
-                  <div
-                    key={item.jalur}
-                    style={{
-                      background: "var(--white)",
-                      border: "1px solid var(--gray-200)",
-                      borderLeft: `3px solid ${item.color}`,
-                      padding: "16px 20px",
-                      display: "flex",
-                      gap: "14px",
-                      alignItems: "flex-start",
-                    }}
-                  >
-                    <div style={{
-                      flexShrink: 0,
-                      background: item.color,
-                      color: "var(--white)",
-                      fontFamily: "Inter, sans-serif",
-                      fontSize: "10px",
-                      fontWeight: 800,
-                      letterSpacing: "0.06em",
-                      padding: "4px 8px",
-                      whiteSpace: "nowrap" as const,
-                    }}>
-                      {item.jalur}
-                    </div>
+                  <div key={item.jalur} style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: `3px solid ${item.color}`, padding: "14px 16px", display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                    <div style={{ flexShrink: 0, background: item.color, color: "var(--white)", fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 800, letterSpacing: "0.06em", padding: "3px 7px", whiteSpace: "nowrap" as const }}>{item.jalur}</div>
                     <div>
-                      <strong style={{
-                        fontFamily: "Inter, sans-serif",
-                        fontSize: "13px",
-                        fontWeight: 700,
-                        color: "var(--navy)",
-                        display: "block",
-                        marginBottom: "3px",
-                      }}>
-                        {item.full}
-                      </strong>
-                      <p style={{
-                        fontSize: "13px",
-                        lineHeight: 1.6,
-                        color: "var(--gray-600)",
-                        fontFamily: "Inter, sans-serif",
-                      }}>
-                        {item.desc}
-                      </p>
+                      <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.full}</strong>
+                      <p style={{ fontSize: "13px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -878,88 +742,22 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
             </div>
 
             <div>
-              <div style={{
-                background: "var(--navy)",
-                padding: "40px",
-                position: "relative",
-                overflow: "hidden",
-              }}>
-                {/* Grid overlay */}
-                <div style={{
-                  position: "absolute",
-                  inset: 0,
-                  backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
-                  backgroundSize: "40px 40px",
-                  pointerEvents: "none",
-                }} />
+              <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
                 <div style={{ position: "relative", zIndex: 1 }}>
-                  <div style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase" as const,
-                    color: "var(--orange)",
-                    marginBottom: "12px",
-                  }}>
-                    Portal Pendaftaran
-                  </div>
-                  <h3 style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "20px",
-                    fontWeight: 700,
-                    color: "var(--white)",
-                    lineHeight: 1.3,
-                    marginBottom: "14px",
-                  }}>
-                    Daftar ke Program S1 Teknik Geodesi dan Geomatika ITB
-                  </h3>
-                  <p style={{
-                    fontSize: "14px",
-                    lineHeight: 1.75,
-                    color: "rgba(255,255,255,0.65)",
-                    marginBottom: "28px",
-                    fontFamily: "Inter, sans-serif",
-                  }}>
+                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>Portal Pendaftaran</div>
+                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>Daftar ke Program S1 Teknik Geodesi dan Geomatika ITB</h3>
+                  <p style={{ fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
                     Informasi lengkap mengenai jadwal, persyaratan, biaya, dan tata cara pendaftaran tersedia di portal resmi penerimaan mahasiswa baru Institut Teknologi Bandung.
                   </p>
-                  <a
-                    href="https://admission.itb.ac.id"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="gd-btn gd-btn--primary"
-                    style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}
-                  >
+                  <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
                     Portal Admisi ITB
                   </a>
                 </div>
               </div>
-
-              {/* Accreditation note */}
-              <div style={{
-                marginTop: "16px",
-                background: "var(--off-white)",
-                border: "1px solid var(--gray-200)",
-                borderLeft: "3px solid var(--blue)",
-                padding: "16px 20px",
-              }}>
-                <div style={{
-                  fontFamily: "Inter, sans-serif",
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase" as const,
-                  color: "var(--blue)",
-                  marginBottom: "6px",
-                }}>
-                  Akreditasi
-                </div>
-                <p style={{
-                  fontFamily: "Inter, sans-serif",
-                  fontSize: "13px",
-                  lineHeight: 1.65,
-                  color: "var(--gray-600)",
-                }}>
+              <div style={{ marginTop: "14px", background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: "3px solid var(--blue)", padding: "16px 18px" }}>
+                <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "6px" }}>Akreditasi</div>
+                <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)" }}>
                   Program S1 Teknik Geodesi dan Geomatika ITB terakreditasi <strong>Unggul</strong> oleh BAN-PT dan memperoleh akreditasi internasional dari <strong>ASIIN</strong> (Jerman).
                 </p>
               </div>
