@@ -15,6 +15,7 @@ const IUP_SLIDES = [
     subtitle: "Registration: April 13 – May 15, 2026",
     cta: "Apply Now",
     href: "https://admission.itb.ac.id/id/program/sarjana/program-sarjana-internasional#Program-Studi",
+    external: true,
   },
   {
     image: "img/banner/banner-iup-2.jpg",
@@ -22,7 +23,8 @@ const IUP_SLIDES = [
     title: "Recognized Worldwide.\nAccredited Internationally.",
     subtitle: "ASIIN-accredited · Global university partnerships · Exchange programs abroad",
     cta: "Discover IUP — Explore the Program",
-    href: "https://gd.fitb.itb.ac.id/academics/iup",
+    href: "iup",       // internal page key
+    external: false,   // open in same tab via onNavigate
   },
   {
     image: "img/banner/banner-iup-3.jpg",
@@ -31,6 +33,7 @@ const IUP_SLIDES = [
     subtitle: "GPS · Maritime boundaries · Climate monitoring · Smart cities — all built on Geodesy & Geomatics",
     cta: "Join IUP",
     href: "https://admission.itb.ac.id/id/program/sarjana/program-sarjana-internasional#Program-Studi",
+    external: true,
   },
 ];
 
@@ -172,15 +175,24 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
 
                   <p className="gd-banner-subtitle">{slide.subtitle}</p>
 
-                  <a
-                    href={slide.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="gd-btn gd-btn--banner"
-                    style={{ display: "inline-flex" }}
-                  >
-                    {slide.cta}
-                  </a>
+                  {slide.external ? (
+                    <a
+                      href={slide.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="gd-btn gd-btn--banner"
+                      style={{ display: "inline-flex" }}
+                    >
+                      {slide.cta}
+                    </a>
+                  ) : (
+                    <button
+                      className="gd-btn gd-btn--banner"
+                      onClick={() => onNavigate?.(slide.href)}
+                    >
+                      {slide.cta}
+                    </button>
+                  )}
 
                 </div>
               </div>
