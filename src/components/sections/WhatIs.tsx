@@ -9,7 +9,7 @@ interface WhatIsSectionProps {
 const TAB_IMAGES = [
   { image: "img/what-is/what-is-1.jpg", imageAlt: "Geodetic survey instrument on mountain" },
   { image: "img/what-is/what-is-2.JPG", imageAlt: "Satellite imagery of Earth from orbit" },
-  { image: "img/what-is/what-is-3.JPG", imageAlt: "Engineers working with geospatial data on screens" },
+  { image: "img/what-is/what-is-3.jpg", imageAlt: "Engineers working with geospatial data on screens" },
   { image: "img/what-is/what-is-4.jpg", imageAlt: "Drone survey over landscape" },
 ];
 
