@@ -1,7 +1,3 @@
-// ============================================================
-// profile/WhatIsGeodesyPage.tsx
-// Redesign: Scientific-Editorial — precision meets magazine
-// ============================================================
 import { useState, useEffect, useRef } from "react";
 import { Breadcrumb } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
@@ -85,7 +81,7 @@ const APPLICATIONS = [
   {
     title: "National Mapping & Cadastre",
     desc: "Authoritative spatial frameworks for land administration and topographic mapping.",
-    img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85",
+    img: "img/what-is/what-is-6.jpg",
   },
   {
     title: "Smart City & Urban Planning",
@@ -95,22 +91,22 @@ const APPLICATIONS = [
   {
     title: "Disaster Risk Management",
     desc: "Volcanic hazard mapping, flood modeling, and landslide terrain monitoring.",
-    img: "https://images.unsplash.com/photo-1615631648086-325025c9e51e?w=900&q=85",
+    img: "img/what-is/what-is-5.jpg",
   },
   {
     title: "Maritime & Hydrography",
     desc: "Bathymetric surveys, maritime boundary delimitation, and coastal zone management.",
-    img: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85",
+    img: "img/what-is/what-is-3.jpg",
   },
   {
     title: "Oil, Gas & Mining",
     desc: "Sub-centimeter positioning for offshore platforms and resource extraction.",
-    img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=85",
+    img: "img/what-is/what-is-7.jpg",
   },
   {
     title: "Autonomous Navigation",
     desc: "HD mapping and real-time positioning for autonomous vehicles and drones.",
-    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85",
+    img: "img/banner/banner-5.jpg",
   },
 ];
 

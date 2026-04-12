@@ -698,7 +698,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           </div>
           <div className="acad-hero-right">
             <img
-              src="https://images.unsplash.com/photo-1636207543865-acf3ad382295?w=1400&q=90"
+              src="img/academics/academic-1.jpg"
               alt="Geodesy student working with precision instruments"
             />
           </div>

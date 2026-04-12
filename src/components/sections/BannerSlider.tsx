@@ -6,14 +6,13 @@ interface BannerSliderProps {
   onNavigate?: (page: string) => void;
 }
 
-// ── IUP Slides (pinned first, index 0–2) ────────────────────
 const IUP_SLIDES = [
   {
     image: "img/banner/banner-iup-1.jpg",
     fallbackBg: "linear-gradient(135deg, #111b36 0%, #1a284d 55%, #0d3060 100%)",
-    title: "Batch 2: Now Open\nInternational Undergraduate Program",
+    title: "Batch 2: Now Open\nInternational Undergraduate Program (IUP)",
     subtitle: "Registration: April 13 – May 15, 2026",
-    cta: "Apply Now",
+    cta: "Join IUP Geodesy & Geomatics Engineering",
     href: "https://admission.itb.ac.id/id/program/sarjana/program-sarjana-internasional#Program-Studi",
     external: true,
   },
@@ -23,8 +22,8 @@ const IUP_SLIDES = [
     title: "Recognized Worldwide.\nAccredited Internationally.",
     subtitle: "ASIIN-accredited · Global university partnerships · Exchange programs abroad",
     cta: "Discover IUP — Explore the Program",
-    href: "iup",       // internal page key
-    external: false,   // open in same tab via onNavigate
+    href: "iup",
+    external: false,  
   },
   {
     image: "img/banner/banner-iup-3.jpg",
@@ -37,7 +36,6 @@ const IUP_SLIDES = [
   },
 ];
 
-// ── Regular slides (index 3–7) ───────────────────────────────
 const SLIDE_IMAGES = [
   "img/banner/banner-4.jpg",
   "img/banner/banner-2.jpeg",

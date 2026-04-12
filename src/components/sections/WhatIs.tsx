@@ -8,19 +8,55 @@ interface WhatIsSectionProps {
 
 const ALUMNI = [
   {
-    name: "Wanda Putri, S.T.",
-    angkatan: "Angkatan 2020",
-    perusahaan: "Java Offshore",
-    jabatan: "Surveyor",
+    name: "Aditya Kurnia Utama",
+    angkatan: "Angkatan 2008",
+    perusahaan: "PT Freeport Indonesia",
+    jabatan: "Survey Underground Expansion Engineer",
     photo: "img/alumni/alumni-1.jpeg",
   },
   {
-    name: "Arshel Rianggara Yavasena, S.T.",
+    name: "Zulfia Tri Tungga Dewi",
+    angkatan: "Angkatan 2021",
+    perusahaan: "Direktorat Pengendalian Kerusakan Lahan, Kementerian Lingkungan Hidup",
+    jabatan: "GIS Analyst",
+    photo: "img/alumni/alumni-2.jpeg",
+  },
+  {
+    name: "Wanda Putri",
+    angkatan: "Angkatan 2020",
+    perusahaan: "Java Offshore",
+    jabatan: "Offshore Surveyor",
+    photo: "img/alumni/alumni-3.jpeg",
+  },
+  {
+    name: "Rahmat Alqadri",
+    angkatan: "Angkatan 2021",
+    perusahaan: "Xiaomi Indonesia",
+    jabatan: "Rahmat Alqadri",
+    photo: "img/alumni/alumni-4.jpeg",
+  },
+  {
+    name: "Arshel Rianggara Yavasena",
     angkatan: "Angkatan 2020",
     perusahaan: "TSS Ocean",
     jabatan: "Cable Surveyor / Cabel Engineer",
-    photo: "img/alumni/alumni-2.jpeg",
+    photo: "img/alumni/alumni-5.jpeg",
   },
+  {
+    name: "Albert Kristiawan Lim",
+    angkatan: "Angkatan 2020",
+    perusahaan: "Subsea 7",
+    jabatan: "Associate Surveyor ",
+    photo: "img/alumni/alumni-6.jpeg",
+  },
+  {
+    name: "Indira Classica Putri",
+    angkatan: "Angkatan 2021",
+    perusahaan: "PT Pertamina Hulu Rokan",
+    jabatan: "GIS Engineer",
+    photo: "img/alumni/alumni-7.jpeg",
+  },
+
 ];
 
 function AlumniSlider() {
@@ -51,18 +87,12 @@ function AlumniSlider() {
   return (
     <>
       <style>{`
-        .alumni-slider-wrap {
+        .alumni-wrap {
           position: relative;
           width: 100%;
-          /* landscape di desktop — ikut tinggi layout kolom */
-          aspect-ratio: 4 / 3;
+          height: 100%;
+          min-height: 320px;
           overflow: hidden;
-        }
-        /* di mobile: 1:1 */
-        @media (max-width: 1024px) {
-          .alumni-slider-wrap {
-            aspect-ratio: 1 / 1;
-          }
         }
         @keyframes alumni-fade {
           from { opacity: 0; }
@@ -74,9 +104,7 @@ function AlumniSlider() {
         }
       `}</style>
 
-      <div className="alumni-slider-wrap">
-
-        {/* Photo */}
+      <div className="alumni-wrap">
         {!imgErrors[current] ? (
           <img
             key={current}
@@ -106,11 +134,11 @@ function AlumniSlider() {
           </div>
         )}
 
-        {/* Bottom gradient + info */}
+        {/* Gradient + info */}
         <div style={{
           position: "absolute", bottom: 0, left: 0, right: 0,
-          background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.5) 55%, transparent 100%)",
-          padding: "52px 18px 18px",
+          background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.4) 55%, transparent 100%)",
+          padding: "40px 20px 18px",
         }}>
           <div key={`info-${current}`} style={{ animation: "alumni-info-up 0.35s ease both" }}>
             <p style={{
@@ -135,7 +163,6 @@ function AlumniSlider() {
             </p>
           </div>
 
-          {/* Dots */}
           <div style={{ display: "flex", gap: "5px", marginTop: "10px" }}>
             {ALUMNI.map((_, i) => (
               <button key={i} onClick={() => { stopAuto(); setCurrent(i); }}
@@ -184,10 +211,10 @@ function AlumniSlider() {
 }
 
 const TAB_IMAGES = [
-  { image: "img/what-is/what-is-1.jpg", imageAlt: "Geodetic survey instrument on mountain" },
-  { image: "img/what-is/what-is-2.JPG", imageAlt: "Satellite imagery of Earth from orbit" },
-  { image: null,                         imageAlt: "Alumni career showcase" },
-  { image: "img/what-is/what-is-4.jpg", imageAlt: "Drone survey over landscape" },
+  { image: "img/what-is/what-is-1.jpg",  imageAlt: "Geodetic survey instrument on mountain" },
+  { image: "img/what-is/what-is-2.JPG",  imageAlt: "Satellite imagery of Earth from orbit" },
+  { image: null,                           imageAlt: "Alumni career showcase" },
+  { image: "img/what-is/what-is-4.jpg",  imageAlt: "Drone survey over landscape" },
 ];
 
 export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
@@ -209,6 +236,8 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
 
   return (
     <section id="what-is" className="gd-tabblock" aria-labelledby="what-is-heading">
+
+      {/* ── Tab nav ── */}
       <div className="gd-tabblock-tabs">
         <div className="gd-container">
           <div className="gd-tabs-row" role="tablist" aria-label={t("home.whatIs.sectionKicker")}>
@@ -224,9 +253,12 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
         </div>
       </div>
 
+      {/* ── Tab panel ── */}
       <div id={`tabpanel-${active}`} role="tabpanel" aria-labelledby={`tab-${active}`}
         className="gd-tabblock-content">
         <div className="gd-tabblock-layout">
+
+          {/* Image column */}
           <div className="gd-tabblock-img-col">
             <div className="gd-tabblock-imgwrap">
               {active === 2 ? (
@@ -237,10 +269,11 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
             </div>
           </div>
 
+          {/* Text column */}
           <div className="gd-tabblock-text-col">
             <div className="gd-tabblock-inner">
               <p className="gd-tabblock-kicker">{t("home.whatIs.sectionKicker")}</p>
-              <h2 className="gd-tabblock-title">{tab.title}</h2>
+              <h2 className="gd-tabblock-title" id="what-is-heading">{tab.title}</h2>
               <div className="gd-tabblock-divider" />
               <p className="gd-tabblock-body">{tab.body}</p>
               {tab.links && tab.links.length > 0 && (
@@ -259,6 +292,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
               )}
             </div>
           </div>
+
         </div>
       </div>
     </section>
