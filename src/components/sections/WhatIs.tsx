@@ -9,7 +9,7 @@ interface WhatIsSectionProps {
 const ALUMNI = [
   {
     name: "Aditya Kurnia Utama",
-    angkatan: "Angkatan 2008",
+    angkatan: "Angkatan 2018",
     perusahaan: "PT Freeport Indonesia",
     jabatan: "Survey Underground Expansion Engineer",
     photo: "img/alumni/alumni-1.jpeg",
@@ -32,7 +32,7 @@ const ALUMNI = [
     name: "Rahmat Alqadri",
     angkatan: "Angkatan 2021",
     perusahaan: "Xiaomi Indonesia",
-    jabatan: "Rahmat Alqadri",
+    jabatan: "Management Trainee",
     photo: "img/alumni/alumni-4.jpeg",
   },
   {
