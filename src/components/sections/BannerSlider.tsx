@@ -13,8 +13,8 @@ const IUP_SLIDES = [
     title: "Batch 2: Now Open\nInternational Undergraduate Program (IUP)",
     subtitle: "Registration: April 13 – May 15, 2026",
     cta: "Join IUP Geodesy & Geomatics Engineering",
-    href: "https://admission.itb.ac.id/id/program/sarjana/program-sarjana-internasional#Program-Studi",
-    external: true,
+    href: "iup",
+    external: false,
   },
   {
     image: "img/banner/banner-iup-2.jpg",
@@ -31,7 +31,7 @@ const IUP_SLIDES = [
     title: "The Science Behind\nEverything",
     subtitle: "GPS · Maritime boundaries · Climate monitoring · Smart cities — all built on Geodesy & Geomatics",
     cta: "Join IUP",
-    href: "https://admission.itb.ac.id/id/program/sarjana/program-sarjana-internasional#Program-Studi",
+    href: "https://admission.itb.ac.id/registration/international",
     external: true,
   },
 ];

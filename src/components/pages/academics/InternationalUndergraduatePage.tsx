@@ -6,13 +6,12 @@ import { imgUrl } from "../../../utils/basePath";
 // ── Sub-nav tabs ──────────────────────────────────────────────
 const SUB_TABS = [
   { id: "overview",    label: "Overview" },
-  { id: "learning",    label: "Learning Experience" },
-  { id: "partners",    label: "International Partners" },
-  { id: "career",      label: "Career" },
-  { id: "tuition",     label: "Tuition" },
   { id: "timeline",    label: "Admission Timeline" },
-  { id: "curriculum",  label: "Curriculum" },
+  { id: "tuition",     label: "Tuition" },
   { id: "admission",   label: "Admission" },
+  { id: "partners",    label: "International Partners" },
+  { id: "learning",    label: "Learning Experience" },
+  { id: "curriculum",  label: "Curriculum" },
 ];
 
 // ── Curriculum data ──────────────────────────────────────────
@@ -701,6 +700,61 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             ))}
           </div>
 
+          {/* Apply Now CTA banner */}
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "16px",
+            background: "var(--navy)",
+            padding: "24px 28px",
+            marginBottom: "40px",
+            borderLeft: "4px solid var(--orange)",
+            flexWrap: "wrap" as const,
+          }}>
+            <div style={{ flex: 1, minWidth: "200px" }}>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "4px" }}>
+                Batch 2 — Now Open
+              </p>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3 }}>
+                Registration: April 13 – May 15, 2026
+              </p>
+            </div>
+            <button
+              onClick={() => {
+                const el = document.getElementById("iup-admission");
+                if (el) {
+                  const offset = el.getBoundingClientRect().top + window.scrollY - 140;
+                  window.scrollTo({ top: offset, behavior: "smooth" });
+                }
+                setActiveTab("admission");
+              }}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "10px",
+                background: "var(--orange)",
+                color: "var(--white)",
+                fontFamily: "Inter, sans-serif",
+                fontSize: "13px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase" as const,
+                padding: "14px 28px",
+                border: "none",
+                cursor: "pointer",
+                flexShrink: 0,
+                transition: "background 0.2s",
+              }}
+              onMouseEnter={e => (e.currentTarget as HTMLButtonElement).style.background = "#e04500"}
+              onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = "var(--orange)"}
+            >
+              Apply Now
+              <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}>
+                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </div>
+
           <div className="iup-two-col">
             <div>
               <p style={{ fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
@@ -726,7 +780,148 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       </section>
 
       {/* ════════════════════════════════
-          2. LEARNING EXPERIENCE
+          2. ADMISSION TIMELINE
+      ════════════════════════════════ */}
+      <section id="iup-timeline" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Selection Schedule</p>
+          <h2 className="gd-section-title">Admission Timeline</h2>
+          <div className="gd-section-divider" />
+          <AdmissionTimeline />
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          3. TUITION
+      ════════════════════════════════ */}
+      <section id="iup-tuition" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Tuition & Costs</p>
+          <h2 className="gd-section-title">Tuition & Institutional Development Contribution</h2>
+          <div className="gd-section-divider" />
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
+            The following tuition fees apply to the IUP Geodesy and Geomatics Engineering program at ITB. Partner universities charge <strong>€0 additional tuition</strong> during the exchange semester.
+          </p>
+
+          <div className="iup-tuition-scroll" style={{ marginBottom: "12px" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "460px" }}>
+              <thead>
+                <tr style={{ background: "var(--navy)" }}>
+                  {["Study Program", "Concentration", "Tuition (UKT)", "IPI / IPI-2"].map((h) => (
+                    <th key={h} style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.7)", padding: "14px 16px", textAlign: "left" as const, borderBottom: "2px solid var(--orange)" }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ background: "var(--white)" }}>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Geodesy and Geomatics Engineering</td>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Geoinformatics</td>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Rp30.000.000,-</td>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Rp50.000.000,-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic" as const, marginTop: "8px" }}>
+            * UKT is the semester tuition fee. IPI is a one-time institutional development contribution paid upon enrollment.
+          </p>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          4. ADMISSION
+      ════════════════════════════════ */}
+      <section id="iup-admission" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Admissions</p>
+          <h2 className="gd-section-title">Admission Requirements</h2>
+          <div className="gd-section-divider" />
+
+          {/* KEY FIX: stacks to single col at 900px */}
+          <div className="iup-two-col">
+
+            {/* Requirements list */}
+            <div>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
+                The IUP is open to both Indonesian nationals and international students. Selection is managed by ITB's International Office in collaboration with the Department.
+              </p>
+              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
+                {ADMISSION_REQS.map((r, i) => (
+                  <div key={i} className="iup-req-row">
+                    <div className="iup-req-label">{r.label}</div>
+                    <div className="iup-req-value">{r.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA box */}
+            <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
+              <div style={{ background: "var(--navy)", padding: "32px", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", inset: 0, backgroundImage: `url("data:Image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.065)' stroke-width='1' fill='none'%3E%3Cpath d='M-20%2C320 Q80%2C275 180%2C295 Q280%2C315 380%2C270 Q480%2C225 580%2C250 Q650%2C265 720%2C240'/%3E%3Cpath d='M-20%2C290 Q80%2C242 180%2C264 Q280%2C286 380%2C238 Q480%2C190 580%2C216 Q650%2C233 720%2C206'/%3E%3Cpath d='M-20%2C260 Q80%2C209 180%2C233 Q280%2C257 380%2C206 Q480%2C155 580%2C182 Q650%2C200 720%2C172'/%3E%3Cpath d='M-20%2C230 Q80%2C176 180%2C202 Q280%2C228 380%2C174 Q480%2C120 580%2C148 Q650%2C168 720%2C138'/%3E%3Cpath d='M-20%2C200 Q80%2C143 180%2C171 Q280%2C199 380%2C142 Q480%2C85 580%2C114 Q650%2C136 720%2C104'/%3E%3Cpath d='M-20%2C170 Q80%2C110 180%2C140 Q280%2C170 380%2C110 Q480%2C50 580%2C80 Q650%2C104 720%2C70'/%3E%3Cpath d='M-20%2C350 Q100%2C320 200%2C334 Q300%2C348 400%2C320 Q500%2C292 600%2C308 Q660%2C318 720%2C300'/%3E%3Cpath d='M-20%2C380 Q100%2C358 200%2C368 Q300%2C378 400%2C354 Q500%2C330 600%2C344 Q660%2C352 720%2C338'/%3E%3C/g%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.04)' stroke-width='0.75' fill='none'%3E%3Cpath d='M80%2C-10 Q95%2C80 78%2C180 Q61%2C280 85%2C410'/%3E%3Cpath d='M200%2C-10 Q222%2C85 205%2C188 Q188%2C291 213%2C410'/%3E%3Cpath d='M330%2C-10 Q360%2C90 342%2C195 Q324%2C300 352%2C410'/%3E%3Cpath d='M460%2C-10 Q490%2C88 473%2C193 Q456%2C298 484%2C410'/%3E%3Cpath d='M590%2C-10 Q612%2C82 598%2C184 Q584%2C286 607%2C410'/%3E%3Cpath d='M-20%2C-5 Q-5%2C75 -18%2C168 Q-31%2C261 -8%2C410'/%3E%3Cpath d='M680%2C-5 Q695%2C76 682%2C169 Q669%2C262 692%2C410'/%3E%3C/g%3E%3C/svg%3E")`, backgroundSize: "700px 400px", pointerEvents: "none" }} />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>Apply Now</p>
+                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>IUP Geodesy & Geomatics — ITB</h3>
+                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "22px" }}>
+                    Find complete information about admission schedules, required documents, tuition fees, and registration at the official ITB Admission and FITB websites.
+                  </p>
+                  <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
+                    <a href="https://admission.itb.ac.id/registration/international" target="_blank" rel="noreferrer"
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--orange)", color: "#fff", fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, padding: "16px 18px", textDecoration: "none" }}>
+                      Apply IUP
+                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0, marginLeft: "8px" }}><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Downloads */}
+              <div style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: "4px solid var(--blue)", padding: "18px" }}>
+                <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "10px" }}>Downloads</p>
+                <div className="iup-downloads">
+                  {[
+                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/Geodesy-Handbook.pdf", label: "Handbook PDF" },
+                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf", label: "Flyer PDF" },
+                  ].map((dl) => (
+                    <a key={dl.label} href={dl.href} target="_blank" rel="noreferrer"
+                      style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "var(--navy)", background: "var(--off-white)", border: "1px solid var(--gray-200)", padding: "8px 12px", textDecoration: "none" }}>
+                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+                      {dl.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          5. INTERNATIONAL PARTNERS
+      ════════════════════════════════ */}
+      <section id="iup-partners" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">International Exposure</p>
+          <h2 className="gd-section-title">Partner Universities</h2>
+          <div className="gd-section-divider" />
+
+          <div className="iup-partner-logo-strip">
+            {PARTNERS.map((p) => <PartnerLogoItem key={p.abbr} p={p} />)}
+          </div>
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
+            IUP students complete at least one semester abroad at one of ITB's four official partner universities. Exchange is typically conducted in <strong>Semester 7 or 8</strong>. Click each partner to see sample courses, cultural notes, and cost of living.
+          </p>
+
+          <div style={{ display: "flex", flexDirection: "column" as const, gap: "8px" }}>
+            {PARTNERS.map((p) => <PartnerCard key={p.abbr} partner={p} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          6. LEARNING EXPERIENCE
       ════════════════════════════════ */}
       <section id="iup-learning" className="gd-page-section-alt">
         <div className="gd-container">
@@ -774,125 +969,6 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       </section>
 
       {/* ════════════════════════════════
-          3. INTERNATIONAL PARTNERS
-      ════════════════════════════════ */}
-      <section id="iup-partners" className="gd-page-section">
-        <div className="gd-container">
-          <p className="gd-section-kicker">International Exposure</p>
-          <h2 className="gd-section-title">Partner Universities</h2>
-          <div className="gd-section-divider" />
-
-          <div className="iup-partner-logo-strip">
-            {PARTNERS.map((p) => <PartnerLogoItem key={p.abbr} p={p} />)}
-          </div>
-
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
-            IUP students complete at least one semester abroad at one of ITB's four official partner universities. Exchange is typically conducted in <strong>Semester 7 or 8</strong>. Click each partner to see sample courses, cultural notes, and cost of living.
-          </p>
-
-          <div style={{ display: "flex", flexDirection: "column" as const, gap: "8px" }}>
-            {PARTNERS.map((p) => <PartnerCard key={p.abbr} partner={p} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          4. CAREER
-      ════════════════════════════════ */}
-      <section id="iup-career" className="gd-page-section-alt">
-        <div className="gd-container">
-          <p className="gd-section-kicker">Career & Future Pathways</p>
-          <h2 className="gd-section-title">Where IUP Graduates Go</h2>
-          <div className="gd-section-divider" />
-
-          <div className="iup-career-grid">
-            <div>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
-                IUP graduates are internationally competitive engineers ready to work across diverse sectors in Indonesia and globally.
-              </p>
-              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
-                {CAREER_SECTORS.map((s, i) => (
-                  <div key={i} style={{ display: "flex", gap: "12px", alignItems: "center", background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: "3px solid var(--orange)", padding: "12px 14px" }}>
-                    <div style={{ flexShrink: 0, width: "6px", height: "6px", borderRadius: "50%", background: "var(--orange)" }} />
-                    <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--navy)" }}>{s}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
-              <div style={{ background: "var(--navy)", padding: "28px", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
-                <div style={{ position: "relative", zIndex: 1 }}>
-                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "10px" }}>Fast-Track Option</p>
-                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "10px" }}>Integrated Bachelor-Master Program (IBMP)</h3>
-                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)" }}>
-                    Qualified IUP students can fast-track into ITB's master's program within an accelerated timeframe.
-                  </p>
-                </div>
-              </div>
-              <div style={{ background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: "4px solid var(--blue)", padding: "18px" }}>
-                <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "8px" }}>Graduate Study Abroad</p>
-                <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.75, color: "var(--gray-600)" }}>
-                  Many IUP graduates continue to master's programs at partner universities, leveraging the relationships built during exchange semesters.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          5. TUITION
-      ════════════════════════════════ */}
-      <section id="iup-tuition" className="gd-page-section">
-        <div className="gd-container">
-          <p className="gd-section-kicker">Tuition & Costs</p>
-          <h2 className="gd-section-title">Tuition & Institutional Development Contribution</h2>
-          <div className="gd-section-divider" />
-
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
-            The following tuition fees apply to the IUP Geodesy and Geomatics Engineering program at ITB. Partner universities charge <strong>€0 additional tuition</strong> during the exchange semester.
-          </p>
-
-          <div className="iup-tuition-scroll" style={{ marginBottom: "12px" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "460px" }}>
-              <thead>
-                <tr style={{ background: "var(--navy)" }}>
-                  {["Study Program", "Concentration", "Tuition (UKT)", "IPI / IPI-2"].map((h) => (
-                    <th key={h} style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.7)", padding: "14px 16px", textAlign: "left" as const, borderBottom: "2px solid var(--orange)" }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr style={{ background: "var(--white)" }}>
-                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Geodesy and Geomatics Engineering</td>
-                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Geoinformatics</td>
-                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Rp30.000.000,-</td>
-                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Rp50.000.000,-</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic" as const, marginTop: "8px" }}>
-            * UKT is the semester tuition fee. IPI is a one-time institutional development contribution paid upon enrollment.
-          </p>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          6. ADMISSION TIMELINE
-      ════════════════════════════════ */}
-      <section id="iup-timeline" className="gd-page-section-alt">
-        <div className="gd-container">
-          <p className="gd-section-kicker">Selection Schedule</p>
-          <h2 className="gd-section-title">Admission Timeline</h2>
-          <div className="gd-section-divider" />
-          <AdmissionTimeline />
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
           7. CURRICULUM
       ════════════════════════════════ */}
       <section id="iup-curriculum" className="gd-page-section">
@@ -921,79 +997,6 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
           <div style={{ display: "flex", flexDirection: "column" as const }}>
             {SEMESTERS.map((sem) => <SemesterRow key={sem.sem} semester={sem} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          8. ADMISSION
-      ════════════════════════════════ */}
-      <section id="iup-admission" className="gd-page-section-alt">
-        <div className="gd-container">
-          <p className="gd-section-kicker">Admissions</p>
-          <h2 className="gd-section-title">Admission Requirements</h2>
-          <div className="gd-section-divider" />
-
-          {/* KEY FIX: stacks to single col at 900px */}
-          <div className="iup-two-col">
-
-            {/* Requirements list */}
-            <div>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
-                The IUP is open to both Indonesian nationals and international students. Selection is managed by ITB's International Office in collaboration with the Department.
-              </p>
-              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
-                {ADMISSION_REQS.map((r, i) => (
-                  <div key={i} className="iup-req-row">
-                    <div className="iup-req-label">{r.label}</div>
-                    <div className="iup-req-value">{r.value}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* CTA box — moves below requirements on narrow screens */}
-            <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
-              <div style={{ background: "var(--navy)", padding: "32px", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
-                <div style={{ position: "relative", zIndex: 1 }}>
-                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>Apply Now</p>
-                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>IUP Geodesy & Geomatics — ITB</h3>
-                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "22px" }}>
-                    Find complete information about admission schedules, required documents, tuition fees, and registration at the official ITB Admission and FITB websites.
-                  </p>
-                  <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-                    <a href="https://admission.itb.ac.id/en/program/undergraduate-program/international-undergraduate-program" target="_blank" rel="noreferrer"
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--orange)", color: "#fff", fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, padding: "14px 18px", textDecoration: "none" }}>
-                      IUP Info — ITB Admission
-                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0, marginLeft: "8px" }}><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
-                    </a>
-                    <a href="https://fitb.itb.ac.id/iup-geodesi-dan-geomatika/" target="_blank" rel="noreferrer"
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "transparent", color: "rgba(255,255,255,0.85)", fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, padding: "14px 18px", border: "1px solid rgba(255,255,255,0.25)", textDecoration: "none" }}>
-                      IUP — FITB Website
-                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0, marginLeft: "8px" }}><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Downloads */}
-              <div style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: "4px solid var(--blue)", padding: "18px" }}>
-                <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "10px" }}>Downloads</p>
-                <div className="iup-downloads">
-                  {[
-                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/Geodesy-Handbook.pdf", label: "Handbook PDF" },
-                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf", label: "Flyer PDF" },
-                  ].map((dl) => (
-                    <a key={dl.label} href={dl.href} target="_blank" rel="noreferrer"
-                      style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "var(--navy)", background: "var(--off-white)", border: "1px solid var(--gray-200)", padding: "8px 12px", textDecoration: "none" }}>
-                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
-                      {dl.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>

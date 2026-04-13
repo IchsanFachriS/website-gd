@@ -8,6 +8,14 @@ interface WhatIsSectionProps {
 
 const ALUMNI = [
   {
+    name: "Nabilah Ari Rizky",
+    angkatan: "Angkatan 2020",
+    perusahaan: "McDermott International",
+    jabatan: "Dimensional Control Tech",
+    photo: "img/alumni/alumni-10.jpeg",
+  },
+
+  {
     name: "Aditya Kurnia Utama",
     angkatan: "Angkatan 2018",
     perusahaan: "PT Freeport Indonesia",
@@ -28,6 +36,13 @@ const ALUMNI = [
     jabatan: "Offshore Surveyor",
     photo: "img/alumni/alumni-3.jpeg",
   },
+    {
+    name: "Alqinthara Nuraghnia",
+    angkatan: "Angkatan 2016",
+    perusahaan: "Kementerian PPN/Bappenas",
+    jabatan: "Perencana Ahli Pratama",
+    photo: "img/alumni/alumni-9.jpeg",
+  },
   {
     name: "Rahmat Alqadri",
     angkatan: "Angkatan 2021",
@@ -36,18 +51,25 @@ const ALUMNI = [
     photo: "img/alumni/alumni-4.jpeg",
   },
   {
-    name: "Arshel Rianggara Yavasena",
-    angkatan: "Angkatan 2020",
-    perusahaan: "TSS Ocean",
-    jabatan: "Cable Surveyor / Cabel Engineer",
-    photo: "img/alumni/alumni-5.jpeg",
-  },
-  {
     name: "Albert Kristiawan Lim",
     angkatan: "Angkatan 2020",
     perusahaan: "Subsea 7",
-    jabatan: "Associate Surveyor ",
+    jabatan: "Associate Surveyor",
     photo: "img/alumni/alumni-6.jpeg",
+  },
+  {
+    name: "Wilma Fitri",
+    angkatan: "Angkatan 2011",
+    perusahaan: "Badan Informasi Geospasial (BIG)",
+    jabatan: "Ina-CORS Station Monitoring",
+    photo: "img/alumni/alumni-11.jpeg",
+  },
+  {
+    name: "Arshel Rianggara Yavasena",
+    angkatan: "Angkatan 2020",
+    perusahaan: "TSS Ocean",
+    jabatan: "Cable Surveyor / Cable Engineer",
+    photo: "img/alumni/alumni-5.jpeg",
   },
   {
     name: "Indira Classica Putri",
@@ -56,7 +78,13 @@ const ALUMNI = [
     jabatan: "GIS Engineer",
     photo: "img/alumni/alumni-7.jpeg",
   },
-
+  {
+    name: "Muhammad Adrian Lubis",
+    angkatan: "Angkatan 2021",
+    perusahaan: "DeepOcean APAC",
+    jabatan: "Hydrographic Surveyor",
+    photo: "img/alumni/alumni-8.jpeg",
+  },
 ];
 
 function AlumniSlider() {
@@ -230,6 +258,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
     links: i === 3
       ? [{ label: t("home.whatIs.researchGroups"), href: "research-groups" }]
       : undefined,
+    showIUP: i === 2,
   }));
 
   const tab = tabs[active];
@@ -276,6 +305,48 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
               <h2 className="gd-tabblock-title" id="what-is-heading">{tab.title}</h2>
               <div className="gd-tabblock-divider" />
               <p className="gd-tabblock-body">{tab.body}</p>
+
+              {/* IUP button — only on "Career Paths" tab */}
+              {tab.showIUP && (
+                <button
+                  onClick={() => onNavigate?.("iup")}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    fontFamily: "var(--font-display)",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "var(--white)",
+                    background: "var(--orange)",
+                    border: "2px solid var(--orange)",
+                    padding: "11px 22px",
+                    cursor: "pointer",
+                    transition: "background 0.2s, border-color 0.2s, transform 0.2s",
+                    marginBottom: tab.links ? "12px" : "0",
+                  }}
+                  onMouseEnter={e => {
+                    const el = e.currentTarget as HTMLButtonElement;
+                    el.style.background = "var(--orange-dark)";
+                    el.style.borderColor = "var(--orange-dark)";
+                    el.style.transform = "translateY(-1px)";
+                  }}
+                  onMouseLeave={e => {
+                    const el = e.currentTarget as HTMLButtonElement;
+                    el.style.background = "var(--orange)";
+                    el.style.borderColor = "var(--orange)";
+                    el.style.transform = "translateY(0)";
+                  }}
+                >
+                  Explore IUP
+                  <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0 }}>
+                    <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                  </svg>
+                </button>
+              )}
+
               {tab.links && tab.links.length > 0 && (
                 <ul className="gd-quicklinks">
                   {tab.links.map(link => (
