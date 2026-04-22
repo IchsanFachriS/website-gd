@@ -144,6 +144,11 @@ const en = {
           title: "Areas of Specialization",
           body: "Our programs offer specialization in: Physical Geodesy & GNSS, Photogrammetry & Remote Sensing, Geographic Information Systems, Cadastral & Land Surveying, Hydrography & Marine Geodesy, and Cartography & Spatial Visualization.",
         },
+        {
+          label: "International Undergraduate Program (IUP)",
+          title: "International Undergraduate Program",
+          body: "A fully English-medium B.Sc. in Geodesy & Geomatics Engineering (144 credits, 8 semesters). ASIIN-accredited with mandatory exchange to partner universities in Germany (TUM, TUHH, HCU) or Malaysia (UTM). Open to Indonesian and international students.",
+        },
       ],
       researchGroups: "Research Groups",
     },

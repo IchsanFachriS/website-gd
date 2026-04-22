@@ -14,7 +14,6 @@ const ALUMNI = [
     jabatan: "Dimensional Control Tech",
     photo: "img/alumni/alumni-10.jpeg",
   },
-
   {
     name: "Aditya Kurnia Utama",
     angkatan: "Angkatan 2018",
@@ -36,7 +35,7 @@ const ALUMNI = [
     jabatan: "Offshore Surveyor",
     photo: "img/alumni/alumni-3.jpeg",
   },
-    {
+  {
     name: "Alqinthara Nuraghnia",
     angkatan: "Angkatan 2016",
     perusahaan: "Kementerian PPN/Bappenas",
@@ -238,11 +237,111 @@ function AlumniSlider() {
   );
 }
 
+// ── IUP Partner logos (inline, no external deps) ──────────────
+const IUP_PARTNERS = [
+  { abbr: "TUM",  country: "Germany", color: "#005baf" },
+  { abbr: "TUHH", country: "Germany", color: "#009b77" },
+  { abbr: "HCU",  country: "Germany", color: "#0e7490" },
+  { abbr: "UTM",  country: "Malaysia", color: "#4a7c59" },
+];
+
+const IUP_STATS = [
+  { value: "144", label: "Credits" },
+  { value: "100%",  label: "English" },
+  { value: "ASIIN", label: "Accredited" },
+  { value: "4",   label: "Partner Univ." },
+];
+
+const IUP_HIGHLIGHTS = [
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+        style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+        <circle cx="12" cy="12" r="10" />
+        <path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" />
+      </svg>
+    ),
+    text: "Min. 1 semester international exchange",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+        style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+        <path strokeLinecap="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+      </svg>
+    ),
+    text: "ASIIN internationally accredited",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+        style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+        <path strokeLinecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+    ),
+    text: "Fast-track to Master's via IBMP",
+  },
+];
+
+// ── Batch 2 registration banner ──────────────────────────────
+function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void }) {
+  return (
+    <div style={{
+      background: "var(--navy)",
+      borderLeft: "3px solid var(--orange)",
+      padding: "12px 16px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: "10px",
+      flexWrap: "wrap" as const,
+    }}>
+      <div>
+        <p style={{
+          fontFamily: "var(--font-display)", fontSize: "10px", fontWeight: 700,
+          letterSpacing: "0.14em", textTransform: "uppercase" as const,
+          color: "var(--orange)", marginBottom: "2px",
+        }}>
+          Batch 2 — Now Open
+        </p>
+        <p style={{
+          fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700,
+          color: "rgba(255,255,255,0.9)", lineHeight: 1.3,
+        }}>
+          Registration: Apr 13 – May 15, 2026
+        </p>
+      </div>
+      <a
+        href="https://admission.itb.ac.id/registration/international"
+        target="_blank"
+        rel="noreferrer"
+        style={{
+          display: "inline-flex", alignItems: "center", gap: "6px",
+          fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700,
+          letterSpacing: "0.08em", textTransform: "uppercase" as const,
+          color: "var(--white)", background: "var(--orange)",
+          border: "none", padding: "8px 14px", textDecoration: "none",
+          flexShrink: 0, cursor: "pointer",
+          transition: "background 0.2s",
+        }}
+        onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange-dark)"}
+        onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange)"}
+      >
+        Apply Now
+        <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "11px", height: "11px" }}>
+          <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  );
+}
+
 const TAB_IMAGES = [
   { image: "img/what-is/what-is-1.jpg",  imageAlt: "Geodetic survey instrument on mountain" },
   { image: "img/what-is/what-is-2.JPG",  imageAlt: "Satellite imagery of Earth from orbit" },
   { image: null,                           imageAlt: "Alumni career showcase" },
   { image: "img/what-is/what-is-4.jpg",  imageAlt: "Drone survey over landscape" },
+  { image: "img/banner/banner-iup-2.jpg", imageAlt: "International Undergraduate Program IUP ITB" },
 ];
 
 export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
@@ -258,7 +357,8 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
     links: i === 3
       ? [{ label: t("home.whatIs.researchGroups"), href: "research-groups" }]
       : undefined,
-    showIUP: i === 2,
+    showIUP:   i === 2,
+    isIUPTab:  i === 4,
   }));
 
   const tab = tabs[active];
@@ -287,18 +387,64 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
         className="gd-tabblock-content">
         <div className="gd-tabblock-layout">
 
-          {/* Image column */}
+          {/* ── Image column ── */}
           <div className="gd-tabblock-img-col">
             <div className="gd-tabblock-imgwrap">
               {active === 2 ? (
                 <AlumniSlider />
               ) : tab.image ? (
-                <img src={imgUrl(tab.image)} alt={tab.imageAlt} className="gd-tabblock-img" />
+                <img
+                  src={imgUrl(tab.image)}
+                  alt={tab.imageAlt}
+                  className="gd-tabblock-img"
+                  style={tab.isIUPTab ? { objectPosition: "center top" } : undefined}
+                />
               ) : null}
+
+              {/* IUP tab: overlay badge */}
+              {tab.isIUPTab && tab.image && (
+                <div style={{
+                  position: "absolute", inset: 0, pointerEvents: "none",
+                  background: "linear-gradient(to top, rgba(17,27,54,0.75) 0%, rgba(17,27,54,0.15) 60%, transparent 100%)",
+                }}>
+                  <div style={{
+                    position: "absolute", bottom: "20px", left: "20px", right: "20px",
+                  }}>
+                    {/* Partner logos strip */}
+                    <div style={{ display: "flex", gap: "6px", marginBottom: "10px" }}>
+                      {IUP_PARTNERS.map(p => (
+                        <div key={p.abbr} style={{
+                          background: "rgba(255,255,255,0.12)",
+                          backdropFilter: "blur(4px)",
+                          border: "1px solid rgba(255,255,255,0.2)",
+                          padding: "4px 8px",
+                          display: "flex", flexDirection: "column" as const, alignItems: "center",
+                          gap: "1px",
+                        }}>
+                          <span style={{
+                            fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 800,
+                            color: "#fff", letterSpacing: "0.04em",
+                          }}>{p.abbr}</span>
+                          <span style={{
+                            fontFamily: "var(--font-display)", fontSize: "8px", fontWeight: 500,
+                            color: "rgba(255,255,255,0.6)", letterSpacing: "0.06em",
+                          }}>{p.country}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p style={{
+                      fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 600,
+                      color: "rgba(255,255,255,0.7)", letterSpacing: "0.06em",
+                    }}>
+                      Partner universities for exchange
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Text column */}
+          {/* ── Text column ── */}
           <div className="gd-tabblock-text-col">
             <div className="gd-tabblock-inner">
               <p className="gd-tabblock-kicker">{t("home.whatIs.sectionKicker")}</p>
@@ -306,7 +452,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
               <div className="gd-tabblock-divider" />
               <p className="gd-tabblock-body">{tab.body}</p>
 
-              {/* IUP button — only on "Career Paths" tab */}
+              {/* ── Career Paths tab: Explore IUP button ── */}
               {tab.showIUP && (
                 <button
                   onClick={() => onNavigate?.("iup")}
@@ -318,7 +464,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                     fontSize: "13px",
                     fontWeight: 700,
                     letterSpacing: "0.08em",
-                    textTransform: "uppercase",
+                    textTransform: "uppercase" as const,
                     color: "var(--white)",
                     background: "var(--orange)",
                     border: "2px solid var(--orange)",
@@ -347,6 +493,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                 </button>
               )}
 
+              {/* ── Specializations tab: quicklinks ── */}
               {tab.links && tab.links.length > 0 && (
                 <ul className="gd-quicklinks">
                   {tab.links.map(link => (
@@ -361,6 +508,118 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   ))}
                 </ul>
               )}
+
+              {/* ── IUP tab content ── */}
+              {tab.isIUPTab && (
+                <div style={{ display: "flex", flexDirection: "column" as const, gap: "16px" }}>
+
+                  {/* Stats strip — 4 cells */}
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(4, 1fr)",
+                    gap: "2px",
+                    background: "var(--gray-200)",
+                    border: "1px solid var(--gray-200)",
+                  }}>
+                    {IUP_STATS.map(s => (
+                      <div key={s.label} style={{
+                        background: "var(--white)",
+                        padding: "12px 6px",
+                        textAlign: "center" as const,
+                      }}>
+                        <span style={{
+                          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
+                          color: "var(--orange)", display: "block", marginBottom: "3px",
+                          letterSpacing: "-0.01em",
+                        }}>{s.value}</span>
+                        <span style={{
+                          fontFamily: "var(--font-display)", fontSize: "9px", fontWeight: 600,
+                          letterSpacing: "0.08em", textTransform: "uppercase" as const,
+                          color: "var(--gray-400)",
+                        }}>{s.label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Highlights — 3 bullet rows */}
+                  <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
+                    {IUP_HIGHLIGHTS.map((h, i) => (
+                      <div key={i} style={{
+                        display: "flex", alignItems: "center", gap: "10px",
+                        background: "var(--white)",
+                        border: "1px solid var(--gray-200)",
+                        borderLeft: "3px solid var(--orange)",
+                        padding: "9px 12px",
+                      }}>
+                        <span style={{ color: "var(--orange)", flexShrink: 0, display: "flex" }}>{h.icon}</span>
+                        <span style={{
+                          fontFamily: "var(--font-display)", fontSize: "12px",
+                          fontWeight: 600, color: "var(--navy)", lineHeight: 1.4,
+                        }}>{h.text}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Batch 2 banner */}
+                  <IUPBatchBanner onNavigate={onNavigate} />
+
+                  {/* CTA buttons */}
+                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" as const }}>
+                    <button
+                      onClick={() => onNavigate?.("iup")}
+                      style={{
+                        flex: 1, minWidth: "120px",
+                        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
+                        fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700,
+                        letterSpacing: "0.08em", textTransform: "uppercase" as const,
+                        color: "var(--white)", background: "var(--navy)",
+                        border: "2px solid var(--navy)",
+                        padding: "11px 16px", cursor: "pointer",
+                        transition: "background 0.2s, border-color 0.2s",
+                      }}
+                      onMouseEnter={e => {
+                        const el = e.currentTarget as HTMLButtonElement;
+                        el.style.background = "var(--blue)";
+                        el.style.borderColor = "var(--blue)";
+                      }}
+                      onMouseLeave={e => {
+                        const el = e.currentTarget as HTMLButtonElement;
+                        el.style.background = "var(--navy)";
+                        el.style.borderColor = "var(--navy)";
+                      }}
+                    >
+                      Explore IUP
+                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "12px", height: "12px", flexShrink: 0 }}>
+                        <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                      </svg>
+                    </button>
+                    <a
+                      href="https://admission.itb.ac.id/registration/international"
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        flex: 1, minWidth: "120px",
+                        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
+                        fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700,
+                        letterSpacing: "0.08em", textTransform: "uppercase" as const,
+                        color: "var(--white)", background: "var(--orange)",
+                        border: "2px solid var(--orange)",
+                        padding: "11px 16px", textDecoration: "none",
+                        transition: "background 0.2s",
+                      }}
+                      onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange-dark)"}
+                      onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange)"}
+                    >
+                      Apply Now
+                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "12px", height: "12px", flexShrink: 0 }}>
+                        <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                      </svg>
+                    </a>
+                  </div>
+
+                </div>
+              )}
+
             </div>
           </div>
 

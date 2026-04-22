@@ -62,7 +62,7 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const { t } = useLanguage();
-  const DURATION = 5000;
+  const DURATION = 10000;
   const TICK = 50;
 
   const fallbackSlides = [

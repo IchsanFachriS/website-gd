@@ -120,6 +120,11 @@ const id = {
         subtitle: "Mendidik geodesist dan insinyur geomatika terbaik Indonesia",
         cta: "Sejarah Kami",
       },
+      {
+        label: "Program Sarjana Internasional (IUP)",
+        title: "Program Sarjana Internasional (IUP)",
+        body: "Program S1 Teknik Geodesi dan Geomatika berbahasa Inggris penuh (144 SKS, 8 semester). Terakreditasi ASIIN, wajib exchange ke universitas mitra di Jerman (TUM, TUHH, HCU) atau Malaysia (UTM). Terbuka untuk mahasiswa Indonesia dan internasional.",
+      },
     ],
     whatIs: {
       sectionKicker: "Apa itu Geodesi & Geomatika?",

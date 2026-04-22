@@ -65,7 +65,7 @@ const PARTNERS = [
     abbr: "TUM", name: "Technische Universität München", country: "Germany",
     program: "Geodesy and Geoinformation",
     desc: "Ranked #22 in QS World University Rankings 2026, particularly strong in Engineering (19th globally) and Natural Sciences.",
-    tuition: "€0", living: "€950–1,000 / month",
+    tuition: "€350", living: "€950–1,000 / month",
     logo: "img/partner/tum-germany.svg", accent: "var(--navy)",
     sample: ["Satellite Altimetry and Physical Oceanography", "Integrated Land and Water Management", "Hydrogeodesy: Monitoring Surface Waters from Space", "Advanced GIS for Environmental Engineering", "Entrepreneurship"],
     social: ["English widely used; basic German helpful for daily life", "Munich is highly international — English works in most urban areas", "Punctuality (Pünktlichkeit) is a key cultural value", "Easy weekend trips to Austria, Switzerland, northern Italy"],
@@ -75,7 +75,7 @@ const PARTNERS = [
     abbr: "TUHH", name: "Technische Universität Hamburg", country: "Germany",
     program: "Geo-Hydroinformatics",
     desc: "A young and dynamic technical university anchored in excellent research and innovation. TUHH's strategic mission: Engineering to Face Climate Change.",
-    tuition: "€0", living: "€950–1,000 / month",
+    tuition: "€350", living: "€950–1,000 / month",
     logo: "img/partner/tuhh-germany.png", accent: "var(--blue)",
     sample: ["Emerging Trends in Environmental Engineering", "Introduction to Climate-Informed Engineering", "Geo-Information Systems in Water Management", "Advanced Topics in Management and HRM"],
     social: ["Germans may appear serious but are polite and open when approached respectfully", "Timing matters in social interactions", "Halal restaurants widely available; Turkish/Arab grocery stores"],
@@ -85,7 +85,7 @@ const PARTNERS = [
     abbr: "HCU", name: "HafenCity University Hamburg", country: "Germany",
     program: "Geodesy and Geoinformatics",
     desc: "A specialized public university focused on architecture, civil engineering, and urban development. Practice-integrated study model.",
-    tuition: "€0", living: "€950–1,000 / month",
+    tuition: "€350", living: "€950–1,000 / month",
     logo: "img/partner/hcu-germany.svg", accent: "#0e7490",
     sample: ["Geodesy & Geoinformatics core courses", "Urban development & infrastructure", "BIM and digital construction", "Spatial analysis"],
     social: ["Hamburg is an international port city with rich cultural life", "ESN connects students across multiple universities", "Regular international events build global networks"],
@@ -95,7 +95,7 @@ const PARTNERS = [
     abbr: "UTM", name: "Universiti Teknologi Malaysia", country: "Malaysia",
     program: "Geoinformation",
     desc: "Ranked #153 globally and #25 in Asia (QS 2026). Offers strong hands-on learning and affordable cost of living.",
-    tuition: "€0", living: "Rp 5,000,000–10,000,000 / month",
+    tuition: "RM5500", living: "Rp 5,000,000–10,000,000 / month",
     logo: "img/partner/utm-malaysia.png", accent: "#4a7c59",
     sample: ["Industrial Survey", "Terrestrial Laser Scanning (TLS)", "Tidal Processing and Analysis", "Digital Photogrammetry", "Satellite Positioning II"],
     social: ["Malay is close to Indonesian — communication is seamless", "Lecturers and peers show curiosity toward Indonesian students", "The pre-university system means many local students are older"],
@@ -106,7 +106,7 @@ const PARTNERS = [
 // ── Highlights ───────────────────────────────────────────────
 const HIGHLIGHTS = [
   {
-    title: "International Exposure",
+    title: "Student Exchange Abroad (SEA)",
     desc: "Minimum one semester of outbound exchange to partner universities.",
     color: "var(--orange)",
     icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><circle cx="12" cy="12" r="10" /><path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" /></svg>),
@@ -136,15 +136,6 @@ const FIELD_COURSES = [
   { title: "Geospatial Expedition", items: ["Navigation & expedition planning", "Risk identification & HSE training", "Map interpretation & compass navigation", "Outdoor survival skills"] },
   { title: "Field Camp", items: ["Survey planning & field measurement", "Instrument operation & data acquisition", "Data processing & technical reporting"] },
   { title: "Hydrography Field Course", items: ["Bathymetric survey & tidal analysis", "Single & Multibeam Echosounder", "Sidescan Sonar & Sub-bottom Profiler", "Hydrographic data processing & mapping"] },
-];
-
-// ── Career sectors ───────────────────────────────────────────
-const CAREER_SECTORS = [
-  "Oil, Gas & Energy", "Remote Sensing & Satellite Industry",
-  "Technology & Data Industry", "Defence & Disaster Management",
-  "Marine & Coastal Engineering", "Infrastructure & Construction",
-  "Land Administration & Surveying Services",
-  "Master's Studies (ITB IBMP or abroad)",
 ];
 
 // ── Admission requirements ───────────────────────────────────
@@ -288,7 +279,7 @@ function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
           <div style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", fontWeight: 700, color: "var(--navy)", lineHeight: 1.3, marginBottom: "6px" }}>
             {partner.name}
           </div>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", lineHeight: 1.65, color: "var(--gray-400)", margin: 0 }}>{partner.desc}</p>
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-400)", margin: 0 }}>{partner.desc}</p>
         </div>
         <div style={{ flexShrink: 0, display: "flex", flexDirection: "column" as const, gap: "4px", alignItems: "flex-end", minWidth: "70px" }}>
           <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, color: "var(--gray-400)", whiteSpace: "nowrap" as const }}>
@@ -311,7 +302,7 @@ function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
             {partner.sample.map((s, i) => (
               <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
                 <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: partner.accent, marginTop: "6px" }} />
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--navy)", lineHeight: 1.5 }}>{s}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", lineHeight: 1.5 }}>{s}</span>
               </div>
             ))}
           </div>
@@ -320,7 +311,7 @@ function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
             {partner.social.map((s, i) => (
               <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
                 <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: "var(--gray-400)", marginTop: "6px" }} />
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-600)", lineHeight: 1.5 }}>{s}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{s}</span>
               </div>
             ))}
           </div>
@@ -328,7 +319,7 @@ function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
             <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: partner.accent, marginBottom: "12px" }}>Cost of Living</p>
             <div style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: `3px solid ${partner.accent}`, padding: "12px 14px", marginBottom: "10px" }}>
               <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", fontWeight: 700, marginBottom: "4px" }}>Estimated: {partner.living}</p>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-600)", lineHeight: 1.5 }}>{partner.cost}</p>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{partner.cost}</p>
             </div>
             <div style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: `3px solid ${partner.accent}`, padding: "12px 14px" }}>
               <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", marginBottom: "4px" }}>Exchange Timing</p>
@@ -455,10 +446,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           align-items: start;
         }
         @media (max-width: 900px) {
-          .iup-two-col {
-            grid-template-columns: 1fr !important;
-            gap: 32px !important;
-          }
+          .iup-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
         }
 
         /* Stat strip 4-col → 2-col */
@@ -494,10 +482,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           gap: 20px !important;
         }
         @media (max-width: 768px) {
-          .partner-detail-grid {
-            grid-template-columns: 1fr !important;
-            gap: 16px !important;
-          }
+          .partner-detail-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
         }
 
         /* Admission timeline 2-col → single col */
@@ -508,10 +493,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           align-items: start;
         }
         @media (max-width: 900px) {
-          .iup-timeline-grid {
-            grid-template-columns: 1fr !important;
-            gap: 40px !important;
-          }
+          .iup-timeline-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
         }
 
         /* Curriculum credit strip 4-col → 2-col */
@@ -527,7 +509,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           .iup-credit-strip { grid-template-columns: repeat(2, 1fr); }
         }
 
-        /* Admission req rows: label + value side by side → stack on tiny screens */
+        /* Admission req rows */
         .iup-req-row {
           display: flex;
           gap: 0;
@@ -563,18 +545,11 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           line-height: 1.5;
         }
         @media (max-width: 480px) {
-          .iup-req-label {
-            min-width: 88px;
-            font-size: 10px;
-            padding: 10px 10px;
-          }
-          .iup-req-value {
-            font-size: 13px;
-            padding: 12px 12px;
-          }
+          .iup-req-label { min-width: 88px; font-size: 10px; padding: 10px 10px; }
+          .iup-req-value { font-size: 13px; padding: 12px 12px; }
         }
 
-        /* Batch schedule: wrap date column on tiny screens */
+        /* Batch schedule: wrap date on tiny screens */
         .iup-schedule-row {
           display: grid;
           grid-template-columns: 1fr auto;
@@ -583,14 +558,8 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           align-items: center;
         }
         @media (max-width: 420px) {
-          .iup-schedule-row {
-            grid-template-columns: 1fr;
-            gap: 3px;
-          }
-          .iup-schedule-date {
-            text-align: left !important;
-            font-size: 11px !important;
-          }
+          .iup-schedule-row { grid-template-columns: 1fr; gap: 3px; }
+          .iup-schedule-date { text-align: left !important; font-size: 11px !important; }
         }
 
         /* Sub-nav scroll */
@@ -626,22 +595,31 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         /* Tuition table overflow */
         .iup-tuition-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-        /* Career two-col */
+        /* Career grid */
         .iup-career-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 60px;
-          align-items: start;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 2px;
+          background: var(--gray-200);
+          border: 1px solid var(--gray-200);
         }
-        @media (max-width: 900px) {
-          .iup-career-grid { grid-template-columns: 1fr; gap: 32px; }
+        @media (max-width: 1024px) {
+          .iup-career-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .iup-career-grid { grid-template-columns: 1fr; }
         }
 
         /* Download buttons wrap */
-        .iup-downloads {
-          display: flex;
-          gap: 10px;
-          flex-wrap: wrap;
+        .iup-downloads { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        /* CTA banner responsive */
+        .iup-cta-banner { padding: 40px 48px; }
+        @media (max-width: 768px) {
+          .iup-cta-banner { padding: 24px 20px !important; }
+          .iup-cta-banner-label { font-size: 11px !important; }
+          .iup-cta-banner-title { font-size: 16px !important; }
+          .iup-cta-banner-btn { font-size: 13px !important; padding: 13px 22px !important; }
         }
       `}</style>
 
@@ -700,34 +678,30 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             ))}
           </div>
 
-          {/* Apply Now CTA banner */}
-          <div style={{
+          {/* ── Apply Now CTA banner — ENLARGED for desktop ── */}
+          <div className="iup-cta-banner" style={{
             display: "flex",
             alignItems: "center",
-            gap: "16px",
+            gap: "24px",
             background: "var(--navy)",
-            padding: "24px 28px",
             marginBottom: "40px",
-            borderLeft: "4px solid var(--orange)",
+            borderLeft: "5px solid var(--orange)",
             flexWrap: "wrap" as const,
           }}>
             <div style={{ flex: 1, minWidth: "200px" }}>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "4px" }}>
+              <p className="iup-cta-banner-label" style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "6px" }}>
                 Batch 2 — Now Open
               </p>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3 }}>
+              <p className="iup-cta-banner-title" style={{ fontFamily: "Inter, sans-serif", fontSize: "20px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3 }}>
                 Registration: April 13 – May 15, 2026
               </p>
             </div>
             <button
+              className="iup-cta-banner-btn"
               onClick={() => {
-                const el = document.getElementById("iup-admission");
-                if (el) {
-                  const offset = el.getBoundingClientRect().top + window.scrollY - 140;
-                  window.scrollTo({ top: offset, behavior: "smooth" });
-                }
-                setActiveTab("admission");
+                window.open("https://admission.itb.ac.id/registration/international", "_blank", "noreferrer");
               }}
+
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -735,11 +709,11 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                 background: "var(--orange)",
                 color: "var(--white)",
                 fontFamily: "Inter, sans-serif",
-                fontSize: "13px",
+                fontSize: "15px",
                 fontWeight: 700,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase" as const,
-                padding: "14px 28px",
+                padding: "18px 36px",
                 border: "none",
                 cursor: "pointer",
                 flexShrink: 0,
@@ -749,7 +723,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
               onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = "var(--orange)"}
             >
               Apply Now
-              <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}>
+              <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "16px", height: "16px" }}>
                 <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
               </svg>
             </button>
@@ -757,20 +731,20 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
           <div className="iup-two-col">
             <div>
-              <p style={{ fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
                 The International Undergraduate Program (IUP) provides a competitive educational experience of international quality, fostering a global learning atmosphere for all students.
               </p>
-              <p style={{ fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
                 The curriculum prepares students for global competitiveness, <strong>requiring a minimum of one semester of outbound exchange</strong> to ITB's partner universities abroad. All academic activities are delivered entirely in <strong>English</strong>.
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
               {HIGHLIGHTS.map((h) => (
-                <div key={h.title} style={{ display: "flex", gap: "14px", alignItems: "flex-start", background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: `4px solid ${h.color}`, padding: "14px 16px" }}>
+                <div key={h.title} style={{ display: "flex", gap: "14px", alignItems: "flex-start", background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: `4px solid ${h.color}`, padding: "16px 18px" }}>
                   <div style={{ flexShrink: 0, color: h.color, marginTop: "2px" }}>{h.icon}</div>
                   <div>
-                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{h.title}</strong>
-                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{h.desc}</p>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{h.title}</strong>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{h.desc}</p>
                   </div>
                 </div>
               ))}
@@ -800,9 +774,6 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">Tuition & Institutional Development Contribution</h2>
           <div className="gd-section-divider" />
 
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
-            The following tuition fees apply to the IUP Geodesy and Geomatics Engineering program at ITB. Partner universities charge <strong>€0 additional tuition</strong> during the exchange semester.
-          </p>
 
           <div className="iup-tuition-scroll" style={{ marginBottom: "12px" }}>
             <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "460px" }}>
@@ -838,12 +809,10 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">Admission Requirements</h2>
           <div className="gd-section-divider" />
 
-          {/* KEY FIX: stacks to single col at 900px */}
           <div className="iup-two-col">
-
             {/* Requirements list */}
             <div>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
                 The IUP is open to both Indonesian nationals and international students. Selection is managed by ITB's International Office in collaboration with the Department.
               </p>
               <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
@@ -859,7 +828,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             {/* CTA box */}
             <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
               <div style={{ background: "var(--navy)", padding: "32px", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, backgroundImage: `url("data:Image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.065)' stroke-width='1' fill='none'%3E%3Cpath d='M-20%2C320 Q80%2C275 180%2C295 Q280%2C315 380%2C270 Q480%2C225 580%2C250 Q650%2C265 720%2C240'/%3E%3Cpath d='M-20%2C290 Q80%2C242 180%2C264 Q280%2C286 380%2C238 Q480%2C190 580%2C216 Q650%2C233 720%2C206'/%3E%3Cpath d='M-20%2C260 Q80%2C209 180%2C233 Q280%2C257 380%2C206 Q480%2C155 580%2C182 Q650%2C200 720%2C172'/%3E%3Cpath d='M-20%2C230 Q80%2C176 180%2C202 Q280%2C228 380%2C174 Q480%2C120 580%2C148 Q650%2C168 720%2C138'/%3E%3Cpath d='M-20%2C200 Q80%2C143 180%2C171 Q280%2C199 380%2C142 Q480%2C85 580%2C114 Q650%2C136 720%2C104'/%3E%3Cpath d='M-20%2C170 Q80%2C110 180%2C140 Q280%2C170 380%2C110 Q480%2C50 580%2C80 Q650%2C104 720%2C70'/%3E%3Cpath d='M-20%2C350 Q100%2C320 200%2C334 Q300%2C348 400%2C320 Q500%2C292 600%2C308 Q660%2C318 720%2C300'/%3E%3Cpath d='M-20%2C380 Q100%2C358 200%2C368 Q300%2C378 400%2C354 Q500%2C330 600%2C344 Q660%2C352 720%2C338'/%3E%3C/g%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.04)' stroke-width='0.75' fill='none'%3E%3Cpath d='M80%2C-10 Q95%2C80 78%2C180 Q61%2C280 85%2C410'/%3E%3Cpath d='M200%2C-10 Q222%2C85 205%2C188 Q188%2C291 213%2C410'/%3E%3Cpath d='M330%2C-10 Q360%2C90 342%2C195 Q324%2C300 352%2C410'/%3E%3Cpath d='M460%2C-10 Q490%2C88 473%2C193 Q456%2C298 484%2C410'/%3E%3Cpath d='M590%2C-10 Q612%2C82 598%2C184 Q584%2C286 607%2C410'/%3E%3Cpath d='M-20%2C-5 Q-5%2C75 -18%2C168 Q-31%2C261 -8%2C410'/%3E%3Cpath d='M680%2C-5 Q695%2C76 682%2C169 Q669%2C262 692%2C410'/%3E%3C/g%3E%3C/svg%3E")`, backgroundSize: "700px 400px", pointerEvents: "none" }} />
+                <div style={{ position: "absolute", inset: 0, backgroundImage: `url("data:Image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.065)' stroke-width='1' fill='none'%3E%3Cpath d='M-20%2C320 Q80%2C275 180%2C295 Q280%2C315 380%2C270 Q480%2C225 580%2C250 Q650%2C265 720%2C240'/%3E%3Cpath d='M-20%2C290 Q80%2C242 180%2C264 Q280%2C286 380%2C238 Q480%2C190 580%2C216 Q650%2C233 720%2C206'/%3E%3Cpath d='M-20%2C260 Q80%2C209 180%2C233 Q280%2C257 380%2C206 Q480%2C155 580%2C182 Q650%2C200 720%2C172'/%3E%3Cpath d='M-20%2C230 Q80%2C176 180%2C202 Q280%2C228 380%2C174 Q480%2C120 580%2C148 Q650%2C168 720%2C138'/%3E%3Cpath d='M-20%2C200 Q80%2C143 180%2C171 Q280%2C199 380%2C142 Q480%2C85 580%2C114 Q650%2C136 720%2C104'/%3E%3Cpath d='M-20%2C170 Q80%2C110 180%2C140 Q280%2C170 380%2C110 Q480%2C50 580%2C80 Q650%2C104 720%2C70'/%3E%3C/g%3E%3C/svg%3E")`, backgroundSize: "700px 400px", pointerEvents: "none" }} />
                 <div style={{ position: "relative", zIndex: 1 }}>
                   <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>Apply Now</p>
                   <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>IUP Geodesy & Geomatics — ITB</h3>
@@ -910,7 +879,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             {PARTNERS.map((p) => <PartnerLogoItem key={p.abbr} p={p} />)}
           </div>
 
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", maxWidth: "680px" }}>
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "8px", maxWidth: "720px" }}>
             IUP students complete at least one semester abroad at one of ITB's four official partner universities. Exchange is typically conducted in <strong>Semester 7 or 8</strong>. Click each partner to see sample courses, cultural notes, and cost of living.
           </p>
 
@@ -931,7 +900,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
           <div className="iup-two-col">
             <div>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
                 Students learn through lectures, tutorials, laboratory work, group projects, and independent study. The program emphasizes analytical thinking, problem-solving, and collaborative learning.
               </p>
               {[
@@ -943,8 +912,8 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                 <div key={i} style={{ display: "flex", gap: "14px", alignItems: "flex-start", padding: "16px 0", borderBottom: i < 3 ? "1px solid var(--gray-200)" : "none" }}>
                   <div style={{ flexShrink: 0, width: "32px", height: "32px", background: "var(--orange)", color: "var(--white)", fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
                   <div>
-                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.title}</strong>
-                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)" }}>{item.desc}</p>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{item.title}</strong>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.7, color: "var(--gray-600)" }}>{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -977,7 +946,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">Course by Semester</h2>
           <div className="gd-section-divider" />
 
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "20px", maxWidth: "680px" }}>
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "12px", maxWidth: "720px" }}>
             The curriculum consists of <strong>8 semesters (144 credits)</strong>. Semester 1 is the Common First Year (TPB).
           </p>
 
