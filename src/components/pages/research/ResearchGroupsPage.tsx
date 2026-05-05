@@ -228,7 +228,7 @@ export function ResearchGroupsPage({ onNavigate }: PageProps) {
                 key={group.id}
                 group={group}
                 index={i + 1}
-                defaultOpen={i === 0}
+                defaultOpen={false}
               />
             ))}
           </div>

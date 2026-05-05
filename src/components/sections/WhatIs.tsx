@@ -129,6 +129,30 @@ function AlumniSlider() {
           from { opacity: 0; transform: translateY(6px); }
           to   { opacity: 1; transform: translateY(0); }
         }
+
+        /* Font ukuran asli (mobile & tablet) */
+        .alumni-angkatan { font-size: 10px; }
+        .alumni-name     { font-size: 14px; }
+        .alumni-jabatan  { font-size: 11px; }
+
+        /* Font diperbesar hanya di desktop (≥ 1025px) */
+        @media (min-width: 1025px) {
+          .alumni-angkatan { font-size: 13px; }
+          .alumni-name     { font-size: 18px; }
+          .alumni-jabatan  { font-size: 14px; }
+        }
+
+        /* Gradient overlay */
+        .alumni-gradient {
+          background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.4) 55%, transparent 100%);
+        }
+
+        /* Gradient lebih gelap di desktop */
+        @media (min-width: 1025px) {
+          .alumni-gradient {
+            background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 50%, rgba(0,0,0,0.25) 80%, transparent 100%);
+          }
+        }
       `}</style>
 
       <div className="alumni-wrap">
@@ -162,29 +186,37 @@ function AlumniSlider() {
         )}
 
         {/* Gradient + info */}
-        <div style={{
+        <div className="alumni-gradient" style={{
           position: "absolute", bottom: 0, left: 0, right: 0,
-          background: "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.4) 55%, transparent 100%)",
           padding: "40px 20px 18px",
         }}>
           <div key={`info-${current}`} style={{ animation: "alumni-info-up 0.35s ease both" }}>
-            <p style={{
-              fontFamily: "var(--font-display)", fontSize: "10px", fontWeight: 700,
-              letterSpacing: "0.14em", textTransform: "uppercase",
-              color: "var(--orange)", marginBottom: "4px",
+            <p className="alumni-angkatan" style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 700,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: "var(--orange)",
+              marginBottom: "4px",
             }}>
               {alumni.angkatan}
             </p>
-            <p style={{
-              fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-              color: "#fff", marginBottom: "2px", lineHeight: 1.3,
+            <p className="alumni-name" style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 700,
+              color: "#fff",
+              marginBottom: "2px",
+              lineHeight: 1.3,
             }}>
               {alumni.name}
             </p>
-            <p style={{
-              fontFamily: "var(--font-display)", fontSize: "11px",
-              color: "rgba(255,255,255,0.6)", lineHeight: 1.4,
-              whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+            <p className="alumni-jabatan" style={{
+              fontFamily: "var(--font-display)",
+              color: "rgba(255,255,255,0.6)",
+              lineHeight: 1.4,
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
             }}>
               {alumni.jabatan} · {alumni.perusahaan}
             </p>

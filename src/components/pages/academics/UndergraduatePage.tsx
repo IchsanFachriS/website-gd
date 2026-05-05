@@ -143,7 +143,7 @@ function SemesterRow({
   semester: number;
   courses: { code: string; name: string; credits: number }[];
 }) {
-  const [open, setOpen] = useState(semester === 1);
+  const [open, setOpen] = useState(false);
   const total = courses.reduce((s, c) => s + c.credits, 0);
   const isTpb = semester <= 1;
 
