@@ -283,6 +283,80 @@ const en = {
     },
   },
 
+  // ── tambahkan objek ini ke dalam const en = { ... } di src/i18n/en.ts ──
+// letakkan setelah blok "profile: { ... }," atau di akhir sebelum penutup }
+  vmt: {
+    pageSubtitle: "Vision, Mission & Objectives Undergraduate and Postgraduate Programs",
+    tabs: {
+      fitb:   "FITB",
+      dept:   "Department (S1)",
+      master: "Master's Program (S2)",
+      doctor: "Doctoral Program (S3)",
+    },
+    labels: {
+      visi:       "Vision",
+      visiTitle:  "Program Study Vision",
+      misi:       "Mission",
+      misiTitle:  "Program Study Mission",
+      tujuan:     "Program Objectives",
+      tujuanTitle:"Program Study Objectives",
+      tentang:    "About",
+    },
+    // ── FITB ──────────────────────────────────────────────────
+    fitb: {
+      headerTitle: "Faculty of Earth Sciences and Technology (FITB) — Institut Teknologi Bandung",
+      headerSub:   "Fakultas Ilmu dan Teknologi Kebumian",
+      visiTitle:   "Faculty Vision",
+      misiTitle:   "Faculty Mission",
+      aboutTitle:  "About FITB",
+      link:        "Visit FITB Official Website",
+      visi: "The Faculty of Earth Sciences and Technology aims to become one of the leading institutions in earth science and technology education, research, and innovation — competitive, high-quality, initiative-driven, and contributing to the needs of the nation and state.",
+      misi: [
+        "Guiding, reviewing, developing, and applying appropriate earth science and technology to meet Indonesia's needs.",
+        "Building international cooperation networks with universities, research centers, and strategic institutions both domestically and abroad to develop sustainable collaboration in earth science and technology.",
+      ],
+    },
+    // ── Departemen / S1 ───────────────────────────────────────
+    dept: {
+      headerTitle: "Department of Geodesy & Geomatics Engineering ITB — Undergraduate Program (S1)",
+      headerSub:   "Teknik Geodesi dan Geomatika — FITB ITB",
+    },
+    // ── Magister S2 ───────────────────────────────────────────
+    master: {
+      headerTitle: "Master's Study Program in Geodesy and Geomatics Engineering (S2)",
+      headerSub:   "Program Studi Magister — FITB ITB",
+      visi: "To become a leading master's education center with national and international reputation in geospatial engineering, producing graduates with synthesis capabilities, innovative, and ethical, able to develop non-routine and complex solutions across disciplines to address national and global challenges.",
+      misi: [
+        "Providing quality master's education based on geospatial engineering, with emphasis on mastery of scientific synthesis, method development, and innovation for solving non-routine and complex problems.",
+        "Developing interdisciplinary and applied research-oriented learning processes to produce geospatial engineering solutions relevant to national and global challenges.",
+        "Strengthening the capacity for analysis, design, and evaluation of integrated geospatial solutions, considering technical, social, economic, cultural, environmental, and business aspects.",
+        "Producing adaptive, independent, and nationally-internationally competitive graduates, ready to serve as advanced professionals, innovators, and young researchers in geodesy and geomatics.",
+      ],
+      tujuanIntro: "The Master's Study Program in Geodesy and Geomatics Engineering aims to produce graduates who:",
+      tujuan: [
+        "Can formally communicate ideas and knowledge in written and spoken form to describe approaches, methods, and technologies for solving open (non-routine) problems in geospatial engineering with an interdisciplinary perspective.",
+        "Demonstrate the ability to synthesize in defining problems and formulating their solutions along with technological actions (in both problem definition and resolution) for a studied geospatial phenomenon.",
+      ],
+    },
+    // ── Doktor S3 ─────────────────────────────────────────────
+    doctor: {
+      headerTitle: "Doctoral Study Program in Geodesy and Geomatics Engineering (S3)",
+      headerSub:   "Program Studi Doktor — FITB ITB",
+      visi: "To become a leading study program in developing impactful scientific foundations in geospatial engineering, producing graduates who are competitive, high-quality, have initiative, and contribute to the needs of the nation and state.",
+      misi: [
+        "Providing quality higher education in geospatial engineering based on the latest developments in science and technology.",
+        "Developing innovative and applicable research with international reputation that makes a real impact on the advancement of science and problem solving at national and global levels.",
+        "Building cooperation networks with government agencies, industry, and educational institutions domestically and internationally to strengthen graduate competence and study program competitiveness.",
+        "Promoting a proactive, integrity-driven, and collaborative academic culture to produce graduates with high initiative, ethical, and contributing to the nation and state.",
+      ],
+      tujuanIntro: "The Doctoral Study Program in Geodesy and Geomatics Engineering aims to produce graduates who:",
+      tujuan: [
+        "Can formally communicate ideas and knowledge in written and spoken form to describe approaches, methods, and technologies for solving open (non-routine) problems in geospatial engineering with an interdisciplinary perspective. At the doctoral level, graduates are expected to have excellent communication skills to convey research findings and scientific contributions, and are able to integrate knowledge from various disciplines.",
+        "Demonstrate the ability to synthesize in defining problems and formulating their solutions along with technological actions for a studied geospatial phenomenon. Doctoral graduates must have deep analytical capabilities to identify and formulate complex geospatial problems, design appropriate technological solutions, and apply advanced research methods through information synthesis from various sources.",
+      ],
+    },
+  },
+
   // ── ACADEMICS ─────────────────────────────────────────────
   academics: {
     hero: {
