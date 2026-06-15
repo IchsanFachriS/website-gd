@@ -1,39 +1,22 @@
-/**
- * basePath.ts
- * -----------
- * Vite menginjeksi import.meta.env.BASE_URL secara otomatis
- * berdasarkan nilai `base` di vite.config.ts.
- *
- * Nilai:
- *  - dev  : '/'
- *  - prod : '/website-gd/'   (atau sesuai VITE_BASE_URL)
- *
- * Contoh:
- *   imgUrl('img/logo.png')     → '/website-gd/img/logo.png'
- *   pageUrl('academics')       → '/website-gd/academics'
- *   pageUrl('')                → '/website-gd/'
- */
-
-/** BASE_URL selalu diakhiri '/' oleh Vite */
-export const BASE = import.meta.env.BASE_URL as string;
+// ── Base path for GitHub Pages deployment (/website-gd/) ─────
+export const BASE = import.meta.env.BASE_URL ?? "/";
 
 /**
- * Kembalikan URL absolut untuk file statis (gambar, dll.)
- * @param path - path relatif dari folder public, e.g. 'img/logo.png'
+ * Build a full URL path for client-side navigation.
+ * e.g. pageUrl("academics/undergraduate-s1") → "/website-gd/academics/undergraduate-s1"
  */
-export function imgUrl(path: string): string {
-  // Hindari double-slash
-  const p = path.startsWith('/') ? path.slice(1) : path;
-  return `${BASE}${p}`;
+export function pageUrl(path: string): string {
+  const base = BASE.endsWith("/") ? BASE : BASE + "/";
+  const cleaned = path.replace(/^\//, "");
+  return cleaned ? `${base}${cleaned}` : base;
 }
 
 /**
- * Kembalikan URL path untuk navigasi browser (pushState)
- * @param path - halaman, e.g. 'academics' atau '' untuk home
+ * Build a URL for static assets (images, etc.) relative to base.
+ * e.g. imgUrl("img/banner/banner-1.png") → "/website-gd/img/banner/banner-1.png"
  */
-export function pageUrl(path: string): string {
-  if (!path) return BASE;
-  const p = path.startsWith('/') ? path.slice(1) : path;
-  // Hilangkan trailing slash kecuali root
-  return `${BASE}${p}`.replace(/\/$/, '') || '/';
+export function imgUrl(path: string): string {
+  const base = BASE.endsWith("/") ? BASE : BASE + "/";
+  const cleaned = path.replace(/^\//, "");
+  return `${base}${cleaned}`;
 }
