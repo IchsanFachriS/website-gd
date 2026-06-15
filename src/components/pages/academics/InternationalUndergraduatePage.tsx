@@ -1,578 +1,982 @@
 import { useState } from "react";
-import { Breadcrumb } from "../_shared/PageShell";
+import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
-import { useLanguage } from "../../../i18n";
+import { imgUrl } from "../../../utils/basePath";
 
-// ─── Static data (same in both languages per dept) ──────────────────────────
-const SELECTION_STEPS = [
-  "Online Account Registration & Form Submission",
-  "ITB-AQ Test (Optional)",
-  "ITB-ELQ Test (Optional)",
-  "Drawing Test for Architecture, Arts & Design",
-  "Announcement of Selection Results",
-  "Re-registration",
+// ── Sub-nav tabs ──────────────────────────────────────────────
+const SUB_TABS = [
+  { id: "overview",    label: "Overview" },
+  { id: "timeline",    label: "Admission Timeline" },
+  { id: "tuition",     label: "Tuition" },
+  { id: "admission",   label: "Admission" },
+  { id: "partners",    label: "International Partners" },
+  { id: "learning",    label: "Learning Experience" },
+  { id: "curriculum",  label: "Curriculum" },
+];
+
+// ── Curriculum data ──────────────────────────────────────────
+interface Course { name: string; }
+interface Semester { sem: number; courses: Course[]; }
+
+const SEMESTERS: Semester[] = [
+  { sem: 1, courses: [
+    { name: "Mathematics I" }, { name: "General Physics I" }, { name: "General Chemistry I" },
+    { name: "Pancasila" }, { name: "Computational Thinking" },
+    { name: "Introduction to Principles of Sustainability" },
+    { name: "Basic Physics Laboratory" }, { name: "Basic Chemistry Laboratory" },
+  ]},
+  { sem: 2, courses: [
+    { name: "Applied Linear Algebra" }, { name: "Mechanics and Gravity" },
+    { name: "Introduction to Engineering and Design" },
+    { name: "Artificial Intelligence and Data Literacy" },
+    { name: "English" }, { name: "Indonesian Language" }, { name: "Earth System" },
+  ]},
+  { sem: 3, courses: [
+    { name: "Statistics and Probabilistics" }, { name: "Physics of Waves" },
+    { name: "Sports" }, { name: "Positioning" }, { name: "Geometric Geodesy" },
+    { name: "Geospatial Law and Regulation" }, { name: "Geospatial Expedition" },
+  ]},
+  { sem: 4, courses: [
+    { name: "Estimation and Approximation" }, { name: "Geodetic Computation" },
+    { name: "Fundamentals of Physical Geodesy" }, { name: "Geometric Reference System" },
+    { name: "Terrestrial Mapping" }, { name: "Satellite Geodesy" },
+  ]},
+  { sem: 5, courses: [
+    { name: "Spatial Database" }, { name: "Cartography" }, { name: "Hydrography" },
+    { name: "Photogrammetry" }, { name: "GNSS Surveying" },
+  ]},
+  { sem: 6, courses: [
+    { name: "Civic Education" }, { name: "Religion" }, { name: "Construction Surveying" },
+    { name: "Remote Sensing" }, { name: "Thematic Mapping" }, { name: "Field Camp" },
+  ]},
+  { sem: 7, courses: [
+    { name: "Geographic Information System" }, { name: "Cadastre System" },
+    { name: "Internship" }, { name: "Capstone Project Proposal" },
+  ]},
+  { sem: 8, courses: [
+    { name: "Industrial Engineering Management" }, { name: "Environmental Geography" },
+    { name: "Capstone Project" },
+  ]},
+];
+
+// ── Partner universities ─────────────────────────────────────
+const PARTNERS = [
+  {
+    abbr: "TUM", name: "Technische Universität München", country: "Germany",
+    program: "Geodesy and Geoinformation",
+    desc: "Ranked #22 in QS World University Rankings 2026, particularly strong in Engineering (19th globally) and Natural Sciences.",
+    tuition: "€350", living: "€950–1,000 / month",
+    logo: "img/partner/tum-germany.svg", accent: "var(--navy)",
+    sample: ["Satellite Altimetry and Physical Oceanography", "Integrated Land and Water Management", "Hydrogeodesy: Monitoring Surface Waters from Space", "Advanced GIS for Environmental Engineering", "Entrepreneurship"],
+    social: ["English widely used; basic German helpful for daily life", "Munich is highly international — English works in most urban areas", "Punctuality (Pünktlichkeit) is a key cultural value", "Easy weekend trips to Austria, Switzerland, northern Italy"],
+    cost: "Mensa meals ~€4–5; halal Döner shops widely available; Asian markets accessible",
+  },
+  {
+    abbr: "TUHH", name: "Technische Universität Hamburg", country: "Germany",
+    program: "Geo-Hydroinformatics",
+    desc: "A young and dynamic technical university anchored in excellent research and innovation. TUHH's strategic mission: Engineering to Face Climate Change.",
+    tuition: "€350", living: "€950–1,000 / month",
+    logo: "img/partner/tuhh-germany.png", accent: "var(--blue)",
+    sample: ["Emerging Trends in Environmental Engineering", "Introduction to Climate-Informed Engineering", "Geo-Information Systems in Water Management", "Advanced Topics in Management and HRM"],
+    social: ["Germans may appear serious but are polite and open when approached respectfully", "Timing matters in social interactions", "Halal restaurants widely available; Turkish/Arab grocery stores"],
+    cost: "Groceries: €10–30; Halal restaurants: €4–10; Mensa: €2–5",
+  },
+  {
+    abbr: "HCU", name: "HafenCity University Hamburg", country: "Germany",
+    program: "Geodesy and Geoinformatics",
+    desc: "A specialized public university focused on architecture, civil engineering, and urban development. Practice-integrated study model.",
+    tuition: "€350", living: "€950–1,000 / month",
+    logo: "img/partner/hcu-germany.svg", accent: "#0e7490",
+    sample: ["Geodesy & Geoinformatics core courses", "Urban development & infrastructure", "BIM and digital construction", "Spatial analysis"],
+    social: ["Hamburg is an international port city with rich cultural life", "ESN connects students across multiple universities", "Regular international events build global networks"],
+    cost: "Similar to TUHH; Mensa available on-campus",
+  },
+  {
+    abbr: "UTM", name: "Universiti Teknologi Malaysia", country: "Malaysia",
+    program: "Geoinformation",
+    desc: "Ranked #153 globally and #25 in Asia (QS 2026). Offers strong hands-on learning and affordable cost of living.",
+    tuition: "RM5500", living: "Rp 5,000,000–10,000,000 / month",
+    logo: "img/partner/utm-malaysia.png", accent: "#4a7c59",
+    sample: ["Industrial Survey", "Terrestrial Laser Scanning (TLS)", "Tidal Processing and Analysis", "Digital Photogrammetry", "Satellite Positioning II"],
+    social: ["Malay is close to Indonesian — communication is seamless", "Lecturers and peers show curiosity toward Indonesian students", "The pre-university system means many local students are older"],
+    cost: "Canteen meals: RM 4.5 (~Rp 18,000); Restaurants: RM 8–15",
+  },
+];
+
+// ── Highlights ───────────────────────────────────────────────
+const HIGHLIGHTS = [
+  {
+    title: "Student Exchange Abroad (SEA)",
+    desc: "Minimum one semester of outbound exchange to partner universities.",
+    color: "var(--orange)",
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><circle cx="12" cy="12" r="10" /><path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" /></svg>),
+  },
+  {
+    title: "Fully English-Medium",
+    desc: "All lectures, labs, and assessments are conducted entirely in English.",
+    color: "var(--blue)",
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><path strokeLinecap="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>),
+  },
+  {
+    title: "ASIIN Accredited",
+    desc: "Internationally accredited program meeting global engineering education standards.",
+    color: "#4a7c59",
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><path strokeLinecap="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>),
+  },
+  {
+    title: "Integrated Master Pathway (IBMP)",
+    desc: "Qualified students can fast-track into a master's program within an accelerated timeframe.",
+    color: "var(--orange)",
+    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><path strokeLinecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>),
+  },
+];
+
+// ── Field courses ────────────────────────────────────────────
+const FIELD_COURSES = [
+  { title: "Geospatial Expedition", items: ["Navigation & expedition planning", "Risk identification & HSE training", "Map interpretation & compass navigation", "Outdoor survival skills"] },
+  { title: "Field Camp", items: ["Survey planning & field measurement", "Instrument operation & data acquisition", "Data processing & technical reporting"] },
+  { title: "Hydrography Field Course", items: ["Bathymetric survey & tidal analysis", "Single & Multibeam Echosounder", "Sidescan Sonar & Sub-bottom Profiler", "Hydrographic data processing & mapping"] },
+];
+
+// ── Admission requirements ───────────────────────────────────
+const ADMISSION_REQS = [
+  { label: "Education",              value: "High school graduate (max 3 years prior to admission)" },
+  { label: "Age limit",              value: "Maximum 22 years old at time of enrollment" },
+  { label: "English proficiency",    value: "IELTS 5.5 or TOEFL iBT 61 (minimum)" },
+  { label: "Selection test",         value: "Pass ITB Academic Qualification Test (English & Sciences)" },
+  { label: "Interview",              value: "Conducted in English" },
+  { label: "International applicants", value: "Additional document verification by ITB International Office" },
+];
+
+// ── Admission Timeline ───────────────────────────────────────
+const ADMISSION_STEPS = [
+  { step: "Step 1", label: "Account Registration & Online Form Submission" },
+  { step: "Step 2", label: "ITB-AQ Test (Optional)" },
+  { step: "Step 3", label: "ITB-ELQ Test (Optional)" },
+  { step: "Step 4", label: "Drawing Test for Architecture, Art, and Design" },
+  { step: "Step 5", label: "Announcement of Selection Results" },
+  { step: "Step 6", label: "Re-Registration" },
 ];
 
 const BATCH2_SCHEDULE = [
-  { activity: "Registration Period",       date: "April 13 – May 15, 2026" },
-  { activity: "ITB AQ & ELQ Simulation",   date: "TBA" },
-  { activity: "ITB ELQ Exam",              date: "May 19, 2026" },
-  { activity: "Drawing Test (Architecture)", date: "May 20, 2026" },
-  { activity: "Drawing Test (Arts & Design)", date: "May 20, 2026" },
-  { activity: "ITB AQ Exam",               date: "May 21, 2026" },
-  { activity: "Announcement of Results",   date: "June 9, 2026" },
-  { activity: "Re-registration",           date: "June 10–19, 2026" },
+  { activity: "Selection Registration",             date: "Apr 13 – May 15, 2026" },
+  { activity: "ITB AQ & ELQ Simulation",            date: "Will be informed later" },
+  { activity: "ITB ELQ Test",                       date: "19 May 2026" },
+  { activity: "Drawing Test for Architecture",      date: "May 20, 2026" },
+  { activity: "Drawing Test for Art and Design",    date: "May 20, 2026" },
+  { activity: "ITB AQ Test",                        date: "May 21, 2026" },
+  { activity: "Announcement of Selection Results",  date: "June 9, 2026" },
+  { activity: "Re-registration",                    date: "June 10 – 19, 2026" },
 ];
 
-const TUITION_TABLE = [
-  { program: "Geodesy & Geomatics Engineering", concentration: "Geoinformatics", ukt: "Rp30.000.000,-", ipi: "Rp50.000.000,-" },
-];
-
-const ADMISSION_REQS = [
-  { key: "EDUCATION",         value: "High school graduate (max. 3 years before application)" },
-  { key: "AGE LIMIT",         value: "Maximum 22 years at time of registration" },
-  { key: "ENGLISH PROFICIENCY", value: "IELTS 5.5 or TOEFL iBT 61 (minimum)" },
-  { key: "SELECTION TEST",    value: "Pass ITB Academic Qualification Exam (English & Science)" },
-  { key: "INTERVIEW",         value: "Conducted in English" },
-  { key: "INTERNATIONAL APPLICANTS", value: "Additional document verification by ITB International Office" },
-];
-
-const PARTNER_UNIVERSITIES = [
-  {
-    country: "Germany",
-    flag: "🇩🇪",
-    abbr: "TUM",
-    name: "Technische Universität München",
-    field: "Geodesy & Geoinformation",
-    tuition: "€350",
-    ranking: "QS #22 (Engineering #19)",
-    courses: ["Satellite Altimetry & Physical Oceanography", "Integrated Land & Water Management", "Hydrogeodesy: Monitoring Surface Waters from Space", "Advanced GIS for Environmental Engineering", "Entrepreneurship"],
-    culture: ["English widely spoken; basic German helpful for daily life", "Munich is highly international — English works in most urban areas", "Punctuality (Pünktlichkeit) is an important cultural value", "Easy weekend trips to Austria, Switzerland & Northern Italy"],
-    cost: "€950–1,000 / month",
-    food: "Canteen ~€4–5; halal Döner widely available; Asian markets accessible",
-    semester: "Semester 7 or 8",
-  },
-  {
-    country: "Germany",
-    flag: "🇩🇪",
-    abbr: "TUHH",
-    name: "Technische Universität Hamburg",
-    field: "Geo-Hydroinformatics",
-    tuition: "€350",
-    ranking: "Dynamic young tech university focused on climate research",
-    courses: ["Current Trends in Environmental Engineering", "Introduction to Climate-Based Engineering", "Geospatial Information Systems in Water Management", "Advanced Topics in HR Management"],
-    culture: ["Germans may seem reserved but are polite when approached respectfully", "Punctuality is important in social settings", "Halal restaurants widely available; Turkish/Arab grocery stores"],
-    cost: "€950–1,000 / month",
-    food: "Groceries €10–30; Halal restaurants €4–10; Canteen €2–5",
-    semester: "Semester 7 or 8",
-  },
-  {
-    country: "Germany",
-    flag: "🇩🇪",
-    abbr: "HCU",
-    name: "HafenCity University Hamburg",
-    field: "Geodesy & Geoinformatics",
-    tuition: "€350",
-    ranking: "Specialized state university — architecture, civil engineering & urban development",
-    courses: ["Core Geodesy & Geoinformatics courses", "Urban Development & Infrastructure", "BIM & Digital Construction", "Spatial Analysis"],
-    culture: ["Hamburg is an international port city with rich cultural life", "ESN connects students across universities", "Regular international events build global networks"],
-    cost: "€950–1,000 / month",
-    food: "Similar to TUHH; canteen on campus",
-    semester: "Semester 7 or 8",
-  },
-  {
-    country: "Malaysia",
-    flag: "🇲🇾",
-    abbr: "UTM",
-    name: "Universiti Teknologi Malaysia",
-    field: "Geoinformation",
-    tuition: "RM 5,500",
-    ranking: "QS #153 globally, #25 in Asia (2026)",
-    courses: ["Industrial Survey", "Terrestrial Laser Scanning (TLS)", "Tidal Processing & Analysis", "Digital Photogrammetry", "Satellite Positioning II"],
-    culture: ["Malay is similar to Indonesian — communication is smooth", "Lecturers & classmates show strong interest in Indonesian students", "Pre-university system means many local students are older"],
-    cost: "Rp 5,000,000–10,000,000 / month",
-    food: "Canteen RM 4.5 (~Rp 18,000); Restaurants RM 8–15",
-    semester: "Semester 7 or 8",
-  },
-];
-
-// IUP semester curriculum (English medium)
-const IUP_SEMESTERS = [
-  [
-    { code: "MA1101", name: "Mathematics I", credits: 4 },
-    { code: "FI1101", name: "Basic Physics IA", credits: 4 },
-    { code: "KI1101", name: "Basic Chemistry IA", credits: 2 },
-    { code: "KU1001", name: "Introduction to Engineering & Design I", credits: 2 },
-    { code: "KU1011", name: "Academic Writing", credits: 2 },
-    { code: "KU1163", name: "Religious Education", credits: 2 },
-    { code: "KU1102", name: "Indonesian Language", credits: 2 },
-  ],
-  [
-    { code: "MA1202", name: "Mathematics II", credits: 4 },
-    { code: "FI1202", name: "Basic Physics IIA", credits: 4 },
-    { code: "KU1002", name: "Introduction to Engineering & Design II", credits: 2 },
-    { code: "KU1010", name: "Computation", credits: 2 },
-    { code: "KU1271", name: "Sports", credits: 2 },
-    { code: "KU1201", name: "English Language", credits: 2 },
-  ],
-  [
-    { code: "GD3001", name: "Geodetic Mathematics", credits: 3 },
-    { code: "GD3002", name: "Surveying & Mapping", credits: 3 },
-    { code: "GD3003", name: "Physical Geodesy I", credits: 3 },
-    { code: "GD3004", name: "Land Measurement", credits: 3 },
-    { code: "GD3005", name: "Cartography", credits: 3 },
-    { code: "GD3006", name: "Geodetic Reference System", credits: 3 },
-  ],
-  [
-    { code: "GD4001", name: "Physical Geodesy II", credits: 3 },
-    { code: "GD4002", name: "Photogrammetry", credits: 3 },
-    { code: "GD4003", name: "Remote Sensing", credits: 3 },
-    { code: "GD4004", name: "Geographic Information Systems", credits: 3 },
-    { code: "GD4005", name: "GNSS Technology", credits: 3 },
-    { code: "GD4006", name: "Research Methodology", credits: 2 },
-  ],
-  [
-    { code: "GD5001", name: "Cadastral Systems", credits: 3 },
-    { code: "GD5002", name: "Hydrography", credits: 3 },
-    { code: "GD5003", name: "Inertial Survey", credits: 2 },
-    { code: "GD5004", name: "Field Camp (Kemah Kerja)", credits: 3 },
-    { code: "GD5005", name: "Geospatial Expedition", credits: 1 },
-  ],
-  [
-    { code: "GD6001", name: "Earth Crust Deformation", credits: 3 },
-    { code: "GD6002", name: "Land Administration", credits: 3 },
-    { code: "GD6003", name: "Digital Image Processing", credits: 3 },
-    { code: "GD6004", name: "Industrial Attachment", credits: 3 },
-  ],
-  [
-    { code: "GD7001", name: "International Exchange / Elective I", credits: 3 },
-    { code: "GD7002", name: "International Exchange / Elective II", credits: 3 },
-    { code: "GD7003", name: "International Exchange / Elective III", credits: 3 },
-    { code: "GD7004", name: "International Exchange / Elective IV", credits: 3 },
-    { code: "GD7005", name: "Seminar", credits: 1 },
-  ],
-  [
-    { code: "GD8001", name: "Capstone Design Project", credits: 6 },
-    { code: "GD8002", name: "Elective V", credits: 3 },
-  ],
-];
-
-// ── Component ────────────────────────────────────────────────────────────────
-export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
-  const [activeSection, setActiveSection] = useState("overview");
-  const [activePartner, setActivePartner] = useState(0);
-  const [activeSem, setActiveSem] = useState(0);
-
-  const iup = t("academics.iup") as unknown as Record<string, unknown>;
-  const subNav = iup.subNav as Record<string, string>;
-  const ov     = iup.overview as Record<string, unknown>;
-  const tl     = iup.timeline as Record<string, string>;
-  const tu     = iup.tuition  as Record<string, unknown>;
-  const ad     = iup.admission as Record<string, unknown>;
-  const pt     = iup.partners as Record<string, string>;
-  const lm     = iup.learning as Record<string, unknown>;
-  const cu     = iup.curriculum as Record<string, unknown>;
-  const common = t("common") as unknown as Record<string, string>;
-
-  const ovHighlights = (ov.highlights as Array<{ title: string; desc: string }>) || [];
-  const ovStats      = (ov.stats as Array<{ label: string; value: string }>) || [];
-  const methods      = (lm.methods as Array<{ title: string; desc: string }>) || [];
-  const fieldCourses = (lm.fieldCourses as Array<{ title: string; items: string[] }>) || [];
-  const tuHeaders    = (tu.headers as string[]) || [];
-  const cuCredits    = (cu.credits as Array<{ label: string; value: string }>) || [];
-
-  const SUB_SECTIONS = [
-    { id: "overview",   label: subNav.overview },
-    { id: "timeline",   label: subNav.timeline },
-    { id: "tuition",    label: subNav.tuition },
-    { id: "admission",  label: subNav.admission },
-    { id: "partners",   label: subNav.partners },
-    { id: "learning",   label: subNav.learning },
-    { id: "curriculum", label: subNav.curriculum },
-  ];
+// ── Semester accordion ────────────────────────────────────────
+function SemesterRow({ semester }: { semester: Semester }) {
+  const [open, setOpen] = useState(semester.sem === 1);
+  const isTpb = semester.sem <= 1;
 
   return (
-    <div>
-      <Breadcrumb
-        items={[
-          { label: t("academics.overview.title") as string, page: "academics" },
-          { label: iup.title as string, page: "" },
-        ]}
-        onNavigate={onNavigate}
-      />
+    <div style={{
+      border: "1px solid var(--gray-200)",
+      borderLeft: `3px solid ${isTpb ? "var(--navy)" : "var(--orange)"}`,
+      marginBottom: "2px",
+      background: "var(--white)",
+    }}>
+      <button
+        onClick={() => setOpen(!open)}
+        style={{
+          display: "flex", width: "100%", alignItems: "center",
+          padding: "14px 16px",
+          background: open ? "var(--off-white)" : "var(--white)",
+          cursor: "pointer", gap: "12px", border: "none",
+          transition: "background 0.2s",
+        }}
+      >
+        <div style={{
+          flexShrink: 0, width: "32px", height: "32px",
+          background: isTpb ? "var(--navy)" : "var(--orange)",
+          color: "var(--white)", fontFamily: "Inter, sans-serif",
+          fontSize: "13px", fontWeight: 700,
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          {semester.sem}
+        </div>
+        <div style={{ flex: 1, textAlign: "left" as const, display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", whiteSpace: "nowrap" as const }}>
+            Semester {semester.sem}
+          </span>
+          {isTpb && (
+            <span style={{
+              fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700,
+              letterSpacing: "0.1em", background: "var(--navy)", color: "var(--white)",
+              padding: "2px 6px", textTransform: "uppercase" as const, flexShrink: 0,
+            }}>TPB</span>
+          )}
+        </div>
+        <span style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: isTpb ? "var(--navy)" : "var(--orange)", marginRight: "8px", flexShrink: 0 }}>
+          {semester.courses.length} courses
+        </span>
+        <svg viewBox="0 0 12 8" fill="none" style={{
+          width: "11px", height: "8px", color: "var(--gray-400)",
+          transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s", flexShrink: 0,
+        }}>
+          <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
+      {open && (
+        <div style={{ borderTop: "1px solid var(--gray-200)" }}>
+          {semester.courses.map((c, i) => (
+            <div key={i} style={{
+              display: "flex", alignItems: "center", padding: "10px 16px 10px 60px",
+              borderBottom: i < semester.courses.length - 1 ? "1px solid var(--gray-100)" : "none",
+              background: i % 2 === 0 ? "var(--white)" : "var(--off-white)", gap: "10px",
+            }}>
+              <div style={{ flexShrink: 0, width: "6px", height: "6px", borderRadius: "50%", background: isTpb ? "var(--navy)" : "var(--orange)", opacity: 0.5 }} />
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
+// ── Partner Logo ──────────────────────────────────────────────
+function PartnerLogo({ partner }: { partner: typeof PARTNERS[0] }) {
+  const [imgError, setImgError] = useState(false);
+  return (
+    <div style={{
+      width: "72px", height: "48px",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      background: "var(--white)", border: "1px solid var(--gray-200)",
+      borderRadius: "2px", overflow: "hidden", flexShrink: 0,
+    }}>
+      {!imgError ? (
+        <img src={imgUrl(partner.logo)} alt={`${partner.abbr} logo`}
+          onError={() => setImgError(true)}
+          style={{ maxWidth: "60px", maxHeight: "38px", objectFit: "contain" }} />
+      ) : (
+        <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 800, color: partner.accent, letterSpacing: "0.04em", textAlign: "center" as const, lineHeight: 1.2, padding: "4px" }}>{partner.abbr}</span>
+      )}
+    </div>
+  );
+}
+
+// ── Partner card ──────────────────────────────────────────────
+function PartnerCard({ partner }: { partner: typeof PARTNERS[0] }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div style={{ border: "1px solid var(--gray-200)", borderTop: `3px solid ${partner.accent}`, background: "var(--white)" }}>
+      <button
+        onClick={() => setOpen(!open)}
+        style={{ display: "flex", width: "100%", alignItems: "flex-start", padding: "20px", background: "none", border: "none", cursor: "pointer", gap: "14px", textAlign: "left" as const }}
+      >
+        <PartnerLogo partner={partner} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: partner.accent, marginBottom: "3px" }}>
+            {partner.country} — {partner.program}
+          </div>
+          <div style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", fontWeight: 700, color: "var(--navy)", lineHeight: 1.3, marginBottom: "6px" }}>
+            {partner.name}
+          </div>
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-400)", margin: 0 }}>{partner.desc}</p>
+        </div>
+        <div style={{ flexShrink: 0, display: "flex", flexDirection: "column" as const, gap: "4px", alignItems: "flex-end", minWidth: "70px" }}>
+          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, color: "var(--gray-400)", whiteSpace: "nowrap" as const }}>
+            Tuition: <span style={{ color: partner.accent }}>{partner.tuition}</span>
+          </span>
+          <svg viewBox="0 0 12 8" fill="none" style={{ width: "11px", height: "8px", color: "var(--gray-400)", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s", marginTop: "4px" }}>
+            <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </div>
+      </button>
+
+      {open && (
+        <div className="partner-detail-grid" style={{
+          borderTop: "1px solid var(--gray-200)",
+          padding: "20px", background: "var(--off-white)",
+          display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "20px",
+        }}>
+          <div>
+            <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: partner.accent, marginBottom: "12px" }}>Sample Courses</p>
+            {partner.sample.map((s, i) => (
+              <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
+                <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: partner.accent, marginTop: "6px" }} />
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", lineHeight: 1.5 }}>{s}</span>
+              </div>
+            ))}
+          </div>
+          <div>
+            <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: partner.accent, marginBottom: "12px" }}>Life & Culture</p>
+            {partner.social.map((s, i) => (
+              <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
+                <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: "var(--gray-400)", marginTop: "6px" }} />
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{s}</span>
+              </div>
+            ))}
+          </div>
+          <div>
+            <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: partner.accent, marginBottom: "12px" }}>Cost of Living</p>
+            <div style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: `3px solid ${partner.accent}`, padding: "12px 14px", marginBottom: "10px" }}>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", fontWeight: 700, marginBottom: "4px" }}>Estimated: {partner.living}</p>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{partner.cost}</p>
+            </div>
+            <div style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: `3px solid ${partner.accent}`, padding: "12px 14px" }}>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", marginBottom: "4px" }}>Exchange Timing</p>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", fontWeight: 600 }}>Semester 7 or 8</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Admission Timeline ────────────────────────────────────────
+function AdmissionTimeline() {
+  return (
+    <div className="iup-timeline-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
+      {/* Left: steps */}
+      <div>
+        <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "24px" }}>
+          Selection Process
+        </p>
+        <div style={{ position: "relative" }}>
+          <div style={{ position: "absolute", left: "52px", top: "8px", bottom: "8px", width: "1px", background: "linear-gradient(to bottom, var(--blue) 0%, var(--gray-200) 100%)" }} />
+          {ADMISSION_STEPS.map((item, i) => (
+            <div key={i} style={{ display: "flex", alignItems: "flex-start", position: "relative" }}>
+              <div style={{ flexShrink: 0, width: "52px", fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, color: "var(--blue)", letterSpacing: "0.06em", paddingTop: "14px", paddingBottom: "14px", lineHeight: 1.2 }}>
+                {item.step.split(" ")[0]}<br />{item.step.split(" ")[1]}
+              </div>
+              <div style={{ flexShrink: 0, width: "9px", height: "9px", borderRadius: "50%", background: "var(--white)", border: "2px solid var(--blue)", marginTop: "17px", marginLeft: "-4px", position: "relative", zIndex: 1 }} />
+              <div style={{ flex: 1, paddingLeft: "14px", paddingTop: "12px", paddingBottom: "12px", borderBottom: i < ADMISSION_STEPS.length - 1 ? "1px solid var(--gray-200)" : "none" }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", color: "var(--navy)", fontWeight: 500, lineHeight: 1.5 }}>{item.label}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Right: batch schedule */}
+      <div>
+        <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "16px" }}>
+          IUP Batch 2 Schedule
+        </p>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--navy)", padding: "6px 14px", marginBottom: "16px" }}>
+          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)" }}>Batch</span>
+          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 800, color: "var(--white)" }}>2 — 2026</span>
+        </div>
+        <div style={{ border: "1px solid var(--gray-200)", overflow: "hidden" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", background: "var(--navy)", padding: "10px 14px", borderBottom: "2px solid var(--blue)" }}>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.55)" }}>Activity</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.55)", textAlign: "right" as const }}>Date</span>
+          </div>
+          {BATCH2_SCHEDULE.map((row, i) => {
+            const isLast = i === BATCH2_SCHEDULE.length - 1;
+            const isSecondLast = i === BATCH2_SCHEDULE.length - 2;
+            const isHighlighted = isLast || isSecondLast;
+            return (
+              <div key={i} style={{
+                display: "grid", gridTemplateColumns: "1fr auto",
+                padding: "10px 14px",
+                background: isHighlighted ? "rgba(253,83,8,0.04)" : i % 2 === 0 ? "var(--white)" : "var(--off-white)",
+                borderBottom: i < BATCH2_SCHEDULE.length - 1 ? "1px solid var(--gray-200)" : "none",
+                borderLeft: isHighlighted ? "3px solid var(--orange)" : "3px solid transparent",
+                gap: "10px", alignItems: "center",
+              }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: isHighlighted ? "var(--navy)" : "var(--gray-600)", fontWeight: isHighlighted ? 600 : 400, lineHeight: 1.4 }}>{row.activity}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: isHighlighted ? "var(--orange)" : "var(--navy)", whiteSpace: "nowrap" as const, textAlign: "right" as const }}>{row.date}</span>
+              </div>
+            );
+          })}
+        </div>
+        <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", color: "var(--gray-400)", fontStyle: "italic" as const, marginTop: "10px", lineHeight: 1.6 }}>
+          * Schedule subject to change. Check the official ITB Admission website for the latest updates.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ── Partner logo strip inline component ──────────────────────
+function PartnerLogoItem({ p }: { p: typeof PARTNERS[0] }) {
+  const [logoError, setLogoError] = useState(false);
+  return (
+    <div style={{ background: "var(--white)", display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: "10px", padding: "18px 12px" }}>
+      <div style={{ width: "72px", height: "48px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        {!logoError ? (
+          <img src={imgUrl(p.logo)} alt={`${p.abbr} logo`} onError={() => setLogoError(true)} style={{ maxWidth: "72px", maxHeight: "48px", objectFit: "contain" }} />
+        ) : (
+          <div style={{ width: "72px", height: "48px", background: "var(--off-white)", border: "1px dashed var(--gray-200)", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "2px" }}>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 800, color: p.accent, letterSpacing: "0.04em" }}>{p.abbr}</span>
+          </div>
+        )}
+      </div>
+      <div style={{ textAlign: "center" as const }}>
+        <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, color: p.accent, display: "block", letterSpacing: "0.08em" }}>{p.abbr}</span>
+        <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", color: "var(--gray-400)", display: "block", marginTop: "2px" }}>{p.country}</span>
+      </div>
+    </div>
+  );
+}
+
+// ── Main Page ─────────────────────────────────────────────────
+export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const scrollTo = (id: string) => {
+    setActiveTab(id);
+    const el = document.getElementById(`iup-${id}`);
+    if (el) {
+      const offset = el.getBoundingClientRect().top + window.scrollY - 140;
+      window.scrollTo({ top: offset, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div style={{ fontFamily: "Inter, sans-serif" }}>
+
+      {/* ── All responsive overrides via <style> ── */}
       <style>{`
-        .iup-hero { background:var(--navy); padding:72px 80px 56px; position:relative; overflow:hidden; }
-        .iup-hero::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; }
-        .iup-hero-inner { max-width:1200px; margin:0 auto; position:relative; z-index:1; }
-        .iup-kicker { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; }
-        .iup-title { font-family:var(--font-display); font-size:clamp(26px,4vw,50px); font-weight:800; color:#fff; line-height:1.1; letter-spacing:-.025em; margin-bottom:12px; }
-        .iup-subtitle { font-size:15px; color:rgba(255,255,255,.5); }
-        .iup-subnav { display:flex; background:#0d1a35; border-bottom:1px solid rgba(255,255,255,.07); overflow-x:auto; scrollbar-width:none; }
-        .iup-subnav::-webkit-scrollbar { display:none; }
-        .iup-subnav-btn { flex-shrink:0; font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:none; border:none; border-bottom:3px solid transparent; padding:16px 24px 13px; color:rgba(255,255,255,.4); cursor:pointer; transition:color .2s,border-color .2s; white-space:nowrap; }
-        .iup-subnav-btn:hover { color:rgba(255,255,255,.75); }
-        .iup-subnav-btn.active { color:#fff; border-bottom-color:var(--orange); }
-        .iup-body { max-width:1200px; margin:0 auto; padding:60px 80px; }
-        .iup-sec-kicker { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--orange); margin-bottom:8px; }
-        .iup-sec-title { font-family:var(--font-display); font-size:clamp(20px,2.5vw,32px); font-weight:800; color:var(--navy); line-height:1.15; margin-bottom:16px; }
-        .iup-batch-badge { display:inline-flex; align-items:center; gap:8px; background:var(--orange); color:#fff; font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:8px 16px; margin-bottom:12px; }
-        .iup-batch-date { font-size:13px; color:#888; margin-bottom:28px; }
-        .iup-ov-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
-        .iup-highlights { display:flex; flex-direction:column; gap:14px; margin-bottom:28px; }
-        .iup-highlight { display:flex; gap:12px; align-items:flex-start; padding:14px; background:#f8f6f2; border-left:3px solid var(--orange); }
-        .iup-highlight-title { font-family:var(--font-display); font-size:13px; font-weight:700; color:var(--navy); margin-bottom:3px; }
-        .iup-highlight-desc { font-size:13px; color:#666; line-height:1.6; }
-        .iup-stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-        .iup-stat { background:#f5f4f1; padding:16px; border-left:3px solid var(--orange); }
-        .iup-stat-val { font-family:var(--font-display); font-size:20px; font-weight:800; color:var(--navy); }
-        .iup-stat-lbl { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#999; margin-top:3px; }
-        .iup-body-text { font-size:15px; line-height:1.85; color:#555; margin-bottom:16px; }
-        .iup-apply-btn { display:inline-block; font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; background:var(--orange); color:#fff; border:none; padding:13px 28px; cursor:pointer; transition:background .2s; }
-        .iup-apply-btn:hover { background:#e04500; }
-        .iup-step-list { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
-        .iup-step { display:flex; gap:14px; align-items:flex-start; }
-        .iup-step-num { width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; font-family:var(--font-display); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-        .iup-step-text { font-size:14px; color:#444; line-height:1.5; padding-top:4px; }
-        .iup-table { width:100%; border-collapse:collapse; }
-        .iup-table th { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#999; text-align:left; padding:10px 12px; border-bottom:2px solid #e8e8e8; background:#f8f6f2; }
-        .iup-table td { font-size:13px; color:#444; padding:10px 12px; border-bottom:1px solid #f0f0f0; }
-        .iup-table tr:last-child td { border-bottom:none; }
-        .iup-partner-tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:28px; }
-        .iup-partner-tab { font-family:var(--font-display); font-size:13px; font-weight:700; padding:10px 20px; background:#f0f0f0; border:none; cursor:pointer; transition:background .2s,color .2s; color:#666; }
-        .iup-partner-tab.active { background:var(--navy); color:#fff; }
-        .iup-partner-panel { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
-        .iup-partner-left { }
-        .iup-partner-flag-row { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
-        .iup-partner-flag { font-size:32px; }
-        .iup-partner-abbr { font-family:var(--font-display); font-size:16px; font-weight:800; color:var(--navy); }
-        .iup-partner-country { font-family:var(--font-display); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#999; }
-        .iup-partner-name { font-family:var(--font-display); font-size:20px; font-weight:800; color:var(--navy); line-height:1.2; margin-bottom:4px; }
-        .iup-partner-field { font-size:14px; color:#888; font-style:italic; margin-bottom:12px; }
-        .iup-partner-ranking { font-size:13px; color:#555; line-height:1.6; margin-bottom:20px; }
-        .iup-partner-tuition { display:inline-block; background:var(--orange); color:#fff; font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.08em; padding:6px 14px; margin-bottom:20px; }
-        .iup-partner-subsection-kicker { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; margin-top:20px; }
-        .iup-partner-list { display:flex; flex-direction:column; gap:6px; padding:0; margin:0; }
-        .iup-partner-list li { font-size:13px; color:#444; line-height:1.5; display:flex; gap:8px; align-items:flex-start; list-style:none; }
-        .iup-partner-list li::before { content:"•"; color:var(--orange); flex-shrink:0; }
-        .iup-partner-cost-box { background:#f5f4f1; padding:16px; border-left:3px solid var(--orange); margin-top:16px; }
-        .iup-partner-cost-lbl { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#999; margin-bottom:4px; }
-        .iup-partner-cost-val { font-family:var(--font-display); font-size:18px; font-weight:800; color:var(--navy); }
-        .iup-partner-cost-detail { font-size:12px; color:#888; margin-top:4px; line-height:1.5; }
-        .iup-methods-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-bottom:40px; }
-        .iup-method { background:#f8f6f2; padding:20px; border-top:3px solid var(--orange); }
-        .iup-method-num { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin-bottom:8px; }
-        .iup-method-title { font-family:var(--font-display); font-size:15px; font-weight:700; color:var(--navy); margin-bottom:8px; }
-        .iup-method-desc { font-size:13px; color:#666; line-height:1.65; }
-        .iup-field-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-        .iup-field-card { background:var(--navy); padding:20px; }
-        .iup-field-title { font-family:var(--font-display); font-size:13px; font-weight:700; color:var(--orange); margin-bottom:12px; }
-        .iup-field-list { display:flex; flex-direction:column; gap:6px; }
-        .iup-field-item { font-size:12px; color:rgba(255,255,255,.65); line-height:1.5; display:flex; gap:6px; }
-        .iup-field-item::before { content:"→"; color:var(--orange); flex-shrink:0; }
-        .iup-cu-credits { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:32px; }
-        .iup-cu-credit { background:var(--navy); padding:16px; text-align:center; }
-        .iup-cu-credit-val { font-family:var(--font-display); font-size:18px; font-weight:800; color:var(--orange); }
-        .iup-cu-credit-lbl { font-size:11px; color:rgba(255,255,255,.5); margin-top:4px; }
-        .iup-sem-nav { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:20px; }
-        .iup-sem-btn { font-family:var(--font-display); font-size:12px; font-weight:700; padding:8px 14px; background:#f0f0f0; border:none; cursor:pointer; transition:background .2s,color .2s; color:#666; }
-        .iup-sem-btn.active { background:var(--navy); color:#fff; }
-        .iup-tpb { background:var(--orange); color:#fff; font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.1em; padding:2px 7px; margin-left:8px; vertical-align:middle; }
-        .iup-back { font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); background:none; border:2px solid var(--navy); padding:12px 24px; cursor:pointer; transition:background .2s,color .2s; margin-top:40px; }
-        .iup-back:hover { background:var(--navy); color:#fff; }
-        @media (max-width:1024px) {
-          .iup-hero{padding:56px 40px 48px} .iup-body{padding:48px 40px}
-          .iup-ov-grid{grid-template-columns:1fr;gap:36px} .iup-partner-panel{grid-template-columns:1fr;gap:32px}
-          .iup-methods-grid{grid-template-columns:1fr} .iup-field-grid{grid-template-columns:1fr} .iup-cu-credits{grid-template-columns:repeat(2,1fr)}
+        /* Two-col → single col at 900px */
+        .iup-two-col {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 60px;
+          align-items: start;
         }
-        @media (max-width:640px) {
-          .iup-hero{padding:48px 20px 40px} .iup-body{padding:36px 20px}
-          .iup-cu-credits{grid-template-columns:repeat(2,1fr)} .iup-subnav-btn{padding:14px 16px 11px;font-size:11px}
+        @media (max-width: 900px) {
+          .iup-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
+        }
+
+        /* Stat strip 4-col → 2-col */
+        .iup-stat-strip {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 1px;
+          background: var(--gray-200);
+          border: 1px solid var(--gray-200);
+          margin-bottom: 48px;
+        }
+        @media (max-width: 640px) {
+          .iup-stat-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Partner logo strip 4-col → 2-col */
+        .iup-partner-logo-strip {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 1px;
+          background: var(--gray-200);
+          border: 1px solid var(--gray-200);
+          margin-bottom: 28px;
+        }
+        @media (max-width: 640px) {
+          .iup-partner-logo-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Partner detail 3-col → 1-col */
+        .partner-detail-grid {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr 1fr !important;
+          gap: 20px !important;
+        }
+        @media (max-width: 768px) {
+          .partner-detail-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
+        }
+
+        /* Admission timeline 2-col → single col */
+        .iup-timeline-grid {
+          display: grid !important;
+          grid-template-columns: 1fr 1fr !important;
+          gap: 56px !important;
+          align-items: start;
+        }
+        @media (max-width: 900px) {
+          .iup-timeline-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+        }
+
+        /* Curriculum credit strip 4-col → 2-col */
+        .iup-credit-strip {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 1px;
+          background: var(--gray-200);
+          border: 1px solid var(--gray-200);
+          margin-bottom: 28px;
+        }
+        @media (max-width: 640px) {
+          .iup-credit-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Admission req rows */
+        .iup-req-row {
+          display: flex;
+          gap: 0;
+          background: var(--white);
+          border: 1px solid var(--gray-200);
+          overflow: hidden;
+        }
+        .iup-req-label {
+          flex-shrink: 0;
+          background: var(--navy);
+          color: var(--white);
+          font-family: Inter, sans-serif;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 14px 14px;
+          display: flex;
+          align-items: center;
+          min-width: 110px;
+          justify-content: center;
+          text-align: center;
+          line-height: 1.4;
+        }
+        .iup-req-value {
+          padding: 14px 16px;
+          display: flex;
+          align-items: center;
+          font-family: Inter, sans-serif;
+          font-size: 14px;
+          color: var(--navy);
+          font-weight: 500;
+          line-height: 1.5;
+        }
+        @media (max-width: 480px) {
+          .iup-req-label { min-width: 88px; font-size: 10px; padding: 10px 10px; }
+          .iup-req-value { font-size: 13px; padding: 12px 12px; }
+        }
+
+        /* Batch schedule: wrap date on tiny screens */
+        .iup-schedule-row {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          padding: 10px 14px;
+          gap: 10px;
+          align-items: center;
+        }
+        @media (max-width: 420px) {
+          .iup-schedule-row { grid-template-columns: 1fr; gap: 3px; }
+          .iup-schedule-date { text-align: left !important; font-size: 11px !important; }
+        }
+
+        /* Sub-nav scroll */
+        .iup-subnav-inner {
+          display: flex;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .iup-subnav-inner::-webkit-scrollbar { display: none; }
+        .iup-subnav-btn {
+          flex-shrink: 0;
+          font-family: Inter, sans-serif;
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          padding: 16px 20px;
+          background: none;
+          border: none;
+          border-bottom: 3px solid transparent;
+          cursor: pointer;
+          transition: color 0.2s, border-color 0.2s;
+          white-space: nowrap;
+        }
+        @media (max-width: 640px) {
+          .iup-subnav-btn { padding: 13px 12px; font-size: 11px; letter-spacing: 0.04em; }
+        }
+        @media (max-width: 480px) {
+          .iup-subnav-btn { padding: 12px 10px; font-size: 10px; }
+        }
+
+        /* Tuition table overflow */
+        .iup-tuition-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+        /* Career grid */
+        .iup-career-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 2px;
+          background: var(--gray-200);
+          border: 1px solid var(--gray-200);
+        }
+        @media (max-width: 1024px) {
+          .iup-career-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .iup-career-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Download buttons wrap */
+        .iup-downloads { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        /* CTA banner responsive */
+        .iup-cta-banner { padding: 40px 48px; }
+        @media (max-width: 768px) {
+          .iup-cta-banner { padding: 24px 20px !important; }
+          .iup-cta-banner-label { font-size: 11px !important; }
+          .iup-cta-banner-title { font-size: 16px !important; }
+          .iup-cta-banner-btn { font-size: 13px !important; padding: 13px 22px !important; }
         }
       `}</style>
 
-      {/* Hero */}
-      <section className="iup-hero">
-        <div className="iup-hero-inner">
-          <p className="iup-kicker">{iup.kicker as string}</p>
-          <h1 className="iup-title">{iup.title as string}</h1>
-          <p className="iup-subtitle">{iup.subtitle as string}</p>
+      {/* ── Breadcrumb ── */}
+      <Breadcrumb
+        items={[
+          { label: "Academics", page: "academics" },
+          { label: "International Undergraduate Program (IUP)", page: "" },
+        ]}
+        onNavigate={onNavigate}
+      />
+      <PageHero
+        kicker="Academics"
+        title="International Undergraduate Program (IUP)"
+        subtitle="B.Sc. in Geodesy & Geomatics Engineering — 144 Credits · 8 Semesters"
+      />
+
+      {/* ── Sticky sub-nav ── */}
+      <div style={{ position: "sticky", top: "var(--header-h)", zIndex: 50, background: "var(--navy)", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="gd-container">
+          <div className="iup-subnav-inner">
+            {SUB_TABS.map((tab) => (
+              <button key={tab.id} className="iup-subnav-btn"
+                onClick={() => scrollTo(tab.id)}
+                style={{
+                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.55)",
+                  borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
+                }}>
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ════════════════════════════════
+          1. OVERVIEW
+      ════════════════════════════════ */}
+      <section id="iup-overview" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Program Overview</p>
+          <h2 className="gd-section-title">International Undergraduate Program</h2>
+          <div className="gd-section-divider" />
+
+          <div className="iup-stat-strip">
+            {[
+              { label: "Degree",   value: "B.Sc. (S.T.)" },
+              { label: "Duration", value: "8 Semesters" },
+              { label: "Credits",  value: "144 Credits" },
+              { label: "Language", value: "100% English" },
+            ].map((item) => (
+              <div key={item.label} style={{ background: "var(--white)", padding: "22px 12px", textAlign: "center" as const }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "clamp(14px, 2.5vw, 18px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "5px" }}>{item.value}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>{item.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* ── Apply Now CTA banner — ENLARGED for desktop ── */}
+          <div className="iup-cta-banner" style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "24px",
+            background: "var(--navy)",
+            marginBottom: "40px",
+            borderLeft: "5px solid var(--orange)",
+            flexWrap: "wrap" as const,
+          }}>
+            <div style={{ flex: 1, minWidth: "200px" }}>
+              <p className="iup-cta-banner-label" style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "6px" }}>
+                Batch 2 — Now Open
+              </p>
+              <p className="iup-cta-banner-title" style={{ fontFamily: "Inter, sans-serif", fontSize: "20px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3 }}>
+                Registration: April 13 – May 15, 2026
+              </p>
+            </div>
+            <button
+              className="iup-cta-banner-btn"
+              onClick={() => {
+                window.open("https://admission.itb.ac.id/registration/international", "_blank", "noreferrer");
+              }}
+
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "10px",
+                background: "var(--orange)",
+                color: "var(--white)",
+                fontFamily: "Inter, sans-serif",
+                fontSize: "15px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase" as const,
+                padding: "18px 36px",
+                border: "none",
+                cursor: "pointer",
+                flexShrink: 0,
+                transition: "background 0.2s",
+              }}
+              onMouseEnter={e => (e.currentTarget as HTMLButtonElement).style.background = "#e04500"}
+              onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = "var(--orange)"}
+            >
+              Apply Now
+              <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "16px", height: "16px" }}>
+                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </div>
+
+          <div className="iup-two-col">
+            <div>
+              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
+                The International Undergraduate Program (IUP) provides a competitive educational experience of international quality, fostering a global learning atmosphere for all students.
+              </p>
+              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
+                The curriculum prepares students for global competitiveness, <strong>requiring a minimum of one semester of outbound exchange</strong> to ITB's partner universities abroad. All academic activities are delivered entirely in <strong>English</strong>.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
+              {HIGHLIGHTS.map((h) => (
+                <div key={h.title} style={{ display: "flex", gap: "14px", alignItems: "flex-start", background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: `4px solid ${h.color}`, padding: "16px 18px" }}>
+                  <div style={{ flexShrink: 0, color: h.color, marginTop: "2px" }}>{h.icon}</div>
+                  <div>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{h.title}</strong>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{h.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Sub-nav */}
-      <div className="iup-subnav">
-        {SUB_SECTIONS.map(s => (
-          <button key={s.id} className={`iup-subnav-btn${activeSection === s.id ? " active" : ""}`} onClick={() => setActiveSection(s.id)}>
-            {s.label}
-          </button>
-        ))}
-      </div>
+      {/* ════════════════════════════════
+          2. ADMISSION TIMELINE
+      ════════════════════════════════ */}
+      <section id="iup-timeline" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Selection Schedule</p>
+          <h2 className="gd-section-title">Admission Timeline</h2>
+          <div className="gd-section-divider" />
+          <AdmissionTimeline />
+        </div>
+      </section>
 
-      <div className="iup-body">
+      {/* ════════════════════════════════
+          3. TUITION
+      ════════════════════════════════ */}
+      <section id="iup-tuition" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Tuition & Costs</p>
+          <h2 className="gd-section-title">Tuition & Institutional Development Contribution</h2>
+          <div className="gd-section-divider" />
 
-        {/* ── OVERVIEW ── */}
-        {activeSection === "overview" && (
-          <div>
-            <div className="iup-ov-grid">
-              <div>
-                <p className="iup-sec-kicker">{ov.kicker as string}</p>
-                <h2 className="iup-sec-title">{ov.title as string}</h2>
-                <div className="iup-batch-badge">{ov.batchLabel as string}</div>
-                <p className="iup-batch-date">{ov.batchDate as string}</p>
-                <p className="iup-body-text">{ov.body1 as string}</p>
-                <p className="iup-body-text">{ov.body2 as string}</p>
-                <div className="iup-highlights">
-                  {ovHighlights.map((h, i) => (
-                    <div key={i} className="iup-highlight">
-                      <div>
-                        <div className="iup-highlight-title">{h.title}</div>
-                        <div className="iup-highlight-desc">{h.desc}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <button className="iup-apply-btn" onClick={() => window.open("https://admission.itb.ac.id", "_blank")}>
-                  {ov.applyBtn as string}
-                </button>
-              </div>
-              <div>
-                <div className="iup-stats-grid">
-                  {ovStats.map((s, i) => (
-                    <div key={i} className="iup-stat">
-                      <div className="iup-stat-val">{s.value}</div>
-                      <div className="iup-stat-lbl">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
-        {/* ── TIMELINE ── */}
-        {activeSection === "timeline" && (
-          <div>
-            <p className="iup-sec-kicker">{tl.kicker}</p>
-            <h2 className="iup-sec-title">{tl.title}</h2>
-
-            <h3 style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#888", margin: "28px 0 16px" }}>{tl.selectionKicker}</h3>
-            <div className="iup-step-list">
-              {SELECTION_STEPS.map((step, i) => (
-                <div key={i} className="iup-step">
-                  <div className="iup-step-num">{i + 1}</div>
-                  <div className="iup-step-text">{step}</div>
-                </div>
-              ))}
-            </div>
-
-            <h3 style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "#888", margin: "36px 0 16px" }}>{tl.batchKicker}</h3>
-            <table className="iup-table">
-              <thead><tr><th>{tl.batchLabel}</th><th>{tl.activityHeader}</th><th>{tl.dateHeader}</th></tr></thead>
-              <tbody>
-                {BATCH2_SCHEDULE.map((row, i) => (
-                  <tr key={i}>
-                    {i === 0 && <td rowSpan={BATCH2_SCHEDULE.length} style={{ fontWeight: 700, color: "var(--orange)", fontFamily: "var(--font-display)", fontSize: "20px", verticalAlign: "top", paddingTop: "14px" }}>2</td>}
-                    <td>{row.activity}</td>
-                    <td style={{ fontWeight: 600, color: "var(--navy)" }}>{row.date}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p style={{ fontSize: "12px", color: "#999", marginTop: "12px", fontStyle: "italic" }}>{tl.note}</p>
-          </div>
-        )}
-
-        {/* ── TUITION ── */}
-        {activeSection === "tuition" && (
-          <div>
-            <p className="iup-sec-kicker">{tu.kicker as string}</p>
-            <h2 className="iup-sec-title">{tu.title as string}</h2>
-            <table className="iup-table" style={{ marginTop: "24px" }}>
+          <div className="iup-tuition-scroll" style={{ marginBottom: "12px" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "460px" }}>
               <thead>
-                <tr>{tuHeaders.map((h, i) => <th key={i}>{h}</th>)}</tr>
+                <tr style={{ background: "var(--navy)" }}>
+                  {["Study Program", "Concentration", "Tuition (UKT)", "IPI / IPI-2"].map((h) => (
+                    <th key={h} style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.7)", padding: "14px 16px", textAlign: "left" as const, borderBottom: "2px solid var(--orange)" }}>{h}</th>
+                  ))}
+                </tr>
               </thead>
               <tbody>
-                {TUITION_TABLE.map((row, i) => (
-                  <tr key={i}>
-                    <td>{row.program}</td>
-                    <td>{row.concentration}</td>
-                    <td style={{ fontWeight: 700, color: "var(--navy)" }}>{row.ukt}</td>
-                    <td style={{ fontWeight: 700, color: "var(--orange)" }}>{row.ipi}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p style={{ fontSize: "12px", color: "#999", marginTop: "12px", fontStyle: "italic" }}>{tu.note as string}</p>
-          </div>
-        )}
-
-        {/* ── ADMISSION ── */}
-        {activeSection === "admission" && (
-          <div>
-            <p className="iup-sec-kicker">{ad.kicker as string}</p>
-            <h2 className="iup-sec-title">{ad.title as string}</h2>
-            <p className="iup-body-text" style={{ maxWidth: "600px" }}>{ad.body as string}</p>
-
-            <div style={{ marginTop: "28px", marginBottom: "40px" }}>
-              {ADMISSION_REQS.map((req, i) => (
-                <div key={i} style={{ display: "flex", gap: "20px", padding: "14px 0", borderBottom: "1px solid #f0f0f0" }}>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "10px", fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "var(--orange)", minWidth: "160px", flexShrink: 0, paddingTop: "1px" }}>{req.key}</div>
-                  <div style={{ fontSize: "14px", color: "#444", lineHeight: 1.6 }}>{req.value}</div>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ background: "var(--navy)", padding: "32px", marginBottom: "20px" }}>
-              <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "8px" }}>{ad.ctaKicker as string}</p>
-              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 800, color: "#fff", marginBottom: "10px" }}>{ad.ctaTitle as string}</h3>
-              <p style={{ fontSize: "14px", color: "rgba(255,255,255,.55)", lineHeight: 1.7, marginBottom: "20px" }}>{ad.ctaBody as string}</p>
-              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" style={{ display: "inline-block", fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", background: "var(--orange)", color: "#fff", padding: "12px 24px", textDecoration: "none" }}>{ad.ctaBtn as string}</a>
-                <a href="#" style={{ display: "inline-block", fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", border: "1px solid rgba(255,255,255,.3)", color: "rgba(255,255,255,.7)", padding: "12px 24px", textDecoration: "none" }}>{ad.downloadHandbook as string}</a>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ── PARTNERS ── */}
-        {activeSection === "partners" && (
-          <div>
-            <p className="iup-sec-kicker">{pt.kicker}</p>
-            <h2 className="iup-sec-title">{pt.title}</h2>
-            <p className="iup-body-text" style={{ maxWidth: "700px", marginBottom: "32px" }}>{pt.body}</p>
-
-            <div className="iup-partner-tabs">
-              {PARTNER_UNIVERSITIES.map((p, i) => (
-                <button key={i} className={`iup-partner-tab${activePartner === i ? " active" : ""}`} onClick={() => setActivePartner(i)}>
-                  {p.flag} {p.abbr}
-                </button>
-              ))}
-            </div>
-
-            {PARTNER_UNIVERSITIES[activePartner] && (() => {
-              const p = PARTNER_UNIVERSITIES[activePartner];
-              return (
-                <div className="iup-partner-panel">
-                  <div className="iup-partner-left">
-                    <div className="iup-partner-flag-row">
-                      <span className="iup-partner-flag">{p.flag}</span>
-                      <div>
-                        <div className="iup-partner-abbr">{p.abbr}</div>
-                        <div className="iup-partner-country">{p.country} — {p.field}</div>
-                      </div>
-                    </div>
-                    <h3 className="iup-partner-name">{p.name}</h3>
-                    <p className="iup-partner-field">{p.field}</p>
-                    <p className="iup-partner-ranking">{p.ranking}</p>
-                    <div className="iup-partner-tuition">{pt.tuitionLabel} {p.tuition}</div>
-
-                    <div className="iup-partner-cost-box">
-                      <div className="iup-partner-cost-lbl">{pt.costKicker}</div>
-                      <div className="iup-partner-cost-val">{p.cost}</div>
-                      <div className="iup-partner-cost-detail">{p.food}</div>
-                    </div>
-
-                    <p style={{ fontFamily: "var(--font-display)", fontSize: "10px", fontWeight: 700, letterSpacing: ".12em", textTransform: "uppercase", color: "var(--orange)", margin: "16px 0 6px" }}>{pt.exchangeTiming}</p>
-                    <p style={{ fontSize: "14px", color: "#555" }}>{p.semester}</p>
-                  </div>
-
-                  <div>
-                    <p className="iup-partner-subsection-kicker">{pt.sampleCourses}</p>
-                    <ul className="iup-partner-list">{p.courses.map((c, i) => <li key={i}>{c}</li>)}</ul>
-
-                    <p className="iup-partner-subsection-kicker">{pt.lifeKicker}</p>
-                    <ul className="iup-partner-list">{p.culture.map((c, i) => <li key={i}>{c}</li>)}</ul>
-                  </div>
-                </div>
-              );
-            })()}
-          </div>
-        )}
-
-        {/* ── LEARNING ── */}
-        {activeSection === "learning" && (
-          <div>
-            <p className="iup-sec-kicker">{lm.kicker as string}</p>
-            <h2 className="iup-sec-title">{lm.title as string}</h2>
-            <p className="iup-body-text" style={{ maxWidth: "640px", marginBottom: "32px" }}>{lm.body as string}</p>
-
-            <div className="iup-methods-grid">
-              {methods.map((m, i) => (
-                <div key={i} className="iup-method">
-                  <div className="iup-method-num">{String(i + 1).padStart(2, "0")}</div>
-                  <div className="iup-method-title">{m.title}</div>
-                  <div className="iup-method-desc">{m.desc}</div>
-                </div>
-              ))}
-            </div>
-
-            <h3 style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#666", marginBottom: "20px" }}>{lm.fieldCoursesKicker as string}</h3>
-            <div className="iup-field-grid">
-              {fieldCourses.map((fc, i) => (
-                <div key={i} className="iup-field-card">
-                  <div className="iup-field-title">{fc.title}</div>
-                  <div className="iup-field-list">
-                    {fc.items.map((item, j) => (
-                      <div key={j} className="iup-field-item">{item}</div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── CURRICULUM ── */}
-        {activeSection === "curriculum" && (
-          <div>
-            <p className="iup-sec-kicker">{cu.kicker as string}</p>
-            <h2 className="iup-sec-title">{cu.title as string}</h2>
-            <p className="iup-body-text" style={{ maxWidth: "600px", marginBottom: "28px" }}>{cu.body as string}</p>
-
-            <div className="iup-cu-credits">
-              {cuCredits.map((cr, i) => (
-                <div key={i} className="iup-cu-credit">
-                  <div className="iup-cu-credit-val">{cr.value}</div>
-                  <div className="iup-cu-credit-lbl">{cr.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="iup-sem-nav">
-              {IUP_SEMESTERS.map((_, i) => (
-                <button key={i} className={`iup-sem-btn${activeSem === i ? " active" : ""}`} onClick={() => setActiveSem(i)}>
-                  {common.semester} {i + 1}
-                  {i < 2 && <span className="iup-tpb">{cu.tpbBadge as string}</span>}
-                </button>
-              ))}
-            </div>
-
-            <table className="iup-table">
-              <thead>
-                <tr><th>{common.code}</th><th>{common.course}</th><th style={{ textAlign: "right" }}>{common.credits}</th></tr>
-              </thead>
-              <tbody>
-                {IUP_SEMESTERS[activeSem].map((c, i) => (
-                  <tr key={i}>
-                    <td style={{ fontFamily: "monospace", fontSize: "11px", color: "#888" }}>{c.code}</td>
-                    <td>{c.name}</td>
-                    <td style={{ textAlign: "right", fontWeight: 600, color: "var(--navy)" }}>{c.credits}</td>
-                  </tr>
-                ))}
-                <tr style={{ background: "#f8f6f2" }}>
-                  <td colSpan={2} style={{ fontWeight: 700, fontFamily: "var(--font-display)", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", color: "#999" }}>{common.total}</td>
-                  <td style={{ textAlign: "right", fontWeight: 800, color: "var(--orange)" }}>
-                    {IUP_SEMESTERS[activeSem].reduce((s, c) => s + c.credits, 0)}
-                  </td>
+                <tr style={{ background: "var(--white)" }}>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Geodesy and Geomatics Engineering</td>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Geoinformatics</td>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Rp30.000.000,-</td>
+                  <td style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>Rp50.000.000,-</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        )}
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic" as const, marginTop: "8px" }}>
+            * UKT is the semester tuition fee. IPI is a one-time institutional development contribution paid upon enrollment.
+          </p>
+        </div>
+      </section>
 
-        <button className="iup-back" onClick={() => onNavigate("academics")}>{iup.backBtn as string}</button>
+      {/* ════════════════════════════════
+          4. ADMISSION
+      ════════════════════════════════ */}
+      <section id="iup-admission" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Admissions</p>
+          <h2 className="gd-section-title">Admission Requirements</h2>
+          <div className="gd-section-divider" />
+
+          <div className="iup-two-col">
+            {/* Requirements list */}
+            <div>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
+                The IUP is open to both Indonesian nationals and international students. Selection is managed by ITB's International Office in collaboration with the Department.
+              </p>
+              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
+                {ADMISSION_REQS.map((r, i) => (
+                  <div key={i} className="iup-req-row">
+                    <div className="iup-req-label">{r.label}</div>
+                    <div className="iup-req-value">{r.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA box */}
+            <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
+              <div style={{ background: "var(--navy)", padding: "32px", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", inset: 0, backgroundImage: `url("data:Image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.065)' stroke-width='1' fill='none'%3E%3Cpath d='M-20%2C320 Q80%2C275 180%2C295 Q280%2C315 380%2C270 Q480%2C225 580%2C250 Q650%2C265 720%2C240'/%3E%3Cpath d='M-20%2C290 Q80%2C242 180%2C264 Q280%2C286 380%2C238 Q480%2C190 580%2C216 Q650%2C233 720%2C206'/%3E%3Cpath d='M-20%2C260 Q80%2C209 180%2C233 Q280%2C257 380%2C206 Q480%2C155 580%2C182 Q650%2C200 720%2C172'/%3E%3Cpath d='M-20%2C230 Q80%2C176 180%2C202 Q280%2C228 380%2C174 Q480%2C120 580%2C148 Q650%2C168 720%2C138'/%3E%3Cpath d='M-20%2C200 Q80%2C143 180%2C171 Q280%2C199 380%2C142 Q480%2C85 580%2C114 Q650%2C136 720%2C104'/%3E%3Cpath d='M-20%2C170 Q80%2C110 180%2C140 Q280%2C170 380%2C110 Q480%2C50 580%2C80 Q650%2C104 720%2C70'/%3E%3C/g%3E%3C/svg%3E")`, backgroundSize: "700px 400px", pointerEvents: "none" }} />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>Apply Now</p>
+                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>IUP Geodesy & Geomatics — ITB</h3>
+                  <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "22px" }}>
+                    Find complete information about admission schedules, required documents, tuition fees, and registration at the official ITB Admission and FITB websites.
+                  </p>
+                  <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
+                    <a href="https://admission.itb.ac.id/registration/international" target="_blank" rel="noreferrer"
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--orange)", color: "#fff", fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, padding: "16px 18px", textDecoration: "none" }}>
+                      Apply IUP
+                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0, marginLeft: "8px" }}><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Downloads */}
+              <div style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: "4px solid var(--blue)", padding: "18px" }}>
+                <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "10px" }}>Downloads</p>
+                <div className="iup-downloads">
+                  {[
+                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/Geodesy-Handbook.pdf", label: "Handbook PDF" },
+                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf", label: "Flyer PDF" },
+                  ].map((dl) => (
+                    <a key={dl.label} href={dl.href} target="_blank" rel="noreferrer"
+                      style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "var(--navy)", background: "var(--off-white)", border: "1px solid var(--gray-200)", padding: "8px 12px", textDecoration: "none" }}>
+                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+                      {dl.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          5. INTERNATIONAL PARTNERS
+      ════════════════════════════════ */}
+      <section id="iup-partners" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">International Exposure</p>
+          <h2 className="gd-section-title">Partner Universities</h2>
+          <div className="gd-section-divider" />
+
+          <div className="iup-partner-logo-strip">
+            {PARTNERS.map((p) => <PartnerLogoItem key={p.abbr} p={p} />)}
+          </div>
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "8px", maxWidth: "720px" }}>
+            IUP students complete at least one semester abroad at one of ITB's four official partner universities. Exchange is typically conducted in <strong>Semester 7 or 8</strong>. Click each partner to see sample courses, cultural notes, and cost of living.
+          </p>
+
+          <div style={{ display: "flex", flexDirection: "column" as const, gap: "8px" }}>
+            {PARTNERS.map((p) => <PartnerCard key={p.abbr} partner={p} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          6. LEARNING EXPERIENCE
+      ════════════════════════════════ */}
+      <section id="iup-learning" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Learning Experience</p>
+          <h2 className="gd-section-title">How You Will Learn</h2>
+          <div className="gd-section-divider" />
+
+          <div className="iup-two-col">
+            <div>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
+                Students learn through lectures, tutorials, laboratory work, group projects, and independent study. The program emphasizes analytical thinking, problem-solving, and collaborative learning.
+              </p>
+              {[
+                { title: "Lectures & Tutorials", desc: "Theory-based instruction delivered fully in English, covering all geodesy and geomatics disciplines." },
+                { title: "Laboratory Practice", desc: "Hands-on work with precision geodetic instruments, UAVs, sonar equipment, and GIS software." },
+                { title: "Group Projects & Capstone", desc: "Collaborative design projects culminating in a final Capstone Project presented to academic panels." },
+                { title: "International Exchange", desc: "At least one semester at a partner university. Exchange typically in Semester 7 or 8." },
+              ].map((item, i) => (
+                <div key={i} style={{ display: "flex", gap: "14px", alignItems: "flex-start", padding: "16px 0", borderBottom: i < 3 ? "1px solid var(--gray-200)" : "none" }}>
+                  <div style={{ flexShrink: 0, width: "32px", height: "32px", background: "var(--orange)", color: "var(--white)", fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
+                  <div>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{item.title}</strong>
+                    <p style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", lineHeight: 1.7, color: "var(--gray-600)" }}>{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "14px" }}>Field Courses</div>
+              {FIELD_COURSES.map((fc, i) => (
+                <div key={i} style={{ background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: "4px solid var(--navy)", padding: "16px 18px", marginBottom: "8px" }}>
+                  <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "10px" }}>{fc.title}</strong>
+                  {fc.items.map((item, j) => (
+                    <div key={j} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "6px" }}>
+                      <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: "var(--orange)", marginTop: "6px" }} />
+                      <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════
+          7. CURRICULUM
+      ════════════════════════════════ */}
+      <section id="iup-curriculum" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Curriculum Structure</p>
+          <h2 className="gd-section-title">Course by Semester</h2>
+          <div className="gd-section-divider" />
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "12px", maxWidth: "720px" }}>
+            The curriculum consists of <strong>8 semesters (144 credits)</strong>. Semester 1 is the Common First Year (TPB).
+          </p>
+
+          <div className="iup-credit-strip">
+            {[
+              { label: "Common First Year", value: "18 credits" },
+              { label: "Compulsory Courses", value: "34 credits" },
+              { label: "Core Courses", value: "83 credits" },
+              { label: "Elective Courses", value: "27 credits" },
+            ].map((item) => (
+              <div key={item.label} style={{ background: "var(--white)", padding: "14px 10px", textAlign: "center" as const }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "clamp(14px, 2.5vw, 16px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.value}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", color: "var(--gray-400)", letterSpacing: "0.06em", textTransform: "uppercase" as const }}>{item.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column" as const }}>
+            {SEMESTERS.map((sem) => <SemesterRow key={sem.sem} semester={sem} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Back button ── */}
+      <div className="gd-page-section" style={{ paddingTop: "24px", paddingBottom: "48px" }}>
+        <div className="gd-container">
+          <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
+            ← Back to Academics
+          </button>
+        </div>
       </div>
     </div>
   );

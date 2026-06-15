@@ -1,363 +1,778 @@
 import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
-import { useLanguage } from "../../../i18n";
 
-// ─── Curriculum data (course codes/names stay in Indonesian per department standard) ───
-const MANDATORY_COURSES = [
-  // Sem 1 (TPB)
-  [
-    { code: "MA1101", name: "Matematika I", credits: 4 },
-    { code: "FI1101", name: "Fisika Dasar I A", credits: 4 },
-    { code: "KI1101", name: "Kimia Dasar I A", credits: 2 },
-    { code: "KU1001", name: "Pengenalan Rekayasa & Desain I", credits: 2 },
-    { code: "KU1011", name: "Tata Tulis Karya Ilmiah", credits: 2 },
-    { code: "KU1163", name: "Pendidikan Agama Islam", credits: 2 },
-    { code: "KU1102", name: "Bahasa Indonesia", credits: 2 },
-  ],
-  // Sem 2 (TPB)
-  [
-    { code: "MA1202", name: "Matematika II", credits: 4 },
-    { code: "FI1202", name: "Fisika Dasar II A", credits: 4 },
-    { code: "KU1001", name: "Pengenalan Rekayasa & Desain II", credits: 2 },
-    { code: "KU1010", name: "Komputasi", credits: 2 },
-    { code: "KU1271", name: "Olah Raga", credits: 2 },
-    { code: "KU1201", name: "Bahasa Inggris", credits: 2 },
-  ],
-  // Sem 3
-  [
-    { code: "GD3001", name: "Matematika Geodesi", credits: 3 },
-    { code: "GD3002", name: "Survei & Pemetaan", credits: 3 },
-    { code: "GD3003", name: "Fisika Geodesi", credits: 3 },
-    { code: "GD3004", name: "Ilmu Ukur Tanah", credits: 3 },
-    { code: "GD3005", name: "Kartografi", credits: 3 },
-    { code: "GD3006", name: "Sistem Referensi Geodetik", credits: 3 },
-  ],
-  // Sem 4
-  [
-    { code: "GD4001", name: "Geodesi Fisis", credits: 3 },
-    { code: "GD4002", name: "Fotogrametri", credits: 3 },
-    { code: "GD4003", name: "Penginderaan Jauh", credits: 3 },
-    { code: "GD4004", name: "SIG", credits: 3 },
-    { code: "GD4005", name: "GNSS", credits: 3 },
-    { code: "GD4006", name: "Metodologi Penelitian", credits: 2 },
-  ],
-  // Sem 5
-  [
-    { code: "GD5001", name: "Kadaster", credits: 3 },
-    { code: "GD5002", name: "Hidrografi", credits: 3 },
-    { code: "GD5003", name: "Survei Inertial", credits: 2 },
-    { code: "GD5004", name: "Kemah Kerja", credits: 3 },
-    { code: "GD5005", name: "Ekskursi Geospasial", credits: 1 },
-  ],
-  // Sem 6
-  [
-    { code: "GD6001", name: "Deformasi Kerak Bumi", credits: 3 },
-    { code: "GD6002", name: "Administrasi Pertanahan", credits: 3 },
-    { code: "GD6003", name: "Pengolahan Citra Digital", credits: 3 },
-    { code: "GD6004", name: "Kerja Praktik", credits: 3 },
-  ],
-  // Sem 7
-  [
-    { code: "GD7001", name: "Mata Kuliah Pilihan I", credits: 3 },
-    { code: "GD7002", name: "Mata Kuliah Pilihan II", credits: 3 },
-    { code: "GD7003", name: "Mata Kuliah Pilihan III", credits: 3 },
-    { code: "GD7004", name: "Mata Kuliah Pilihan IV", credits: 3 },
-    { code: "GD7005", name: "Seminar", credits: 1 },
-  ],
-  // Sem 8
-  [
-    { code: "GD8001", name: "Tugas Akhir", credits: 6 },
-    { code: "GD8002", name: "Mata Kuliah Pilihan V", credits: 3 },
-  ],
+const SUB_TABS = [
+  { id: "overview",   label: "Overview" },
+  { id: "curriculum", label: "Kurikulum" },
+  { id: "admission",  label: "Admission" },
 ];
 
-const SPECIALIZATION_PACKAGES = [
+// ── Mandatory courses ───────────────────────────────────────
+const mandatoryCourses = [
+  { code: "MA1101", name: "Matematika I",                             credits: 4, semester: 1 },
+  { code: "FI1101", name: "Fisika Dasar I",                           credits: 3, semester: 1 },
+  { code: "KI1101", name: "Kimia Dasar I",                            credits: 3, semester: 1 },
+  { code: "WI1101", name: "Pancasila",                                credits: 2, semester: 1 },
+  { code: "WI1102", name: "Berpikir Komputasional",                   credits: 2, semester: 1 },
+  { code: "WI1103", name: "Pengantar Prinsip Keberlanjutan",          credits: 2, semester: 1 },
+  { code: "WI1111", name: "Laboratorium Fisika Dasar",                credits: 1, semester: 1 },
+  { code: "WI1112", name: "Laboratorium Kimia Dasar",                 credits: 1, semester: 1 },
+  { code: "GD1201", name: "Aljabar Linier Terapan",                   credits: 3, semester: 2 },
+  { code: "GD1202", name: "Mekanika dan Gaya Berat",                  credits: 3, semester: 2 },
+  { code: "WI2001", name: "Pengenalan Rekayasa dan Desain",           credits: 3, semester: 2 },
+  { code: "WI2002", name: "Literasi Data dan Inteligensi Artifisial", credits: 2, semester: 2 },
+  { code: "WI2004", name: "Bahasa Inggris",                           credits: 2, semester: 2 },
+  { code: "WI2005", name: "Bahasa Indonesia",                         credits: 2, semester: 2 },
+  { code: "WF1211", name: "Sistem Bumi",                              credits: 3, semester: 2 },
+  { code: "GD2101", name: "Statistika dan Probabilistik",             credits: 3, semester: 3 },
+  { code: "GD2103", name: "Fisika Gelombang",                         credits: 3, semester: 3 },
+  { code: "WI2023", name: "Olah Raga",                                credits: 1, semester: 3 },
+  { code: "GD2102", name: "Penentuan Posisi",                         credits: 3, semester: 3 },
+  { code: "GD2104", name: "Geodesi Geometrik",                        credits: 3, semester: 3 },
+  { code: "GD2105", name: "Hukum Perundangan Geospasial",             credits: 3, semester: 3 },
+  { code: "GD2106", name: "Ekspedisi Geospasial",                     credits: 2, semester: 3 },
+  { code: "GD2201", name: "Estimasi dan Aproksimasi",                 credits: 2, semester: 4 },
+  { code: "GD2202", name: "Komputasi Geodetik",                       credits: 3, semester: 4 },
+  { code: "GD2203", name: "Dasar-dasar Geodesi Fisis",                credits: 2, semester: 4 },
+  { code: "GD2204", name: "Sistem Referensi Geometrik",               credits: 3, semester: 4 },
+  { code: "GD2205", name: "Pemetaan Terestris",                       credits: 3, semester: 4 },
+  { code: "GD2206", name: "Geodesi Satelit",                          credits: 2, semester: 4 },
+  { code: "GD3101", name: "Basis Data Spasial",                       credits: 3, semester: 5 },
+  { code: "GD3102", name: "Kartografi",                               credits: 3, semester: 5 },
+  { code: "GD3103", name: "Hidrografi",                               credits: 3, semester: 5 },
+  { code: "GD3104", name: "Fotogrametri",                             credits: 3, semester: 5 },
+  { code: "GD3105", name: "Survei GNSS",                              credits: 3, semester: 5 },
+  { code: "WI2006", name: "Kewarganegaraan",                          credits: 2, semester: 6 },
+  { code: "WI201X", name: "Agama",                                    credits: 2, semester: 6 },
+  { code: "GD3201", name: "Survei Konstruksi",                        credits: 3, semester: 6 },
+  { code: "GD3202", name: "Penginderaan Jauh",                        credits: 3, semester: 6 },
+  { code: "GD3203", name: "Pemetaan Tematik",                         credits: 3, semester: 6 },
+  { code: "GD3204", name: "Kemah Kerja",                              credits: 3, semester: 6 },
+  { code: "GD4101", name: "Kerja Praktik",                            credits: 2, semester: 7 },
+  { code: "GD4102", name: "Proposal Capstone Project",                credits: 1, semester: 7 },
+  { code: "GD4103", name: "Sistem Informasi Geografis",               credits: 3, semester: 7 },
+  { code: "GD4104", name: "Sistem Kadaster",                          credits: 3, semester: 7 },
+  { code: "GD4201", name: "Capstone Project",                         credits: 3, semester: 8 },
+  { code: "GD4202", name: "Geografi Lingkungan",                      credits: 3, semester: 8 },
+  { code: "WI2023", name: "Manajemen Bisnis dan Kewirausahaan",       credits: 2, semester: 8 },
+];
+
+const specializationPackages = [
   {
-    abbr: "SRIG",
-    name: "Geodesy Science & Innovation",
-    courses: [
-      { code: "GD-S1", name: "Geodesi Satelit Lanjutan", credits: 3 },
-      { code: "GD-S2", name: "Pemodelan Medan Gravitasi", credits: 3 },
-      { code: "GD-S3", name: "Geodinamika", credits: 3 },
-      { code: "GD-S4", name: "Jaringan GNSS Kontinu", credits: 3 },
-    ],
-  },
-  {
-    abbr: "STIG",
-    name: "Geographic Information Science & Technology",
-    courses: [
-      { code: "GD-T1", name: "Fotogrametri UAV Lanjutan", credits: 3 },
-      { code: "GD-T2", name: "Digital Twin Kota", credits: 3 },
-      { code: "GD-T3", name: "WebGIS & Basis Data Spasial", credits: 3 },
-      { code: "GD-T4", name: "Machine Learning untuk Citra", credits: 3 },
-    ],
-  },
-  {
+    id: "hidro",
     abbr: "HIDRO",
-    name: "Hydrography",
+    name: "Hidrografi (12 SKS)",
+    description: "Paket spesialisasi hidrografi ini akan memberikan materi lanjutan yang lebih rinci mengenai hidrografi hingga setelah menyelesaikan seluruh mata kuliah wajib di Prodi Sarjana Teknik Geodesi dan Geomatika serta pilihan pada paket ini, akan setara dengan materi pembelajaran untuk pendidikan surveyor hidrografi sesuai standar internasional S-5B IHO.",
+    accent: "var(--blue)",
     courses: [
-      { code: "GD-H1", name: "Survei Batimetri Lanjutan", credits: 3 },
-      { code: "GD-H2", name: "Analisis Pasang Surut", credits: 3 },
-      { code: "GD-H3", name: "Batas Maritim", credits: 3 },
-      { code: "GD-H4", name: "Pemetaan Dasar Laut", credits: 3 },
+      { code: "GD4110", name: "Dasar-Dasar Ilmu Nautika",           credits: 3 },
+      { code: "GD4111", name: "Penentuan Posisi Lepas Pantai",       credits: 3 },
+      { code: "GD4207", name: "Analisis Met-Osean",                  credits: 3 },
+      { code: "GD4208", name: "Praktik-Praktik Hidrografi",          credits: 3 },
     ],
   },
   {
-    abbr: "SISKA",
-    name: "Spatial Systems & Cadastre",
+    id: "stig",
+    abbr: "STIG",
+    name: "Sains dan Teknologi Informasi Geografis (12 SKS)",
+    description: "Spesialisasi ini difokuskan untuk kompetensi dalam pengembangan ekstraksi data dan pemodelan geospasial berbasiskan penginderaan jauh dan sistem informasi geografis untuk analisis lingkungan (environmental).",
+    accent: "var(--orange)",
     courses: [
-      { code: "GD-K1", name: "Kadaster 3D", credits: 3 },
-      { code: "GD-K2", name: "Sistem Informasi Pertanahan", credits: 3 },
-      { code: "GD-K3", name: "Pemantauan Bencana", credits: 3 },
-      { code: "GD-K4", name: "Survei Jalan & Infrastruktur", credits: 3 },
+      { code: "GD4118", name: "Analisis Kuantitatif Spasial",        credits: 3 },
+      { code: "GD4119", name: "Penginderaan Jauh Lingkungan",        credits: 3 },
+      { code: "GD4215", name: "Pemodelan Sistem Informasi Geografis", credits: 3 },
+      { code: "GD4120", name: "Fotogrametri Lanjut",                 credits: 3 },
+    ],
+  },
+  {
+    id: "srig",
+    abbr: "SRIG",
+    name: "Sains, Rekayasa dan Inovasi Geodesi (9 SKS)",
+    description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi bumi dan geodinamik, dan penentuan posisi serta implikasinya dengan mempelajari pengukuran dan perepresentasian bentuk dan ukuran bumi yang berubah dengan waktu.",
+    accent: "var(--navy)",
+    courses: [
+      { code: "GD4105", name: "Geodesi Fisis Lanjut",                credits: 3 },
+      { code: "GD4106", name: "Geokinematik",                        credits: 3 },
+      { code: "GD4107", name: "Geodesi Kelautan",                    credits: 2 },
+      { code: "GD4108", name: "Survei Teliti",                       credits: 3 },
+      { code: "GD4217", name: "Aplikasi-Aplikasi GNSS",              credits: 2 },
+      { code: "GD4109", name: "Survei Batas Pengelolaan Energi dan Sumber Daya", credits: 2 },
+      { code: "GD4203", name: "Pengantar Statistik Spasial",         credits: 2 },
+      { code: "GD4204", name: "Pengantar Sistem Spasial",            credits: 2 },
+      { code: "GD4205", name: "Intelijen Geospasial",                credits: 2 },
+      { code: "GD4206", name: "Sistem Monitoring Geodesi untuk Infrastruktur", credits: 3 },
+    ],
+  },
+  {
+    id: "siska",
+    abbr: "SISKA",
+    name: "Sistem Spasial dan Kadaster (9 SKS)",
+    description: "Spesialisasi Sistem Spasial dan Kadaster terdiri dari 4 fokus: Kebencanaan, Administrasi Pertanahan/Kadaster, Infrastruktur Data Spasial Perkotaan, dan Survei Jalan dan Drainase.",
+    accent: "#4a7c59",
+    courses: [
+      { code: "GD4112", name: "Aspek Teknis Kadaster 3-Dimensi",     credits: 2 },
+      { code: "GD4113", name: "Penilaian Lahan",                     credits: 2 },
+      { code: "GD4114", name: "Pengamatan Geodetik untuk Perubahan Iklim", credits: 3 },
+      { code: "GD4115", name: "Geodesi Kebencanaan",                 credits: 3 },
+      { code: "GD4116", name: "Pemodelan Geodesi untuk Kebencanaan", credits: 3 },
+      { code: "GD4212", name: "Sistem Informasi Geospasial untuk Kota Cerdas", credits: 3 },
+      { code: "GD4213", name: "Pemetaan Kota Tiga Dimensi (3D) dengan Drone", credits: 3 },
+      { code: "GD4214", name: "Survei dan Pemetaan Drainase",        credits: 3 },
+      { code: "GD4117", name: "Survei Jalan dan Basis Data Jalan (Leger)", credits: 3 },
+      { code: "GD4209", name: "Survei Kadaster",                     credits: 3 },
+      { code: "GD4210", name: "Pemodelan Digital Tiga Dimensi (3D) Kota", credits: 3 },
+      { code: "GD4211", name: "Survei Jaringan Pipa dan Terowongan", credits: 3 },
     ],
   },
 ];
 
-export function UndergraduatePage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
-  const [activeTab, setActiveTab] = useState<"overview" | "curriculum" | "admission">("overview");
-  const [activeSem, setActiveSem] = useState(0);
-  const [activeSpec, setActiveSpec] = useState(0);
+const generalElectives = [
+  { code: "GD3106", name: "Ekonomi Hidrografi",                      credits: 2 },
+  { code: "GD3205", name: "Batas Laut",                              credits: 3 },
+  { code: "GD3206", name: "Hidroinformatika",                        credits: 3 },
+  { code: "GD3207", name: "Survei Deformasi",                        credits: 3 },
+  { code: "GD4001", name: "Penelitian Mandiri",                      credits: 3 },
+  { code: "GD4002", name: "Pengenalan Profesi Surveyor",             credits: 2 },
+];
 
-  const ug = t("academics.undergraduate") as unknown as Record<string, unknown>;
-  const tabs = ug.tabs as Record<string, string>;
-  const ov = ug.overview as Record<string, unknown>;
-  const cu = ug.curriculum as Record<string, string>;
-  const ad = ug.admission as Record<string, unknown>;
-  const overviewStats = (ov.stats as Array<{ label: string; value: string }>) || [];
-  const highlights = (ov.highlights as Array<{ title: string; desc: string }>) || [];
-  const routes = (ad.routes as Array<{ jalur: string; full: string; desc: string; color: string }>) || [];
-  const common = t("common") as unknown as Record<string, string>;
+function SemesterRow({
+  semester,
+  courses,
+}: {
+  semester: number;
+  courses: { code: string; name: string; credits: number }[];
+}) {
+  const [open, setOpen] = useState(false);
+  const total = courses.reduce((s, c) => s + c.credits, 0);
+  const isTpb = semester <= 1;
 
   return (
-    <div>
-      <Breadcrumb
-        items={[
-          { label: t("academics.overview.title") as string, page: "academics" },
-          { label: ug.title as string, page: "" },
-        ]}
-        onNavigate={onNavigate}
-      />
+    <div style={{
+      border: "1px solid var(--gray-200)",
+      borderLeft: `3px solid ${isTpb ? "var(--navy)" : "var(--blue)"}`,
+      marginBottom: "2px",
+      background: "var(--white)",
+    }}>
+      <button
+        onClick={() => setOpen(!open)}
+        style={{
+          display: "flex",
+          width: "100%",
+          alignItems: "center",
+          padding: "14px 16px",
+          background: open ? "var(--off-white)" : "var(--white)",
+          cursor: "pointer",
+          gap: "12px",
+          border: "none",
+          transition: "background 0.2s",
+        }}
+      >
+        <div style={{
+          flexShrink: 0,
+          width: "32px",
+          height: "32px",
+          background: isTpb ? "var(--navy)" : "var(--blue)",
+          color: "var(--white)",
+          fontFamily: "Inter, sans-serif",
+          fontSize: "13px",
+          fontWeight: 700,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}>
+          {semester}
+        </div>
+        <div style={{ flex: 1, textAlign: "left", display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+          <span style={{
+            fontFamily: "Inter, sans-serif",
+            fontSize: "14px",
+            fontWeight: 700,
+            color: "var(--navy)",
+            whiteSpace: "nowrap",
+          }}>
+            Semester {semester}
+          </span>
+          {isTpb && (
+            <span style={{
+              fontFamily: "Inter, sans-serif",
+              fontSize: "10px",
+              fontWeight: 700,
+              letterSpacing: "0.1em",
+              background: "var(--navy)",
+              color: "var(--white)",
+              padding: "2px 6px",
+              textTransform: "uppercase" as const,
+              flexShrink: 0,
+            }}>
+              TPB
+            </span>
+          )}
+        </div>
+        <span style={{
+          fontFamily: "Inter, sans-serif",
+          fontSize: "12px",
+          fontWeight: 700,
+          color: "var(--blue)",
+          marginRight: "8px",
+          letterSpacing: "0.04em",
+          flexShrink: 0,
+        }}>
+          {total} SKS
+        </span>
+        <svg
+          viewBox="0 0 12 8"
+          fill="none"
+          style={{
+            width: "11px",
+            height: "8px",
+            color: "var(--gray-400)",
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform 0.2s",
+            flexShrink: 0,
+          }}
+        >
+          <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
 
+      {open && (
+        <div style={{ borderTop: "1px solid var(--gray-200)", overflowX: "auto" }}>
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "72px 1fr 48px",
+            padding: "8px 16px 4px 60px",
+            borderBottom: "1px solid var(--gray-100)",
+            minWidth: "280px",
+          }}>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Kode</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Mata Kuliah</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)", textAlign: "right" as const }}>SKS</span>
+          </div>
+          {courses.map((c, i) => (
+            <div
+              key={c.code}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "72px 1fr 48px",
+                alignItems: "center",
+                padding: "10px 16px",
+                paddingLeft: "60px",
+                borderBottom: i < courses.length - 1 ? "1px solid var(--gray-100)" : "none",
+                background: i % 2 === 0 ? "var(--white)" : "var(--off-white)",
+                minWidth: "280px",
+              }}
+            >
+              <span style={{
+                fontFamily: "Inter, sans-serif",
+                fontSize: "11px",
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                color: "var(--orange)",
+              }}>
+                {c.code}
+              </span>
+              <span style={{
+                fontFamily: "Inter, sans-serif",
+                fontSize: "13px",
+                color: "var(--navy)",
+                fontWeight: 500,
+              }}>
+                {c.name}
+              </span>
+              <span style={{
+                fontFamily: "Inter, sans-serif",
+                fontSize: "13px",
+                fontWeight: 600,
+                color: "var(--gray-400)",
+                textAlign: "right" as const,
+              }}>
+                {c.credits}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div style={{
+      border: "1px solid var(--gray-200)",
+      borderTop: `3px solid ${pkg.accent}`,
+      background: "var(--white)",
+    }}>
+      <button
+        onClick={() => setOpen(!open)}
+        style={{
+          display: "flex",
+          width: "100%",
+          alignItems: "flex-start",
+          padding: "18px 20px",
+          background: "none",
+          border: "none",
+          cursor: "pointer",
+          gap: "14px",
+          textAlign: "left" as const,
+        }}
+      >
+        <div style={{
+          flexShrink: 0,
+          width: "36px",
+          height: "36px",
+          background: pkg.accent,
+          color: "var(--white)",
+          fontFamily: "Inter, sans-serif",
+          fontSize: "9px",
+          fontWeight: 800,
+          letterSpacing: "0.04em",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center" as const,
+          lineHeight: 1.2,
+          padding: "4px",
+        }}>
+          {pkg.abbr.length > 5 ? pkg.abbr.slice(0, 4) : pkg.abbr}
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{
+            fontFamily: "Inter, sans-serif",
+            fontSize: "10px",
+            fontWeight: 700,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase" as const,
+            color: pkg.accent,
+            marginBottom: "3px",
+          }}>
+            Paket Spesialisasi
+          </div>
+          <div style={{
+            fontFamily: "Inter, sans-serif",
+            fontSize: "14px",
+            fontWeight: 700,
+            color: "var(--navy)",
+            lineHeight: 1.25,
+            marginBottom: "6px",
+          }}>
+            {pkg.name}
+          </div>
+          <p style={{
+            fontFamily: "Inter, sans-serif",
+            fontSize: "12px",
+            lineHeight: 1.6,
+            color: "var(--gray-400)",
+            margin: 0,
+          }}>
+            {pkg.description}
+          </p>
+        </div>
+        <svg
+          viewBox="0 0 12 8"
+          fill="none"
+          style={{
+            width: "12px",
+            height: "8px",
+            color: "var(--gray-400)",
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform 0.2s",
+            flexShrink: 0,
+            marginTop: "4px",
+          }}
+        >
+          <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
+
+      {open && (
+        <div style={{ borderTop: "1px solid var(--gray-200)", overflowX: "auto" }}>
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "72px 1fr 48px",
+            padding: "8px 20px 4px",
+            borderBottom: "1px solid var(--gray-100)",
+            background: "var(--off-white)",
+            minWidth: "280px",
+          }}>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Kode</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Mata Kuliah</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)", textAlign: "right" as const }}>SKS</span>
+          </div>
+          {pkg.courses.map((c, i) => (
+            <div
+              key={c.code}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "72px 1fr 48px",
+                alignItems: "center",
+                padding: "10px 20px",
+                borderBottom: i < pkg.courses.length - 1 ? "1px solid var(--gray-100)" : "none",
+                background: i % 2 === 0 ? "var(--white)" : "var(--off-white)",
+                minWidth: "280px",
+              }}
+            >
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", color: pkg.accent }}>{c.code}</span>
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--gray-400)", textAlign: "right" as const }}>{c.credits}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Main page ────────────────────────────────────────────────
+export function UndergraduatePage({ onNavigate }: PageProps) {
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const scrollTo = (id: string) => {
+    setActiveTab(id);
+    const el = document.getElementById(`s1-${id}`);
+    if (el) {
+      const offset = el.getBoundingClientRect().top + window.scrollY - 140;
+      window.scrollTo({ top: offset, behavior: "smooth" });
+    }
+  };
+
+  const bySemester = Array.from({ length: 8 }, (_, i) =>
+    mandatoryCourses.filter((c) => c.semester === i + 1)
+  );
+
+  return (
+    <div style={{ fontFamily: "Inter, sans-serif" }}>
+
+      {/* Responsive style overrides */}
       <style>{`
-        .ugp-hero { background: var(--navy); padding: 72px 80px 56px; position: relative; overflow: hidden; }
-        .ugp-hero::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; }
-        .ugp-hero-inner { max-width:1200px; margin:0 auto; position:relative; z-index:1; }
-        .ugp-kicker { font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; }
-        .ugp-title { font-family:var(--font-display); font-size:clamp(26px,4vw,50px); font-weight:800; color:#fff; line-height:1.1; letter-spacing:-.025em; margin-bottom:12px; }
-        .ugp-subtitle { font-size:15px; color:rgba(255,255,255,.5); }
-        .ugp-tabnav { display:flex; background:#0d1a35; border-bottom:1px solid rgba(255,255,255,.07); overflow-x:auto; scrollbar-width:none; }
-        .ugp-tabnav::-webkit-scrollbar { display:none; }
-        .ugp-tab { flex-shrink:0; font-family:var(--font-display); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:none; border:none; border-bottom:3px solid transparent; padding:18px 32px 15px; color:rgba(255,255,255,.4); cursor:pointer; transition:color .2s,border-color .2s; }
-        .ugp-tab:hover { color:rgba(255,255,255,.75); }
-        .ugp-tab.active { color:#fff; border-bottom-color:var(--orange); }
-        .ugp-body { max-width:1200px; margin:0 auto; padding:64px 80px; }
-        .ugp-ov-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
-        .ugp-stats-row { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:32px; }
-        .ugp-stat { background:#f5f4f1; padding:16px 20px; border-left:3px solid var(--orange); flex:1 1 calc(50% - 8px); }
-        .ugp-stat-val { font-family:var(--font-display); font-size:20px; font-weight:800; color:var(--navy); }
-        .ugp-stat-lbl { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#999; margin-top:3px; }
-        .ugp-body-text { font-size:15px; line-height:1.85; color:#555; margin-bottom:16px; }
-        .ugp-highlights { display:flex; flex-direction:column; gap:16px; margin-top:8px; }
-        .ugp-highlight { display:flex; gap:14px; align-items:flex-start; padding:16px; background:#f8f6f2; border-left:3px solid var(--orange); }
-        .ugp-highlight-icon { color:var(--orange); flex-shrink:0; margin-top:2px; }
-        .ugp-highlight-title { font-family:var(--font-display); font-size:14px; font-weight:700; color:var(--navy); margin-bottom:3px; }
-        .ugp-highlight-desc { font-size:13px; color:#666; line-height:1.6; }
-        .ugp-sem-nav { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:28px; }
-        .ugp-sem-btn { font-family:var(--font-display); font-size:12px; font-weight:700; padding:8px 16px; background:#f0f0f0; border:none; cursor:pointer; transition:background .2s,color .2s; color:#666; }
-        .ugp-sem-btn.active { background:var(--navy); color:#fff; }
-        .ugp-course-table { width:100%; border-collapse:collapse; margin-bottom:32px; }
-        .ugp-course-table th { font-family:var(--font-display); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#999; text-align:left; padding:10px 12px; border-bottom:2px solid #e8e8e8; background:#f8f6f2; }
-        .ugp-course-table td { font-size:13px; color:#444; padding:10px 12px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
-        .ugp-course-table tr:last-child td { border-bottom:none; }
-        .ugp-course-code { font-family:monospace; font-size:11px; color:#888; }
-        .ugp-spec-tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:24px; }
-        .ugp-spec-btn { font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.06em; padding:10px 18px; background:#f0f0f0; border:none; cursor:pointer; transition:background .2s,color .2s; color:#666; }
-        .ugp-spec-btn.active { background:var(--orange); color:#fff; }
-        .ugp-route-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:32px; }
-        .ugp-route { padding:24px; border-top:4px solid; }
-        .ugp-route-jalur { font-family:var(--font-display); font-size:18px; font-weight:800; margin-bottom:4px; }
-        .ugp-route-full { font-family:var(--font-display); font-size:13px; font-weight:700; margin-bottom:8px; color:var(--navy); }
-        .ugp-route-desc { font-size:13px; line-height:1.65; color:#666; }
-        .ugp-back { font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); background:none; border:2px solid var(--navy); padding:12px 24px; cursor:pointer; transition:background .2s,color .2s; margin-top:40px; }
-        .ugp-back:hover { background:var(--navy); color:#fff; }
-        @media (max-width:1024px) {
-          .ugp-hero{padding:56px 40px 48px} .ugp-body{padding:48px 40px}
-          .ugp-ov-grid{grid-template-columns:1fr;gap:40px} .ugp-route-grid{grid-template-columns:1fr}
-          .ugp-tab{padding:16px 20px 13px}
+        @media (max-width: 900px) {
+          .s1-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
         }
-        @media (max-width:640px) {
-          .ugp-hero{padding:48px 20px 40px} .ugp-body{padding:36px 20px}
-          .ugp-stats-row{gap:10px} .ugp-stat{flex:1 1 100%}
+        @media (max-width: 768px) {
+          .s1-spec-packages { grid-template-columns: 1fr !important; }
+          .s1-stats-5col { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+        @media (max-width: 480px) {
+          .s1-stats-5col { grid-template-columns: 1fr 1fr !important; }
+          .s1-subnav-btn { padding: 13px 12px !important; font-size: 11px !important; }
+        }
+        @media (max-width: 640px) {
+          .s1-gen-electives-header { grid-template-columns: 60px 1fr 44px !important; }
+          .s1-gen-electives-row    { grid-template-columns: 60px 1fr 44px !important; }
         }
       `}</style>
 
-      {/* Hero */}
-      <section className="ugp-hero">
-        <div className="ugp-hero-inner">
-          <p className="ugp-kicker">{ug.kicker as string}</p>
-          <h1 className="ugp-title">{ug.title as string}</h1>
-          <p className="ugp-subtitle">{ug.subtitle as string}</p>
+      {/* ── Breadcrumb ── */}
+      <Breadcrumb
+        items={[
+          { label: "Academics", page: "academics" },
+          { label: "Undergraduate Program (S1)", page: "" },
+        ]}
+        onNavigate={onNavigate}
+      />
+      <PageHero
+        kicker="Academics"
+        title="Undergraduate Program (S1)"
+        subtitle="Program Sarjana Teknik Geodesi dan Geomatika — 144 SKS · 8 Semester"
+      />
+
+      {/* ── Sticky sub-nav ── */}
+      <div style={{
+        position: "sticky",
+        top: "var(--header-h)",
+        zIndex: 50,
+        background: "var(--navy)",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
+      }}>
+        <div className="gd-container">
+          <div style={{ display: "flex", overflowX: "auto" as const, scrollbarWidth: "none" as const }}>
+            {SUB_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                className="s1-subnav-btn"
+                onClick={() => scrollTo(tab.id)}
+                style={{
+                  flexShrink: 0,
+                  fontFamily: "Inter, sans-serif",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase" as const,
+                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.55)",
+                  padding: "16px 24px",
+                  background: "none",
+                  border: "none",
+                  borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
+                  cursor: "pointer",
+                  transition: "color 0.2s, border-color 0.2s",
+                  whiteSpace: "nowrap" as const,
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ════════════════════════════════════════════
+          OVERVIEW
+      ════════════════════════════════════════════ */}
+      <section id="s1-overview" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Program Overview</p>
+          <h2 className="gd-section-title">Program Sarjana Teknik (S1)</h2>
+          <div className="gd-section-divider" />
+
+          {/* Stats strip */}
+          <div className="s1-stats-5col" style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(5, 1fr)",
+            gap: "1px",
+            background: "var(--gray-200)",
+            border: "1px solid var(--gray-200)",
+            marginBottom: "48px",
+          }}>
+            {[
+              { label: "Gelar",      value: "S.T." },
+              { label: "Durasi",     value: "8 Semester" },
+              { label: "Total SKS",  value: "144 SKS" },
+              { label: "SKS Wajib",  value: "119 SKS" },
+              { label: "SKS Pilihan",value: "25 SKS" },
+            ].map((item) => (
+              <div key={item.label} style={{
+                background: "var(--white)",
+                padding: "20px 12px",
+                textAlign: "center" as const,
+              }}>
+                <span style={{
+                  fontFamily: "Inter, sans-serif",
+                  fontSize: "clamp(14px, 2vw, 18px)",
+                  fontWeight: 700,
+                  color: "var(--blue)",
+                  display: "block",
+                  marginBottom: "5px",
+                  letterSpacing: "-0.01em",
+                }}>
+                  {item.value}
+                </span>
+                <span style={{
+                  fontFamily: "Inter, sans-serif",
+                  fontSize: "10px",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase" as const,
+                  color: "var(--gray-400)",
+                }}>
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Two-column description */}
+          <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
+            <div>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
+                Program sarjana adalah pendidikan akademik selama <strong>8 semester (4 tahun)</strong> yang mengarah ke gelar <strong>Sarjana Teknik (S.T.)</strong>. Program ini terdiri dari <strong>144 SKS</strong>, di mana <strong>18 SKS</strong> merupakan program dalam <strong>Tahap Persiapan Bersama (TPB)</strong> pada tahun pertama.
+              </p>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>
+                Mahasiswa dapat memilih salah satu dari empat paket spesialisasi yang mencerminkan kelompok keahlian departemen, atau mengambil mata kuliah pilihan umum sesuai minat.
+              </p>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
+              {[
+                { title: "Ekskursi Lapangan", desc: "Pengukuran dan survei di berbagai medan nyata di lapangan." },
+                { title: "Magang (Kerja Praktik)", desc: "Pengalaman kerja di industri atau instansi pemerintah selama minimum dua minggu." },
+                { title: "Kemah Kerja", desc: "Praktik terpadu multi-disiplin mengintegrasikan semua ilmu yang telah dipelajari." },
+              ].map((item, i, arr) => (
+                <div
+                  key={item.title}
+                  style={{
+                    display: "flex",
+                    gap: "16px",
+                    alignItems: "flex-start",
+                    padding: "18px 0",
+                    borderBottom: i < arr.length - 1 ? "1px solid var(--gray-200)" : "none",
+                  }}
+                >
+                  <div style={{ flexShrink: 0, width: "6px", height: "6px", borderRadius: "50%", background: "var(--orange)", marginTop: "8px" }} />
+                  <div>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>
+                      {item.title}
+                    </strong>
+                    <p style={{ fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Tab nav */}
-      <div className="ugp-tabnav">
-        {(["overview", "curriculum", "admission"] as const).map(key => (
-          <button key={key} className={`ugp-tab${activeTab === key ? " active" : ""}`} onClick={() => setActiveTab(key)}>
-            {tabs[key]}
-          </button>
-        ))}
-      </div>
+      {/* ════════════════════════════════════════════
+          CURRICULUM
+      ════════════════════════════════════════════ */}
+      <section id="s1-curriculum" className="gd-page-section-alt">
+        <div className="gd-container">
 
-      <div className="ugp-body">
-        {/* ── OVERVIEW ── */}
-        {activeTab === "overview" && (
-          <div className="ugp-ov-grid">
-            <div>
-              <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "8px" }}>{ov.kicker as string}</p>
-              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(20px,2.5vw,30px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.15, marginBottom: "20px" }}>{ov.title as string}</h2>
-              <div className="ugp-stats-row">
-                {overviewStats.map((s, i) => (
-                  <div key={i} className="ugp-stat">
-                    <div className="ugp-stat-val">{s.value}</div>
-                    <div className="ugp-stat-lbl">{s.label}</div>
-                  </div>
-                ))}
+          {/* ── Mandatory ── */}
+          <p className="gd-section-kicker">Mata Kuliah Wajib</p>
+          <h2 className="gd-section-title">Kurikulum Wajib</h2>
+          <div className="gd-section-divider" />
+
+          <div style={{ display: "flex", flexDirection: "column" as const, marginBottom: "60px" }}>
+            {bySemester.map((courses, si) =>
+              courses.length === 0 ? null : (
+                <SemesterRow key={si} semester={si + 1} courses={courses} />
+              )
+            )}
+          </div>
+
+          {/* ── Elective header ── */}
+          <p className="gd-section-kicker">Mata Kuliah Pilihan</p>
+          <h2 className="gd-section-title">Mata Kuliah Pilihan</h2>
+          <div className="gd-section-divider" />
+          <p style={{
+            fontFamily: "Inter, sans-serif",
+            fontSize: "15px",
+            lineHeight: 1.8,
+            color: "var(--gray-600)",
+            marginBottom: "32px",
+            maxWidth: "700px",
+          }}>
+            Mahasiswa wajib menempuh minimal <strong>25 SKS</strong> mata kuliah pilihan. Pilihan tersedia dalam empat paket spesialisasi sesuai kelompok keahlian departemen, serta mata kuliah pilihan umum.
+          </p>
+
+          {/* ── Specialization packages ── */}
+          <div style={{ marginBottom: "16px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+              <div style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--navy)" }}>
+                Paket Spesialisasi
               </div>
-              <p className="ugp-body-text">{ov.desc1 as string}</p>
-              <p className="ugp-body-text">{ov.desc2 as string}</p>
+              <div style={{ flex: 1, height: "1px", background: "var(--gray-200)" }} />
             </div>
+            <div className="s1-spec-packages" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px", background: "var(--gray-200)" }}>
+              {specializationPackages.map((pkg) => (
+                <SpecializationCard key={pkg.id} pkg={pkg} />
+              ))}
+            </div>
+          </div>
+
+          {/* ── General electives ── */}
+          <div style={{ marginTop: "32px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+              <div style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--navy)" }}>
+                Pilihan Umum
+              </div>
+              <div style={{ flex: 1, height: "1px", background: "var(--gray-200)" }} />
+            </div>
+            <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", marginBottom: "12px" }}>
+              Mata kuliah berikut dapat diambil oleh seluruh mahasiswa tanpa terikat paket spesialisasi tertentu.
+            </p>
+            <div style={{ border: "1px solid var(--gray-200)", overflowX: "auto" as const }}>
+              <div className="s1-gen-electives-header" style={{
+                display: "grid",
+                gridTemplateColumns: "72px 1fr 52px",
+                padding: "8px 16px",
+                background: "var(--navy)",
+                minWidth: "280px",
+              }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>Kode</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>Mata Kuliah</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)", textAlign: "right" as const }}>SKS</span>
+              </div>
+              {generalElectives.map((c, i) => (
+                <div
+                  key={c.code}
+                  className="s1-gen-electives-row"
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "72px 1fr 52px",
+                    alignItems: "center",
+                    padding: "12px 16px",
+                    background: i % 2 === 0 ? "var(--white)" : "var(--off-white)",
+                    borderBottom: i < generalElectives.length - 1 ? "1px solid var(--gray-100)" : "none",
+                    minWidth: "280px",
+                  }}
+                >
+                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", color: "var(--orange)" }}>{c.code}</span>
+                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 500, color: "var(--navy)" }}>{c.name}</span>
+                  <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--gray-400)", textAlign: "right" as const }}>{c.credits}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════
+          ADMISSION
+      ════════════════════════════════════════════ */}
+      <section id="s1-admission" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">Penerimaan Mahasiswa</p>
+          <h2 className="gd-section-title">Admission</h2>
+          <div className="gd-section-divider" />
+
+          <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
             <div>
-              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700, color: "var(--navy)", marginBottom: "16px", letterSpacing: ".02em" }}>Highlights</h3>
-              <div className="ugp-highlights">
-                {highlights.map((h, i) => (
-                  <div key={i} className="ugp-highlight">
-                    <svg className="ugp-highlight-icon" viewBox="0 0 20 20" fill="currentColor" style={{ width: 18, height: 18 }}><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", fontFamily: "Inter, sans-serif" }}>
+                Penerimaan mahasiswa baru program sarjana dikelola secara terpusat oleh <strong>Institut Teknologi Bandung</strong> melalui berbagai jalur seleksi nasional maupun mandiri.
+              </p>
+              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
+                {[
+                  { jalur: "SNBP", full: "Seleksi Nasional Berdasarkan Prestasi", desc: "Seleksi berdasarkan nilai rapor dan prestasi akademik serta non-akademik siswa.", color: "var(--navy)" },
+                  { jalur: "SNBT", full: "Seleksi Nasional Berdasarkan Tes", desc: "Seleksi berdasarkan hasil Ujian Tulis Berbasis Komputer (UTBK) dari SNPMB.", color: "var(--blue)" },
+                  { jalur: "SM-ITB", full: "Seleksi Mandiri ITB", desc: "Seleksi mandiri ITB untuk calon mahasiswa yang belum lolos jalur nasional.", color: "var(--orange)" },
+                ].map((item) => (
+                  <div key={item.jalur} style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: `3px solid ${item.color}`, padding: "14px 16px", display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                    <div style={{ flexShrink: 0, background: item.color, color: "var(--white)", fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 800, letterSpacing: "0.06em", padding: "3px 7px", whiteSpace: "nowrap" as const }}>{item.jalur}</div>
                     <div>
-                      <div className="ugp-highlight-title">{h.title}</div>
-                      <div className="ugp-highlight-desc">{h.desc}</div>
+                      <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.full}</strong>
+                      <p style={{ fontSize: "13px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
-        )}
 
-        {/* ── CURRICULUM ── */}
-        {activeTab === "curriculum" && (
-          <div>
-            <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "8px" }}>{cu.mandatoryKicker}</p>
-            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(20px,2.5vw,28px)", fontWeight: 800, color: "var(--navy)", marginBottom: "24px" }}>{cu.mandatoryTitle}</h2>
-
-            {/* Semester nav */}
-            <div className="ugp-sem-nav">
-              {MANDATORY_COURSES.map((_, i) => (
-                <button key={i} className={`ugp-sem-btn${activeSem === i ? " active" : ""}`} onClick={() => setActiveSem(i)}>
-                  {common.semester} {i + 1}
-                </button>
-              ))}
-            </div>
-
-            {/* Course table */}
-            <table className="ugp-course-table">
-              <thead>
-                <tr>
-                  <th>{common.code}</th>
-                  <th>{common.course}</th>
-                  <th style={{ textAlign: "right" }}>{common.credits}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MANDATORY_COURSES[activeSem].map((c, i) => (
-                  <tr key={i}>
-                    <td className="ugp-course-code">{c.code}</td>
-                    <td>{c.name}</td>
-                    <td style={{ textAlign: "right", fontWeight: 600, color: "var(--navy)" }}>{c.credits}</td>
-                  </tr>
-                ))}
-                <tr style={{ background: "#f8f6f2" }}>
-                  <td colSpan={2} style={{ fontWeight: 700, fontFamily: "var(--font-display)", fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", color: "#999" }}>{common.total}</td>
-                  <td style={{ textAlign: "right", fontWeight: 800, color: "var(--orange)" }}>
-                    {MANDATORY_COURSES[activeSem].reduce((s, c) => s + c.credits, 0)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-
-            {/* Specializations */}
-            <div style={{ marginTop: "48px" }}>
-              <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "8px" }}>{cu.specializationKicker}</p>
-              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, color: "var(--navy)", marginBottom: "20px" }}>{cu.electiveTitle}</h2>
-              <p style={{ fontSize: "14px", color: "#666", lineHeight: 1.7, marginBottom: "20px" }}>{cu.electiveDesc}</p>
-              <div className="ugp-spec-tabs">
-                {SPECIALIZATION_PACKAGES.map((sp, i) => (
-                  <button key={i} className={`ugp-spec-btn${activeSpec === i ? " active" : ""}`} onClick={() => setActiveSpec(i)}>
-                    {sp.abbr} — {sp.name}
-                  </button>
-                ))}
-              </div>
-              <table className="ugp-course-table">
-                <thead>
-                  <tr>
-                    <th>{common.code}</th>
-                    <th>{common.course}</th>
-                    <th style={{ textAlign: "right" }}>{common.credits}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SPECIALIZATION_PACKAGES[activeSpec].courses.map((c, i) => (
-                    <tr key={i}>
-                      <td className="ugp-course-code">{c.code}</td>
-                      <td>{c.name}</td>
-                      <td style={{ textAlign: "right", fontWeight: 600, color: "var(--navy)" }}>{c.credits}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* ── ADMISSION ── */}
-        {activeTab === "admission" && (
-          <div>
-            <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "8px" }}>{ad.kicker as string}</p>
-            <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(20px,2.5vw,30px)", fontWeight: 800, color: "var(--navy)", marginBottom: "16px" }}>{ad.title as string}</h2>
-            <p style={{ fontSize: "15px", color: "#666", lineHeight: 1.75, marginBottom: "36px", maxWidth: "600px" }}>{ad.body as string}</p>
-
-            <div className="ugp-route-grid">
-              {routes.map((r, i) => (
-                <div key={i} className="ugp-route" style={{ background: "#f8f6f2", borderTopColor: r.color }}>
-                  <div className="ugp-route-jalur" style={{ color: r.color }}>{r.jalur}</div>
-                  <div className="ugp-route-full">{r.full}</div>
-                  <div className="ugp-route-desc">{r.desc}</div>
+            <div>
+              <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>Portal Pendaftaran</div>
+                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>Daftar ke Program S1 Teknik Geodesi dan Geomatika ITB</h3>
+                  <p style={{ fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
+                    Informasi lengkap mengenai jadwal, persyaratan, biaya, dan tata cara pendaftaran tersedia di portal resmi penerimaan mahasiswa baru Institut Teknologi Bandung.
+                  </p>
+                  <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
+                    Portal Admisi ITB
+                  </a>
                 </div>
-              ))}
-            </div>
-
-            <div style={{ background: "var(--navy)", padding: "36px", marginBottom: "24px" }}>
-              <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "8px" }}>{ad.portalKicker as string}</p>
-              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 800, color: "#fff", marginBottom: "12px" }}>{ad.portalTitle as string}</h3>
-              <p style={{ fontSize: "14px", color: "rgba(255,255,255,.55)", lineHeight: 1.7, marginBottom: "20px" }}>{ad.portalBody as string}</p>
-              <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" style={{ display: "inline-block", fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", background: "var(--orange)", color: "#fff", padding: "12px 24px", textDecoration: "none" }}>
-                {ad.portalBtn as string}
-              </a>
-            </div>
-
-            <div style={{ background: "#f0f7f0", borderLeft: "4px solid #22c55e", padding: "20px 24px" }}>
-              <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#16a34a", marginBottom: "8px" }}>{ad.accredKicker as string}</p>
-              <p style={{ fontSize: "14px", color: "#444", lineHeight: 1.7 }}>{ad.accredBody as string}</p>
+              </div>
+              <div style={{ marginTop: "14px", background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: "3px solid var(--blue)", padding: "16px 18px" }}>
+                <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "6px" }}>Akreditasi</div>
+                <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)" }}>
+                  Program S1 Teknik Geodesi dan Geomatika ITB terakreditasi <strong>Unggul</strong> oleh BAN-PT dan memperoleh akreditasi internasional dari <strong>ASIIN</strong> (Jerman).
+                </p>
+              </div>
             </div>
           </div>
-        )}
+        </div>
+      </section>
 
-        <button className="ugp-back" onClick={() => onNavigate("academics")}>
-          {ug.backBtn as string}
-        </button>
+      {/* Back button */}
+      <div className="gd-page-section" style={{ paddingTop: "24px", paddingBottom: "48px" }}>
+        <div className="gd-container">
+          <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
+            Back to Academics
+          </button>
+        </div>
       </div>
     </div>
   );

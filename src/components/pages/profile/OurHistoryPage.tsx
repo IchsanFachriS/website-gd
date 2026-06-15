@@ -1,117 +1,122 @@
-import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
 import { useLanguage } from "../../../i18n";
 
+const TIMELINE_COUNT = 6;
+
 export function OurHistoryPage({ onNavigate }: PageProps) {
   const { t } = useLanguage();
-  const [activeYear, setActiveYear] = useState(0);
 
-  const oh = t("profile.ourHistory") as unknown as Record<string, unknown>;
-  const stats = oh.stats as Record<string, string>;
-  const about = oh.about as Record<string, string>;
+  const timeline = Array.from({ length: TIMELINE_COUNT }, (_, i) => ({
+    year: t(`profile.ourHistory.timeline.${i}.year`),
+    event: t(`profile.ourHistory.timeline.${i}.event`),
+  }));
 
-  // ── Single source of truth: reuse home.history.timeline ──
-  const history = t("home.history") as unknown as Record<string, unknown>;
-  const timeline = (history.timeline as Array<{ year: string; event: string }>) || [];
-
-  const STAT_VALUES = ["1950", "75+", "3,000+", "4"];
-  const STAT_KEYS: (keyof typeof stats)[] = ["founded", "years", "alumni", "groups"];
+  const stats = [
+    { value: "1950",    label: t("profile.ourHistory.stats.founded") },
+    { value: "75+",     label: t("profile.ourHistory.stats.years") },
+    { value: "3,000+",  label: t("profile.ourHistory.stats.alumni") },
+    { value: "4",       label: t("profile.ourHistory.stats.groups") },
+  ];
 
   return (
     <div>
+      <style>{`
+        .history-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 80px;
+          align-items: start;
+        }
+        .history-stats-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+          padding-top: 28px;
+          border-top: 1px solid var(--gray-200);
+          margin-top: 32px;
+        }
+        @media (max-width: 900px) {
+          .history-layout { grid-template-columns: 1fr; gap: 40px; }
+        }
+        @media (max-width: 480px) {
+          .history-stats-grid { gap: 14px; }
+        }
+        .history-timeline { position: relative; }
+        .history-timeline-line {
+          position: absolute;
+          left: 15px; top: 0; bottom: 0;
+          width: 1px;
+          background: linear-gradient(to bottom, var(--orange), var(--gray-200));
+        }
+        .history-timeline-item { position: relative; padding-left: 48px; }
+        @media (max-width: 640px) {
+          .history-timeline-item { padding-left: 40px; }
+          .history-timeline-line { left: 12px; }
+        }
+        .history-timeline-dot {
+          position: absolute;
+          left: -33px; top: 20px;
+          width: 10px; height: 10px;
+          border-radius: 50%;
+          background: var(--orange);
+          border: 2px solid var(--orange);
+        }
+        @media (max-width: 640px) {
+          .history-timeline-dot { left: -28px; }
+        }
+      `}</style>
+
       <Breadcrumb
         items={[
-          { label: t("nav.profile") as string, page: "profile" },
-          { label: oh.title as string, page: "" },
+          { label: t("nav.profile"), page: "profile" },
+          { label: t("profile.ourHistory.title"), page: "" },
         ]}
         onNavigate={onNavigate}
       />
       <PageHero
-        kicker={oh.kicker as string}
-        title={oh.title as string}
-        subtitle={oh.subtitle as string}
+        kicker={t("profile.ourHistory.kicker")}
+        title={t("profile.ourHistory.title")}
+        subtitle={t("profile.ourHistory.subtitle")}
       />
 
-      <style>{`
-        .ohp-about { background: #f8f6f2; padding: 80px; }
-        .ohp-about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-        .ohp-about-kicker { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
-        .ohp-about-title { font-family: var(--font-display); font-size: clamp(24px, 3vw, 38px); font-weight: 800; color: var(--navy); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 24px; }
-        .ohp-about-body { font-size: 15px; line-height: 1.85; color: #555; margin-bottom: 16px; }
-        .ohp-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-        .ohp-stat { background: #fff; padding: 24px; border-left: 3px solid var(--orange); }
-        .ohp-stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 4px; }
-        .ohp-stat-lbl { font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #999; }
-        .ohp-timeline-section { background: var(--navy); padding: 80px; }
-        .ohp-timeline-inner { max-width: 1200px; margin: 0 auto; }
-        .ohp-tl-grid { display: grid; grid-template-columns: 220px 1fr; gap: 0; }
-        .ohp-tl-years { display: flex; flex-direction: column; border-right: 1px solid rgba(255,255,255,.08); padding-right: 40px; }
-        .ohp-tl-year-btn { background: none; border: none; border-left: 3px solid transparent; padding: 12px 0 12px 16px; text-align: left; font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: .04em; color: rgba(255,255,255,.3); cursor: pointer; transition: color .2s, border-color .2s; }
-        .ohp-tl-year-btn:hover { color: rgba(255,255,255,.65); }
-        .ohp-tl-year-btn.active { color: var(--orange); border-left-color: var(--orange); }
-        .ohp-tl-event { padding-left: 56px; }
-        .ohp-tl-year-big { font-family: var(--font-display); font-size: 72px; font-weight: 800; color: rgba(255,255,255,.07); line-height: 1; margin-bottom: 16px; letter-spacing: -.03em; }
-        .ohp-tl-text { font-size: 16px; line-height: 1.85; color: rgba(255,255,255,.68); max-width: 560px; }
-        @media (max-width: 1024px) {
-          .ohp-about { padding: 60px 40px; }
-          .ohp-about-inner { grid-template-columns: 1fr; gap: 48px; }
-          .ohp-timeline-section { padding: 60px 40px; }
-          .ohp-tl-grid { grid-template-columns: 1fr; }
-          .ohp-tl-years { flex-direction: row; flex-wrap: wrap; gap: 8px; border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); padding-right: 0; padding-bottom: 24px; margin-bottom: 32px; }
-          .ohp-tl-year-btn { border-left: none; border-bottom: 3px solid transparent; padding: 8px 0; padding-left: 0; }
-          .ohp-tl-year-btn.active { border-left: none; border-bottom-color: var(--orange); }
-          .ohp-tl-event { padding-left: 0; }
-        }
-        @media (max-width: 640px) {
-          .ohp-about { padding: 48px 20px; }
-          .ohp-timeline-section { padding: 48px 20px; }
-          .ohp-stats-grid { grid-template-columns: repeat(2, 1fr); }
-          .ohp-tl-year-big { font-size: 48px; }
-        }
-      `}</style>
-
-      {/* About */}
-      <section className="ohp-about">
-        <div className="ohp-about-inner">
-          <div>
-            <p className="ohp-about-kicker">{about.kicker}</p>
-            <h2 className="ohp-about-title">{about.title}</h2>
-            <p className="ohp-about-body">{about.body1}</p>
-            <p className="ohp-about-body">{about.body2}</p>
-          </div>
-          <div className="ohp-stats-grid">
-            {STAT_VALUES.map((val, i) => (
-              <div key={i} className="ohp-stat">
-                <div className="ohp-stat-val">{val}</div>
-                <div className="ohp-stat-lbl">{stats[STAT_KEYS[i]]}</div>
+      <section className="gd-page-section">
+        <div className="gd-container">
+          <div className="history-layout">
+            {/* Intro */}
+            <div>
+              <p className="gd-section-kicker">{t("profile.ourHistory.about.kicker")}</p>
+              <h2 className="gd-section-title">{t("profile.ourHistory.about.title")}</h2>
+              <div className="gd-section-divider" />
+              <p style={{ fontSize: "15px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
+                {t("profile.ourHistory.about.body1")}
+              </p>
+              <p style={{ fontSize: "15px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "32px" }}>
+                {t("profile.ourHistory.about.body2")}
+              </p>
+              <div className="history-stats-grid">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, color: "var(--blue)", display: "block", lineHeight: 1 }}>{s.value}</span>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "var(--gray-400)", marginTop: "4px", display: "block" }}>{s.label}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </div>
 
-      {/* Timeline — shared data from home.history.timeline */}
-      <section className="ohp-timeline-section">
-        <div className="ohp-timeline-inner">
-          <div className="ohp-tl-grid">
-            <div className="ohp-tl-years">
+            {/* Timeline */}
+            <div className="history-timeline">
+              <div className="history-timeline-line" />
               {timeline.map((item, i) => (
-                <button
-                  key={i}
-                  className={`ohp-tl-year-btn${activeYear === i ? " active" : ""}`}
-                  onClick={() => setActiveYear(i)}
-                >
-                  {item.year}
-                </button>
+                <div key={i} className="history-timeline-item">
+                  <div className="history-timeline-dot" />
+                  <div style={{ paddingTop: "14px", paddingBottom: "14px", borderBottom: "1px solid var(--gray-200)" }}>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(16px, 3vw, 18px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.year}</span>
+                    <p style={{ fontSize: "14px", lineHeight: 1.65, color: "var(--gray-600)" }}>{item.event}</p>
+                  </div>
+                </div>
               ))}
             </div>
-            {timeline[activeYear] && (
-              <div className="ohp-tl-event" key={activeYear}>
-                <div className="ohp-tl-year-big">{timeline[activeYear].year}</div>
-                <p className="ohp-tl-text">{timeline[activeYear].event}</p>
-              </div>
-            )}
           </div>
         </div>
       </section>

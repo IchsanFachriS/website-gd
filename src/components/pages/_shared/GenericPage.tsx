@@ -9,90 +9,39 @@ interface GenericPageProps extends PageProps {
 
 export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
   const { t } = useLanguage();
-  const g = t("generic") as unknown as Record<string, string>;
 
-  const breadcrumbItems = parent
-    ? [{ label: parent, page: parent.toLowerCase().replace(/\s+/g, "-").replace(/[&]/g, "and") }, { label: title, page: "" }]
+  const breadItems = parent
+    ? [
+        { label: parent, page: parent.toLowerCase().replace(/\s+/g, "-") },
+        { label: title, page: "" },
+      ]
     : [{ label: title, page: "" }];
 
   return (
     <div>
-      <Breadcrumb items={breadcrumbItems} onNavigate={onNavigate} />
-      <PageHero kicker={g.section} title={title} />
+      <Breadcrumb items={breadItems} onNavigate={onNavigate} />
+      <PageHero kicker={parent || t("generic.section")} title={title} />
 
-      <section
-        style={{
-          maxWidth: "800px",
-          margin: "0 auto",
-          padding: "96px 80px",
-          textAlign: "center",
-        }}
-      >
-        <div
-          style={{
-            width: "64px",
-            height: "64px",
-            borderRadius: "50%",
-            background: "#f5f4f1",
-            border: "2px solid var(--orange)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            margin: "0 auto 28px",
-          }}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--orange)"
-            strokeWidth="2"
-            style={{ width: "28px", height: "28px" }}
-          >
-            <path strokeLinecap="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-          </svg>
+      <section className="gd-coming-soon">
+        <div className="gd-container">
+          <div className="gd-coming-soon-inner">
+            <div className="gd-coming-soon-icon" aria-hidden="true">
+              <svg viewBox="0 0 44 44" fill="none">
+                <circle cx="22" cy="22" r="19" stroke="currentColor" strokeWidth="1.5" opacity="0.3" />
+                <circle cx="22" cy="22" r="10" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+                <circle cx="22" cy="22" r="3" fill="currentColor" opacity="0.4" />
+                <line x1="22" y1="3" x2="22" y2="41" stroke="currentColor" strokeWidth="1" opacity="0.2" />
+                <line x1="3" y1="22" x2="41" y2="22" stroke="currentColor" strokeWidth="1" opacity="0.2" />
+              </svg>
+            </div>
+            <p className="gd-section-kicker">{parent || t("generic.section")}</p>
+            <h2 className="gd-coming-soon-title">{title}</h2>
+            <p className="gd-coming-soon-body">{t("generic.body")}</p>
+            <button className="gd-btn gd-btn--primary" onClick={() => onNavigate("home")}>
+              {t("generic.backToHome")}
+            </button>
+          </div>
         </div>
-
-        <h2
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(20px, 2.5vw, 28px)",
-            fontWeight: 800,
-            color: "var(--navy)",
-            marginBottom: "16px",
-          }}
-        >
-          {title}
-        </h2>
-
-        <p
-          style={{
-            fontSize: "15px",
-            lineHeight: 1.8,
-            color: "#888",
-            maxWidth: "480px",
-            margin: "0 auto 32px",
-          }}
-        >
-          {g.body}
-        </p>
-
-        <button
-          onClick={() => onNavigate("home")}
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "12px",
-            fontWeight: 700,
-            letterSpacing: ".14em",
-            textTransform: "uppercase",
-            background: "var(--navy)",
-            color: "#fff",
-            border: "none",
-            padding: "13px 28px",
-            cursor: "pointer",
-          }}
-        >
-          {g.backToHome}
-        </button>
       </section>
     </div>
   );
