@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
+import { useLanguage } from "../../../i18n";
 
 interface Course {
   kode: string;
@@ -8,37 +9,6 @@ interface Course {
   sks: number;
   semester: number;
 }
-
-const MK_WAJIB: Course[] = [
-  { kode: "WI7001", nama: "Literasi Digital, AI, dan Etika Akademik",  sks: 2,  semester: 1 },
-  { kode: "GD7101", nama: "Metodologi Penelitian",        sks: 3,  semester: 1 },
-  { kode: "GD7012", nama: "Ujian Kualifikasi",       sks: 3,  semester: 1 },
-  { kode: "WI7002", nama: "Filsafat Ilmu Pengetahuan",      sks: 2,  semester: 2 },
-  { kode: "GD7021", nama: "Penyusunan Proposal",     sks: 5,  semester: 2 },
-  { kode: "GD8011", nama: "Penelitian Doktoral I",                           sks: 8, semester: 3 },
-  { kode: "GD8012", nama: "Seminar Kemajuan I",      sks: 2,  semester: 3 },
-  { kode: "GD8021", nama: "Penelitian Doktoral II",     sks: 8,  semester: 4 },
-  { kode: "GD8022", nama: "Seminar Kemajuan II",                           sks: 2, semester: 4 },
-  { kode: "GD8031", nama: "Penelitian Doktoral III",      sks: 8,  semester: 5 },
-  { kode: "GD8032", nama: "Seminar Kemajuan III",     sks: 2,  semester: 5 },
-  { kode: "GD8041", nama: "Penelitian Doktoral IV",                           sks: 8, semester: 6 },
-  { kode: "GD8091", nama: "Penulisan Disertasi",     sks: 2,  semester: 6 },
-  { kode: "GD8099", nama: "Sidang Doktor",                           sks: 3, semester: 6 },
-];
-
-const MK_PILIHAN: Course[] = [
-  { kode: "GD7000", nama: "Topik Khusus Geodesi",                     sks: 2, semester: 1 },
-  { kode: "GD7001", nama: "Topik Khusus Geomatika",                    sks: 2, semester: 1 },
-  { kode: "GD7002", nama: "Studi Mandiri",               sks: 3, semester: 1 },
-  { kode: "GD7202", nama: "Ilmu Sistem Bumi",          sks: 4, semester: 4 },
-  { kode: "GD7203", nama: "Telaah Hidrografi",      sks: 4, semester: 4 },
-  { kode: "GD7204", nama: "Sains Pengamatan Bumi", sks: 4, semester: 4 },
-  { kode: "GD7205", nama: "Survei Rekayasa dan Infrastruktur",                     sks: 4, semester: 4 },
-  { kode: "GD8102", nama: "Sains Informasi Geografis",                    sks: 4, semester: 5 },
-  { kode: "GD8103", nama: "Sistem Kadaster Modern",               sks: 4, semester: 5 },
-  { kode: "GD8104", nama: "Akta Sains Maritim",          sks: 4, semester: 5 },
-  { kode: "GD8105", nama: "Pemodelan Geodesi",      sks: 4, semester: 5 },
-];
 
 function groupBySemester(courses: Course[]): [number, Course[]][] {
   const map = new Map<number, Course[]>();
@@ -73,15 +43,16 @@ function Chevron({ open, color }: { open: boolean; color: string }) {
 }
 
 function CourseRows({ courses }: { courses: Course[] }) {
+  const { t } = useLanguage();
   return (
     <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
       <thead>
         <tr style={{ borderBottom: "1px solid var(--gray-200)" }}>
-          {(["Kode", "Nama Mata Kuliah", "SKS"] as const).map((h) => (
+          {([t("academics.tableLabels.code"), t("academics.tableLabels.course"), t("academics.tableLabels.credits")] as const).map((h, hi) => (
             <th
-              key={h}
+              key={hi}
               style={{
-                textAlign: h === "Nama Mata Kuliah" ? "left" : ("center" as const),
+                textAlign: hi === 1 ? "left" : ("center" as const),
                 fontFamily: "Inter, sans-serif",
                 fontSize: "11px",
                 fontWeight: 700,
@@ -155,7 +126,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
               color: "var(--gray-400)",
             }}
           >
-            Total
+            {t("academics.tableLabels.total")}
           </td>
           <td
             style={{
@@ -184,6 +155,7 @@ function SemesterAccordion({
   accentColor: string;
   defaultOpen?: boolean;
 }) {
+  const { t } = useLanguage();
   const grouped = groupBySemester(courses);
   const [openSems, setOpenSems] = useState<Set<number>>(
     () => new Set(defaultOpen ? grouped.map(([s]) => s) : [grouped[0]?.[0]])
@@ -236,7 +208,7 @@ function SemesterAccordion({
                     letterSpacing: "0.02em",
                   }}
                 >
-                  Semester {sem}
+                  {t("academics.tableLabels.semester")} {sem}
                 </span>
                 <span
                   style={{
@@ -276,26 +248,30 @@ function SemesterAccordion({
 }
 
 export function DoctoralPage({ onNavigate }: PageProps) {
+  const { t, tr } = useLanguage();
+  const MK_WAJIB = tr<Course[]>("academics.doctoral.mandatoryCoursesData", []);
+  const MK_PILIHAN = tr<Course[]>("academics.doctoral.electiveCoursesData", []);
+
   return (
     <div style={{ fontFamily: "Inter, sans-serif" }}>
       <Breadcrumb
         items={[
-          { label: "Academics", page: "academics" },
-          { label: "Program Doktoral (S3)", page: "" },
+          { label: t("academics.doctoral.kicker"), page: "academics" },
+          { label: t("academics.doctoral.title"), page: "" },
         ]}
         onNavigate={onNavigate}
       />
       <PageHero
-        kicker="Academics"
-        title="Program Doktoral (S3)"
-        subtitle="Geodesi dan Geomatika — Jenjang S3"
+        kicker={t("academics.doctoral.kicker")}
+        title={t("academics.doctoral.title")}
+        subtitle={t("academics.doctoral.subtitle")}
       />
 
       {/* ── Wajib ── */}
       <section className="gd-page-section">
         <div className="gd-container">
-          <p className="gd-section-kicker">Kurikulum</p>
-          <h2 className="gd-section-title">Mata Kuliah Wajib</h2>
+          <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
+          <h2 className="gd-section-title">{t("academics.doctoral.mandatoryTitle")}</h2>
           <div className="gd-section-divider" />
           <p
             style={{
@@ -307,8 +283,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
               maxWidth: "680px",
             }}
           >
-            Seluruh mahasiswa doktoral wajib menyelesaikan mata kuliah berikut
-            sebagai fondasi akademik dan penyelesaian disertasi.
+            {t("academics.doctoral.mandatoryDesc")}
           </p>
           <SemesterAccordion courses={MK_WAJIB} accentColor="var(--navy)" defaultOpen />
         </div>
@@ -317,8 +292,8 @@ export function DoctoralPage({ onNavigate }: PageProps) {
       {/* ── Pilihan ── */}
       <section className="gd-page-section" style={{ background: "var(--off-white)" }}>
         <div className="gd-container">
-          <p className="gd-section-kicker">Kurikulum</p>
-          <h2 className="gd-section-title">Mata Kuliah Pilihan</h2>
+          <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
+          <h2 className="gd-section-title">{t("academics.doctoral.electivesTitle")}</h2>
           <div className="gd-section-divider" />
           <p
             style={{
@@ -330,7 +305,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
               maxWidth: "680px",
             }}
           >
-            Mahasiswa dapat memilih mata kuliah pilihan berikut.
+            {t("academics.doctoral.electivesDesc")}
           </p>
           <SemesterAccordion courses={MK_PILIHAN} accentColor="var(--orange)" />
         </div>
@@ -340,7 +315,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
       <div className="gd-page-section" style={{ paddingTop: "32px", paddingBottom: "40px" }}>
         <div className="gd-container">
           <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
-            Back to Academics
+            {t("academics.tableLabels.backToAcademics")}
           </button>
         </div>
       </div>

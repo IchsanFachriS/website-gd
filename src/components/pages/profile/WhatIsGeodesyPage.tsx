@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Breadcrumb } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
+import { useLanguage } from "../../../i18n";
 
 // ── Scroll-triggered fade-up ──────────────────────────────
 function useReveal(threshold = 0.12) {
@@ -50,71 +51,59 @@ function Reveal({
   );
 }
 
-// ── Data ──────────────────────────────────────────────────
-const STATS = [
-  { value: "1950", label: "Established" },
-  { value: "3,000+", label: "Alumni" },
-  { value: "4", label: "Research Groups" },
-  { value: "ASIIN", label: "Accreditation" },
+// ── Visual-only data (images, colors) — text comes from translations ──
+const STATS_KEYS = ["established", "alumni", "groups", "accred"] as const;
+const STATS_VALUES = ["1950", "3,000+", "4", "ASIIN"];
+
+const PILLARS_VISUAL = [
+  { num: "01", img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90", accent: "#FD5308" },
+  { num: "02", img: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1400&q=90", accent: "#1A52A0" },
 ];
 
-const PILLARS = [
-  {
-    num: "01",
-    title: "Geodesy",
-    sub: "The Shape of Earth",
-    body: "Geodesy is the scientific discipline that measures and represents the Earth’s shape, orientation in space, gravity field, and temporal variations. It underpins global navigation, mapping, land surveying, and Earth observation. The field integrates physics, mathematics, and engineering to define precise spatial reference systems essential for science and infrastructure worldwide.",
-    img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",
-    accent: "#FD5308",
-  },
-  {
-    num: "02",
-    title: "Geomatics",
-    sub: "Spatial Data at Scale",
-    body: "Geomatics is the discipline of gathering, storing, processing, analyzing, managing, and presenting geographic or spatially referenced information. It integrates the acquisition, modeling, analysis, and management of spatial data through technologies such as satellite positioning, remote sensing, geographic information systems, and digital mapping.",
-    img: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1400&q=90",
-    accent: "#1A52A0",
-  },
-];
-
-const APPLICATIONS = [
-  {
-    title: "National Mapping & Cadastre",
-    desc: "Authoritative spatial frameworks for land administration and topographic mapping.",
-    img: "img/what-is/what-is-6.jpg",
-  },
-  {
-    title: "Smart City & Urban Planning",
-    desc: "3D city models, urban growth monitoring, and spatial decision support.",
-    img: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=85",
-  },
-  {
-    title: "Disaster Risk Management",
-    desc: "Volcanic hazard mapping, flood modeling, and landslide terrain monitoring.",
-    img: "img/what-is/what-is-5.jpg",
-  },
-  {
-    title: "Maritime & Hydrography",
-    desc: "Bathymetric surveys, maritime boundary delimitation, and coastal zone management.",
-    img: "img/what-is/what-is-3.jpg",
-  },
-  {
-    title: "Oil, Gas & Mining",
-    desc: "Sub-centimeter positioning for offshore platforms and resource extraction.",
-    img: "img/what-is/what-is-7.jpg",
-  },
-  {
-    title: "Autonomous Navigation",
-    desc: "HD mapping and real-time positioning for autonomous vehicles and drones.",
-    img: "img/banner/banner-5.jpg",
-  },
+const APPLICATIONS_VISUAL = [
+  { img: "img/what-is/what-is-6.jpg" },
+  { img: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=85" },
+  { img: "img/what-is/what-is-5.jpg" },
+  { img: "img/what-is/what-is-3.jpg" },
+  { img: "img/what-is/what-is-7.jpg" },
+  { img: "img/banner/banner-5.jpg" },
 ];
 
 // ── Page ──────────────────────────────────────────────────
 export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
+  const { t } = useLanguage();
   const [hovTech, setHovTech] = useState<number | null>(null);
   const [hovApp, setHovApp]   = useState<number | null>(null);
   const [pillActive, setPillActive] = useState(0);
+
+  const STATS = STATS_KEYS.map((key, i) => ({
+    value: STATS_VALUES[i],
+    label: t(`profile.whatIsGeodesy.stats.${key}`),
+  }));
+
+  const PILLARS = [
+    {
+      ...PILLARS_VISUAL[0],
+      title: t("profile.whatIsGeodesy.disciplines.geodesy.title"),
+      sub: t("profile.whatIsGeodesy.disciplines.geodesy.sub"),
+      body: t("profile.whatIsGeodesy.disciplines.geodesy.body"),
+    },
+    {
+      ...PILLARS_VISUAL[1],
+      title: t("profile.whatIsGeodesy.disciplines.geomatics.title"),
+      sub: t("profile.whatIsGeodesy.disciplines.geomatics.sub"),
+      body: t("profile.whatIsGeodesy.disciplines.geomatics.body"),
+    },
+  ];
+
+  const applicationItems: { title: string; desc: string }[] = Array.from(
+    { length: 6 },
+    (_, i) => ({
+      title: t(`profile.whatIsGeodesy.applications.items.${i}.title`),
+      desc: t(`profile.whatIsGeodesy.applications.items.${i}.desc`),
+    })
+  );
+  const APPLICATIONS = APPLICATIONS_VISUAL.map((v, i) => ({ ...v, ...applicationItems[i] }));
 
   return (
     <main id="main-content" style={{ fontFamily: "'Georgia', 'Times New Roman', serif", background: "#fff" }}>
@@ -122,8 +111,8 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
       {/* ── BREADCRUMB ─────────────────────────────────── */}
       <Breadcrumb
         items={[
-          { label: "Profile", page: "profile" },
-          { label: "What is Geodesy & Geomatics?", page: "" },
+          { label: t("nav.profile"), page: "profile" },
+          { label: t("profile.whatIsGeodesy.breadcrumb"), page: "" },
         ]}
         onNavigate={onNavigate}
       />
@@ -231,9 +220,8 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             color: "#fff", marginBottom: "28px", letterSpacing: "-0.02em",
             opacity: 0, animation: "wiq-fadein 0.7s ease 0.25s forwards",
           }}>
-            What is<br />
-            <em style={{ fontStyle: "italic", fontWeight: 400, color: "rgba(255,255,255,0.7)" }}>Geodesy &</em><br />
-            Geomatics?
+            {t("profile.whatIsGeodesy.heroTitle")}<br />
+            <em style={{ fontStyle: "italic", fontWeight: 400, color: "rgba(255,255,255,0.7)" }}>{t("profile.whatIsGeodesy.heroTitleItalic")}</em>
           </h1>
 
           {/* Lead */}
@@ -242,7 +230,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             maxWidth: "420px", marginBottom: "48px",
             opacity: 0, animation: "wiq-fadein 0.7s ease 0.4s forwards",
           }}>
-            Two intertwined sciences that measure, model, and make sense of our planet.
+            {t("profile.whatIsGeodesy.heroSub")}
           </p>
 
           {/* Stat row — pushed to bottom via margin-top: auto */}
@@ -362,13 +350,13 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
           <Reveal>
             <div className="wiq-disc-header-grid">
               <div>
-                <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "10px" }}>The Two Disciplines</p>
+                <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "10px" }}>{t("profile.whatIsGeodesy.disciplines.kicker")}</p>
                 <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(26px, 3.5vw, 48px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0 }}>
-                  Science &<br />Engineering, United
+                  {t("profile.whatIsGeodesy.disciplines.title")}<br />{t("profile.whatIsGeodesy.disciplines.titleLine2")}
                 </h2>
               </div>
               <p style={{ fontSize: "clamp(14px, 1.5vw, 16px)", lineHeight: 1.8, color: "#666", paddingLeft: "24px", borderLeft: "3px solid var(--orange)" }}>
-                Geodesy and Geomatics Engineering are complementary disciplines spanning the entire chain from raw Earth measurement to actionable spatial intelligence.
+                {t("profile.whatIsGeodesy.disciplines.desc")}
               </p>
             </div>
           </Reveal>
@@ -404,7 +392,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
               <div style={{ position: "absolute", top: "20px", right: "24px", fontFamily: "var(--font-display)", fontSize: "clamp(60px, 8vw, 120px)", fontWeight: 800, color: "rgba(255,255,255,0.1)", lineHeight: 1, pointerEvents: "none", fontStyle: "italic" }}>{p.num}</div>
             </div>
             <div className="wiq-disc-text" style={{ order: i % 2 === 0 ? 1 : 0 }}>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "12px" }}>Discipline {p.num}</div>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "12px" }}>{t("profile.whatIsGeodesy.disciplines.discipline")} {p.num}</div>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 3vw, 40px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.1, marginBottom: "6px", letterSpacing: "-0.02em" }}>{p.title}</h2>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 400, fontStyle: "italic", color: "#888", marginBottom: "24px" }}>{p.sub}</h3>
               <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "24px" }}>
@@ -426,11 +414,11 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             <Reveal>
               <div className="wiq-app-header">
                 <div>
-                  <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "10px" }}>Real-World Impact</p>
-                  <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 3vw, 42px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0 }}>Where It Matters</h2>
+                  <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "10px" }}>{t("profile.whatIsGeodesy.applications.kicker")}</p>
+                  <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 3vw, 42px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0 }}>{t("profile.whatIsGeodesy.applications.title")}</h2>
                 </div>
                 <p style={{ fontSize: "14px", color: "#888", maxWidth: "360px", lineHeight: 1.7 }}>
-                  Geodesy and Geomatics Engineering serve virtually every sector of modern civilization on land, sea, air, and orbit.
+                  {t("profile.whatIsGeodesy.applications.desc")}
                 </p>
               </div>
             </Reveal>
@@ -506,21 +494,21 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
         <div className="wiq-inner">
           <div className="wiq-cta-grid">
             <Reveal dir="left">
-              <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "14px" }}>Next Step</p>
+              <p style={{ fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--orange)", marginBottom: "14px" }}>{t("profile.whatIsGeodesy.cta.kicker")}</p>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(22px, 3vw, 38px)", fontWeight: 800, color: "#fff", lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "14px" }}>
-                Begin Your Journey in<br />Precision Earth Science
+                {t("profile.whatIsGeodesy.cta.title")}<br />{t("profile.whatIsGeodesy.cta.titleItalic")}
               </h2>
               <p style={{ fontSize: "clamp(13px, 1.4vw, 15px)", color: "rgba(255,255,255,0.5)", lineHeight: 1.75, maxWidth: "480px" }}>
-                Explore academic programs from undergraduate to doctoral level, and join a seven-decade tradition of rigorous spatial science at ITB.
+                {t("profile.whatIsGeodesy.cta.desc")}
               </p>
             </Reveal>
             <Reveal dir="right">
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", minWidth: "180px" }}>
                 <button onClick={() => onNavigate("academics")} style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "var(--orange)", color: "#fff", border: "none", padding: "15px 28px", cursor: "pointer", transition: "background 0.2s" }} onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "#e04800"; }} onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--orange)"; }}>
-                  Explore Programs
+                  {t("profile.whatIsGeodesy.cta.exploreBtn")}
                 </button>
                 <button onClick={() => onNavigate("our-history")} style={{ fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "transparent", color: "rgba(255,255,255,0.55)", border: "1px solid rgba(255,255,255,0.2)", padding: "15px 28px", cursor: "pointer", transition: "color 0.2s, border-color 0.2s" }} onMouseEnter={e => { const b = e.currentTarget as HTMLButtonElement; b.style.color = "#fff"; b.style.borderColor = "rgba(255,255,255,0.6)"; }} onMouseLeave={e => { const b = e.currentTarget as HTMLButtonElement; b.style.color = "rgba(255,255,255,0.55)"; b.style.borderColor = "rgba(255,255,255,0.2)"; }}>
-                  Our History
+                  {t("profile.whatIsGeodesy.cta.historyBtn")}
                 </button>
               </div>
             </Reveal>

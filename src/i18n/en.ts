@@ -1,3 +1,259 @@
+// ── Undergraduate (S1) curriculum data — English ──────────────
+const UNDERGRAD_MANDATORY_COURSES_EN = [
+  { code: "MA1101", name: "Mathematics I", credits: 4, semester: 1 },
+  { code: "FI1101", name: "General Physics I", credits: 3, semester: 1 },
+  { code: "KI1101", name: "General Chemistry I", credits: 3, semester: 1 },
+  { code: "WI1101", name: "Pancasila", credits: 2, semester: 1 },
+  { code: "WI1102", name: "Computational Thinking", credits: 2, semester: 1 },
+  { code: "WI1103", name: "Introduction to Principles of Sustainability", credits: 2, semester: 1 },
+  { code: "WI1111", name: "Basic Physics Laboratory", credits: 1, semester: 1 },
+  { code: "WI1112", name: "Basic Chemistry Laboratory", credits: 1, semester: 1 },
+  { code: "GD1201", name: "Applied Linear Algebra", credits: 3, semester: 2 },
+  { code: "GD1202", name: "Mechanics and Gravity", credits: 3, semester: 2 },
+  { code: "WI2001", name: "Introduction to Engineering and Design", credits: 3, semester: 2 },
+  { code: "WI2002", name: "Artificial Intelligence and Data Literacy", credits: 2, semester: 2 },
+  { code: "WI2004", name: "English", credits: 2, semester: 2 },
+  { code: "WI2005", name: "Indonesian Language", credits: 2, semester: 2 },
+  { code: "WF1211", name: "Earth System", credits: 3, semester: 2 },
+  { code: "GD2101", name: "Statistics and Probabilistics", credits: 3, semester: 3 },
+  { code: "GD2103", name: "Physics of Waves", credits: 3, semester: 3 },
+  { code: "WI2023", name: "Sports", credits: 1, semester: 3 },
+  { code: "GD2102", name: "Positioning", credits: 3, semester: 3 },
+  { code: "GD2104", name: "Geometric Geodesy", credits: 3, semester: 3 },
+  { code: "GD2105", name: "Geospatial Law and Regulation", credits: 3, semester: 3 },
+  { code: "GD2106", name: "Geospatial Expedition", credits: 2, semester: 3 },
+  { code: "GD2201", name: "Estimation and Approximation", credits: 2, semester: 4 },
+  { code: "GD2202", name: "Geodetic Computation", credits: 3, semester: 4 },
+  { code: "GD2203", name: "Fundamentals of Physical Geodesy", credits: 2, semester: 4 },
+  { code: "GD2204", name: "Geometric Reference System", credits: 3, semester: 4 },
+  { code: "GD2205", name: "Terrestrial Mapping", credits: 3, semester: 4 },
+  { code: "GD2206", name: "Satellite Geodesy", credits: 2, semester: 4 },
+  { code: "GD3101", name: "Spatial Database", credits: 3, semester: 5 },
+  { code: "GD3102", name: "Cartography", credits: 3, semester: 5 },
+  { code: "GD3103", name: "Hydrography", credits: 3, semester: 5 },
+  { code: "GD3104", name: "Photogrammetry", credits: 3, semester: 5 },
+  { code: "GD3105", name: "GNSS Surveying", credits: 3, semester: 5 },
+  { code: "WI2006", name: "Civic Education", credits: 2, semester: 6 },
+  { code: "WI201X", name: "Religion", credits: 2, semester: 6 },
+  { code: "GD3201", name: "Construction Surveying", credits: 3, semester: 6 },
+  { code: "GD3202", name: "Remote Sensing", credits: 3, semester: 6 },
+  { code: "GD3203", name: "Thematic Mapping", credits: 3, semester: 6 },
+  { code: "GD3204", name: "Field Camp", credits: 3, semester: 6 },
+  { code: "GD4101", name: "Internship", credits: 2, semester: 7 },
+  { code: "GD4102", name: "Capstone Project Proposal", credits: 1, semester: 7 },
+  { code: "GD4103", name: "Geographic Information System", credits: 3, semester: 7 },
+  { code: "GD4104", name: "Cadastre System", credits: 3, semester: 7 },
+  { code: "GD4201", name: "Capstone Project", credits: 3, semester: 8 },
+  { code: "GD4202", name: "Environmental Geography", credits: 3, semester: 8 },
+  { code: "WI2023", name: "Business Management and Entrepreneurship", credits: 2, semester: 8 },
+];
+
+const UNDERGRAD_PACKAGES_EN = [
+  {
+    id: "hidro", abbr: "HIDRO", name: "Hydrography (12 Credits)",
+    description: "This hydrography specialization package provides more detailed, advanced material on hydrography. Combined with the mandatory courses of the Bachelor's Program in Geodesy and Geomatics Engineering, it is equivalent to the learning material for hydrographic surveyor education under the IHO S-5B international standard.",
+    courses: [
+      { code: "GD4110", name: "Fundamentals of Nautical Science", credits: 3 },
+      { code: "GD4111", name: "Offshore Positioning", credits: 3 },
+      { code: "GD4207", name: "Met-Ocean Analysis", credits: 3 },
+      { code: "GD4208", name: "Hydrographic Practices", credits: 3 },
+    ],
+  },
+  {
+    id: "stig", abbr: "STIG", name: "Geographic Information Science and Technology (12 Credits)",
+    description: "This specialization focuses on competency in data extraction and geospatial modeling development based on remote sensing and geographic information systems for environmental analysis.",
+    courses: [
+      { code: "GD4118", name: "Spatial Quantitative Analysis", credits: 3 },
+      { code: "GD4119", name: "Environmental Remote Sensing", credits: 3 },
+      { code: "GD4215", name: "Geographic Information System Modeling", credits: 3 },
+      { code: "GD4120", name: "Advanced Photogrammetry", credits: 3 },
+    ],
+  },
+  {
+    id: "srig", abbr: "SRIG", name: "Geodesy Science, Engineering and Innovation (9 Credits)",
+    description: "This specialization focuses on reference frame systems, the Earth's gravity field, Earth rotation and geodynamics, and positioning and its implications, by studying the measurement and representation of the Earth's shape and size as they change over time.",
+    courses: [
+      { code: "GD4105", name: "Advanced Physical Geodesy", credits: 3 },
+      { code: "GD4106", name: "Geokinematics", credits: 3 },
+      { code: "GD4107", name: "Marine Geodesy", credits: 2 },
+      { code: "GD4108", name: "Precise Surveying", credits: 3 },
+      { code: "GD4217", name: "GNSS Applications", credits: 2 },
+      { code: "GD4109", name: "Boundary Survey for Energy and Resource Management", credits: 2 },
+      { code: "GD4203", name: "Introduction to Spatial Statistics", credits: 2 },
+      { code: "GD4204", name: "Introduction to Spatial Systems", credits: 2 },
+      { code: "GD4205", name: "Geospatial Intelligence", credits: 2 },
+      { code: "GD4206", name: "Geodetic Monitoring Systems for Infrastructure", credits: 3 },
+    ],
+  },
+  {
+    id: "siska", abbr: "SISKA", name: "Spatial Systems and Cadastre (9 Credits)",
+    description: "The Spatial Systems and Cadastre specialization consists of four focus areas: Disaster Management, Land Administration/Cadastre, Urban Spatial Data Infrastructure, and Road and Drainage Surveying.",
+    courses: [
+      { code: "GD4112", name: "Technical Aspects of 3D Cadastre", credits: 2 },
+      { code: "GD4113", name: "Land Valuation", credits: 2 },
+      { code: "GD4114", name: "Geodetic Observation for Climate Change", credits: 3 },
+      { code: "GD4115", name: "Disaster Geodesy", credits: 3 },
+      { code: "GD4116", name: "Geodetic Modeling for Disaster Management", credits: 3 },
+      { code: "GD4212", name: "Geospatial Information Systems for Smart Cities", credits: 3 },
+      { code: "GD4213", name: "3D City Mapping with Drones", credits: 3 },
+      { code: "GD4214", name: "Drainage Survey and Mapping", credits: 3 },
+      { code: "GD4117", name: "Road Survey and Road Database (Leger)", credits: 3 },
+      { code: "GD4209", name: "Cadastral Survey", credits: 3 },
+      { code: "GD4210", name: "3D Digital City Modeling", credits: 3 },
+      { code: "GD4211", name: "Pipeline and Tunnel Network Survey", credits: 3 },
+    ],
+  },
+];
+
+const UNDERGRAD_GENERAL_ELECTIVES_EN = [
+  { code: "GD3106", name: "Hydrography Economics", credits: 2 },
+  { code: "GD3205", name: "Maritime Boundaries", credits: 3 },
+  { code: "GD3206", name: "Hydroinformatics", credits: 3 },
+  { code: "GD3207", name: "Deformation Survey", credits: 3 },
+  { code: "GD4001", name: "Independent Research", credits: 3 },
+  { code: "GD4002", name: "Introduction to the Surveyor Profession", credits: 2 },
+];
+
+// ── Doctoral (S3) curriculum data — English ───────────────────
+const DOCTORAL_MANDATORY_COURSES_EN = [
+  { code: "WI7001", name: "Digital Literacy, AI, and Academic Ethics", credits: 2, semester: 1 },
+  { code: "GD7101", name: "Research Methodology", credits: 3, semester: 1 },
+  { code: "GD7012", name: "Qualification Examination", credits: 3, semester: 1 },
+  { code: "WI7002", name: "Philosophy of Science", credits: 2, semester: 2 },
+  { code: "GD7021", name: "Proposal Preparation", credits: 5, semester: 2 },
+  { code: "GD8011", name: "Doctoral Research I", credits: 8, semester: 3 },
+  { code: "GD8012", name: "Progress Seminar I", credits: 2, semester: 3 },
+  { code: "GD8021", name: "Doctoral Research II", credits: 8, semester: 4 },
+  { code: "GD8022", name: "Progress Seminar II", credits: 2, semester: 4 },
+  { code: "GD8031", name: "Doctoral Research III", credits: 8, semester: 5 },
+  { code: "GD8032", name: "Progress Seminar III", credits: 2, semester: 5 },
+  { code: "GD8041", name: "Doctoral Research IV", credits: 8, semester: 6 },
+  { code: "GD8091", name: "Dissertation Writing", credits: 2, semester: 6 },
+  { code: "GD8099", name: "Doctoral Defense", credits: 3, semester: 6 },
+];
+
+const DOCTORAL_ELECTIVE_COURSES_EN = [
+  { code: "GD7000", name: "Special Topics in Geodesy", credits: 2, semester: 1 },
+  { code: "GD7001", name: "Special Topics in Geomatics", credits: 2, semester: 1 },
+  { code: "GD7002", name: "Independent Study", credits: 3, semester: 1 },
+  { code: "GD7202", name: "Earth System Science", credits: 4, semester: 4 },
+  { code: "GD7203", name: "Hydrography Review", credits: 4, semester: 4 },
+  { code: "GD7204", name: "Earth Observation Science", credits: 4, semester: 4 },
+  { code: "GD7205", name: "Engineering and Infrastructure Surveying", credits: 4, semester: 4 },
+  { code: "GD8102", name: "Geographic Information Science", credits: 4, semester: 5 },
+  { code: "GD8103", name: "Modern Cadastre Systems", credits: 4, semester: 5 },
+  { code: "GD8104", name: "Maritime Science Affairs", credits: 4, semester: 5 },
+  { code: "GD8105", name: "Geodetic Modeling", credits: 4, semester: 5 },
+];
+
+// ── Master (S2) curriculum data — English ─────────────────────
+const MASTER_MANDATORY_GENERAL_EN = [
+  { code: "WI7001", name: "Digital Literacy, AI, & Academic Ethics", credits: 2, semester: 1 },
+  { code: "GD5103", name: "Research Methodology", credits: 3, semester: 1 },
+  { code: "GD5101", name: "Geospatial Reference Systems", credits: 3, semester: 1 },
+  { code: "GD5110", name: "Mapping Methodology", credits: 4, semester: 1 },
+  { code: "GD5000", name: "Colloquium", credits: 4, semester: 1 },
+];
+
+const MASTER_CONCENTRATIONS_EN = [
+  {
+    id: "pertanahan", label: "Land Administration", color: "var(--orange)",
+    courses: [
+      { code: "GD5101", name: "Land Law and Policy", credits: 3, semester: 1 },
+      { code: "GD5102", name: "Land Administration and Management", credits: 3, semester: 1 },
+      { code: "GD5103", name: "Cadastre and Land Registration", credits: 3, semester: 2 },
+      { code: "GD5104", name: "Land and Property Valuation", credits: 3, semester: 2 },
+      { code: "GD5105", name: "Agrarian Resource Management", credits: 3, semester: 3 },
+    ],
+  },
+  {
+    id: "hidrografi", label: "Hydrography", color: "var(--blue)",
+    courses: [
+      { code: "GD5201", name: "Advanced Hydrographic Survey", credits: 3, semester: 1 },
+      { code: "GD5202", name: "Navigation and Positioning Systems", credits: 3, semester: 1 },
+      { code: "GD5203", name: "Seabed Modeling", credits: 3, semester: 2 },
+      { code: "GD5204", name: "Physical Oceanography", credits: 3, semester: 2 },
+      { code: "GD5205", name: "Hydrographic Data Management", credits: 3, semester: 3 },
+    ],
+  },
+  {
+    id: "kebencanaan", label: "Disaster Management", color: "#16a34a",
+    courses: [
+      { code: "GD5301", name: "Disaster Mitigation and Management", credits: 3, semester: 1 },
+      { code: "GD5302", name: "Geodetic Deformation Monitoring", credits: 3, semester: 1 },
+      { code: "GD5303", name: "Remote Sensing for Disaster", credits: 3, semester: 2 },
+      { code: "GD5304", name: "Geospatial Risk Analysis", credits: 3, semester: 2 },
+      { code: "GD5305", name: "Early Warning Systems", credits: 3, semester: 3 },
+    ],
+  },
+  {
+    id: "geodesi", label: "Geodesy and Geomatics Engineering", color: "var(--navy)",
+    courses: [
+      { code: "GD5401", name: "Advanced Satellite Geodesy", credits: 3, semester: 1 },
+      { code: "GD5402", name: "Advanced Mapping and Cartography", credits: 3, semester: 1 },
+      { code: "GD5403", name: "Geodetic Networks", credits: 3, semester: 2 },
+      { code: "GD5404", name: "Advanced Terrestrial Geomatics", credits: 3, semester: 2 },
+      { code: "GD5405", name: "Geodetic Computation", credits: 3, semester: 3 },
+    ],
+  },
+];
+
+const MASTER_ELECTIVE_COURSES_EN = [
+  { code: "GD6001", name: "Special Topics in Geodesy I", credits: 3, semester: 1 },
+  { code: "GD6002", name: "Special Topics in Geodesy II", credits: 3, semester: 2 },
+  { code: "GD6003", name: "Advanced Spatial Data Processing", credits: 3, semester: 1 },
+  { code: "GD6004", name: "Advanced Geographic Information Systems", credits: 3, semester: 2 },
+  { code: "GD6005", name: "Advanced Photogrammetry and Remote Sensing", credits: 3, semester: 1 },
+  { code: "GD6006", name: "Advanced Physical Geodesy", credits: 3, semester: 2 },
+];
+
+// ── International Undergraduate Program (IUP) curriculum — English ──
+const IUP_SEMESTERS_EN = [
+  { sem: 1, courses: ["Mathematics I", "General Physics I", "General Chemistry I", "Pancasila", "Computational Thinking", "Introduction to Principles of Sustainability", "Basic Physics Laboratory", "Basic Chemistry Laboratory"] },
+  { sem: 2, courses: ["Applied Linear Algebra", "Mechanics and Gravity", "Introduction to Engineering and Design", "Artificial Intelligence and Data Literacy", "English", "Indonesian Language", "Earth System"] },
+  { sem: 3, courses: ["Statistics and Probabilistics", "Physics of Waves", "Sports", "Positioning", "Geometric Geodesy", "Geospatial Law and Regulation", "Geospatial Expedition"] },
+  { sem: 4, courses: ["Estimation and Approximation", "Geodetic Computation", "Fundamentals of Physical Geodesy", "Geometric Reference System", "Terrestrial Mapping", "Satellite Geodesy"] },
+  { sem: 5, courses: ["Spatial Database", "Cartography", "Hydrography", "Photogrammetry", "GNSS Surveying"] },
+  { sem: 6, courses: ["Civic Education", "Religion", "Construction Surveying", "Remote Sensing", "Thematic Mapping", "Field Camp"] },
+  { sem: 7, courses: ["Geographic Information System", "Cadastre System", "Internship", "Capstone Project Proposal"] },
+  { sem: 8, courses: ["Industrial Engineering Management", "Environmental Geography", "Capstone Project"] },
+];
+
+const IUP_PARTNERS_EN = [
+  {
+    abbr: "TUM", name: "Technische Universität München", country: "Germany", program: "Geodesy and Geoinformation",
+    desc: "Ranked #22 in QS World University Rankings 2026, particularly strong in Engineering (19th globally) and Natural Sciences.",
+    tuition: "€350", living: "€950–1,000 / month",
+    sample: ["Satellite Altimetry and Physical Oceanography", "Integrated Land and Water Management", "Hydrogeodesy: Monitoring Surface Waters from Space", "Advanced GIS for Environmental Engineering", "Entrepreneurship"],
+    social: ["English widely used; basic German helpful for daily life", "Munich is highly international — English works in most urban areas", "Punctuality (Pünktlichkeit) is a key cultural value", "Easy weekend trips to Austria, Switzerland, northern Italy"],
+    cost: "Mensa meals ~€4–5; halal Döner shops widely available; Asian markets accessible",
+  },
+  {
+    abbr: "TUHH", name: "Technische Universität Hamburg", country: "Germany", program: "Geo-Hydroinformatics",
+    desc: "A young and dynamic technical university anchored in excellent research and innovation. TUHH's strategic mission: Engineering to Face Climate Change.",
+    tuition: "€350", living: "€950–1,000 / month",
+    sample: ["Emerging Trends in Environmental Engineering", "Introduction to Climate-Informed Engineering", "Geo-Information Systems in Water Management", "Advanced Topics in Management and HRM"],
+    social: ["Germans may appear serious but are polite and open when approached respectfully", "Timing matters in social interactions", "Halal restaurants widely available; Turkish/Arab grocery stores"],
+    cost: "Groceries: €10–30; Halal restaurants: €4–10; Mensa: €2–5",
+  },
+  {
+    abbr: "HCU", name: "HafenCity University Hamburg", country: "Germany", program: "Geodesy and Geoinformatics",
+    desc: "A specialized public university focused on architecture, civil engineering, and urban development. Practice-integrated study model.",
+    tuition: "€350", living: "€950–1,000 / month",
+    sample: ["Geodesy & Geoinformatics core courses", "Urban development & infrastructure", "BIM and digital construction", "Spatial analysis"],
+    social: ["Hamburg is an international port city with rich cultural life", "ESN connects students across multiple universities", "Regular international events build global networks"],
+    cost: "Similar to TUHH; Mensa available on-campus",
+  },
+  {
+    abbr: "UTM", name: "Universiti Teknologi Malaysia", country: "Malaysia", program: "Geoinformation",
+    desc: "Ranked #153 globally and #25 in Asia (QS 2026). Offers strong hands-on learning and affordable cost of living.",
+    tuition: "RM5,500", living: "Rp 5,000,000–10,000,000 / month",
+    sample: ["Industrial Survey", "Terrestrial Laser Scanning (TLS)", "Tidal Processing and Analysis", "Digital Photogrammetry", "Satellite Positioning II"],
+    social: ["Malay is close to Indonesian — communication is seamless", "Lecturers and peers show curiosity toward Indonesian students", "The pre-university system means many local students are older"],
+    cost: "Canteen meals: RM 4.5 (~Rp 18,000); Restaurants: RM 8–15",
+  },
+];
+
 const en = {
   // ── NAV ────────────────────────────────────────────────────
   nav: {
@@ -31,21 +287,8 @@ const en = {
 
   // ── COMMON ─────────────────────────────────────────────────
   common: {
-    backToHome: "Back to Home",
-    backToAcademics: "Back to Academics",
     backToResearch: "← Back to Research",
-    comingSoon: "Coming Soon",
-    comingSoonBody: "This section is currently being developed. Please check back later for updates!",
-    sectionBeingDeveloped: "Section",
-    explorePrograms: "Explore Programs",
-    ourHistory: "Our History",
     contactUs: "Contact Us",
-    applyITB: "Apply to ITB",
-    contact: "Contact",
-    learnMore: "Learn More",
-    viewDetails: "Program Details",
-    viewResearchGroup: "View Research Group",
-    allResearchGroups: "All Research Groups",
     scrollToTop: "Back to top ↑",
     skipToMain: "Skip to main content",
     previousSlide: "Previous",
@@ -441,6 +684,18 @@ const en = {
       applyBtn: "Apply to ITB",
       contactBtn: "Contact",
     },
+    // Shared curriculum table labels, reused across the S1, S2, and S3 pages
+    tableLabels: {
+      curriculumKicker: "Curriculum",
+      semester: "Semester",
+      tpb: "TPB",
+      code: "Code",
+      course: "Course",
+      credits: "Credits",
+      total: "Total",
+      totalThisSem: "Total this semester",
+      backToAcademics: "Back to Academics",
+    },
     undergraduate: {
       kicker: "Academics",
       title: "Undergraduate Program (S1)",
@@ -468,25 +723,22 @@ const en = {
           { title: "Internship (Kerja Praktik)", desc: "Work experience at government agencies or industry for a minimum of two months." },
           { title: "Field Camp (Kemah Kerja)", desc: "Integrated multi-disciplinary practice integrating all knowledge acquired." },
         ],
-        mandatoryCourses: "Mandatory Courses",
+        curriculumKicker: "Mandatory Courses",
+        curriculumTitle: "Mandatory Curriculum",
         electiveCourses: "Elective Courses",
-        specializationPackages: "Specialization Packages",
         generalElectives: "General Electives",
-        choosable: "Elective Package",
+        choosable: "Specialization Package",
         electiveDesc: "Students must take at least 25 credits of elective courses. Options are available in four specialization packages matching department research groups, as well as general electives.",
         generalDesc: "The following courses can be taken by all students regardless of specialization package.",
-        semester: "Semester",
-        tpb: "TPB",
-        code: "Code",
-        course: "Course",
-        credits: "Credits",
-        total: "Total",
-        totalThisSem: "Total this semester",
+        mandatoryCoursesData: UNDERGRAD_MANDATORY_COURSES_EN,
+        packages: UNDERGRAD_PACKAGES_EN,
+        generalElectivesData: UNDERGRAD_GENERAL_ELECTIVES_EN,
       },
       admission: {
         kicker: "Student Admissions",
         title: "Admission",
-        body: "New student admissions for the undergraduate program are managed centrally by Institut Teknologi Bandung through various national and independent selection pathways.",
+        bodyPre: "New student admissions for the undergraduate program are managed centrally by",
+        bodyPost: "through various national and independent selection pathways.",
         routes: [
           { jalur: "SNBP", full: "National Selection Based on Achievement", desc: "Selection based on report card grades and academic as well as non-academic achievements.", color: "var(--navy)" },
           { jalur: "SNBT", full: "National Selection Based on Test", desc: "Selection based on Computer-Based Written Exam (UTBK) results from SNPMB.", color: "var(--blue)" },
@@ -497,7 +749,9 @@ const en = {
         portalBody: "Complete information about schedules, requirements, fees, and registration procedures is available on the official ITB new student admissions portal.",
         portalBtn: "ITB Admissions Portal",
         accredKicker: "Accreditation",
-        accredBody: "The S1 Geodesy & Geomatics Engineering program at ITB is accredited Unggul (Excellent) by BAN-PT and holds international accreditation from ASIIN (Germany).",
+        accredBodyPre: "The S1 Geodesy & Geomatics Engineering program at ITB is accredited",
+        accredBodyMid: "by BAN-PT and holds international accreditation from",
+        accredBodyPost: "(Germany).",
       },
     },
     master: {
@@ -512,48 +766,180 @@ const en = {
       concentrationDesc: "Click a concentration to open the course list, then click a semester to see details.",
       electives: "Elective Courses",
       electivesDesc: "Students may choose elective courses to complement the curriculum based on their interests and research needs.",
-      concentrations: [
-        { label: "Land Administration" },
-        { label: "Hydrography" },
-        { label: "Disaster Management" },
-        { label: "Geodesy and Geomatics Engineering" },
-      ],
+      mandatoryGeneralData: MASTER_MANDATORY_GENERAL_EN,
+      concentrations: MASTER_CONCENTRATIONS_EN,
+      electiveCoursesData: MASTER_ELECTIVE_COURSES_EN,
     },
     doctoral: {
       kicker: "Academics",
       title: "Doctoral Program (S3)",
       subtitle: "Geodesy and Geomatics Engineering — S3 Level",
-      mandatoryKicker: "Curriculum",
       mandatoryTitle: "Mandatory Courses",
       mandatoryDesc: "All doctoral students must complete the following courses as the academic foundation and dissertation completion.",
-      electivesKicker: "Curriculum",
       electivesTitle: "Elective Courses",
       electivesDesc: "Students may choose from the following elective courses.",
+      mandatoryCoursesData: DOCTORAL_MANDATORY_COURSES_EN,
+      electiveCoursesData: DOCTORAL_ELECTIVE_COURSES_EN,
     },
     iup: {
       kicker: "Academics",
       title: "International Undergraduate Program (IUP)",
-      subtitle: "English-Medium B.Eng. in Geodesy and Geomatics — 144 Credits · 8 Semesters",
-      admissionsKicker: "Admissions",
-      admissionsTitle: "Admission Requirements",
-      body1: "The International Undergraduate Program (IUP) provides a competitive educational experience of international quality, fostering a global learning atmosphere for all students. As part of ITB's commitment to serving prospective students from non-national curriculum high schools, the program is open to both Indonesian and foreign nationals.",
-      body2: "The curriculum is designed to prepare students for global competitiveness, requiring a minimum of one semester of outbound exchange to ITB's partner universities abroad. This provides exposure to world-class learning environments and opportunities to build a valuable global network. All academic activities in the International class are delivered entirely in English.",
-      body3: "We offer a globally oriented learning environment that expands students' opportunities through international exposure and an integrated route to master's studies:",
-      highlights: [
-        {
-          title: "International Exposure",
-          desc: "Opportunities for outbound exchange, joint supervision, and engagement with visiting professors.",
+      subtitle: "B.Sc. in Geodesy & Geomatics Engineering — 144 Credits · 8 Semesters",
+      // Sub-nav tabs
+      subNav: {
+        overview: "Overview",
+        timeline: "Admission Timeline",
+        tuition: "Tuition",
+        admission: "Admission",
+        partners: "International Partners",
+        learning: "Learning Experience",
+        curriculum: "Curriculum",
+      },
+      // Overview
+      overview: {
+        kicker: "Program Overview",
+        title: "International Undergraduate Program",
+        stats: [
+          { label: "Degree",   value: "B.Sc. (S.T.)" },
+          { label: "Duration", value: "8 Semesters" },
+          { label: "Credits",  value: "144 Credits" },
+          { label: "Language", value: "100% English" },
+        ],
+        batchBanner: {
+          label: "Batch 2 — Now Open",
+          title: "Registration: April 13 – May 15, 2026",
+          btn: "Apply Now",
         },
-        {
-          title: "Integrated Bachelor-Master Integration Program (IBMP)",
-          desc: "A streamlined pathway that allows qualified students to continue into a master's program within an accelerated timeframe.",
-        },
-      ],
-      ctaKicker: "Learn More",
-      ctaTitle: "IUP Geodesy and Geomatics — ITB",
-      ctaBody: "Find complete information about the IUP program (admission schedules, required documents, tuition fees, and more) on the official ITB and FITB websites.",
-      ctaBtn1: "IUP Info — ITB Website",
-      ctaBtn2: "IUP Geodesi — FITB Website",
+        bodyPre: "The International Undergraduate Program (IUP) provides a competitive educational experience of international quality, fostering a global learning atmosphere for all students.",
+        bodyPost: "The curriculum prepares students for global competitiveness, requiring a minimum of one semester of outbound exchange to ITB's partner universities abroad. All academic activities are delivered entirely in English.",
+        highlights: [
+          {
+            title: "Student Exchange Abroad (SEA)",
+            desc: "Minimum one semester of outbound exchange to partner universities.",
+          },
+          {
+            title: "Fully English-Medium",
+            desc: "All lectures, labs, and assessments are conducted entirely in English.",
+          },
+          {
+            title: "ASIIN Accredited",
+            desc: "Internationally accredited program meeting global engineering education standards.",
+          },
+          {
+            title: "Integrated Master Pathway (IBMP)",
+            desc: "Qualified students can fast-track into a master's program within an accelerated timeframe.",
+          },
+        ],
+      },
+      // Admission Timeline
+      timeline: {
+        kicker: "Selection Schedule",
+        title: "Admission Timeline",
+        selectionKicker: "Selection Process",
+        steps: [
+          { step: "Step 1", label: "Account Registration & Online Form Submission" },
+          { step: "Step 2", label: "ITB-AQ Test (Optional)" },
+          { step: "Step 3", label: "ITB-ELQ Test (Optional)" },
+          { step: "Step 4", label: "Drawing Test for Architecture, Art, and Design" },
+          { step: "Step 5", label: "Announcement of Selection Results" },
+          { step: "Step 6", label: "Re-Registration" },
+        ],
+        batchKicker: "IUP Batch 2 Schedule",
+        batchLabel: "Batch",
+        activityHeader: "Activity",
+        dateHeader: "Date",
+        schedule: [
+          { activity: "Selection Registration",             date: "Apr 13 – May 15, 2026" },
+          { activity: "ITB AQ & ELQ Simulation",            date: "Will be informed later" },
+          { activity: "ITB ELQ Test",                       date: "May 19, 2026" },
+          { activity: "Drawing Test for Architecture",      date: "May 20, 2026" },
+          { activity: "Drawing Test for Art and Design",    date: "May 20, 2026" },
+          { activity: "ITB AQ Test",                        date: "May 21, 2026" },
+          { activity: "Announcement of Selection Results",  date: "June 9, 2026" },
+          { activity: "Re-registration",                    date: "June 10 – 19, 2026" },
+        ],
+        note: "* Schedule subject to change. Check the official ITB Admission website for the latest updates.",
+      },
+      // Tuition
+      tuition: {
+        kicker: "Tuition & Costs",
+        title: "Tuition & Institutional Development Contribution",
+        headers: ["Study Program", "Concentration", "Tuition (UKT)", "IPI / IPI-2"],
+        rows: [
+          ["Geodesy and Geomatics Engineering", "Geoinformatics", "Rp30,000,000", "Rp50,000,000"],
+        ],
+        note: "* UKT is the semester tuition fee. IPI is a one-time institutional development contribution paid upon enrollment.",
+      },
+      // Admission
+      admission: {
+        kicker: "Admissions",
+        title: "Admission Requirements",
+        body: "The IUP is open to both Indonesian nationals and international students. Selection is managed by ITB's International Office in collaboration with the Department.",
+        reqs: [
+          { label: "Education",                 value: "High school graduate (max 3 years prior to admission)" },
+          { label: "Age limit",                 value: "Maximum 22 years old at time of enrollment" },
+          { label: "English proficiency",       value: "IELTS 5.5 or TOEFL iBT 61 (minimum)" },
+          { label: "Selection test",             value: "Pass ITB Academic Qualification Test (English & Sciences)" },
+          { label: "Interview",                  value: "Conducted in English" },
+          { label: "International applicants",   value: "Additional document verification by ITB International Office" },
+        ],
+        ctaKicker: "Apply Now",
+        ctaTitle: "IUP Geodesy & Geomatics — ITB",
+        ctaBody: "Find complete information about admission schedules, required documents, tuition fees, and registration at the official ITB Admission and FITB websites.",
+        ctaBtn: "Apply IUP",
+        downloadsKicker: "Downloads",
+        downloads: [
+          { label: "Handbook PDF" },
+          { label: "Flyer PDF" },
+        ],
+      },
+      // Partners
+      partners: {
+        kicker: "International Exposure",
+        title: "Partner Universities",
+        body: "IUP students complete at least one semester abroad at one of ITB's four official partner universities. Exchange is typically conducted in Semester 7 or 8. Click each partner to see sample courses, cultural notes, and cost of living.",
+        sampleCourses: "Sample Courses",
+        lifeKicker: "Life & Culture",
+        costKicker: "Cost of Living",
+        estimated: "Estimated:",
+        exchangeTiming: "Exchange Timing",
+        tuitionLabel: "Tuition:",
+        semester78: "Semester 7 or 8",
+        list: IUP_PARTNERS_EN,
+      },
+      // Learning
+      learning: {
+        kicker: "Learning Experience",
+        title: "How You Will Learn",
+        body: "Students learn through lectures, tutorials, laboratory work, group projects, and independent study. The program emphasizes analytical thinking, problem-solving, and collaborative learning.",
+        methods: [
+          { title: "Lectures & Tutorials",         desc: "Theory-based instruction delivered fully in English, covering all geodesy and geomatics disciplines." },
+          { title: "Laboratory Practice",          desc: "Hands-on work with precision geodetic instruments, UAVs, sonar equipment, and GIS software." },
+          { title: "Group Projects & Capstone",    desc: "Collaborative design projects culminating in a final Capstone Project presented to academic panels." },
+          { title: "International Exchange",       desc: "At least one semester at a partner university. Exchange typically in Semester 7 or 8." },
+        ],
+        fieldCoursesKicker: "Field Courses",
+        fieldCourses: [
+          { title: "Geospatial Expedition", items: ["Navigation & expedition planning", "Risk identification & HSE training", "Map interpretation & compass navigation", "Outdoor survival skills"] },
+          { title: "Field Camp", items: ["Survey planning & field measurement", "Instrument operation & data acquisition", "Data processing & technical reporting"] },
+          { title: "Hydrography Field Course", items: ["Bathymetric survey & tidal analysis", "Single & Multibeam Echosounder", "Sidescan Sonar & Sub-bottom Profiler", "Hydrographic data processing & mapping"] },
+        ],
+      },
+      // Curriculum
+      curriculum: {
+        kicker: "Curriculum Structure",
+        title: "Course by Semester",
+        body: "The curriculum consists of 8 semesters (144 credits). Semester 1 is the Common First Year (TPB).",
+        credits: [
+          { label: "Common First Year",  value: "18 credits" },
+          { label: "Compulsory Courses", value: "34 credits" },
+          { label: "Core Courses",       value: "83 credits" },
+          { label: "Elective Courses",   value: "27 credits" },
+        ],
+        note: "The IUP curriculum is delivered in English; the course names below are translated identically to the regular S1 program.",
+        coursesLabel: "courses",
+        semesters: IUP_SEMESTERS_EN,
+      },
     },
   },
 
@@ -573,9 +959,15 @@ const en = {
       },
     },
     groups: {
-      kicker: "Research Group",
       tabKicker: "Research Group",
       lecturers: "Lecturers",
+      viewGroup: "View Research Group",
+      descriptions: {
+        srig: "Satellite positioning, Earth's gravity field, geodetic datum realization, GNSS networks, and geodynamics.",
+        stig: "UAV photogrammetry, LiDAR, digital twin, 3D city modeling, satellite image classification, and spatial databases.",
+        hidro: "Bathymetric surveys, coastal monitoring, maritime boundary, tidal analysis, seafloor mapping, and navigation.",
+        siska: "3D cadastre infrastructure, land administration, disaster monitoring, urban geospatial systems, and road surveys.",
+      },
     },
     labs: {
       kicker: "Infrastructure",
@@ -608,6 +1000,28 @@ const en = {
       aboutKicker: "About the Research Group",
       researchKicker: "Research Areas",
       lecturersKicker: "Lecturers",
+      groups: {
+        srig: {
+          fullName: "Geodesy Engineering Science and Innovation Research Group",
+          intro: "The Geodesy Research Group is a scientific discipline concerned with measurements on the Earth's surface, from aircraft, and from spacecraft, to study the shape and size of the Earth, planets, and satellites, as well as their changes over time. This group also studies the precise determination of the position and velocity of points or objects on the Earth's surface, or in orbit around the Earth and other planets, within a defined reference system, and applies this knowledge to a wide range of scientific and engineering applications using mathematics, physics, astronomy, and computer science. According to IAG's latest definition of geodesy, the discipline's main fields of study are divided into three parts: positioning, determination of the gravity field, and the temporal variation of position and the gravity field, with the Earth and other celestial bodies as the spatial domain. Each field of study spans an extremely broad spectrum, from theoretical to practical, from the Earth to other celestial bodies, encompassing land, sea, air, and space-based forces. The science of geodesy is closely tied to positioning, which can be expressed qualitatively or quantitatively in 1D, 2D, 3D, and 4D form.",
+          focus: ["Reference Systems", "Earth's Gravity Field", "Earth Rotation & Geokinematics", "Positioning and Its Applications", "Spatial and Temporal Disaster Monitoring", "Geodesy Data Science"],
+        },
+        stig: {
+          fullName: "Geographic Information Science and Technology Research Group",
+          intro: "The Geographic Information Science and Technology Research Group actively organizes academic activities every year. These include workshops and seminars on current geospatial technology, Unmanned Aerial Vehicles (UAV), and Mobile Mapping Systems (MMS). Several public lectures are also held, involving various academics and practitioners. The group also collaborates with the private sector, government, and higher education institutions.",
+          focus: ["Spatial Data Infrastructure", "Algorithm Development and Modeling of Land Use and Land Cover Change", "Close Range & Small Format Aerial Photogrammetry (SFAP)", "Map Automation", "Geospatial Climate Change Database Development", "Geospatial-Based Food Security, Poverty, and Disaster Resilience"],
+        },
+        hidro: {
+          fullName: "Hydrography Research Group",
+          intro: "The Hydrography Research Group specializes in the survey and mapping of water bodies, covering bathymetry, coastal monitoring, maritime navigation, and marine resource management. As the world's largest archipelagic nation, Indonesia requires competent hydrography experts, and this group exists to meet that need through research and education relevant to the conditions of Indonesian waters.",
+          focus: ["Marine Boundary Delimitation Science and Engineering", "Marine and Coastal Governance, Marine Cadastre", "Hydrographic Survey and Mapping", "Hydrographic Engineering and Design Criteria", "Marine and Coastal Disaster Management", "Spatial Modeling of Coastal and Marine Resources and Hazards", "Watershed Modeling", "Marine Navigation and Robotics", "Deep Sea Exploration", "Hydrographic Datum Determination"],
+        },
+        siska: {
+          fullName: "Spatial Systems and Cadastre Research Group",
+          intro: "The Spatial Systems and Cadastre Research Group was previously part of the Faculty of Civil and Environmental Engineering. In 2007, the group moved to the Faculty of Earth Sciences and Technology. The group's research focuses on cadastre — a parcel-based land information system that provides up-to-date information on land matters, such as land rights and the boundaries and responsibilities of land ownership and management.",
+          focus: ["Disaster Management Research", "Surveying Research", "3D Cadastral Infrastructure Research", "Cadastre Research"],
+        },
+      },
     },
   },
 
@@ -653,6 +1067,7 @@ const en = {
     address: "Labtek IX-C Institut Teknologi Bandung\nJl. Ganesha No. 10, Bandung 40132\nWest Java, Indonesia",
     hours: "Monday – Friday, 08:00 – 16:00 WIB",
     mapLabel: "Gedung Labtek IX-C — ITB, Bandung",
+    mapTitle: "Location of the Department of Geodesy and Geomatics Engineering ITB",
     form: {
       title: "Send a Message",
       name: "Full Name *",
@@ -682,7 +1097,6 @@ const en = {
   // ── GENERIC PAGE ──────────────────────────────────────────
   generic: {
     section: "Section",
-    comingSoon: "Coming Soon",
     body: "This section is currently being developed. Please check back later for updates!",
     backToHome: "Back to Home",
   },

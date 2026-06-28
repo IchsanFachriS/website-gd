@@ -1,140 +1,10 @@
 import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
+import { useLanguage } from "../../../i18n";
 
-const SUB_TABS = [
-  { id: "overview",   label: "Overview" },
-  { id: "curriculum", label: "Kurikulum" },
-  { id: "admission",  label: "Admission" },
-];
-
-// ── Mandatory courses ───────────────────────────────────────
-const mandatoryCourses = [
-  { code: "MA1101", name: "Matematika I",                             credits: 4, semester: 1 },
-  { code: "FI1101", name: "Fisika Dasar I",                           credits: 3, semester: 1 },
-  { code: "KI1101", name: "Kimia Dasar I",                            credits: 3, semester: 1 },
-  { code: "WI1101", name: "Pancasila",                                credits: 2, semester: 1 },
-  { code: "WI1102", name: "Berpikir Komputasional",                   credits: 2, semester: 1 },
-  { code: "WI1103", name: "Pengantar Prinsip Keberlanjutan",          credits: 2, semester: 1 },
-  { code: "WI1111", name: "Laboratorium Fisika Dasar",                credits: 1, semester: 1 },
-  { code: "WI1112", name: "Laboratorium Kimia Dasar",                 credits: 1, semester: 1 },
-  { code: "GD1201", name: "Aljabar Linier Terapan",                   credits: 3, semester: 2 },
-  { code: "GD1202", name: "Mekanika dan Gaya Berat",                  credits: 3, semester: 2 },
-  { code: "WI2001", name: "Pengenalan Rekayasa dan Desain",           credits: 3, semester: 2 },
-  { code: "WI2002", name: "Literasi Data dan Inteligensi Artifisial", credits: 2, semester: 2 },
-  { code: "WI2004", name: "Bahasa Inggris",                           credits: 2, semester: 2 },
-  { code: "WI2005", name: "Bahasa Indonesia",                         credits: 2, semester: 2 },
-  { code: "WF1211", name: "Sistem Bumi",                              credits: 3, semester: 2 },
-  { code: "GD2101", name: "Statistika dan Probabilistik",             credits: 3, semester: 3 },
-  { code: "GD2103", name: "Fisika Gelombang",                         credits: 3, semester: 3 },
-  { code: "WI2023", name: "Olah Raga",                                credits: 1, semester: 3 },
-  { code: "GD2102", name: "Penentuan Posisi",                         credits: 3, semester: 3 },
-  { code: "GD2104", name: "Geodesi Geometrik",                        credits: 3, semester: 3 },
-  { code: "GD2105", name: "Hukum Perundangan Geospasial",             credits: 3, semester: 3 },
-  { code: "GD2106", name: "Ekspedisi Geospasial",                     credits: 2, semester: 3 },
-  { code: "GD2201", name: "Estimasi dan Aproksimasi",                 credits: 2, semester: 4 },
-  { code: "GD2202", name: "Komputasi Geodetik",                       credits: 3, semester: 4 },
-  { code: "GD2203", name: "Dasar-dasar Geodesi Fisis",                credits: 2, semester: 4 },
-  { code: "GD2204", name: "Sistem Referensi Geometrik",               credits: 3, semester: 4 },
-  { code: "GD2205", name: "Pemetaan Terestris",                       credits: 3, semester: 4 },
-  { code: "GD2206", name: "Geodesi Satelit",                          credits: 2, semester: 4 },
-  { code: "GD3101", name: "Basis Data Spasial",                       credits: 3, semester: 5 },
-  { code: "GD3102", name: "Kartografi",                               credits: 3, semester: 5 },
-  { code: "GD3103", name: "Hidrografi",                               credits: 3, semester: 5 },
-  { code: "GD3104", name: "Fotogrametri",                             credits: 3, semester: 5 },
-  { code: "GD3105", name: "Survei GNSS",                              credits: 3, semester: 5 },
-  { code: "WI2006", name: "Kewarganegaraan",                          credits: 2, semester: 6 },
-  { code: "WI201X", name: "Agama",                                    credits: 2, semester: 6 },
-  { code: "GD3201", name: "Survei Konstruksi",                        credits: 3, semester: 6 },
-  { code: "GD3202", name: "Penginderaan Jauh",                        credits: 3, semester: 6 },
-  { code: "GD3203", name: "Pemetaan Tematik",                         credits: 3, semester: 6 },
-  { code: "GD3204", name: "Kemah Kerja",                              credits: 3, semester: 6 },
-  { code: "GD4101", name: "Kerja Praktik",                            credits: 2, semester: 7 },
-  { code: "GD4102", name: "Proposal Capstone Project",                credits: 1, semester: 7 },
-  { code: "GD4103", name: "Sistem Informasi Geografis",               credits: 3, semester: 7 },
-  { code: "GD4104", name: "Sistem Kadaster",                          credits: 3, semester: 7 },
-  { code: "GD4201", name: "Capstone Project",                         credits: 3, semester: 8 },
-  { code: "GD4202", name: "Geografi Lingkungan",                      credits: 3, semester: 8 },
-  { code: "WI2023", name: "Manajemen Bisnis dan Kewirausahaan",       credits: 2, semester: 8 },
-];
-
-const specializationPackages = [
-  {
-    id: "hidro",
-    abbr: "HIDRO",
-    name: "Hidrografi (12 SKS)",
-    description: "Paket spesialisasi hidrografi ini akan memberikan materi lanjutan yang lebih rinci mengenai hidrografi hingga setelah menyelesaikan seluruh mata kuliah wajib di Prodi Sarjana Teknik Geodesi dan Geomatika serta pilihan pada paket ini, akan setara dengan materi pembelajaran untuk pendidikan surveyor hidrografi sesuai standar internasional S-5B IHO.",
-    accent: "var(--blue)",
-    courses: [
-      { code: "GD4110", name: "Dasar-Dasar Ilmu Nautika",           credits: 3 },
-      { code: "GD4111", name: "Penentuan Posisi Lepas Pantai",       credits: 3 },
-      { code: "GD4207", name: "Analisis Met-Osean",                  credits: 3 },
-      { code: "GD4208", name: "Praktik-Praktik Hidrografi",          credits: 3 },
-    ],
-  },
-  {
-    id: "stig",
-    abbr: "STIG",
-    name: "Sains dan Teknologi Informasi Geografis (12 SKS)",
-    description: "Spesialisasi ini difokuskan untuk kompetensi dalam pengembangan ekstraksi data dan pemodelan geospasial berbasiskan penginderaan jauh dan sistem informasi geografis untuk analisis lingkungan (environmental).",
-    accent: "var(--orange)",
-    courses: [
-      { code: "GD4118", name: "Analisis Kuantitatif Spasial",        credits: 3 },
-      { code: "GD4119", name: "Penginderaan Jauh Lingkungan",        credits: 3 },
-      { code: "GD4215", name: "Pemodelan Sistem Informasi Geografis", credits: 3 },
-      { code: "GD4120", name: "Fotogrametri Lanjut",                 credits: 3 },
-    ],
-  },
-  {
-    id: "srig",
-    abbr: "SRIG",
-    name: "Sains, Rekayasa dan Inovasi Geodesi (9 SKS)",
-    description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi bumi dan geodinamik, dan penentuan posisi serta implikasinya dengan mempelajari pengukuran dan perepresentasian bentuk dan ukuran bumi yang berubah dengan waktu.",
-    accent: "var(--navy)",
-    courses: [
-      { code: "GD4105", name: "Geodesi Fisis Lanjut",                credits: 3 },
-      { code: "GD4106", name: "Geokinematik",                        credits: 3 },
-      { code: "GD4107", name: "Geodesi Kelautan",                    credits: 2 },
-      { code: "GD4108", name: "Survei Teliti",                       credits: 3 },
-      { code: "GD4217", name: "Aplikasi-Aplikasi GNSS",              credits: 2 },
-      { code: "GD4109", name: "Survei Batas Pengelolaan Energi dan Sumber Daya", credits: 2 },
-      { code: "GD4203", name: "Pengantar Statistik Spasial",         credits: 2 },
-      { code: "GD4204", name: "Pengantar Sistem Spasial",            credits: 2 },
-      { code: "GD4205", name: "Intelijen Geospasial",                credits: 2 },
-      { code: "GD4206", name: "Sistem Monitoring Geodesi untuk Infrastruktur", credits: 3 },
-    ],
-  },
-  {
-    id: "siska",
-    abbr: "SISKA",
-    name: "Sistem Spasial dan Kadaster (9 SKS)",
-    description: "Spesialisasi Sistem Spasial dan Kadaster terdiri dari 4 fokus: Kebencanaan, Administrasi Pertanahan/Kadaster, Infrastruktur Data Spasial Perkotaan, dan Survei Jalan dan Drainase.",
-    accent: "#4a7c59",
-    courses: [
-      { code: "GD4112", name: "Aspek Teknis Kadaster 3-Dimensi",     credits: 2 },
-      { code: "GD4113", name: "Penilaian Lahan",                     credits: 2 },
-      { code: "GD4114", name: "Pengamatan Geodetik untuk Perubahan Iklim", credits: 3 },
-      { code: "GD4115", name: "Geodesi Kebencanaan",                 credits: 3 },
-      { code: "GD4116", name: "Pemodelan Geodesi untuk Kebencanaan", credits: 3 },
-      { code: "GD4212", name: "Sistem Informasi Geospasial untuk Kota Cerdas", credits: 3 },
-      { code: "GD4213", name: "Pemetaan Kota Tiga Dimensi (3D) dengan Drone", credits: 3 },
-      { code: "GD4214", name: "Survei dan Pemetaan Drainase",        credits: 3 },
-      { code: "GD4117", name: "Survei Jalan dan Basis Data Jalan (Leger)", credits: 3 },
-      { code: "GD4209", name: "Survei Kadaster",                     credits: 3 },
-      { code: "GD4210", name: "Pemodelan Digital Tiga Dimensi (3D) Kota", credits: 3 },
-      { code: "GD4211", name: "Survei Jaringan Pipa dan Terowongan", credits: 3 },
-    ],
-  },
-];
-
-const generalElectives = [
-  { code: "GD3106", name: "Ekonomi Hidrografi",                      credits: 2 },
-  { code: "GD3205", name: "Batas Laut",                              credits: 3 },
-  { code: "GD3206", name: "Hidroinformatika",                        credits: 3 },
-  { code: "GD3207", name: "Survei Deformasi",                        credits: 3 },
-  { code: "GD4001", name: "Penelitian Mandiri",                      credits: 3 },
-  { code: "GD4002", name: "Pengenalan Profesi Surveyor",             credits: 2 },
-];
+interface CourseItem { code: string; name: string; credits: number; semester?: number }
+interface PackageItem { id: string; abbr: string; name: string; description: string; accent: string; courses: CourseItem[] }
 
 function SemesterRow({
   semester,
@@ -143,6 +13,7 @@ function SemesterRow({
   semester: number;
   courses: { code: string; name: string; credits: number }[];
 }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const total = courses.reduce((s, c) => s + c.credits, 0);
   const isTpb = semester <= 1;
@@ -191,7 +62,7 @@ function SemesterRow({
             color: "var(--navy)",
             whiteSpace: "nowrap",
           }}>
-            Semester {semester}
+            {t("academics.tableLabels.semester")} {semester}
           </span>
           {isTpb && (
             <span style={{
@@ -205,7 +76,7 @@ function SemesterRow({
               textTransform: "uppercase" as const,
               flexShrink: 0,
             }}>
-              TPB
+              {t("academics.tableLabels.tpb")}
             </span>
           )}
         </div>
@@ -218,7 +89,7 @@ function SemesterRow({
           letterSpacing: "0.04em",
           flexShrink: 0,
         }}>
-          {total} SKS
+          {total} {t("academics.tableLabels.credits")}
         </span>
         <svg
           viewBox="0 0 12 8"
@@ -245,9 +116,9 @@ function SemesterRow({
             borderBottom: "1px solid var(--gray-100)",
             minWidth: "280px",
           }}>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Kode</span>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Mata Kuliah</span>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)", textAlign: "right" as const }}>SKS</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>{t("academics.tableLabels.code")}</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>{t("academics.tableLabels.course")}</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
           </div>
           {courses.map((c, i) => (
             <div
@@ -297,7 +168,8 @@ function SemesterRow({
   );
 }
 
-function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) {
+function SpecializationCard({ pkg }: { pkg: PackageItem }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
 
   return (
@@ -349,7 +221,7 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
             color: pkg.accent,
             marginBottom: "3px",
           }}>
-            Paket Spesialisasi
+            {t("academics.undergraduate.overview.choosable")}
           </div>
           <div style={{
             fontFamily: "Inter, sans-serif",
@@ -398,9 +270,9 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
             background: "var(--off-white)",
             minWidth: "280px",
           }}>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Kode</span>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>Mata Kuliah</span>
-            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)", textAlign: "right" as const }}>SKS</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>{t("academics.tableLabels.code")}</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>{t("academics.tableLabels.course")}</span>
+            <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--gray-400)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
           </div>
           {pkg.courses.map((c, i) => (
             <div
@@ -428,7 +300,18 @@ function SpecializationCard({ pkg }: { pkg: typeof specializationPackages[0] }) 
 
 // ── Main page ────────────────────────────────────────────────
 export function UndergraduatePage({ onNavigate }: PageProps) {
+  const { t, tr } = useLanguage();
   const [activeTab, setActiveTab] = useState("overview");
+
+  const SUB_TABS = [
+    { id: "overview",   label: t("academics.undergraduate.tabs.overview") },
+    { id: "curriculum", label: t("academics.undergraduate.tabs.curriculum") },
+    { id: "admission",  label: t("academics.undergraduate.tabs.admission") },
+  ];
+
+  const mandatoryCourses = tr<CourseItem[]>("academics.undergraduate.overview.mandatoryCoursesData", []);
+  const specializationPackages = tr<PackageItem[]>("academics.undergraduate.overview.packages", []);
+  const generalElectives = tr<CourseItem[]>("academics.undergraduate.overview.generalElectivesData", []);
 
   const scrollTo = (id: string) => {
     setActiveTab(id);
@@ -468,15 +351,15 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
       {/* ── Breadcrumb ── */}
       <Breadcrumb
         items={[
-          { label: "Academics", page: "academics" },
-          { label: "Undergraduate Program (S1)", page: "" },
+          { label: t("academics.undergraduate.kicker"), page: "academics" },
+          { label: t("academics.undergraduate.title"), page: "" },
         ]}
         onNavigate={onNavigate}
       />
       <PageHero
-        kicker="Academics"
-        title="Undergraduate Program (S1)"
-        subtitle="Program Sarjana Teknik Geodesi dan Geomatika — 144 SKS · 8 Semester"
+        kicker={t("academics.undergraduate.kicker")}
+        title={t("academics.undergraduate.title")}
+        subtitle={t("academics.undergraduate.subtitle")}
       />
 
       {/* ── Sticky sub-nav ── */}
@@ -523,8 +406,8 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
       ════════════════════════════════════════════ */}
       <section id="s1-overview" className="gd-page-section">
         <div className="gd-container">
-          <p className="gd-section-kicker">Program Overview</p>
-          <h2 className="gd-section-title">Program Sarjana Teknik (S1)</h2>
+          <p className="gd-section-kicker">{t("academics.undergraduate.overview.kicker")}</p>
+          <h2 className="gd-section-title">{t("academics.undergraduate.overview.title")}</h2>
           <div className="gd-section-divider" />
 
           {/* Stats strip */}
@@ -537,11 +420,11 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
             marginBottom: "48px",
           }}>
             {[
-              { label: "Gelar",      value: "S.T." },
-              { label: "Durasi",     value: "8 Semester" },
-              { label: "Total SKS",  value: "144 SKS" },
-              { label: "SKS Wajib",  value: "119 SKS" },
-              { label: "SKS Pilihan",value: "25 SKS" },
+              { label: t("academics.undergraduate.overview.stats.degree"),    value: t("academics.undergraduate.overview.stats.degreeVal") },
+              { label: t("academics.undergraduate.overview.stats.duration"),  value: t("academics.undergraduate.overview.stats.durationVal") },
+              { label: t("academics.undergraduate.overview.stats.total"),     value: t("academics.undergraduate.overview.stats.totalVal") },
+              { label: t("academics.undergraduate.overview.stats.mandatory"), value: t("academics.undergraduate.overview.stats.mandatoryVal") },
+              { label: t("academics.undergraduate.overview.stats.elective"),  value: t("academics.undergraduate.overview.stats.electiveVal") },
             ].map((item) => (
               <div key={item.label} style={{
                 background: "var(--white)",
@@ -577,19 +460,15 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
             <div>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "Inter, sans-serif" }}>
-                Program sarjana adalah pendidikan akademik selama <strong>8 semester (4 tahun)</strong> yang mengarah ke gelar <strong>Sarjana Teknik (S.T.)</strong>. Program ini terdiri dari <strong>144 SKS</strong>, di mana <strong>18 SKS</strong> merupakan program dalam <strong>Tahap Persiapan Bersama (TPB)</strong> pada tahun pertama.
+                {t("academics.undergraduate.overview.desc1")}
               </p>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>
-                Mahasiswa dapat memilih salah satu dari empat paket spesialisasi yang mencerminkan kelompok keahlian departemen, atau mengambil mata kuliah pilihan umum sesuai minat.
+                {t("academics.undergraduate.overview.desc2")}
               </p>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
-              {[
-                { title: "Ekskursi Lapangan", desc: "Pengukuran dan survei di berbagai medan nyata di lapangan." },
-                { title: "Magang (Kerja Praktik)", desc: "Pengalaman kerja di industri atau instansi pemerintah selama minimum dua minggu." },
-                { title: "Kemah Kerja", desc: "Praktik terpadu multi-disiplin mengintegrasikan semua ilmu yang telah dipelajari." },
-              ].map((item, i, arr) => (
+              {(tr<{ title: string; desc: string }[]>("academics.undergraduate.overview.highlights", [])).map((item, i, arr) => (
                 <div
                   key={item.title}
                   style={{
@@ -621,8 +500,8 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
         <div className="gd-container">
 
           {/* ── Mandatory ── */}
-          <p className="gd-section-kicker">Mata Kuliah Wajib</p>
-          <h2 className="gd-section-title">Kurikulum Wajib</h2>
+          <p className="gd-section-kicker">{t("academics.undergraduate.overview.curriculumKicker")}</p>
+          <h2 className="gd-section-title">{t("academics.undergraduate.overview.curriculumTitle")}</h2>
           <div className="gd-section-divider" />
 
           <div style={{ display: "flex", flexDirection: "column" as const, marginBottom: "60px" }}>
@@ -634,8 +513,8 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           </div>
 
           {/* ── Elective header ── */}
-          <p className="gd-section-kicker">Mata Kuliah Pilihan</p>
-          <h2 className="gd-section-title">Mata Kuliah Pilihan</h2>
+          <p className="gd-section-kicker">{t("academics.undergraduate.overview.electiveCourses")}</p>
+          <h2 className="gd-section-title">{t("academics.undergraduate.overview.electiveCourses")}</h2>
           <div className="gd-section-divider" />
           <p style={{
             fontFamily: "Inter, sans-serif",
@@ -645,14 +524,14 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
             marginBottom: "32px",
             maxWidth: "700px",
           }}>
-            Mahasiswa wajib menempuh minimal <strong>25 SKS</strong> mata kuliah pilihan. Pilihan tersedia dalam empat paket spesialisasi sesuai kelompok keahlian departemen, serta mata kuliah pilihan umum.
+            {t("academics.undergraduate.overview.electiveDesc")}
           </p>
 
           {/* ── Specialization packages ── */}
           <div style={{ marginBottom: "16px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
               <div style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--navy)" }}>
-                Paket Spesialisasi
+                {t("academics.undergraduate.overview.choosable")}
               </div>
               <div style={{ flex: 1, height: "1px", background: "var(--gray-200)" }} />
             </div>
@@ -667,12 +546,12 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           <div style={{ marginTop: "32px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
               <div style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--navy)" }}>
-                Pilihan Umum
+                {t("academics.undergraduate.overview.generalElectives")}
               </div>
               <div style={{ flex: 1, height: "1px", background: "var(--gray-200)" }} />
             </div>
             <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", marginBottom: "12px" }}>
-              Mata kuliah berikut dapat diambil oleh seluruh mahasiswa tanpa terikat paket spesialisasi tertentu.
+              {t("academics.undergraduate.overview.generalDesc")}
             </p>
             <div style={{ border: "1px solid var(--gray-200)", overflowX: "auto" as const }}>
               <div className="s1-gen-electives-header" style={{
@@ -682,9 +561,9 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                 background: "var(--navy)",
                 minWidth: "280px",
               }}>
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>Kode</span>
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>Mata Kuliah</span>
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)", textAlign: "right" as const }}>SKS</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>{t("academics.tableLabels.code")}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)" }}>{t("academics.tableLabels.course")}</span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.45)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
               </div>
               {generalElectives.map((c, i) => (
                 <div
@@ -715,21 +594,17 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
       ════════════════════════════════════════════ */}
       <section id="s1-admission" className="gd-page-section">
         <div className="gd-container">
-          <p className="gd-section-kicker">Penerimaan Mahasiswa</p>
-          <h2 className="gd-section-title">Admission</h2>
+          <p className="gd-section-kicker">{t("academics.undergraduate.admission.kicker")}</p>
+          <h2 className="gd-section-title">{t("academics.undergraduate.admission.title")}</h2>
           <div className="gd-section-divider" />
 
           <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
             <div>
               <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", fontFamily: "Inter, sans-serif" }}>
-                Penerimaan mahasiswa baru program sarjana dikelola secara terpusat oleh <strong>Institut Teknologi Bandung</strong> melalui berbagai jalur seleksi nasional maupun mandiri.
+                {t("academics.undergraduate.admission.bodyPre")} <strong>Institut Teknologi Bandung</strong> {t("academics.undergraduate.admission.bodyPost")}
               </p>
               <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
-                {[
-                  { jalur: "SNBP", full: "Seleksi Nasional Berdasarkan Prestasi", desc: "Seleksi berdasarkan nilai rapor dan prestasi akademik serta non-akademik siswa.", color: "var(--navy)" },
-                  { jalur: "SNBT", full: "Seleksi Nasional Berdasarkan Tes", desc: "Seleksi berdasarkan hasil Ujian Tulis Berbasis Komputer (UTBK) dari SNPMB.", color: "var(--blue)" },
-                  { jalur: "SM-ITB", full: "Seleksi Mandiri ITB", desc: "Seleksi mandiri ITB untuk calon mahasiswa yang belum lolos jalur nasional.", color: "var(--orange)" },
-                ].map((item) => (
+                {(tr<{ jalur: string; full: string; desc: string; color: string }[]>("academics.undergraduate.admission.routes", [])).map((item) => (
                   <div key={item.jalur} style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: `3px solid ${item.color}`, padding: "14px 16px", display: "flex", gap: "12px", alignItems: "flex-start" }}>
                     <div style={{ flexShrink: 0, background: item.color, color: "var(--white)", fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 800, letterSpacing: "0.06em", padding: "3px 7px", whiteSpace: "nowrap" as const }}>{item.jalur}</div>
                     <div>
@@ -745,20 +620,20 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
               <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
                 <div style={{ position: "relative", zIndex: 1 }}>
-                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>Portal Pendaftaran</div>
-                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>Daftar ke Program S1 Teknik Geodesi dan Geomatika ITB</h3>
+                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.undergraduate.admission.portalKicker")}</div>
+                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.undergraduate.admission.portalTitle")}</h3>
                   <p style={{ fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
-                    Informasi lengkap mengenai jadwal, persyaratan, biaya, dan tata cara pendaftaran tersedia di portal resmi penerimaan mahasiswa baru Institut Teknologi Bandung.
+                    {t("academics.undergraduate.admission.portalBody")}
                   </p>
                   <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
-                    Portal Admisi ITB
+                    {t("academics.undergraduate.admission.portalBtn")}
                   </a>
                 </div>
               </div>
               <div style={{ marginTop: "14px", background: "var(--off-white)", border: "1px solid var(--gray-200)", borderLeft: "3px solid var(--blue)", padding: "16px 18px" }}>
-                <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "6px" }}>Akreditasi</div>
+                <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "var(--blue)", marginBottom: "6px" }}>{t("academics.undergraduate.admission.accredKicker")}</div>
                 <p style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)" }}>
-                  Program S1 Teknik Geodesi dan Geomatika ITB terakreditasi <strong>Unggul</strong> oleh BAN-PT dan memperoleh akreditasi internasional dari <strong>ASIIN</strong> (Jerman).
+                  {t("academics.undergraduate.admission.accredBodyPre")} <strong>Unggul</strong> {t("academics.undergraduate.admission.accredBodyMid")} <strong>ASIIN</strong> {t("academics.undergraduate.admission.accredBodyPost")}
                 </p>
               </div>
             </div>
@@ -770,7 +645,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
       <div className="gd-page-section" style={{ paddingTop: "24px", paddingBottom: "48px" }}>
         <div className="gd-container">
           <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
-            Back to Academics
+            {t("academics.tableLabels.backToAcademics")}
           </button>
         </div>
       </div>

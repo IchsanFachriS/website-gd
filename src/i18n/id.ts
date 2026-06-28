@@ -1,3 +1,261 @@
+// ── Program Sarjana (S1) — data kurikulum (Bahasa Indonesia) ──
+const UNDERGRAD_MANDATORY_COURSES_ID = [
+  { code: "MA1101", name: "Matematika I", credits: 4, semester: 1 },
+  { code: "FI1101", name: "Fisika Dasar I", credits: 3, semester: 1 },
+  { code: "KI1101", name: "Kimia Dasar I", credits: 3, semester: 1 },
+  { code: "WI1101", name: "Pancasila", credits: 2, semester: 1 },
+  { code: "WI1102", name: "Berpikir Komputasional", credits: 2, semester: 1 },
+  { code: "WI1103", name: "Pengantar Prinsip Keberlanjutan", credits: 2, semester: 1 },
+  { code: "WI1111", name: "Laboratorium Fisika Dasar", credits: 1, semester: 1 },
+  { code: "WI1112", name: "Laboratorium Kimia Dasar", credits: 1, semester: 1 },
+  { code: "GD1201", name: "Aljabar Linier Terapan", credits: 3, semester: 2 },
+  { code: "GD1202", name: "Mekanika dan Gaya Berat", credits: 3, semester: 2 },
+  { code: "WI2001", name: "Pengenalan Rekayasa dan Desain", credits: 3, semester: 2 },
+  { code: "WI2002", name: "Literasi Data dan Inteligensi Artifisial", credits: 2, semester: 2 },
+  { code: "WI2004", name: "Bahasa Inggris", credits: 2, semester: 2 },
+  { code: "WI2005", name: "Bahasa Indonesia", credits: 2, semester: 2 },
+  { code: "WF1211", name: "Sistem Bumi", credits: 3, semester: 2 },
+  { code: "GD2101", name: "Statistika dan Probabilistik", credits: 3, semester: 3 },
+  { code: "GD2103", name: "Fisika Gelombang", credits: 3, semester: 3 },
+  { code: "WI2023", name: "Olah Raga", credits: 1, semester: 3 },
+  { code: "GD2102", name: "Penentuan Posisi", credits: 3, semester: 3 },
+  { code: "GD2104", name: "Geodesi Geometrik", credits: 3, semester: 3 },
+  { code: "GD2105", name: "Hukum Perundangan Geospasial", credits: 3, semester: 3 },
+  { code: "GD2106", name: "Ekspedisi Geospasial", credits: 2, semester: 3 },
+  { code: "GD2201", name: "Estimasi dan Aproksimasi", credits: 2, semester: 4 },
+  { code: "GD2202", name: "Komputasi Geodetik", credits: 3, semester: 4 },
+  { code: "GD2203", name: "Dasar-dasar Geodesi Fisis", credits: 2, semester: 4 },
+  { code: "GD2204", name: "Sistem Referensi Geometrik", credits: 3, semester: 4 },
+  { code: "GD2205", name: "Pemetaan Terestris", credits: 3, semester: 4 },
+  { code: "GD2206", name: "Geodesi Satelit", credits: 2, semester: 4 },
+  { code: "GD3101", name: "Basis Data Spasial", credits: 3, semester: 5 },
+  { code: "GD3102", name: "Kartografi", credits: 3, semester: 5 },
+  { code: "GD3103", name: "Hidrografi", credits: 3, semester: 5 },
+  { code: "GD3104", name: "Fotogrametri", credits: 3, semester: 5 },
+  { code: "GD3105", name: "Survei GNSS", credits: 3, semester: 5 },
+  { code: "WI2006", name: "Kewarganegaraan", credits: 2, semester: 6 },
+  { code: "WI201X", name: "Agama", credits: 2, semester: 6 },
+  { code: "GD3201", name: "Survei Konstruksi", credits: 3, semester: 6 },
+  { code: "GD3202", name: "Penginderaan Jauh", credits: 3, semester: 6 },
+  { code: "GD3203", name: "Pemetaan Tematik", credits: 3, semester: 6 },
+  { code: "GD3204", name: "Kemah Kerja", credits: 3, semester: 6 },
+  { code: "GD4101", name: "Kerja Praktik", credits: 2, semester: 7 },
+  { code: "GD4102", name: "Proposal Capstone Project", credits: 1, semester: 7 },
+  { code: "GD4103", name: "Sistem Informasi Geografis", credits: 3, semester: 7 },
+  { code: "GD4104", name: "Sistem Kadaster", credits: 3, semester: 7 },
+  { code: "GD4201", name: "Capstone Project", credits: 3, semester: 8 },
+  { code: "GD4202", name: "Geografi Lingkungan", credits: 3, semester: 8 },
+  { code: "WI2023", name: "Manajemen Bisnis dan Kewirausahaan", credits: 2, semester: 8 },
+];
+
+const UNDERGRAD_PACKAGES_ID = [
+  {
+    id: "hidro", abbr: "HIDRO", name: "Hidrografi (12 SKS)",
+    description: "Paket spesialisasi hidrografi ini akan memberikan materi lanjutan yang lebih rinci mengenai hidrografi. Setelah menyelesaikan seluruh mata kuliah wajib di Prodi Sarjana Teknik Geodesi dan Geomatika serta pilihan pada paket ini, akan setara dengan materi pembelajaran untuk pendidikan surveyor hidrografi sesuai standar internasional S-5B IHO.",
+    courses: [
+      { code: "GD4110", name: "Dasar-Dasar Ilmu Nautika", credits: 3 },
+      { code: "GD4111", name: "Penentuan Posisi Lepas Pantai", credits: 3 },
+      { code: "GD4207", name: "Analisis Met-Osean", credits: 3 },
+      { code: "GD4208", name: "Praktik-Praktik Hidrografi", credits: 3 },
+    ],
+  },
+  {
+    id: "stig", abbr: "STIG", name: "Sains dan Teknologi Informasi Geografis (12 SKS)",
+    description: "Spesialisasi ini difokuskan untuk kompetensi dalam pengembangan ekstraksi data dan pemodelan geospasial berbasiskan penginderaan jauh dan sistem informasi geografis untuk analisis lingkungan (environmental).",
+    courses: [
+      { code: "GD4118", name: "Analisis Kuantitatif Spasial", credits: 3 },
+      { code: "GD4119", name: "Penginderaan Jauh Lingkungan", credits: 3 },
+      { code: "GD4215", name: "Pemodelan Sistem Informasi Geografis", credits: 3 },
+      { code: "GD4120", name: "Fotogrametri Lanjut", credits: 3 },
+    ],
+  },
+  {
+    id: "srig", abbr: "SRIG", name: "Sains, Rekayasa dan Inovasi Geodesi (9 SKS)",
+    description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi bumi dan geodinamik, dan penentuan posisi serta implikasinya dengan mempelajari pengukuran dan perepresentasian bentuk dan ukuran bumi yang berubah dengan waktu.",
+    courses: [
+      { code: "GD4105", name: "Geodesi Fisis Lanjut", credits: 3 },
+      { code: "GD4106", name: "Geokinematik", credits: 3 },
+      { code: "GD4107", name: "Geodesi Kelautan", credits: 2 },
+      { code: "GD4108", name: "Survei Teliti", credits: 3 },
+      { code: "GD4217", name: "Aplikasi-Aplikasi GNSS", credits: 2 },
+      { code: "GD4109", name: "Survei Batas Pengelolaan Energi dan Sumber Daya", credits: 2 },
+      { code: "GD4203", name: "Pengantar Statistik Spasial", credits: 2 },
+      { code: "GD4204", name: "Pengantar Sistem Spasial", credits: 2 },
+      { code: "GD4205", name: "Intelijen Geospasial", credits: 2 },
+      { code: "GD4206", name: "Sistem Monitoring Geodesi untuk Infrastruktur", credits: 3 },
+    ],
+  },
+  {
+    id: "siska", abbr: "SISKA", name: "Sistem Spasial dan Kadaster (9 SKS)",
+    description: "Spesialisasi Sistem Spasial dan Kadaster terdiri dari 4 fokus: Kebencanaan, Administrasi Pertanahan/Kadaster, Infrastruktur Data Spasial Perkotaan, dan Survei Jalan dan Drainase.",
+    courses: [
+      { code: "GD4112", name: "Aspek Teknis Kadaster 3-Dimensi", credits: 2 },
+      { code: "GD4113", name: "Penilaian Lahan", credits: 2 },
+      { code: "GD4114", name: "Pengamatan Geodetik untuk Perubahan Iklim", credits: 3 },
+      { code: "GD4115", name: "Geodesi Kebencanaan", credits: 3 },
+      { code: "GD4116", name: "Pemodelan Geodesi untuk Kebencanaan", credits: 3 },
+      { code: "GD4212", name: "Sistem Informasi Geospasial untuk Kota Cerdas", credits: 3 },
+      { code: "GD4213", name: "Pemetaan Kota Tiga Dimensi (3D) dengan Drone", credits: 3 },
+      { code: "GD4214", name: "Survei dan Pemetaan Drainase", credits: 3 },
+      { code: "GD4117", name: "Survei Jalan dan Basis Data Jalan (Leger)", credits: 3 },
+      { code: "GD4209", name: "Survei Kadaster", credits: 3 },
+      { code: "GD4210", name: "Pemodelan Digital Tiga Dimensi (3D) Kota", credits: 3 },
+      { code: "GD4211", name: "Survei Jaringan Pipa dan Terowongan", credits: 3 },
+    ],
+  },
+];
+
+const UNDERGRAD_GENERAL_ELECTIVES_ID = [
+  { code: "GD3106", name: "Ekonomi Hidrografi", credits: 2 },
+  { code: "GD3205", name: "Batas Laut", credits: 3 },
+  { code: "GD3206", name: "Hidroinformatika", credits: 3 },
+  { code: "GD3207", name: "Survei Deformasi", credits: 3 },
+  { code: "GD4001", name: "Penelitian Mandiri", credits: 3 },
+  { code: "GD4002", name: "Pengenalan Profesi Surveyor", credits: 2 },
+];
+
+// ── Program Doktoral (S3) — data kurikulum (Bahasa Indonesia) ──
+const DOCTORAL_MANDATORY_COURSES_ID = [
+  { code: "WI7001", name: "Literasi Digital, AI, dan Etika Akademik", credits: 2, semester: 1 },
+  { code: "GD7101", name: "Metodologi Penelitian", credits: 3, semester: 1 },
+  { code: "GD7012", name: "Ujian Kualifikasi", credits: 3, semester: 1 },
+  { code: "WI7002", name: "Filsafat Ilmu Pengetahuan", credits: 2, semester: 2 },
+  { code: "GD7021", name: "Penyusunan Proposal", credits: 5, semester: 2 },
+  { code: "GD8011", name: "Penelitian Doktoral I", credits: 8, semester: 3 },
+  { code: "GD8012", name: "Seminar Kemajuan I", credits: 2, semester: 3 },
+  { code: "GD8021", name: "Penelitian Doktoral II", credits: 8, semester: 4 },
+  { code: "GD8022", name: "Seminar Kemajuan II", credits: 2, semester: 4 },
+  { code: "GD8031", name: "Penelitian Doktoral III", credits: 8, semester: 5 },
+  { code: "GD8032", name: "Seminar Kemajuan III", credits: 2, semester: 5 },
+  { code: "GD8041", name: "Penelitian Doktoral IV", credits: 8, semester: 6 },
+  { code: "GD8091", name: "Penulisan Disertasi", credits: 2, semester: 6 },
+  { code: "GD8099", name: "Sidang Doktor", credits: 3, semester: 6 },
+];
+
+const DOCTORAL_ELECTIVE_COURSES_ID = [
+  { code: "GD7000", name: "Topik Khusus Geodesi", credits: 2, semester: 1 },
+  { code: "GD7001", name: "Topik Khusus Geomatika", credits: 2, semester: 1 },
+  { code: "GD7002", name: "Studi Mandiri", credits: 3, semester: 1 },
+  { code: "GD7202", name: "Ilmu Sistem Bumi", credits: 4, semester: 4 },
+  { code: "GD7203", name: "Telaah Hidrografi", credits: 4, semester: 4 },
+  { code: "GD7204", name: "Sains Pengamatan Bumi", credits: 4, semester: 4 },
+  { code: "GD7205", name: "Survei Rekayasa dan Infrastruktur", credits: 4, semester: 4 },
+  { code: "GD8102", name: "Sains Informasi Geografis", credits: 4, semester: 5 },
+  { code: "GD8103", name: "Sistem Kadaster Modern", credits: 4, semester: 5 },
+  { code: "GD8104", name: "Akta Sains Maritim", credits: 4, semester: 5 },
+  { code: "GD8105", name: "Pemodelan Geodesi", credits: 4, semester: 5 },
+];
+
+// ── Program Magister (S2) — data kurikulum (Bahasa Indonesia) ──
+const MASTER_MANDATORY_GENERAL_ID = [
+  { code: "WI7001", name: "Literasi Digital, AI, & Etika Akademik", credits: 2, semester: 1 },
+  { code: "GD5103", name: "Metodologi Penelitian", credits: 3, semester: 1 },
+  { code: "GD5101", name: "Sistem Referensi Geospasial", credits: 3, semester: 1 },
+  { code: "GD5110", name: "Metodologi Pemetaan", credits: 4, semester: 1 },
+  { code: "GD5000", name: "Kolokium", credits: 4, semester: 1 },
+];
+
+const MASTER_CONCENTRATIONS_ID = [
+  {
+    id: "pertanahan", label: "Administrasi Pertanahan", color: "var(--orange)",
+    courses: [
+      { code: "GD5101", name: "Hukum dan Kebijakan Pertanahan", credits: 3, semester: 1 },
+      { code: "GD5102", name: "Administrasi dan Manajemen Pertanahan", credits: 3, semester: 1 },
+      { code: "GD5103", name: "Kadaster dan Registrasi Tanah", credits: 3, semester: 2 },
+      { code: "GD5104", name: "Penilaian Tanah dan Properti", credits: 3, semester: 2 },
+      { code: "GD5105", name: "Pengelolaan Sumber Daya Agraria", credits: 3, semester: 3 },
+    ],
+  },
+  {
+    id: "hidrografi", label: "Hidrografi", color: "var(--blue)",
+    courses: [
+      { code: "GD5201", name: "Survei Hidrografi Lanjut", credits: 3, semester: 1 },
+      { code: "GD5202", name: "Sistem Navigasi dan Penentuan Posisi", credits: 3, semester: 1 },
+      { code: "GD5203", name: "Pemodelan Dasar Laut", credits: 3, semester: 2 },
+      { code: "GD5204", name: "Oseanografi Fisika", credits: 3, semester: 2 },
+      { code: "GD5205", name: "Manajemen Data Hidrografi", credits: 3, semester: 3 },
+    ],
+  },
+  {
+    id: "kebencanaan", label: "Kebencanaan", color: "#16a34a",
+    courses: [
+      { code: "GD5301", name: "Mitigasi dan Manajemen Bencana", credits: 3, semester: 1 },
+      { code: "GD5302", name: "Pemantauan Deformasi Geodetik", credits: 3, semester: 1 },
+      { code: "GD5303", name: "Penginderaan Jauh untuk Bencana", credits: 3, semester: 2 },
+      { code: "GD5304", name: "Analisis Risiko Geospasial", credits: 3, semester: 2 },
+      { code: "GD5305", name: "Sistem Peringatan Dini", credits: 3, semester: 3 },
+    ],
+  },
+  {
+    id: "geodesi", label: "Teknik Geodesi dan Geomatika", color: "var(--navy)",
+    courses: [
+      { code: "GD5401", name: "Geodesi Satelit Lanjut", credits: 3, semester: 1 },
+      { code: "GD5402", name: "Pemetaan dan Kartografi Lanjut", credits: 3, semester: 1 },
+      { code: "GD5403", name: "Jaringan Geodetik", credits: 3, semester: 2 },
+      { code: "GD5404", name: "Geomatika Terestris Lanjut", credits: 3, semester: 2 },
+      { code: "GD5405", name: "Komputasi Geodetik", credits: 3, semester: 3 },
+    ],
+  },
+];
+
+const MASTER_ELECTIVE_COURSES_ID = [
+  { code: "GD6001", name: "Topik Khusus Geodesi I", credits: 3, semester: 1 },
+  { code: "GD6002", name: "Topik Khusus Geodesi II", credits: 3, semester: 2 },
+  { code: "GD6003", name: "Pemrosesan Data Spasial Lanjut", credits: 3, semester: 1 },
+  { code: "GD6004", name: "Sistem Informasi Geografis Lanjut", credits: 3, semester: 2 },
+  { code: "GD6005", name: "Fotogrametri dan Penginderaan Jauh Lanjut", credits: 3, semester: 1 },
+  { code: "GD6006", name: "Geodesi Fisis Lanjut", credits: 3, semester: 2 },
+];
+
+// ── Program Sarjana Internasional (IUP) — kurikulum (Bahasa Indonesia) ──
+// Catatan: kurikulum IUP disampaikan dalam Bahasa Inggris; terjemahan
+// nama mata kuliah berikut mengikuti penamaan pada program S1 reguler.
+const IUP_SEMESTERS_ID = [
+  { sem: 1, courses: ["Matematika I", "Fisika Dasar I", "Kimia Dasar I", "Pancasila", "Berpikir Komputasional", "Pengantar Prinsip Keberlanjutan", "Laboratorium Fisika Dasar", "Laboratorium Kimia Dasar"] },
+  { sem: 2, courses: ["Aljabar Linier Terapan", "Mekanika dan Gaya Berat", "Pengenalan Rekayasa dan Desain", "Literasi Data dan Inteligensi Artifisial", "Bahasa Inggris", "Bahasa Indonesia", "Sistem Bumi"] },
+  { sem: 3, courses: ["Statistika dan Probabilistik", "Fisika Gelombang", "Olah Raga", "Penentuan Posisi", "Geodesi Geometrik", "Hukum Perundangan Geospasial", "Ekspedisi Geospasial"] },
+  { sem: 4, courses: ["Estimasi dan Aproksimasi", "Komputasi Geodetik", "Dasar-dasar Geodesi Fisis", "Sistem Referensi Geometrik", "Pemetaan Terestris", "Geodesi Satelit"] },
+  { sem: 5, courses: ["Basis Data Spasial", "Kartografi", "Hidrografi", "Fotogrametri", "Survei GNSS"] },
+  { sem: 6, courses: ["Kewarganegaraan", "Agama", "Survei Konstruksi", "Penginderaan Jauh", "Pemetaan Tematik", "Kemah Kerja"] },
+  { sem: 7, courses: ["Sistem Informasi Geografis", "Sistem Kadaster", "Kerja Praktik", "Proposal Capstone Project"] },
+  { sem: 8, courses: ["Manajemen Bisnis dan Kewirausahaan", "Geografi Lingkungan", "Capstone Project"] },
+];
+
+const IUP_PARTNERS_ID = [
+  {
+    abbr: "TUM", name: "Technische Universität München", country: "Jerman", program: "Geodesi dan Geoinformasi",
+    desc: "Menduduki peringkat ke-22 dalam QS World University Rankings 2026, dengan keunggulan khusus di bidang Teknik (peringkat ke-19 dunia) dan Ilmu Pengetahuan Alam.",
+    tuition: "€350", living: "€950–1.000 / bulan",
+    sample: ["Satelit Altimetri dan Oseanografi Fisik", "Pengelolaan Lahan dan Air Terpadu", "Hidrogeodesi: Pemantauan Perairan Permukaan dari Luar Angkasa", "GIS Lanjutan untuk Teknik Lingkungan", "Kewirausahaan"],
+    social: ["Bahasa Inggris banyak digunakan; pengetahuan dasar bahasa Jerman berguna untuk kehidupan sehari-hari", "München sangat internasional — Bahasa Inggris dapat digunakan di sebagian besar wilayah perkotaan", "Ketepatan waktu (Pünktlichkeit) merupakan nilai budaya yang penting", "Perjalanan akhir pekan yang mudah ke Austria, Swiss, dan Italia Utara"],
+    cost: "Makanan di kantin ~€4–5; warung Döner halal tersedia luas; pasar Asia mudah dijangkau",
+  },
+  {
+    abbr: "TUHH", name: "Technische Universität Hamburg", country: "Jerman", program: "Geo-Hidroinformatika",
+    desc: "Sebuah universitas teknik yang muda dan dinamis, yang berlandaskan pada penelitian dan inovasi berkualitas tinggi. Misi strategis TUHH: Teknik untuk Menghadapi Perubahan Iklim.",
+    tuition: "€350", living: "€950–1.000 / bulan",
+    sample: ["Tren Terkini dalam Teknik Lingkungan", "Pengantar Teknik Berbasis Iklim", "Sistem Informasi Geospasial dalam Pengelolaan Air", "Topik Lanjutan dalam Manajemen dan SDM"],
+    social: ["Orang Jerman mungkin terlihat serius, tetapi sopan dan terbuka jika didekati dengan hormat", "Waktu sangat penting dalam interaksi sosial", "Restoran halal tersedia luas; toko kelontong Turki/Arab"],
+    cost: "Belanja bahan makanan: €10–30; Restoran halal: €4–10; Kantin: €2–5",
+  },
+  {
+    abbr: "HCU", name: "HafenCity University Hamburg", country: "Jerman", program: "Geodesi dan Geoinformatika",
+    desc: "Universitas negeri khusus yang berfokus pada arsitektur, teknik sipil, dan pengembangan perkotaan. Model pembelajaran yang terintegrasi dengan praktik.",
+    tuition: "€350", living: "€950–1.000 / bulan",
+    sample: ["Mata kuliah inti Geodesi & Geoinformatika", "Pengembangan perkotaan & infrastruktur", "BIM dan konstruksi digital", "Analisis spasial"],
+    social: ["Hamburg adalah kota pelabuhan internasional dengan kehidupan budaya yang kaya", "ESN menghubungkan mahasiswa dari berbagai universitas", "Acara internasional rutin membangun jaringan global"],
+    cost: "Serupa dengan TUHH; Kantin tersedia di kampus",
+  },
+  {
+    abbr: "UTM", name: "Universiti Teknologi Malaysia", country: "Malaysia", program: "Geoinformasi",
+    desc: "Peringkat ke-153 dunia dan ke-25 di Asia (QS 2026). Menawarkan pembelajaran praktis yang kuat dan biaya hidup yang terjangkau.",
+    tuition: "RM5.500", living: "Rp 5.000.000–10.000.000 / bulan",
+    sample: ["Survei Industri", "Pemindaian Laser Darat (TLS)", "Pengolahan dan Analisis Pasang Surut", "Fotogrametri Digital", "Penentuan Posisi Satelit II"],
+    social: ["Bahasa Melayu mirip dengan bahasa Indonesia — komunikasi berjalan lancar", "Dosen dan teman sekelas menunjukkan ketertarikan terhadap mahasiswa Indonesia", "Sistem pra-universitas membuat banyak mahasiswa lokal berusia lebih tua"],
+    cost: "Makan di kantin: RM 4,5 (~Rp 18.000); Restoran: RM 8–15",
+  },
+];
+
 const id = {
   // ── NAV ────────────────────────────────────────────────────
   nav: {
@@ -31,21 +289,8 @@ const id = {
 
   // ── COMMON ─────────────────────────────────────────────────
   common: {
-    backToHome: "Kembali ke Beranda",
-    backToAcademics: "Kembali ke Akademik",
     backToResearch: "← Kembali ke Riset",
-    comingSoon: "Segera Hadir",
-    comingSoonBody: "Bagian ini sedang dikembangkan. Silakan kunjungi kembali untuk pembaruan!",
-    sectionBeingDeveloped: "Bagian",
-    explorePrograms: "Jelajahi Program",
-    ourHistory: "Sejarah Kami",
     contactUs: "Hubungi Kami",
-    applyITB: "Daftar ke ITB",
-    contact: "Kontak",
-    learnMore: "Pelajari Lebih Lanjut",
-    viewDetails: "Rincian Program",
-    viewResearchGroup: "Lihat Kelompok Keahlian",
-    allResearchGroups: "Semua Kelompok Keahlian",
     scrollToTop: "Kembali ke atas ↑",
     skipToMain: "Lewati ke konten utama",
     previousSlide: "Sebelumnya",
@@ -283,6 +528,79 @@ const id = {
     },
   },
 
+  // ── VISI, MISI & TUJUAN (tab Profil/Visi & Misi) ───────────
+  vmt: {
+    pageSubtitle: "Visi, Misi & Tujuan Program Sarjana dan Pascasarjana",
+    tabs: {
+      fitb:   "FITB",
+      dept:   "Departemen (S1)",
+      master: "Program Magister (S2)",
+      doctor: "Program Doktor (S3)",
+    },
+    labels: {
+      visi:        "Visi",
+      visiTitle:   "Visi Program Studi",
+      misi:        "Misi",
+      misiTitle:   "Misi Program Studi",
+      tujuan:      "Tujuan Program",
+      tujuanTitle: "Tujuan Program Studi",
+      tentang:     "Tentang",
+    },
+    // ── FITB ──────────────────────────────────────────────────
+    fitb: {
+      headerTitle: "Fakultas Ilmu dan Teknologi Kebumian (FITB) — Institut Teknologi Bandung",
+      headerSub:   "Fakultas Ilmu dan Teknologi Kebumian",
+      visiTitle:   "Visi Fakultas",
+      misiTitle:   "Misi Fakultas",
+      aboutTitle:  "Tentang FITB",
+      link:        "Kunjungi Situs Resmi FITB",
+      visi: "Fakultas Ilmu dan Teknologi Kebumian bercita-cita menjadi salah satu institusi terdepan dalam pendidikan, penelitian, dan inovasi ilmu dan teknologi kebumian — yang kompetitif, berkualitas tinggi, inisiatif, dan berkontribusi bagi kebutuhan bangsa dan negara.",
+      misi: [
+        "Membina, mengkaji, mengembangkan, dan menerapkan ilmu dan teknologi kebumian yang sesuai untuk memenuhi kebutuhan Indonesia.",
+        "Membangun jejaring kerja sama internasional dengan universitas, pusat penelitian, dan lembaga strategis di dalam maupun luar negeri untuk mengembangkan kolaborasi berkelanjutan di bidang ilmu dan teknologi kebumian.",
+      ],
+    },
+    // ── Departemen / S1 ───────────────────────────────────────
+    dept: {
+      headerTitle: "Departemen Teknik Geodesi & Geomatika ITB — Program Sarjana (S1)",
+      headerSub:   "Teknik Geodesi dan Geomatika — FITB ITB",
+    },
+    // ── Magister S2 ───────────────────────────────────────────
+    master: {
+      headerTitle: "Program Studi Magister Teknik Geodesi dan Geomatika (S2)",
+      headerSub:   "Program Studi Magister — FITB ITB",
+      visi: "Menjadi pusat pendidikan magister terdepan dengan reputasi nasional dan internasional di bidang rekayasa geospasial, yang menghasilkan lulusan dengan kemampuan sintesis, inovatif, dan etis, serta mampu mengembangkan solusi non-rutin dan kompleks lintas disiplin untuk menjawab tantangan nasional dan global.",
+      misi: [
+        "Menyelenggarakan pendidikan magister berkualitas berbasis rekayasa geospasial, dengan penekanan pada penguasaan sintesis keilmuan, pengembangan metode, dan inovasi untuk menyelesaikan masalah non-rutin dan kompleks.",
+        "Mengembangkan proses pembelajaran yang berorientasi pada penelitian interdisipliner dan terapan untuk menghasilkan solusi rekayasa geospasial yang relevan dengan tantangan nasional dan global.",
+        "Memperkuat kapasitas analisis, perancangan, dan evaluasi solusi geospasial terintegrasi, dengan mempertimbangkan aspek teknis, sosial, ekonomi, budaya, lingkungan, dan bisnis.",
+        "Menghasilkan lulusan yang adaptif, mandiri, dan berdaya saing nasional-internasional, siap berperan sebagai profesional, inovator, dan peneliti muda di bidang geodesi dan geomatika.",
+      ],
+      tujuanIntro: "Program Studi Magister Teknik Geodesi dan Geomatika bertujuan menghasilkan lulusan yang:",
+      tujuan: [
+        "Dapat mengomunikasikan secara formal gagasan dan pengetahuan baik secara tertulis maupun lisan untuk menjelaskan pendekatan, metode, dan teknologi dalam menyelesaikan masalah terbuka (non-rutin) di bidang rekayasa geospasial dengan perspektif interdisipliner.",
+        "Menunjukkan kemampuan sintesis dalam mendefinisikan masalah dan merumuskan solusinya beserta tindakan teknologinya (baik dalam pendefinisian maupun penyelesaian masalah) untuk suatu fenomena geospasial yang dikaji.",
+      ],
+    },
+    // ── Doktor S3 ─────────────────────────────────────────────
+    doctor: {
+      headerTitle: "Program Studi Doktor Teknik Geodesi dan Geomatika (S3)",
+      headerSub:   "Program Studi Doktor — FITB ITB",
+      visi: "Menjadi program studi terdepan dalam mengembangkan landasan keilmuan yang berdampak di bidang rekayasa geospasial, yang menghasilkan lulusan yang kompetitif, berkualitas tinggi, berinisiatif, dan berkontribusi bagi kebutuhan bangsa dan negara.",
+      misi: [
+        "Menyelenggarakan pendidikan tinggi berkualitas di bidang rekayasa geospasial berbasis perkembangan ilmu dan teknologi terkini.",
+        "Mengembangkan penelitian yang inovatif dan aplikatif dengan reputasi internasional yang memberikan dampak nyata bagi kemajuan ilmu pengetahuan dan penyelesaian masalah di tingkat nasional maupun global.",
+        "Membangun jejaring kerja sama dengan instansi pemerintah, industri, dan lembaga pendidikan di dalam maupun luar negeri untuk memperkuat kompetensi lulusan dan daya saing program studi.",
+        "Mendorong budaya akademik yang proaktif, berintegritas, dan kolaboratif untuk menghasilkan lulusan yang berinisiatif tinggi, etis, dan berkontribusi bagi bangsa dan negara.",
+      ],
+      tujuanIntro: "Program Studi Doktor Teknik Geodesi dan Geomatika bertujuan menghasilkan lulusan yang:",
+      tujuan: [
+        "Dapat mengomunikasikan secara formal gagasan dan pengetahuan baik secara tertulis maupun lisan untuk menjelaskan pendekatan, metode, dan teknologi dalam menyelesaikan masalah terbuka (non-rutin) di bidang rekayasa geospasial dengan perspektif interdisipliner. Pada jenjang doktor, lulusan diharapkan memiliki kemampuan komunikasi yang sangat baik untuk menyampaikan temuan penelitian dan kontribusi keilmuan, serta mampu mengintegrasikan pengetahuan dari berbagai disiplin.",
+        "Menunjukkan kemampuan sintesis dalam mendefinisikan masalah dan merumuskan solusinya beserta tindakan teknologinya untuk suatu fenomena geospasial yang dikaji. Lulusan doktor harus memiliki kemampuan analisis yang mendalam untuk mengidentifikasi dan merumuskan masalah geospasial yang kompleks, merancang solusi teknologi yang tepat, dan menerapkan metode penelitian tingkat lanjut melalui sintesis informasi dari berbagai sumber.",
+      ],
+    },
+  },
+
   // ── ACADEMICS ─────────────────────────────────────────────
   academics: {
     hero: {
@@ -367,6 +685,18 @@ const id = {
       applyBtn: "Daftar ke ITB",
       contactBtn: "Hubungi Kami",
     },
+    // Label tabel kurikulum bersama, dipakai di halaman S1, S2, dan S3
+    tableLabels: {
+      curriculumKicker: "Kurikulum",
+      semester: "Semester",
+      tpb: "TPB",
+      code: "Kode",
+      course: "Mata Kuliah",
+      credits: "SKS",
+      total: "Total",
+      totalThisSem: "Total semester ini",
+      backToAcademics: "Kembali ke Akademik",
+    },
     undergraduate: {
       kicker: "Akademik",
       title: "Program Sarjana (S1)",
@@ -391,28 +721,25 @@ const id = {
         desc2: "Mahasiswa dapat memilih salah satu dari empat paket spesialisasi yang mencerminkan kelompok keahlian departemen, atau mengambil mata kuliah pilihan umum sesuai minat.",
         highlights: [
           { title: "Ekskursi Lapangan", desc: "Pengukuran dan survei di berbagai medan nyata di lapangan." },
-          { title: "Magang (Kerja Praktik)", desc: "Pengalaman kerja di instansi pemerintah atau industri selama minimum dua bulan." },
+          { title: "Magang (Kerja Praktik)", desc: "Pengalaman kerja di industri atau instansi pemerintah selama minimum dua minggu." },
           { title: "Kemah Kerja", desc: "Praktik terpadu multi-disiplin mengintegrasikan semua ilmu yang telah dipelajari." },
         ],
-        mandatoryCourses: "Mata Kuliah Wajib",
+        curriculumKicker: "Mata Kuliah Wajib",
+        curriculumTitle: "Kurikulum Wajib",
         electiveCourses: "Mata Kuliah Pilihan",
-        specializationPackages: "Paket Spesialisasi",
         generalElectives: "Pilihan Umum",
         choosable: "Paket Spesialisasi",
         electiveDesc: "Mahasiswa wajib menempuh minimal 25 SKS mata kuliah pilihan. Pilihan tersedia dalam empat paket spesialisasi sesuai kelompok keahlian departemen, serta mata kuliah pilihan umum.",
         generalDesc: "Mata kuliah berikut dapat diambil oleh seluruh mahasiswa tanpa terikat paket spesialisasi tertentu.",
-        semester: "Semester",
-        tpb: "TPB",
-        code: "Kode",
-        course: "Mata Kuliah",
-        credits: "SKS",
-        total: "Total",
-        totalThisSem: "Total semester ini",
+        mandatoryCoursesData: UNDERGRAD_MANDATORY_COURSES_ID,
+        packages: UNDERGRAD_PACKAGES_ID,
+        generalElectivesData: UNDERGRAD_GENERAL_ELECTIVES_ID,
       },
       admission: {
         kicker: "Penerimaan Mahasiswa",
         title: "Penerimaan",
-        body: "Penerimaan mahasiswa baru program sarjana dikelola secara terpusat oleh Institut Teknologi Bandung melalui berbagai jalur seleksi nasional maupun mandiri.",
+        bodyPre: "Penerimaan mahasiswa baru program sarjana dikelola secara terpusat oleh",
+        bodyPost: "melalui berbagai jalur seleksi nasional maupun mandiri.",
         routes: [
           { jalur: "SNBP", full: "Seleksi Nasional Berdasarkan Prestasi", desc: "Seleksi berdasarkan nilai rapor dan prestasi akademik serta non-akademik siswa.", color: "var(--navy)" },
           { jalur: "SNBT", full: "Seleksi Nasional Berdasarkan Tes", desc: "Seleksi berdasarkan hasil Ujian Tulis Berbasis Komputer (UTBK) dari SNPMB.", color: "var(--blue)" },
@@ -423,7 +750,9 @@ const id = {
         portalBody: "Informasi lengkap mengenai jadwal, persyaratan, biaya, dan tata cara pendaftaran tersedia di portal resmi penerimaan mahasiswa baru Institut Teknologi Bandung.",
         portalBtn: "Portal Admisi ITB",
         accredKicker: "Akreditasi",
-        accredBody: "Program S1 Teknik Geodesi dan Geomatika ITB terakreditasi Unggul oleh BAN-PT dan memperoleh akreditasi internasional dari ASIIN (Jerman).",
+        accredBodyPre: "Program S1 Teknik Geodesi dan Geomatika ITB terakreditasi",
+        accredBodyMid: "oleh BAN-PT dan memperoleh akreditasi internasional dari",
+        accredBodyPost: "(Jerman).",
       },
     },
     master: {
@@ -438,105 +767,25 @@ const id = {
       concentrationDesc: "Klik konsentrasi untuk membuka daftar mata kuliah, lalu klik semester untuk melihat rinciannya.",
       electives: "Mata Kuliah Pilihan",
       electivesDesc: "Mahasiswa dapat memilih mata kuliah pilihan untuk melengkapi kurikulum sesuai minat dan kebutuhan penelitian.",
-      concentrations: [
-        { label: "Administrasi Pertanahan" },
-        { label: "Hidrografi" },
-        { label: "Kebencanaan" },
-        { label: "Teknik Geodesi dan Geomatika" },
-      ],
+      mandatoryGeneralData: MASTER_MANDATORY_GENERAL_ID,
+      concentrations: MASTER_CONCENTRATIONS_ID,
+      electiveCoursesData: MASTER_ELECTIVE_COURSES_ID,
     },
     doctoral: {
       kicker: "Akademik",
       title: "Program Doktoral (S3)",
-      subtitle: "Geodesi dan Geomatika — Jenjang S3 · Riset & Disertasi",
-      mandatoryKicker: "Kurikulum",
+      subtitle: "Geodesi dan Geomatika — Jenjang S3",
       mandatoryTitle: "Mata Kuliah Wajib",
       mandatoryDesc: "Seluruh mahasiswa doktoral wajib menyelesaikan mata kuliah berikut sebagai fondasi akademik dan penyelesaian disertasi.",
-      electivesKicker: "Kurikulum",
       electivesTitle: "Mata Kuliah Pilihan",
-      electivesDesc: "Mahasiswa dapat memilih mata kuliah pilihan berikut untuk melengkapi kompetensi riset sesuai topik disertasi.",
-      // Overview tab
-      overview: {
-        kicker: "Tentang Program",
-        title: "Program Doktoral S3",
-        stats: [
-          { label: "Gelar",        value: "Dr." },
-          { label: "Durasi",       value: "3–5 Tahun" },
-          { label: "Total SKS",    value: "48 SKS" },
-          { label: "Luaran Utama", value: "Disertasi" },
-        ],
-        highlights: [
-          {
-            title: "Riset Orisinal Berdampak",
-            body: "Program doktoral berfokus pada pengembangan pengetahuan baru melalui penelitian orisinal di bidang rekayasa geospasial. Mahasiswa berkontribusi pada kemajuan ilmu pengetahuan yang berdampak nyata di tingkat nasional maupun global.",
-          },
-          {
-            title: "Reputasi Internasional",
-            body: "Penelitian dan publikasi mahasiswa doktoral ITB diakui secara internasional. Program ini aktif menjalin kerja sama riset dengan universitas dan lembaga penelitian terkemuka di seluruh dunia.",
-          },
-          {
-            title: "Pembimbingan oleh Pakar",
-            body: "Mahasiswa dibimbing secara langsung oleh profesor dan doktor ahli dalam bidang rekayasa geospasial. Rasio dosen-mahasiswa yang ideal memastikan perhatian penuh dan bimbingan riset yang berkualitas.",
-          },
-          {
-            title: "Fasilitas Riset Mutakhir",
-            body: "Akses ke 5 laboratorium riset geospasial yang lengkap, termasuk Laboratorium Geodesi, Hidrografi, Penginderaan Jauh & GIS, dan Komputasi Geodetik — mendukung penelitian dari survei lapangan hingga analisis data.",
-          },
-        ],
-        researchKicker: "Fokus Riset",
-        researchTitle: "Bidang Penelitian Doktoral",
-        researchDesc: "Penelitian doktoral di Teknik Geodesi dan Geomatika ITB mencakup spektrum luas rekayasa geospasial, didukung oleh empat kelompok keahlian aktif.",
-        careerKicker: "Prospek Karir",
-        careerTitle: "Peluang Lulusan",
-        careers: [
-          { sector: "Akademisi & Dosen",         examples: "Perguruan tinggi negeri/swasta, peneliti muda, pengembang kurikulum geospasial", icon: "🎓" },
-          { sector: "Lembaga Riset Nasional",     examples: "BRIN, Pusriskel, LIPI, lembaga penelitian sektoral pemerintah Indonesia", icon: "🔬" },
-          { sector: "Instansi Pemerintah",        examples: "BIG, BPN, BMKG, Kementerian ATR/BPN, badan pengkajian nasional", icon: "🏛️" },
-          { sector: "Lembaga Internasional",      examples: "IGS, IHO, UN-GGIM, organisasi PBB, lembaga penelitian geodesi global", icon: "🌐" },
-          { sector: "Industri Strategis",         examples: "Sektor energi, pertambangan, infrastruktur, dan pertahanan nasional", icon: "⚙️" },
-          { sector: "Inovasi & Technopreneurship", examples: "Startup deep-tech geospasial, pengembang solusi berbasis data bumi", icon: "🚀" },
-        ],
-        ctaKicker: "Informasi Penerimaan",
-        ctaTitle: "Daftar Program S3 Geodesi & Geomatika ITB",
-        ctaBtn: "Portal Admisi ITB",
-      },
-      // Visi Misi Tujuan tab
-      vmt: {
-        visiKicker: "Visi",
-        visiTitle: "Visi Program Studi",
-        misiKicker: "Misi",
-        misiTitle: "Misi Program Studi",
-        misiIntro: "Program Studi Doktor Teknik Geodesi dan Geomatika mengemban misi sebagai berikut:",
-        tujuanKicker: "Tujuan Program",
-        tujuanTitle: "Tujuan Program Studi",
-        tujuanIntro: "Program Studi Doktor Teknik Geodesi dan Geomatika bertujuan menghasilkan lulusan yang:",
-      },
-      backBtn: "Kembali ke Akademik",
+      electivesDesc: "Mahasiswa dapat memilih mata kuliah pilihan berikut.",
+      mandatoryCoursesData: DOCTORAL_MANDATORY_COURSES_ID,
+      electiveCoursesData: DOCTORAL_ELECTIVE_COURSES_ID,
     },
     iup: {
       kicker: "Akademik",
       title: "Program Sarjana Internasional (IUP)",
       subtitle: "S.T. dalam Teknik Geodesi & Geomatika — 144 SKS · 8 Semester",
-      admissionsKicker: "Penerimaan",
-      admissionsTitle: "Persyaratan Pendaftaran",
-      body1: "Program Sarjana Internasional (IUP) menawarkan pengalaman pendidikan yang kompetitif dan berstandar internasional, serta menumbuhkan suasana belajar yang global bagi seluruh mahasiswa.",
-      body2: "Kurikulum ini mempersiapkan mahasiswa agar mampu bersaing di tingkat global, dengan persyaratan mengikuti program pertukaran pelajar ke luar negeri selama minimal satu semester di universitas-universitas mitra ITB. Seluruh kegiatan akademik diselenggarakan sepenuhnya dalam bahasa Inggris.",
-      body3: "Kami menawarkan lingkungan belajar berorientasi global yang memperluas kesempatan mahasiswa melalui paparan internasional dan jalur terintegrasi ke studi magister:",
-      highlights: [
-        {
-          title: "Paparan Internasional",
-          desc: "Kesempatan pertukaran ke luar negeri, supervisi bersama, dan keterlibatan dengan profesor tamu.",
-        },
-        {
-          title: "Program Integrasi Sarjana-Magister (IBMP)",
-          desc: "Jalur yang memungkinkan mahasiswa yang memenuhi syarat untuk melanjutkan ke program magister dalam kerangka waktu yang dipercepat.",
-        },
-      ],
-      ctaKicker: "Pelajari Lebih Lanjut",
-      ctaTitle: "IUP Geodesi dan Geomatika — ITB",
-      ctaBody: "Temukan informasi lengkap tentang program IUP (jadwal penerimaan, dokumen yang diperlukan, biaya kuliah, dan lainnya) di website resmi ITB dan FITB.",
-      ctaBtn1: "Info IUP — Website ITB",
-      ctaBtn2: "IUP Geodesi — Website FITB",
       // Sub-nav tabs
       subNav: {
         overview: "Gambaran Umum",
@@ -562,6 +811,8 @@ const id = {
           title: "Pendaftaran: 13 April – 15 Mei 2026",
           btn: "Daftar Sekarang",
         },
+        bodyPre: "Program Sarjana Internasional (IUP) menawarkan pengalaman pendidikan yang kompetitif dan berstandar internasional, serta menumbuhkan suasana belajar yang global bagi seluruh mahasiswa.",
+        bodyPost: "Kurikulum ini mempersiapkan mahasiswa agar mampu bersaing di tingkat global, dengan persyaratan mengikuti program pertukaran pelajar ke luar negeri selama minimal satu semester di universitas-universitas mitra ITB. Seluruh kegiatan akademik diselenggarakan sepenuhnya dalam bahasa Inggris.",
         highlights: [
           {
             title: "Pertukaran Mahasiswa ke Luar Negeri (SEA)",
@@ -653,6 +904,9 @@ const id = {
         costKicker: "Biaya Hidup",
         estimated: "Perkiraan:",
         exchangeTiming: "Waktu Studi Luar Negeri",
+        tuitionLabel: "Biaya Kuliah:",
+        semester78: "Semester 7 atau 8",
+        list: IUP_PARTNERS_ID,
       },
       // Learning
       learning: {
@@ -684,9 +938,9 @@ const id = {
           { label: "Mata Kuliah Pilihan",     value: "27 SKS" },
         ],
         note: "Kurikulum IUP menggunakan bahasa Inggris, terjemahannya sama seperti program S1 reguler.",
-        tpbBadge: "TPB",
+        coursesLabel: "mata kuliah",
+        semesters: IUP_SEMESTERS_ID,
       },
-      backBtn: "← Kembali ke Akademik",
     },
   },
 
@@ -706,7 +960,6 @@ const id = {
       },
     },
     groups: {
-      kicker: "Kelompok Keahlian",
       tabKicker: "Kelompok Keahlian",
       lecturers: "Dosen",
       viewGroup: "Lihat Kelompok Keahlian",
@@ -748,7 +1001,28 @@ const id = {
       aboutKicker: "Tentang Kelompok Keahlian",
       researchKicker: "Bidang Penelitian",
       lecturersKicker: "Dosen",
-      backBtn: "← Kembali ke Riset",
+      groups: {
+        srig: {
+          fullName: "Kelompok Keahlian Sains Rekayasa dan Inovasi Geodesi",
+          intro: "Kelompok Keahlian (KK) Geodesi adalah disiplin ilmu mengenai pengukuran di permukaan bumi dari pesawat dan pesawat ruang angkasa untuk mempelajari tentang bentuk dan ukuran Bumi, planet dan satelit, serta perubahannya. KK ini juga mempelajari tentang penentuan posisi dan kecepatan titik atau objek di permukaan bumi secara akurat atau yang mengorbit bumi dan planet dalam sistem referensi tertentu serta menerapkan pengetahuan tersebut ke berbagai aplikasi ilmiah dan teknik menggunakan matematika, fisika, astronomi, dan ilmu komputer. Menurut definisi terbaru mengenai Geodesi yang diberikan oleh IAG, bidang studi utama dalam Geodesi dibagi menjadi 3 bagian yaitu penentuan posisi, penentuan medan gravitasi, dan variasi temporal posisi dan medan gravitasi, dimana Bumi bersama dengan benda langit lainnya sebagai domain spasial. Setiap bidang kajian memiliki spektrum yang sangat luas, mulai dari teoritis hingga praktis, dari bumi hingga benda-benda angkasa lainnya, termasuk kekuatan darat, laut, udara, dan antariksa. Ilmu geodesi identik dengan penentuan posisi yang dapat diekspresikan baik secara kualitatif maupun kuantitatif dalam bentuk 1D, 2D, 3D, dan 4D.",
+          focus: ["Sistem Refrerensi", "Medan Gayaberat Bumi", "Rotasi Bumi & Geokinematik", "Penentuan Posisi dan Aplikasinya", "Pemantauan Bencana secara Spasial dan Waktu", "Sains Data Geodesi"],
+        },
+        stig: {
+          fullName: "Kelompok Keahlian Sains dan Teknologi Informasi Geospasial",
+          intro: "Kelompok Keilmuan Sains dan Teknologi Informasi Geografis secara aktif menyelenggarakan kegiatan akademik setiap tahunnya. Kegiatan yang dilakukan antara lain adalah workshop dan seminar tentang teknologi geospasial terkini, Unmanned Aerial Vehicle (UAV) dan Mobile Mapping System (MMS). Beberapa kuliah umum juga diadakan, melibatkan berbagai akademisi dan praktisi. KK ini juga bekerja sama dengan sektor swasta, pemerintah, dan lembaga pendidikan tinggi.",
+          focus: ["Infrastruktur Data Spasial", "Pengembangan Algoritma dan Pemodelan Perubahan Tata Guna Lahan (Land Use) dan Tutupan Lahan (Land Cover)", "Close Range & Small Format Aerial Photogrammetry (SFAP)", "Map Automation", "Pengembangan Basis Data Perubahan Iklim (Geospatial Climate Change Database Development)", "Ketahanan Pangan, Kemiskinan dan Kebencanaan Berbasis Geo-Spasial"],
+        },
+        hidro: {
+          fullName: "Kelompok Keahlian Hidrografi",
+          intro: "Kelompok Keahlian Hidrografi mengkhususkan diri pada survei dan pemetaan wilayah perairan, mencakup batimetri, pemantauan pesisir, navigasi maritim, serta pengelolaan sumber daya kelautan. Sebagai negara kepulauan terbesar di dunia, Indonesia membutuhkan tenaga ahli hidrografi yang kompeten, dan kelompok ini hadir untuk menjawab kebutuhan tersebut melalui riset dan pendidikan yang relevan dengan kondisi perairan Nusantara.",
+          focus: ["Sains dan Rekayasa Penetapan Batas Laut", "Tata Kelola Laut dan Pesisir, Kadaster Kelautan", "Survei dan Pemetaan Hidrografi", "Kerekayasaan dan Kriteria Desain Hidrografi", "Pengelolaan Bencana Laut dan Pesisir", "Pemodelan Spasial Sumber Daya dan Bencana Pesisir dan Laut", "Pemodelan Daerah Aliran Sungai", "Navigasi dan Robotika Kelautan", "Eksplorasi Laut Dalam", "Penetapan Datum Hidrografi"],
+        },
+        siska: {
+          fullName: "Kelompok Keahlian Sistem Spasial dan Kadaster",
+          intro: "Sebelumnya, Kelompok Keilmuan (KK) Sistem Spasial dan Kadaster adalah bagian dari Fakultas Teknik Sipil dan Lingkungan. Pada 2007, KK ini berpindah ke Fakultas Ilmu dan Teknologi Kebumian. Penelitian KK ini berfokus pada kadaster. Kadaster adalah suatu sistem informasi pertanahan berbasis persil yang memberikan informasi terkini mengenai pertanahan, seperti hak atas tanah serta batasan dan tanggung jawab pemilikan serta pengelolaan tanah.",
+          focus: ["Riset Kebencanaan", "Riset Surveying", "Riset Infrastruktur Kadaster 3D", "Riset Kadaster"],
+        },
+      },
     },
   },
 
@@ -794,6 +1068,7 @@ const id = {
     address: "Labtek IX-C Institut Teknologi Bandung\nJl. Ganesha No. 10, Bandung 40132\nJawa Barat, Indonesia",
     hours: "Senin – Jumat, 08:00 – 16:00 WIB",
     mapLabel: "Gedung Labtek IX-C — ITB, Bandung",
+    mapTitle: "Lokasi Departemen Teknik Geodesi dan Geomatika ITB",
     form: {
       title: "Kirim Pesan",
       name: "Nama Lengkap *",
@@ -823,7 +1098,6 @@ const id = {
   // ── GENERIC PAGE ──────────────────────────────────────────
   generic: {
     section: "Bagian",
-    comingSoon: "Segera Hadir",
     body: "Bagian ini sedang dikembangkan. Silakan kunjungi kembali untuk pembaruan!",
     backToHome: "Kembali ke Beranda",
   },

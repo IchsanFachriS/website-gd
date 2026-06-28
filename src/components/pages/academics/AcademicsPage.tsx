@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
+import { useLanguage } from "../../../i18n";
 
 function useReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
@@ -50,89 +51,61 @@ function Reveal({
   );
 }
 
-// ── Data ─────────────────────────────────────────────────────
-const programs = [
+// ── Visual-only data (images, colors, routing) — text comes from translations ──
+const PROGRAMS_VISUAL = [
   {
     level: "S1",
-    abbr: "Undergraduate",
-    name: "Bachelor of Geodesy and Geomatics Engineering",
-    subtitle: "Program Sarjana Teknik",
-    duration: "4 Years",
-    credits: "144 SKS",
-    desc: "A rigorous four-year program spanning geodesy, cartography, photogrammetry, remote sensing, and geographic information systems. Graduates are equipped to serve government agencies, private industry, and research institutions.",
     image: "https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1400&q=90",
     accent: "var(--orange)",
     page: "undergraduate-program-s1",
-    stat: "3,000+",
-    statLabel: "Alumni",
   },
   {
     level: "S2",
-    abbr: "Graduate",
-    name: "Master of Geodesy and Geomatics Engineering",
-    subtitle: "Program Magister Teknik",
-    duration: "2 Years",
-    credits: "36 SKS",
-    desc: "An advanced research-oriented master's program. Students develop deep expertise in chosen specializations and conduct original research that contributes to Indonesia's spatial data infrastructure.",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=90",
     accent: "var(--blue)",
     page: "graduate-program-s2",
-    stat: "ASIIN",
-    statLabel: "International Accred.",
   },
   {
     level: "S3",
-    abbr: "Doctoral",
-    name: "Doctor of Geodesy and Geomatics Engineering",
-    subtitle: "Program Doktor",
-    duration: "3 Years",
-    credits: "48 SKS",
-    desc: "A research-intensive doctoral program producing scholars who contribute original knowledge to geodesy and geomatics. Graduates pursue careers in academia, government research bodies, and international institutions.",
     image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",
     accent: "var(--navy)",
     page: "doctoral-program-s3",
-    stat: "4",
-    statLabel: "Research Groups",
   },
 ];
 
-const specializations = [
-  {
-    title: "Physical Geodesy & GNSS",
-    body: "Satellite positioning, Earth's gravity field modeling, geodetic datum realization, and deformation monitoring via continuous GNSS networks.",
-    img: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900&q=85",
-  },
-  {
-    title: "Photogrammetry & Remote Sensing",
-    body: "Aerial and UAV photogrammetry, LiDAR point clouds, multispectral and hyperspectral satellite imagery analysis, and land-use classification.",
-    img: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=900&q=85",
-  },
-  {
-    title: "Geographic Information Systems",
-    body: "Spatial databases, web GIS architecture, spatial decision support systems, and digital twin urban modeling.",
-    img: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85",
-  },
-  {
-    title: "Cadastral & Land Surveying",
-    body: "Land registration systems, boundary surveys, 3D cadastre infrastructure, and property rights administration.",
-    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85",
-  },
-  {
-    title: "Hydrography & Marine Geodesy",
-    body: "Bathymetric surveys, maritime boundary delimitation, tidal analysis, coastal zone management, and seafloor mapping.",
-    img: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85",
-  },
-  {
-    title: "Cartography & Visualization",
-    body: "Thematic map design, spatial data visualization, atlas production, and interactive web cartography.",
-    img: "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=85",
-  },
+const SPECIALIZATIONS_IMG = [
+  "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900&q=85",
+  "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=900&q=85",
+  "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85",
+  "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85",
+  "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85",
+  "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=85",
 ];
 
 // ── Page ─────────────────────────────────────────────────────
 export function AcademicsPage({ onNavigate }: PageProps) {
+  const { t } = useLanguage();
   const [hovSpec, setHovSpec] = useState<number | null>(null);
   const [activeProgram, setActiveProgram] = useState(0);
+
+  const PROGRAM_KEYS = ["s1", "s2", "s3"] as const;
+  const programs = PROGRAM_KEYS.map((key, i) => ({
+    ...PROGRAMS_VISUAL[i],
+    abbr: t(`academics.programs.${key}.abbr`),
+    name: t(`academics.programs.${key}.name`),
+    subtitle: t(`academics.programs.${key}.subtitle`),
+    duration: t(`academics.programs.${key}.duration`),
+    credits: t(`academics.programs.${key}.credits`),
+    desc: t(`academics.programs.${key}.desc`),
+    stat: t(`academics.programs.${key}.stat`),
+    statLabel: t(`academics.programs.${key}.statLabel`),
+  }));
+
+  const specializations = SPECIALIZATIONS_IMG.map((img, i) => ({
+    img,
+    title: t(`academics.specializations.items.${i}.title`),
+    body: t(`academics.specializations.items.${i}.body`),
+  }));
 
   return (
     <main id="main-content" style={{ fontFamily: "'Inter', sans-serif", background: "#fff" }}>
@@ -676,7 +649,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
 
       <div className="acad-root">
         {/* ── BREADCRUMB ─────────────────────────────────────── */}
-        <Breadcrumb items={[{ label: "Academics", page: "academics" }]} onNavigate={onNavigate} />
+        <Breadcrumb items={[{ label: t("academics.hero.kicker"), page: "academics" }]} onNavigate={onNavigate} />
 
         {/* ════════════════════════════════════════════════════
             HERO
@@ -684,16 +657,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         <section className="acad-hero">
           <div className="acad-hero-left">
             <div className="acad-hero-rule" />
-            <div className="acad-hero-kicker">Faculty of Earth Sciences & Technology — FITB ITB</div>
+            <div className="acad-hero-kicker">{t("academics.hero.kicker")}</div>
             <h1 className="acad-hero-title">
-              Academic<br />
-              <em>Programs of</em><br />
-              Study
+              {t("academics.hero.title")}<br />
+              <em>{t("academics.hero.titleItalic")}</em><br />
+              {t("academics.hero.titleLine3")}
             </h1>
             <p className="acad-hero-body">
-              World-class geodesy and geomatics education at undergraduate,
-              graduate, and doctoral levels. Internationally accredited,
-              research-driven, industry-connected.
+              {t("academics.hero.body")}
             </p>
           </div>
           <div className="acad-hero-right">
@@ -743,15 +714,15 @@ export function AcademicsPage({ onNavigate }: PageProps) {
                 <div className="acad-prog-meta">
                   <div className="acad-prog-meta-item">
                     <span className="acad-prog-meta-val">{p.duration}</span>
-                    <span className="acad-prog-meta-lbl">Duration</span>
+                    <span className="acad-prog-meta-lbl">{t("academics.programs.duration")}</span>
                   </div>
                   <div className="acad-prog-meta-item">
                     <span className="acad-prog-meta-val">{p.credits}</span>
-                    <span className="acad-prog-meta-lbl">Credit Hours</span>
+                    <span className="acad-prog-meta-lbl">{t("academics.programs.credits")}</span>
                   </div>
                 </div>
                 <button className="acad-prog-cta" onClick={() => onNavigate(p.page)}>
-                  Program Details
+                  {t("academics.programs.details")}
                   <svg viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
                 </button>
               </div>
@@ -768,16 +739,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
               <div className="acad-spec-header-grid">
                 <div className="acad-spec-section-num">02</div>
                 <div>
-                  <p className="acad-spec-kicker">Fields of Expertise</p>
+                  <p className="acad-spec-kicker">{t("academics.specializations.kicker")}</p>
                   <h2 className="acad-spec-title">
-                    Areas of<br />Specialization
+                    {t("academics.specializations.title")}<br />{t("academics.specializations.titleLine2")}
                   </h2>
                 </div>
                 <div /> {/* empty for grid alignment on tablet */}
                 <p className="acad-spec-desc">
-                  Our programs span the complete geospatial sciences spectrum —
-                  from sub-centimeter satellite positioning to maritime hydrography
-                  and urban 3D modeling.
+                  {t("academics.specializations.desc")}
                 </p>
               </div>
             </Reveal>
@@ -815,16 +784,15 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           <div className="acad-cta-accent" />
           <div className="acad-cta-inner">
             <Reveal dir="left">
-              <p className="acad-cta-kicker">Next Step</p>
+              <p className="acad-cta-kicker">{t("academics.admission.kicker")}</p>
               <h2 className="acad-cta-title">
-                Begin Your Journey<br />
+                {t("academics.admission.title")}<br />
                 <em style={{ fontStyle: "italic", fontWeight: 300, color: "rgba(255,255,255,0.5)" }}>
-                  in Precision Earth Science
+                  {t("academics.admission.titleItalic")}
                 </em>
               </h2>
               <p className="acad-cta-body">
-                Join a seven-decade tradition of rigorous spatial science at Institut Teknologi Bandung.
-                Explore admission requirements and apply via the official ITB portal.
+                {t("academics.admission.body")}
               </p>
             </Reveal>
             <Reveal dir="right">
@@ -835,13 +803,13 @@ export function AcademicsPage({ onNavigate }: PageProps) {
                   rel="noreferrer"
                   className="acad-cta-btn-primary"
                 >
-                  Apply to ITB
+                  {t("academics.admission.applyBtn")}
                 </a>
                 <button
                   className="acad-cta-btn-secondary"
                   onClick={() => onNavigate("contact-us")}
                 >
-                  Contact
+                  {t("academics.admission.contactBtn")}
                 </button>
               </div>
             </Reveal>

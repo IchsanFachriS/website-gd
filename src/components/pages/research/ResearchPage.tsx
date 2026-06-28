@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { Breadcrumb } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
 import { imgUrl } from "../../../utils/basePath";
+import { useLanguage } from "../../../i18n";
 
 // ── Scroll-triggered reveal hook ──────────────────────────────
 function useReveal(threshold = 0.1) {
@@ -59,17 +60,17 @@ function Reveal({
 }
 
 // ── Data ──────────────────────────────────────────────────────
-const RESEARCH_GROUPS = [
+// Official group names and visual data stay fixed across languages;
+// the "focus" description is translated via research.groups.descriptions.
+const RESEARCH_GROUPS_BASE = [
   {
     id: "srig",
     abbr: "SRIG",
     name: "Sains Rekayasa dan Inovasi Geodesi",
     shortName: "Geodesy Science & Innovation",
-    focus: "Satellite positioning, Earth's gravity field, geodetic datum realization, GNSS networks, and geodynamics.",
     image: imgUrl("img/kk/srig.png"),
     accent: "var(--navy)",
     stat: "12",
-    statLabel: "Lecturers",
     anchor: "srig",
   },
   {
@@ -77,11 +78,9 @@ const RESEARCH_GROUPS = [
     abbr: "STIG",
     name: "Sains dan Teknologi Informasi Geografis",
     shortName: "Geographic Information Science & Technology",
-    focus: "UAV photogrammetry, LiDAR, digital twin, 3D city modeling, satellite image classification, and spatial databases.",
     image: imgUrl("img/kk/stig.png"),
     accent: "var(--blue)",
     stat: "8",
-    statLabel: "Lecturers",
     anchor: "stig",
   },
   {
@@ -89,11 +88,9 @@ const RESEARCH_GROUPS = [
     abbr: "HIDRO",
     name: "Hidrografi",
     shortName: "Hydrography",
-    focus: "Bathymetric surveys, coastal monitoring, maritime boundary, tidal analysis, seafloor mapping, and navigation.",
     image: imgUrl("img/kk/hidro.png"),
     accent: "#0e7490",
     stat: "9",
-    statLabel: "Lecturers",
     anchor: "hidro",
   },
   {
@@ -101,34 +98,39 @@ const RESEARCH_GROUPS = [
     abbr: "SISKA",
     name: "Sistem Spasial dan Kadaster",
     shortName: "Spatial Systems & Cadastre",
-    focus: "3D cadastre infrastructure, land administration, disaster monitoring, urban geospatial systems, and road surveys.",
     image: imgUrl("img/kk/siska.png"),
     accent: "#4a7c59",
     stat: "9",
-    statLabel: "Lecturers",
     anchor: "siska",
   },
 ];
 
-const LABS = [
-  { num: "I",   name: "Geodesy Laboratory",                                          focus: "Fundamental geodetic measurements, datum realization, GNSS processing" },
-  { num: "II",  name: "Survey & Cadastre Laboratory",                                focus: "Land surveying instruments, cadastral mapping, legal boundary surveys" },
-  { num: "III", name: "Remote Sensing & GIS Laboratory",                             focus: "Satellite image processing, GIS analysis, spatial databases" },
-  { num: "IV",  name: "Survey & Engineering Hydrography Laboratory",                 focus: "Bathymetric equipment, tidal gauges, coastal mapping instruments" },
-  { num: "V",   name: "Computational Geodesy Laboratory",                            focus: "High-performance computing, geodetic algorithm development, data processing" },
-];
-
-const STATS = [
-  { value: "4",    label: "Research Groups" },
-  { value: "5",    label: "Laboratories" },
-  { value: "40+",  label: "Active Researchers" },
-  { value: "200+", label: "Publications" },
-];
+const STATS_VALUES = ["4", "5", "40+", "200+"];
+const STATS_KEYS = ["groups", "labs", "researchers", "publications"] as const;
+const LAB_NUMS = ["I", "II", "III", "IV", "V"];
 
 // ── Page ──────────────────────────────────────────────────────
 export function ResearchPage({ onNavigate }: PageProps) {
+  const { t } = useLanguage();
   const [hovLab, setHovLab] = useState<number | null>(null);
   const [activeGroup, setActiveGroup] = useState(0);
+
+  const RESEARCH_GROUPS = RESEARCH_GROUPS_BASE.map((g) => ({
+    ...g,
+    focus: t(`research.groups.descriptions.${g.id}`),
+    statLabel: t("research.groups.lecturers"),
+  }));
+
+  const STATS = STATS_KEYS.map((key, i) => ({
+    value: STATS_VALUES[i],
+    label: t(`research.hero.stats.${key}`),
+  }));
+
+  const LABS = LAB_NUMS.map((num, i) => ({
+    num,
+    name: t(`research.labs.items.${i}.name`),
+    focus: t(`research.labs.items.${i}.focus`),
+  }));
 
   return (
     <main id="main-content" style={{ fontFamily: "'Inter', sans-serif", background: "#fff" }}>
@@ -552,7 +554,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
       <div className="res-root">
 
         {/* ── BREADCRUMB ── */}
-        <Breadcrumb items={[{ label: "Research", page: "research" }]} onNavigate={onNavigate} />
+        <Breadcrumb items={[{ label: t("nav.research"), page: "research" }]} onNavigate={onNavigate} />
 
         {/* ════════════════════════════════════════════════════
             HERO
@@ -560,16 +562,14 @@ export function ResearchPage({ onNavigate }: PageProps) {
         <section className="res-hero">
           <div className="res-hero-left">
             <div className="res-hero-rule" />
-            <div className="res-hero-kicker">Faculty of Earth Sciences & Technology — FITB ITB</div>
+            <div className="res-hero-kicker">{t("research.hero.kicker")}</div>
             <h1 className="res-hero-title">
-              Research &<br />
-              <em>Innovation in</em><br />
-              Geospatial Science
+              {t("research.hero.title")}<br />
+              <em>{t("research.hero.titleItalic")}</em><br />
+              {t("research.hero.titleLine3")}
             </h1>
             <p className="res-hero-body">
-              Advancing Indonesia's geospatial knowledge through four world-class
-              research groups, five state-of-the-art laboratories, and
-              decades of interdisciplinary discovery.
+              {t("research.hero.body")}
             </p>
             <div className="res-hero-stats">
               {STATS.map((s, i) => (
@@ -619,7 +619,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
                 <div className="res-group-abbr-badge">{g.abbr}</div>
               </div>
               <div className="res-group-content">
-                <div className="res-group-kicker">Research Group — {g.abbr}</div>
+                <div className="res-group-kicker">{t("research.groups.tabKicker")} — {g.abbr}</div>
                 <h2 className="res-group-title">{g.name}</h2>
                 <div className="res-group-subtitle">{g.shortName}</div>
                 <div className="res-group-rule" />
@@ -644,7 +644,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
                     }, 120);
                   }}
                 >
-                  View Research Group
+                  {t("research.groups.viewGroup")}
                   <svg viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
                   </svg>
@@ -664,16 +664,14 @@ export function ResearchPage({ onNavigate }: PageProps) {
                 <div className="res-labs-header-grid">
                   <div className="res-labs-section-num">02</div>
                   <div>
-                    <p className="res-labs-kicker">Infrastructure</p>
+                    <p className="res-labs-kicker">{t("research.labs.kicker")}</p>
                     <h2 className="res-labs-title">
-                      Our<br />Laboratories
+                      {t("research.labs.title")}<br />{t("research.labs.titleLine2")}
                     </h2>
                   </div>
                   <div />
                   <p className="res-labs-desc">
-                    Five specialized laboratories equipped with state-of-the-art
-                    instruments for geodetic measurement, spatial data processing,
-                    hydrographic surveying, and computational research.
+                    {t("research.labs.desc")}
                   </p>
                 </div>
               </Reveal>
@@ -687,7 +685,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
                   onMouseEnter={() => setHovLab(i)}
                   onMouseLeave={() => setHovLab(null)}
                 >
-                  <span className="res-lab-num">Lab {lab.num}</span>
+                  <span className="res-lab-num">{t("research.labs.lab")} {lab.num}</span>
                   <div className="res-lab-name">{lab.name}</div>
                   <p className="res-lab-focus">{lab.focus}</p>
                   <div className="res-lab-divider" />
@@ -710,17 +708,15 @@ export function ResearchPage({ onNavigate }: PageProps) {
           <div className="res-cta-accent" />
           <div className="res-cta-inner">
             <Reveal dir="left">
-              <p className="res-cta-kicker">Collaborate With Us</p>
+              <p className="res-cta-kicker">{t("research.cta.kicker")}</p>
               <h2 className="res-cta-title">
-                Partner in<br />
+                {t("research.cta.title")}<br />
                 <em style={{ fontStyle: "italic", fontWeight: 300, color: "rgba(255,255,255,0.5)" }}>
-                  Geospatial Research
+                  {t("research.cta.titleItalic")}
                 </em>
               </h2>
               <p className="res-cta-body">
-                We actively collaborate with government agencies, the private sector,
-                and international institutions. Explore joint research, data partnerships,
-                and commissioned studies with our research groups.
+                {t("research.cta.body")}
               </p>
             </Reveal>
             <Reveal dir="right">
@@ -729,13 +725,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
                   className="res-cta-btn-primary"
                   onClick={() => onNavigate("research-groups")}
                 >
-                  All Research Groups
+                  {t("research.cta.btn1")}
                 </button>
                 <button
                   className="res-cta-btn-secondary"
                   onClick={() => onNavigate("contact-us")}
                 >
-                  Contact Us
+                  {t("research.cta.btn2")}
                 </button>
               </div>
             </Reveal>

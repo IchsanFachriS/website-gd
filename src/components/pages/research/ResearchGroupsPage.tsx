@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
 import { imgUrl } from "../../../utils/basePath";
+import { useLanguage } from "../../../i18n";
 
 // ── Types ─────────────────────────────────────────────────────
 interface Lecturer { name: string; image: string; }
@@ -13,14 +14,13 @@ interface ResearchGroup {
   intro: string; focus: string[]; lecturers: Lecturer[];
 }
 
-// ── Data ──────────────────────────────────────────────────────
-const RESEARCH_GROUPS: ResearchGroup[] = [
+// ── Static data: official names (kept fixed across languages, like an
+//    institutional name) and lecturers (proper names/photos aren't
+//    translatable). fullName/intro/focus come from translations.
+const RESEARCH_GROUPS_BASE: { id: string; abbr: string; name: string; lecturers: Lecturer[] }[] = [
   {
     id: "srig", abbr: "SRIG",
     name: "Sains Rekayasa dan Inovasi Geodesi",
-    fullName: "Kelompok Keahlian Sains Rekayasa dan Inovasi Geodesi",
-    intro: "Kelompok Keahlian (KK) Geodesi adalah disiplin ilmu mengenai pengukuran di permukaan bumi dari pesawat dan pesawat ruang angkasa untuk mempelajari tentang bentuk dan ukuran Bumi, planet dan satelit, serta perubahannya. KK ini juga mempelajari tentang penentuan posisi dan kecepatan titik atau objek di permukaan bumi secara akurat atau yang mengorbit bumi dan planet dalam sistem referensi tertentu serta menerapkan pengetahuan tersebut ke berbagai aplikasi ilmiah dan teknik menggunakan matematika, fisika, astronomi, dan ilmu komputer. Menurut definisi terbaru mengenai Geodesi yang diberikan oleh IAG, bidang studi utama dalam Geodesi dibagi menjadi 3 bagian yaitu penentuan posisi, penentuan medan gravitasi, dan variasi temporal posisi dan medan gravitasi, dimana Bumi bersama dengan benda langit lainnya sebagai domain spasial. Setiap bidang kajian memiliki spektrum yang sangat luas, mulai dari teoritis hingga praktis, dari bumi hingga benda-benda angkasa lainnya, termasuk kekuatan darat, laut, udara, dan antariksa. Ilmu geodesi identik dengan penentuan posisi yang dapat diekspresikan baik secara kualitatif maupun kuantitatif dalam bentuk 1D, 2D, 3D, dan 4D.",
-    focus: ["Sistem Refrerensi","Medan Gayaberat Bumi","Rotasi Bumi & Geokinematik","Penentuan Posisi dan Aplikasinya","Pemantauan Bencana secara Spasial dan Waktu","Sains Data Geodesi"],
     lecturers: [
       { name: "Prof. Ir. Hasanuddin Zainal Abidin, M.Sc., Ph.D.", image: "img/kk/dosen-srig/srig-1.png" },
       { name: "Dr. Ir. Wedyanto, M.Sc.", image: "img/kk/dosen-srig/srig-2.png" },
@@ -39,9 +39,6 @@ const RESEARCH_GROUPS: ResearchGroup[] = [
   {
     id: "stig", abbr: "STIG",
     name: "Sains dan Teknologi Informasi Geografis",
-    fullName: "Kelompok Keahlian Sains dan Teknologi Informasi Geospasial",
-    intro: "Kelompok Keilmuan Sains dan Teknologi Informasi Geografis secara aktif menyelenggarakan kegiatan akademik setiap tahunnya. Kegiatan yang dilakukan antara lain adalah workshop dan seminar tentang teknologi geospasial terkini, Unmanned Aerial Vehicle (UAV) dan Mobile Mapping System (MMS). Beberapa kuliah umum juga diadakan, melibatkan berbagai akademisi dan praktisi. KK ini juga bekerja sama dengan sektor swasta, pemerintah, dan lembaga pendidikan tinggi.",
-    focus: ["Infrastruktur Data Spasial","Pengembangan Algoritma dan Pemodelan Perubahan Tata Guna Lahan (Land Use) dan Tutupan Lahan (Land Cover)","Close Range & Small Format Aerial Photogrammetry (SFAP)","Map Automation","Pengembangan Basis Data Perubahan Iklim (Geospatial Climate Change Database Development)","Ketahanan Pangan, Kemiskinan dan Kebencanaan Berbasis Geo-Spasial"],
     lecturers: [
       { name: "Prof. Ir. Ketut Wikantika, M.Eng., Ph.D.", image: "img/kk/dosen-stig/Pa Ketut.jpg" },
       { name: "Prof. Dr. Albertus Deliar, S.T., M.T.", image: "img/kk/dosen-stig/Pa Albert.jpg" },
@@ -56,9 +53,6 @@ const RESEARCH_GROUPS: ResearchGroup[] = [
   {
     id: "hidro", abbr: "HIDROGRAFI",
     name: "Hidrografi",
-    fullName: "Kelompok Keahlian Hidrografi",
-    intro: "Kelompok Keahlian Hidrografi mengkhususkan diri pada survei dan pemetaan wilayah perairan, mencakup batimetri, pemantauan pesisir, navigasi maritim, serta pengelolaan sumber daya kelautan. Sebagai negara kepulauan terbesar di dunia, Indonesia membutuhkan tenaga ahli hidrografi yang kompeten, dan kelompok ini hadir untuk menjawab kebutuhan tersebut melalui riset dan pendidikan yang relevan dengan kondisi perairan Nusantara.",
-    focus: ["Sains dan Rekayasa Penetapan Batas Laut","Tata Kelola Laut dan Pesisir, Kadaster Kelautan","Survei dan Pemetaan Hidrografi","Kerekayasaan dan Kriteria Desain Hidrografi","Pengelolaan Bencana Laut dan Pesisir","Pemodelan Spasial Sumber Daya dan Bencana Pesisir dan Laut","Pemodelan Daerah Aliran Sungai","Navigasi dan Robotika Kelautan","Eksplorasi Laut Dalam","Penetapan Datum Hidrografi"],
     lecturers: [
       { name: "Prof. Dr.rer.nat. Poerbandono, S.T., M.M.", image: "img/kk/dosen-hidro/hidro-1.png" },
       { name: "Prof. Dr. Ir. Eka Djunarsjah, M.T.", image: "img/kk/dosen-hidro/hidro-2.png" },
@@ -74,9 +68,6 @@ const RESEARCH_GROUPS: ResearchGroup[] = [
   {
     id: "siska", abbr: "SISKA",
     name: "Sistem Spasial dan Kadaster",
-    fullName: "Kelompok Keahlian Sistem Spasial dan Kadaster",
-    intro: "Sebelumnya, Kelompok Keilmuan (KK) Sistem Spasial dan Kadaster adalah bagian dari Fakultas Teknik Sipil dan Lingkungan. Pada 2007, KK ini berpindah ke Fakultas Ilmu dan Teknologi Kebumian. Penelitian KK ini berfokus pada kadaster. Kadaster adalah suatu sistem informasi pertanahan berbasis persil yang memberikan informasi terkini mengenai pertanahan, seperti hak atas tanah serta batasan dan tanggung jawab pemilikan serta pengelolaan tanah.",
-    focus: ["Riset Kebencanaan","Riset Surveying","Riset Infrastruktur Kadaster 3D","Riset Kadaster"],
     lecturers: [
       { name: "Prof. Dr. Irwan Meilano, S.T., M.Sc.", image: "img/kk/dosen-siska/siska-1.png" },
       { name: "Dr. Andri Hernandi, S.T, M.T.", image: "img/kk/dosen-siska/siska-2.png" },
@@ -133,6 +124,7 @@ function GroupAccordion({
   index: number;
   defaultOpen?: boolean;
 }) {
+  const { t, tr } = useLanguage();
   const [open, setOpen] = useState(defaultOpen ?? false);
 
   return (
@@ -171,15 +163,15 @@ function GroupAccordion({
       <div className="rg-accordion-body">
         <div className="rg-accordion-content">
           <div className="rg-section">
-            <p className="gd-section-kicker">Tentang Kelompok Keahlian</p>
-            <h3 className="rg-group-heading">{group.fullName}</h3>
+            <p className="gd-section-kicker">{t("research.groups_page.aboutKicker")}</p>
+            <h3 className="rg-group-heading">{t(`research.groups_page.groups.${group.id}.fullName`)}</h3>
             <div className="gd-section-divider" />
-            <p className="rg-group-intro">{group.intro}</p>
+            <p className="rg-group-intro">{t(`research.groups_page.groups.${group.id}.intro`)}</p>
           </div>
           <div className="rg-section">
-            <p className="gd-section-kicker">Bidang Penelitian</p>
+            <p className="gd-section-kicker">{t("research.groups_page.researchKicker")}</p>
             <ul className="rg-focus-list">
-              {group.focus.map((f) => (
+              {(tr<string[]>(`research.groups_page.groups.${group.id}.focus`, [])).map((f) => (
                 <li key={f} className="rg-focus-item">
                   <span className="rg-focus-bullet" aria-hidden="true" />
                   {f}
@@ -188,7 +180,7 @@ function GroupAccordion({
             </ul>
           </div>
           <div className="rg-section">
-            <p className="gd-section-kicker">Dosen</p>
+            <p className="gd-section-kicker">{t("research.groups_page.lecturersKicker")}</p>
             <div className="rg-lecturers-grid">
               {group.lecturers.map((lec) => (
                 <LecturerCard key={lec.name} lecturer={lec} />
@@ -203,24 +195,33 @@ function GroupAccordion({
 
 // ── Page ──────────────────────────────────────────────────────
 export function ResearchGroupsPage({ onNavigate }: PageProps) {
+  const { t } = useLanguage();
+  // fullName/intro/focus are looked up inside GroupAccordion itself (by group.id),
+  // so we only need to pass through the static id/abbr/name/lecturers here.
+  const RESEARCH_GROUPS: ResearchGroup[] = RESEARCH_GROUPS_BASE.map((g) => ({
+    ...g,
+    fullName: "",
+    intro: "",
+    focus: [],
+  }));
   return (
     <div>
       <Breadcrumb
         items={[
-          { label: "Research", page: "research" },
-          { label: "Research Groups", page: "" },
+          { label: t("research.groups_page.kicker"), page: "research" },
+          { label: t("research.groups_page.title"), page: "" },
         ]}
         onNavigate={onNavigate}
       />
       <PageHero
-        kicker="Research"
-        title="Research Groups"
-        subtitle="Empat Kelompok Keahlian yang mendorong riset geospasial kelas dunia di Teknik Geodesi dan Geomatika ITB."
+        kicker={t("research.groups_page.kicker")}
+        title={t("research.groups_page.title")}
+        subtitle={t("research.groups_page.subtitle")}
       />
       <section className="gd-page-section">
         <div className="gd-container">
-          <p className="gd-section-kicker">Kelompok Keahlian</p>
-          <h2 className="gd-section-title">Our Research Groups</h2>
+          <p className="gd-section-kicker">{t("research.groups_page.sectionKicker")}</p>
+          <h2 className="gd-section-title">{t("research.groups_page.sectionTitle")}</h2>
           <div className="gd-section-divider" />
           <div className="rg-accordion-list">
             {RESEARCH_GROUPS.map((group, i) => (
@@ -240,7 +241,7 @@ export function ResearchGroupsPage({ onNavigate }: PageProps) {
             className="gd-btn gd-btn--outline"
             onClick={() => onNavigate("research")}
           >
-            ← Back to Research
+            {t("common.backToResearch")}
           </button>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
+import { useLanguage } from "../../../i18n";
 
 // ── ⚠️  GANTI DENGAN NILAI DARI AKUN EMAILJS ANDA ────────────
 const EMAILJS_SERVICE_ID  = "service_92zc5jm";
@@ -55,18 +56,18 @@ function FieldError({ message }: { message: string }) {
   );
 }
 
-function validate(form: FormState): FieldErrors {
+function validate(form: FormState, t: (key: string) => string): FieldErrors {
   const errors: FieldErrors = {};
-  if (!form.from_name.trim())  errors.from_name  = "Nama wajib diisi.";
-  if (!form.from_email.trim()) errors.from_email = "Email wajib diisi.";
+  if (!form.from_name.trim())  errors.from_name  = t("contact.validation.nameRequired");
+  if (!form.from_email.trim()) errors.from_email = t("contact.validation.emailRequired");
   else if (!/\S+@\S+\.\S+/.test(form.from_email))
-    errors.from_email = "Format email tidak valid.";
-  if (!form.message.trim())    errors.message    = "Pesan wajib diisi.";
+    errors.from_email = t("contact.validation.emailInvalid");
+  if (!form.message.trim())    errors.message    = t("contact.validation.messageRequired");
   return errors;
 }
 
 // ── Google Maps Embed ─────────────────────────────────────────
-function GoogleMapEmbed() {
+function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: string }) {
   return (
     <div
       style={{
@@ -110,14 +111,14 @@ function GoogleMapEmbed() {
               color: "rgba(255,255,255,0.85)",
             }}
           >
-            Gedung Labtek IX-C — ITB, Bandung
+            {mapLabel}
           </span>
         </div>
       </div>
 
       {/* Actual iframe embed */}
       <iframe
-        title="Lokasi Teknik Geodesi dan Geomatika ITB"
+        title={mapTitle}
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d993.5273325!2d107.6120229!3d-6.8903077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7c9e6514aa7%3A0xc410c08405a0eade!2sDepartment%20of%20Geodesy%20and%20Geomatics%20Engineering%20ITB!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid"
         width="100%"
         height="280"
@@ -136,6 +137,7 @@ function GoogleMapEmbed() {
 
 // ── Main component ────────────────────────────────────────────
 export function ContactPage({ onNavigate }: PageProps) {
+  const { t } = useLanguage();
   const formRef                         = useRef<HTMLFormElement>(null);
   const [form, setForm]                 = useState<FormState>(INITIAL_FORM);
   const [fieldErrors, setFieldErrors]   = useState<FieldErrors>({});
@@ -153,7 +155,7 @@ export function ContactPage({ onNavigate }: PageProps) {
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
 
-    const errors = validate(form);
+    const errors = validate(form, t);
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       return;
@@ -169,7 +171,7 @@ export function ContactPage({ onNavigate }: PageProps) {
         {
           from_name:  form.from_name,
           from_email: form.from_email,
-          subject:    form.subject || "(Tanpa Subjek)",
+          subject:    form.subject || t("contact.form.noSubject"),
           message:    form.message,
         },
         EMAILJS_PUBLIC_KEY
@@ -179,9 +181,7 @@ export function ContactPage({ onNavigate }: PageProps) {
     } catch (err) {
       console.error("EmailJS error:", err);
       setStatus("error");
-      setErrorMsg(
-        "Gagal mengirim pesan. Silakan coba lagi atau hubungi kami melalui email langsung."
-      );
+      setErrorMsg(t("contact.form.errorFallback"));
     }
   };
 
@@ -197,13 +197,13 @@ export function ContactPage({ onNavigate }: PageProps) {
   return (
     <div>
       <Breadcrumb
-        items={[{ label: "Contact Us", page: "contact-us" }]}
+        items={[{ label: t("contact.kicker"), page: "contact-us" }]}
         onNavigate={onNavigate}
       />
       <PageHero
-        kicker="Contact Us"
-        title="Get in Touch"
-        subtitle="We'd love to hear from you — whether you're a prospective student, researcher, or industry partner."
+        kicker={t("contact.kicker")}
+        title={t("contact.title")}
+        subtitle={t("contact.subtitle")}
       />
 
       <section className="gd-contact">
@@ -212,8 +212,8 @@ export function ContactPage({ onNavigate }: PageProps) {
 
             {/* ── Info ── */}
             <div className="gd-contact-info">
-              <p className="gd-section-kicker">Our Location</p>
-              <h2 className="gd-section-title">Contact Information</h2>
+              <p className="gd-section-kicker">{t("contact.locationKicker")}</p>
+              <h2 className="gd-section-title">{t("contact.infoTitle")}</h2>
               <div className="gd-section-divider" />
 
               <address className="gd-contact-address">
@@ -223,9 +223,9 @@ export function ContactPage({ onNavigate }: PageProps) {
                     <path strokeLinecap="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <div>
-                    <strong>Labtek IX-C Institut Teknologi Bandung</strong><br />
-                    Jl. Ganesha No. 10, Bandung 40132<br />
-                    Jawa Barat, Indonesia
+                    <strong>{t("contact.address").split("\n")[0]}</strong><br />
+                    {t("contact.address").split("\n")[1]}<br />
+                    {t("contact.address").split("\n")[2]}
                   </div>
                 </div>
 
@@ -250,13 +250,14 @@ export function ContactPage({ onNavigate }: PageProps) {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path strokeLinecap="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <span>Senin – Jumat, 08:00 – 16:00 WIB</span>
+                  <span>{t("contact.hours")}</span>
                 </div>
               </address>
 
               {/* ── Google Maps embed ── */}
-              <GoogleMapEmbed />
+              <GoogleMapEmbed mapLabel={t("contact.mapLabel")} mapTitle={t("contact.mapTitle")} />
             </div>
+
 
             {/* ── Form ── */}
             <div className="gd-contact-form-wrap">
@@ -307,7 +308,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                       color: "var(--navy)",
                     }}
                   >
-                    Pesan Terkirim!
+                    {t("contact.form.successTitle")}
                   </h3>
 
                   <p
@@ -318,9 +319,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                       maxWidth: "360px",
                     }}
                   >
-                    Terima kasih, pesan Anda telah dikirim ke{" "}
-                    <strong>info@gd.fitb.itb.ac.id</strong>. Kami akan segera
-                    menghubungi Anda kembali.
+                    {t("contact.form.successBody")}
                   </p>
 
                   <button
@@ -328,13 +327,13 @@ export function ContactPage({ onNavigate }: PageProps) {
                     className="gd-btn gd-btn--outline"
                     style={{ marginTop: "8px" }}
                   >
-                    Kirim Pesan Lain
+                    {t("contact.form.sendAnother")}
                   </button>
                 </div>
 
               ) : (
                 <>
-                  <h3 className="gd-form-title">Send a Message</h3>
+                  <h3 className="gd-form-title">{t("contact.form.title")}</h3>
 
                   {/* Global error banner */}
                   {status === "error" && errorMsg && (
@@ -373,7 +372,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                     <div className="gd-form-row">
                       {/* Name */}
                       <div className="gd-form-group">
-                        <label htmlFor="contact-name">Full Name *</label>
+                        <label htmlFor="contact-name">{t("contact.form.name")}</label>
                         <input
                           type="text"
                           id="contact-name"
@@ -381,7 +380,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                           value={form.from_name}
                           onChange={handleChange}
                           required
-                          placeholder="Nama lengkap Anda"
+                          placeholder={t("contact.form.namePlaceholder")}
                           style={fieldErrors.from_name ? { borderBottomColor: "#ef4444" } : undefined}
                         />
                         {fieldErrors.from_name && <FieldError message={fieldErrors.from_name} />}
@@ -389,7 +388,7 @@ export function ContactPage({ onNavigate }: PageProps) {
 
                       {/* Email */}
                       <div className="gd-form-group">
-                        <label htmlFor="contact-email">Email Address *</label>
+                        <label htmlFor="contact-email">{t("contact.form.email")}</label>
                         <input
                           type="email"
                           id="contact-email"
@@ -397,7 +396,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                           value={form.from_email}
                           onChange={handleChange}
                           required
-                          placeholder="email@anda.com"
+                          placeholder={t("contact.form.emailPlaceholder")}
                           style={fieldErrors.from_email ? { borderBottomColor: "#ef4444" } : undefined}
                         />
                         {fieldErrors.from_email && <FieldError message={fieldErrors.from_email} />}
@@ -406,20 +405,20 @@ export function ContactPage({ onNavigate }: PageProps) {
 
                     {/* Subject */}
                     <div className="gd-form-group">
-                      <label htmlFor="contact-subject">Subject</label>
+                      <label htmlFor="contact-subject">{t("contact.form.subject")}</label>
                       <input
                         type="text"
                         id="contact-subject"
                         name="subject"
                         value={form.subject}
                         onChange={handleChange}
-                        placeholder="Perihal pesan Anda"
+                        placeholder={t("contact.form.subjectPlaceholder")}
                       />
                     </div>
 
                     {/* Message */}
                     <div className="gd-form-group">
-                      <label htmlFor="contact-message">Message *</label>
+                      <label htmlFor="contact-message">{t("contact.form.message")}</label>
                       <textarea
                         id="contact-message"
                         name="message"
@@ -427,7 +426,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                         value={form.message}
                         onChange={handleChange}
                         required
-                        placeholder="Tulis pesan Anda di sini…"
+                        placeholder={t("contact.form.messagePlaceholder")}
                         style={fieldErrors.message ? { borderBottomColor: "#ef4444" } : undefined}
                       />
                       {fieldErrors.message && <FieldError message={fieldErrors.message} />}
@@ -457,10 +456,10 @@ export function ContactPage({ onNavigate }: PageProps) {
                             <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeOpacity="0.25" />
                             <path d="M12 2a10 10 0 0110 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                           </svg>
-                          Mengirim…
+                          {t("contact.form.sending")}
                         </>
                       ) : (
-                        "Send Message"
+                        t("contact.form.submit")
                       )}
                     </button>
 
