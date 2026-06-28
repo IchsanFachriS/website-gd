@@ -4,9 +4,9 @@ import type { PageProps } from "../_shared/PageShell";
 import { useLanguage } from "../../../i18n";
 
 interface Course {
-  kode: string;
-  nama: string;
-  sks: number;
+  code: string;
+  name: string;
+  credits: number;
   semester: number;
 }
 
@@ -71,7 +71,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
       <tbody>
         {courses.map((c, i) => (
           <tr
-            key={c.kode}
+            key={`${c.code}-${i}`}
             style={{
               borderBottom: i < courses.length - 1 ? "1px solid var(--gray-200)" : "none",
               background: i % 2 === 0 ? "transparent" : "rgba(0,0,0,0.015)",
@@ -87,7 +87,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
                 whiteSpace: "nowrap" as const,
               }}
             >
-              {c.kode}
+              {c.code}
             </td>
             <td
               style={{
@@ -98,7 +98,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
                 lineHeight: 1.5,
               }}
             >
-              {c.nama}
+              {c.name}
             </td>
             <td
               style={{
@@ -110,7 +110,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
                 padding: "11px 16px",
               }}
             >
-              {c.sks}
+              {c.credits}
             </td>
           </tr>
         ))}
@@ -138,7 +138,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
               padding: "9px 16px",
             }}
           >
-            {courses.reduce((s, c) => s + c.sks, 0)}
+            {courses.reduce((s, c) => s + c.credits, 0)}
           </td>
         </tr>
       </tfoot>
@@ -172,6 +172,7 @@ function SemesterAccordion({
     <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
       {grouped.map(([sem, list]) => {
         const isOpen = openSems.has(sem);
+        const totalCredits = list.reduce((s, c) => s + c.credits, 0);
         return (
           <div
             key={sem}
@@ -210,14 +211,6 @@ function SemesterAccordion({
                 >
                   {t("academics.tableLabels.semester")} {sem}
                 </span>
-                <span
-                  style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "11px",
-                    color: "var(--gray-400)",
-                  }}
-                >
-                </span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
                 <span
@@ -231,6 +224,7 @@ function SemesterAccordion({
                     borderRadius: "2px",
                   }}
                 >
+                  {totalCredits} {t("academics.tableLabels.credits")}
                 </span>
                 <Chevron open={isOpen} color={isOpen ? accentColor : "var(--gray-400)"} />
               </div>
@@ -249,11 +243,39 @@ function SemesterAccordion({
 
 export function DoctoralPage({ onNavigate }: PageProps) {
   const { t, tr } = useLanguage();
+  const [activeTab, setActiveTab] = useState("overview");
   const MK_WAJIB = tr<Course[]>("academics.doctoral.mandatoryCoursesData", []);
   const MK_PILIHAN = tr<Course[]>("academics.doctoral.electiveCoursesData", []);
+  const OVERVIEW_STATS = tr<{ label: string; value: string }[]>("academics.doctoral.overview.stats", []);
+  const ADMISSION_REQS = tr<{ label: string; value: string }[]>("academics.doctoral.admission.reqs", []);
+
+  const SUB_TABS = [
+    { id: "overview", label: t("academics.undergraduate.tabs.overview") },
+    { id: "curriculum", label: t("academics.undergraduate.tabs.curriculum") },
+    { id: "admission", label: t("academics.undergraduate.tabs.admission") },
+  ];
+
+  const scrollTo = (id: string) => {
+    setActiveTab(id);
+    const el = document.getElementById(`s3-${id}`);
+    if (el) {
+      const offset = el.getBoundingClientRect().top + window.scrollY - 140;
+      window.scrollTo({ top: offset, behavior: "smooth" });
+    }
+  };
 
   return (
     <div style={{ fontFamily: "Inter, sans-serif" }}>
+      <style>{`
+        @media (max-width: 480px) {
+          .s3-subnav-btn { padding: 13px 12px !important; font-size: 11px !important; }
+        }
+        @media (max-width: 800px) {
+          .s3-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .s3-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
+        }
+      `}</style>
+
       <Breadcrumb
         items={[
           { label: t("academics.doctoral.kicker"), page: "academics" },
@@ -267,8 +289,84 @@ export function DoctoralPage({ onNavigate }: PageProps) {
         subtitle={t("academics.doctoral.subtitle")}
       />
 
-      {/* ── Wajib ── */}
-      <section className="gd-page-section">
+      {/* ── Sticky sub-nav ── */}
+      <div style={{
+        position: "sticky",
+        top: "var(--header-h)",
+        zIndex: 50,
+        background: "var(--navy)",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
+      }}>
+        <div className="gd-container">
+          <div style={{ display: "flex", overflowX: "auto" as const, scrollbarWidth: "none" as const }}>
+            {SUB_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                className="s3-subnav-btn"
+                onClick={() => scrollTo(tab.id)}
+                style={{
+                  flexShrink: 0,
+                  fontFamily: "Inter, sans-serif",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase" as const,
+                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.55)",
+                  padding: "16px 24px",
+                  background: "none",
+                  border: "none",
+                  borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
+                  cursor: "pointer",
+                  transition: "color 0.2s, border-color 0.2s",
+                  whiteSpace: "nowrap" as const,
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ════════════════════════════════════════════
+          OVERVIEW
+      ════════════════════════════════════════════ */}
+      <section id="s3-overview" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">{t("academics.doctoral.overview.kicker")}</p>
+          <h2 className="gd-section-title">{t("academics.doctoral.overview.title")}</h2>
+          <div className="gd-section-divider" />
+
+          <div className="s3-stats-grid" style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "1px",
+            background: "var(--gray-200)",
+            border: "1px solid var(--gray-200)",
+            marginBottom: "32px",
+          }}>
+            {OVERVIEW_STATS.map((item) => (
+              <div key={item.label} style={{ background: "var(--white)", padding: "20px 12px", textAlign: "center" as const }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "clamp(14px, 2vw, 18px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
+                  {item.value}
+                </span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
+            {t("academics.doctoral.overview.body")}
+          </p>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════
+          CURRICULUM
+      ════════════════════════════════════════════ */}
+      <section id="s3-curriculum" className="gd-page-section-alt">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
           <h2 className="gd-section-title">{t("academics.doctoral.mandatoryTitle")}</h2>
@@ -289,8 +387,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
         </div>
       </section>
 
-      {/* ── Pilihan ── */}
-      <section className="gd-page-section" style={{ background: "var(--off-white)" }}>
+      <section className="gd-page-section">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
           <h2 className="gd-section-title">{t("academics.doctoral.electivesTitle")}</h2>
@@ -308,6 +405,49 @@ export function DoctoralPage({ onNavigate }: PageProps) {
             {t("academics.doctoral.electivesDesc")}
           </p>
           <SemesterAccordion courses={MK_PILIHAN} accentColor="var(--orange)" />
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════
+          ADMISSION
+      ════════════════════════════════════════════ */}
+      <section id="s3-admission" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">{t("academics.doctoral.admission.kicker")}</p>
+          <h2 className="gd-section-title">{t("academics.doctoral.admission.title")}</h2>
+          <div className="gd-section-divider" />
+
+          <div className="s3-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
+            <div>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
+                {t("academics.doctoral.admission.body")}
+              </p>
+              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
+                {ADMISSION_REQS.map((item) => (
+                  <div key={item.label} style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: "3px solid var(--navy)", padding: "12px 16px" }}>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
+                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>{item.value}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.doctoral.admission.portalKicker")}</div>
+                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.doctoral.admission.portalTitle")}</h3>
+                  <p style={{ fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
+                    {t("academics.doctoral.admission.portalBody")}
+                  </p>
+                  <a href="https://usm.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
+                    {t("academics.doctoral.admission.portalBtn")}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

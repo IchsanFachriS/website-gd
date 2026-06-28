@@ -211,7 +211,7 @@ function PartnerCard({ partner }: { partner: PartnerItem }) {
 function AdmissionTimeline() {
   const { t, tr } = useLanguage();
   const ADMISSION_STEPS = tr<{ step: string; label: string }[]>("academics.iup.timeline.steps", []);
-  const BATCH2_SCHEDULE = tr<{ activity: string; date: string }[]>("academics.iup.timeline.schedule", []);
+  const BATCH_SCHEDULE = tr<{ activity: string; date: string }[]>("academics.iup.timeline.schedule", []);
   return (
     <div className="iup-timeline-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
       {/* Left: steps */}
@@ -242,23 +242,23 @@ function AdmissionTimeline() {
         </p>
         <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--navy)", padding: "6px 14px", marginBottom: "16px" }}>
           <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)" }}>{t("academics.iup.timeline.batchLabel")}</span>
-          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 800, color: "var(--white)" }}>2 — 2026</span>
+          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 800, color: "var(--white)" }}>3 — 2026</span>
         </div>
         <div style={{ border: "1px solid var(--gray-200)", overflow: "hidden" }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr auto", background: "var(--navy)", padding: "10px 14px", borderBottom: "2px solid var(--blue)" }}>
             <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.55)" }}>{t("academics.iup.timeline.activityHeader")}</span>
             <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.55)", textAlign: "right" as const }}>{t("academics.iup.timeline.dateHeader")}</span>
           </div>
-          {BATCH2_SCHEDULE.map((row, i) => {
-            const isLast = i === BATCH2_SCHEDULE.length - 1;
-            const isSecondLast = i === BATCH2_SCHEDULE.length - 2;
+          {BATCH_SCHEDULE.map((row, i) => {
+            const isLast = i === BATCH_SCHEDULE.length - 1;
+            const isSecondLast = i === BATCH_SCHEDULE.length - 2;
             const isHighlighted = isLast || isSecondLast;
             return (
               <div key={i} style={{
                 display: "grid", gridTemplateColumns: "1fr auto",
                 padding: "10px 14px",
                 background: isHighlighted ? "rgba(253,83,8,0.04)" : i % 2 === 0 ? "var(--white)" : "var(--off-white)",
-                borderBottom: i < BATCH2_SCHEDULE.length - 1 ? "1px solid var(--gray-200)" : "none",
+                borderBottom: i < BATCH_SCHEDULE.length - 1 ? "1px solid var(--gray-200)" : "none",
                 borderLeft: isHighlighted ? "3px solid var(--orange)" : "3px solid transparent",
                 gap: "10px", alignItems: "center",
               }}>

@@ -10,8 +10,8 @@ const IUP_SLIDES = [
   {
     image: "img/banner/banner-iup-1.jpg",
     fallbackBg: "linear-gradient(135deg, #111b36 0%, #1a284d 55%, #0d3060 100%)",
-    title: "Batch 2: Now Open\nInternational Undergraduate Program (IUP)",
-    subtitle: "Registration: April 13 – May 15, 2026",
+    title: "Batch 3: Now Open\nInternational Undergraduate Program (IUP)",
+    subtitle: "Registration: June 5 – July 1, 2026",
     cta: "Join IUP Geodesy & Geomatics Engineering",
     href: "iup",
     external: false,

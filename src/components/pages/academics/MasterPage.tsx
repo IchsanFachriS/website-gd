@@ -1,6 +1,6 @@
 // ============================================================
 // academics/MasterPage.tsx
-// Program Magister (S2) — accordion per semester
+// Program Magister (S2) — track selector + static 4-semester grid
 // ============================================================
 import { useState } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
@@ -9,255 +9,199 @@ import { useLanguage } from "../../../i18n";
 
 // ── Types ────────────────────────────────────────────────────
 interface Course {
-  kode: string;
-  nama: string;
-  sks: number;
-  semester: number;
+  code: string;
+  name: string;
+  credits: number;
+  notes?: number[];
 }
-interface Concentration {
+interface SemesterData {
+  sem: number;
+  courses: Course[];
+}
+interface Track {
   id: string;
   label: string;
   color: string;
-  wajib: Course[];
+  semesters: SemesterData[];
+}
+interface CatalogItem {
+  code: string;
+  name: string;
+  category: string;
+  credits: number;
 }
 
-// ── Shared helpers ────────────────────────────────────────────
-function groupBySemester(courses: Course[]): [number, Course[]][] {
-  const map = new Map<number, Course[]>();
-  for (const c of courses) {
-    if (!map.has(c.semester)) map.set(c.semester, []);
-    map.get(c.semester)!.push(c);
-  }
-  return Array.from(map.entries()).sort(([a], [b]) => a - b);
-}
-
-function Chevron({ open, color }: { open: boolean; color: string }) {
+// ── Small calendar icon used in semester header bars ──────────
+function CalendarIcon({ color }: { color: string }) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      style={{
-        width: "15px",
-        height: "15px",
-        flexShrink: 0,
-        color,
-        transform: open ? "rotate(180deg)" : "rotate(0deg)",
-        transition: "transform 0.2s",
-      }}
-    >
-      <path
-        fillRule="evenodd"
-        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-        clipRule="evenodd"
-      />
+    <svg viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" style={{ width: "14px", height: "14px", flexShrink: 0 }}>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path strokeLinecap="round" d="M16 2v4M8 2v4M3 10h18" />
     </svg>
   );
 }
 
-function CourseRows({ courses }: { courses: Course[] }) {
+// ── A single always-visible semester table (no accordion) ─────
+function SemesterBlock({ sem, courses, accentColor }: { sem: number; courses: Course[]; accentColor: string }) {
   const { t } = useLanguage();
+  const total = courses.reduce((s, c) => s + c.credits, 0);
   return (
-    <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
-      <thead>
-        <tr style={{ borderBottom: "1px solid var(--gray-200)" }}>
-          {([t("academics.tableLabels.code"), t("academics.tableLabels.course"), t("academics.tableLabels.credits")] as const).map((h, hi) => (
-            <th
-              key={hi}
-              style={{
-                textAlign: hi === 1 ? "left" : ("center" as const),
-                fontFamily: "Inter, sans-serif",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase" as const,
-                color: "var(--gray-400)",
-                padding: "8px 16px",
-                whiteSpace: "nowrap" as const,
-              }}
-            >
-              {h}
+    <div style={{ border: "1px solid var(--gray-200)", overflow: "hidden", background: "var(--white, #fff)" }}>
+      {/* Header bar */}
+      <div style={{
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        gap: "10px", padding: "10px 16px",
+        background: "var(--off-white)", borderBottom: `2px solid ${accentColor}`,
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <CalendarIcon color={accentColor} />
+          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", letterSpacing: "0.02em" }}>
+            {t("academics.tableLabels.semester")} {sem}
+          </span>
+        </div>
+        <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, color: accentColor }}>
+          {total} {t("academics.tableLabels.credits")}
+        </span>
+      </div>
+
+      {/* Table */}
+      <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
+        <thead>
+          <tr style={{ borderBottom: "1px solid var(--gray-200)" }}>
+            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
+              {t("academics.tableLabels.code")}
             </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {courses.map((c, i) => (
-          <tr
-            key={c.kode}
-            style={{
-              borderBottom: i < courses.length - 1 ? "1px solid var(--gray-200)" : "none",
-              background: i % 2 === 0 ? "transparent" : "rgba(0,0,0,0.015)",
-            }}
-          >
-            <td
-              style={{
-                fontFamily: "Inter Mono, 'Courier New', monospace",
-                fontSize: "12px",
-                fontWeight: 600,
-                color: "var(--gray-400)",
-                padding: "11px 16px",
-                whiteSpace: "nowrap" as const,
-              }}
-            >
-              {c.kode}
-            </td>
-            <td
-              style={{
-                fontFamily: "Inter, sans-serif",
-                fontSize: "14px",
-                color: "var(--navy)",
-                padding: "11px 16px",
-                lineHeight: 1.5,
-              }}
-            >
-              {c.nama}
-            </td>
-            <td
-              style={{
-                textAlign: "center" as const,
-                fontFamily: "Inter, sans-serif",
-                fontSize: "13px",
-                fontWeight: 700,
-                color: "var(--navy)",
-                padding: "11px 16px",
-              }}
-            >
-              {c.sks}
-            </td>
+            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", padding: "8px 14px" }}>
+              {t("academics.tableLabels.course")}
+            </th>
+            <th style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
+              {t("academics.tableLabels.credits")}
+            </th>
           </tr>
-        ))}
-      </tbody>
-      <tfoot>
-        <tr style={{ borderTop: "2px solid var(--gray-200)" }}>
-          <td
-            colSpan={2}
-            style={{
-              padding: "9px 16px",
-              fontFamily: "Inter, sans-serif",
-              fontSize: "12px",
-              color: "var(--gray-400)",
-            }}
-          >
-            {t("academics.tableLabels.totalThisSem")}
-          </td>
-          <td
-            style={{
-              textAlign: "center" as const,
-              fontFamily: "Inter, sans-serif",
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "var(--navy)",
-              padding: "9px 16px",
-            }}
-          >
-            {courses.reduce((s, c) => s + c.sks, 0)}
-          </td>
-        </tr>
-      </tfoot>
-    </table>
+        </thead>
+        <tbody>
+          {courses.map((c, i) => (
+            <tr key={`${c.code}-${i}`} style={{ borderBottom: i < courses.length - 1 ? "1px solid var(--gray-100)" : "none", background: i % 2 === 0 ? "transparent" : "rgba(0,0,0,0.015)" }}>
+              <td style={{ fontFamily: "Inter Mono, 'Courier New', monospace", fontSize: "11px", fontWeight: 600, color: accentColor, padding: "9px 14px", whiteSpace: "nowrap" as const }}>
+                {c.code}
+              </td>
+              <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
+                {c.name}
+                {c.notes && c.notes.length > 0 && (
+                  <sup style={{ color: accentColor, fontWeight: 700, marginLeft: "2px", fontSize: "10px" }}>
+                    {c.notes.map((n) => `[${n}]`).join("")}
+                  </sup>
+                )}
+              </td>
+              <td style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
+                {c.credits}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
-// Semester accordion — reusable
-function SemesterAccordion({
-  courses,
-  accentColor,
-  defaultOpen,
+// ── Track selector (pill buttons) ──────────────────────────────
+function TrackSelector({
+  tracks,
+  active,
+  onSelect,
 }: {
-  courses: Course[];
-  accentColor: string;
-  defaultOpen?: boolean;
+  tracks: Track[];
+  active: string;
+  onSelect: (id: string) => void;
 }) {
-  const { t } = useLanguage();
-  const grouped = groupBySemester(courses);
-  const [openSems, setOpenSems] = useState<Set<number>>(
-    () => new Set(defaultOpen ? grouped.map(([s]) => s) : [grouped[0]?.[0]])
-  );
-
-  const toggle = (sem: number) =>
-    setOpenSems((prev) => {
-      const next = new Set(prev);
-      next.has(sem) ? next.delete(sem) : next.add(sem);
-      return next;
-    });
-
   return (
-    <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
-      {grouped.map(([sem, list]) => {
-        const isOpen = openSems.has(sem);
-        const totalSks = list.reduce((s, c) => s + c.sks, 0);
+    <div style={{ display: "flex", flexWrap: "wrap" as const, gap: "8px", marginBottom: "28px" }}>
+      {tracks.map((tk) => {
+        const isActive = tk.id === active;
         return (
-          <div
-            key={sem}
+          <button
+            key={tk.id}
+            onClick={() => onSelect(tk.id)}
             style={{
-              border: "1px solid var(--gray-200)",
-              borderLeft: `3px solid ${accentColor}`,
-              overflow: "hidden",
-              background: "var(--white, #fff)",
+              display: "flex", alignItems: "center", gap: "8px",
+              fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700,
+              padding: "10px 16px",
+              border: `1.5px solid ${isActive ? tk.color : "var(--gray-200)"}`,
+              background: isActive ? tk.color : "var(--white, #fff)",
+              color: isActive ? "var(--white, #fff)" : "var(--navy)",
+              cursor: "pointer",
+              transition: "background 0.15s, border-color 0.15s, color 0.15s",
             }}
           >
-            <button
-              onClick={() => toggle(sem)}
-              style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "13px 16px",
-                background: isOpen ? "var(--off-white)" : "transparent",
-                border: "none",
-                cursor: "pointer",
-                textAlign: "left" as const,
-                gap: "12px",
-                transition: "background 0.15s",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <span
-                  style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "13px",
-                    fontWeight: 700,
-                    color: isOpen ? accentColor : "var(--navy)",
-                    letterSpacing: "0.02em",
-                  }}
-                >
-                  {t("academics.tableLabels.semester")} {sem}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "11px",
-                    color: "var(--gray-400)",
-                  }}
-                >
-                </span>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
-                <span
-                  style={{
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "12px",
-                    fontWeight: 700,
-                    color: isOpen ? accentColor : "var(--gray-400)",
-                    background: "var(--gray-100, #f3f4f6)",
-                    padding: "2px 9px",
-                    borderRadius: "2px",
-                  }}
-                >
-                  {totalSks} {t("academics.tableLabels.credits")}
-                </span>
-                <Chevron open={isOpen} color={isOpen ? accentColor : "var(--gray-400)"} />
-              </div>
-            </button>
-            {isOpen && (
-              <div style={{ borderTop: "1px solid var(--gray-200)" }}>
-                <CourseRows courses={list} />
-              </div>
-            )}
-          </div>
+            <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: isActive ? "var(--white, #fff)" : tk.color, flexShrink: 0 }} />
+            {tk.label}
+          </button>
         );
       })}
+    </div>
+  );
+}
+
+// ── Footnote legend ─────────────────────────────────────────────
+function FootnoteLegend({ footnotes }: { footnotes: string[] }) {
+  const { t } = useLanguage();
+  return (
+    <div style={{ marginTop: "20px", padding: "16px 18px", background: "var(--off-white)", border: "1px solid var(--gray-200)" }}>
+      <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", marginBottom: "10px" }}>
+        {t("academics.master.footnoteLegendTitle")}
+      </p>
+      <div style={{ display: "flex", flexDirection: "column" as const, gap: "5px" }}>
+        {footnotes.map((note, i) => (
+          <p key={i} style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-600)", lineHeight: 1.5 }}>
+            <span style={{ fontWeight: 700, color: "var(--navy)" }}>[{i + 1}]</span> {note}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Flat course catalog table ───────────────────────────────────
+function CatalogTable({ items }: { items: CatalogItem[] }) {
+  const { t } = useLanguage();
+  return (
+    <div style={{ border: "1px solid var(--gray-200)", overflowX: "auto" as const }}>
+      <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "560px" }}>
+        <thead>
+          <tr style={{ background: "var(--navy)" }}>
+            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
+              {t("academics.tableLabels.code")}
+            </th>
+            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px" }}>
+              {t("academics.tableLabels.course")}
+            </th>
+            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
+              {t("academics.master.categoryHeader")}
+            </th>
+            <th style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
+              {t("academics.tableLabels.credits")}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((c, i) => (
+            <tr key={c.code} style={{ borderBottom: i < items.length - 1 ? "1px solid var(--gray-100)" : "none", background: i % 2 === 0 ? "var(--white)" : "var(--off-white)" }}>
+              <td style={{ fontFamily: "Inter Mono, 'Courier New', monospace", fontSize: "11px", fontWeight: 600, color: "var(--orange)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
+                {c.code}
+              </td>
+              <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
+                {c.name}
+              </td>
+              <td style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
+                {c.category}
+              </td>
+              <td style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
+                {c.credits}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -265,14 +209,49 @@ function SemesterAccordion({
 // ── Main component ────────────────────────────────────────────
 export function MasterPage({ onNavigate }: PageProps) {
   const { t, tr } = useLanguage();
-  const MK_WAJIB_UMUM = tr<Course[]>("academics.master.mandatoryGeneralData", []);
-  const CONCENTRATIONS = tr<Concentration[]>("academics.master.concentrations", []);
-  const MK_PILIHAN = tr<Course[]>("academics.master.electiveCoursesData", []);
-  const [openConc, setOpenConc] = useState<string | null>(null);
-  const toggleConc = (id: string) => setOpenConc((prev) => (prev === id ? null : id));
+  const TRACKS = tr<Track[]>("academics.master.concentrations", []);
+  const CATALOG = tr<CatalogItem[]>("academics.master.catalog", []);
+  const FOOTNOTES = tr<string[]>("academics.master.footnotes", []);
+  const OVERVIEW_STATS = tr<{ label: string; value: string }[]>("academics.master.overview.stats", []);
+  const ADMISSION_REQS = tr<{ label: string; value: string }[]>("academics.master.admission.reqs", []);
+  const [activeTrack, setActiveTrack] = useState(TRACKS[0]?.id ?? "");
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const track = TRACKS.find((tk) => tk.id === activeTrack) ?? TRACKS[0];
+
+  const SUB_TABS = [
+    { id: "overview", label: t("academics.undergraduate.tabs.overview") },
+    { id: "curriculum", label: t("academics.undergraduate.tabs.curriculum") },
+    { id: "admission", label: t("academics.undergraduate.tabs.admission") },
+  ];
+
+  const scrollTo = (id: string) => {
+    setActiveTab(id);
+    const el = document.getElementById(`s2-${id}`);
+    if (el) {
+      const offset = el.getBoundingClientRect().top + window.scrollY - 140;
+      window.scrollTo({ top: offset, behavior: "smooth" });
+    }
+  };
 
   return (
     <div style={{ fontFamily: "Inter, sans-serif" }}>
+      <style>{`
+        .s2-sem-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        @media (max-width: 800px) {
+          .s2-sem-grid { grid-template-columns: 1fr; }
+          .s2-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .s2-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
+        }
+        @media (max-width: 480px) {
+          .s2-subnav-btn { padding: 13px 12px !important; font-size: 11px !important; }
+        }
+      `}</style>
+
       <Breadcrumb
         items={[
           { label: t("academics.master.kicker"), page: "academics" },
@@ -286,142 +265,85 @@ export function MasterPage({ onNavigate }: PageProps) {
         subtitle={t("academics.master.subtitle")}
       />
 
-      {/* ── Wajib Umum ── */}
-      <section className="gd-page-section">
+      {/* ── Sticky sub-nav ── */}
+      <div style={{
+        position: "sticky",
+        top: "var(--header-h)",
+        zIndex: 50,
+        background: "var(--navy)",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
+      }}>
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
-          <h2 className="gd-section-title">{t("academics.master.mandatoryGeneral")}</h2>
-          <div className="gd-section-divider" />
-          <p
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "14px",
-              color: "var(--gray-600)",
-              lineHeight: 1.75,
-              marginBottom: "28px",
-              maxWidth: "680px",
-            }}
-          >
-            {t("academics.master.mandatoryGeneralDesc")}
-          </p>
-          <SemesterAccordion courses={MK_WAJIB_UMUM} accentColor="var(--navy)" defaultOpen />
-        </div>
-      </section>
-
-      {/* ── Konsentrasi ── */}
-      <section className="gd-page-section" style={{ background: "var(--off-white)" }}>
-        <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.master.concentrationKicker")}</p>
-          <h2 className="gd-section-title">{t("academics.master.concentrationTitle")}</h2>
-          <div className="gd-section-divider" />
-          <p
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "14px",
-              color: "var(--gray-600)",
-              lineHeight: 1.75,
-              marginBottom: "32px",
-              maxWidth: "680px",
-            }}
-          >
-            {t("academics.master.concentrationDesc")}
-          </p>
-
-          <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-            {CONCENTRATIONS.map((c) => {
-              const isOpen = openConc === c.id;
-              return (
-                <div
-                  key={c.id}
-                  style={{
-                    background: "var(--white, #fff)",
-                    border: "1px solid var(--gray-200)",
-                    borderLeft: `4px solid ${c.color}`,
-                    overflow: "hidden",
-                  }}
-                >
-                  {/* Concentration header */}
-                  <button
-                    onClick={() => toggleConc(c.id)}
-                    style={{
-                      width: "100%",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "18px 20px",
-                      background: isOpen ? "var(--off-white)" : "transparent",
-                      border: "none",
-                      cursor: "pointer",
-                      textAlign: "left" as const,
-                      gap: "16px",
-                      transition: "background 0.15s",
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                      <div
-                        style={{
-                          width: "10px",
-                          height: "10px",
-                          borderRadius: "50%",
-                          background: c.color,
-                          flexShrink: 0,
-                        }}
-                      />
-                      <div>
-                        <p
-                          style={{
-                            fontFamily: "Inter, sans-serif",
-                            fontSize: "11px",
-                            fontWeight: 700,
-                            letterSpacing: "0.1em",
-                            textTransform: "uppercase" as const,
-                            color: c.color,
-                            marginBottom: "2px",
-                          }}
-                        >
-                          {t("academics.master.concentration")}
-                        </p>
-                        <strong
-                          style={{
-                            fontFamily: "Inter, sans-serif",
-                            fontSize: "15px",
-                            fontWeight: 700,
-                            color: "var(--navy)",
-                          }}
-                        >
-                          {c.label}
-                        </strong>
-                      </div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "12px", flexShrink: 0 }}>
-                      <Chevron open={isOpen} color={isOpen ? c.color : "var(--gray-400)"} />
-                    </div>
-                  </button>
-
-                  {/* Semester accordions inside */}
-                  {isOpen && (
-                    <div
-                      style={{
-                        borderTop: "1px solid var(--gray-200)",
-                        padding: "16px 20px",
-                        background: "var(--off-white)",
-                      }}
-                    >
-                      <SemesterAccordion courses={c.wajib} accentColor={c.color} />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div style={{ display: "flex", overflowX: "auto" as const, scrollbarWidth: "none" as const }}>
+            {SUB_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                className="s2-subnav-btn"
+                onClick={() => scrollTo(tab.id)}
+                style={{
+                  flexShrink: 0,
+                  fontFamily: "Inter, sans-serif",
+                  fontSize: "13px",
+                  fontWeight: 600,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase" as const,
+                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.55)",
+                  padding: "16px 24px",
+                  background: "none",
+                  border: "none",
+                  borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
+                  cursor: "pointer",
+                  transition: "color 0.2s, border-color 0.2s",
+                  whiteSpace: "nowrap" as const,
+                }}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
+      </div>
+
+      {/* ════════════════════════════════════════════
+          OVERVIEW
+      ════════════════════════════════════════════ */}
+      <section id="s2-overview" className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">{t("academics.master.overview.kicker")}</p>
+          <h2 className="gd-section-title">{t("academics.master.overview.title")}</h2>
+          <div className="gd-section-divider" />
+
+          <div className="s2-stats-grid" style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "1px",
+            background: "var(--gray-200)",
+            border: "1px solid var(--gray-200)",
+            marginBottom: "32px",
+          }}>
+            {OVERVIEW_STATS.map((item) => (
+              <div key={item.label} style={{ background: "var(--white)", padding: "20px 12px", textAlign: "center" as const }}>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "clamp(14px, 2vw, 18px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
+                  {item.value}
+                </span>
+                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
+            {t("academics.master.overview.body")}
+          </p>
+        </div>
       </section>
 
-      {/* ── Pilihan ── */}
-      <section className="gd-page-section">
+      {/* ── Curriculum (track selector + 4-semester grid) ── */}
+      <section id="s2-curriculum" className="gd-page-section-alt">
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
-          <h2 className="gd-section-title">{t("academics.master.electives")}</h2>
+          <p className="gd-section-kicker">{t("academics.master.curriculumKicker")}</p>
+          <h2 className="gd-section-title">{t("academics.master.curriculumTitle")}</h2>
           <div className="gd-section-divider" />
           <p
             style={{
@@ -429,13 +351,100 @@ export function MasterPage({ onNavigate }: PageProps) {
               fontSize: "14px",
               color: "var(--gray-600)",
               lineHeight: 1.75,
-              marginBottom: "28px",
-              maxWidth: "680px",
+              marginBottom: "24px",
+              maxWidth: "760px",
             }}
           >
-            {t("academics.master.electivesDesc")}
+            {t("academics.master.curriculumDesc")}
           </p>
-          <SemesterAccordion courses={MK_PILIHAN} accentColor="var(--gray-400)" />
+
+          <TrackSelector tracks={TRACKS} active={activeTrack} onSelect={setActiveTrack} />
+
+          {track && (
+            <>
+              <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", fontWeight: 700, color: track.color, marginBottom: "16px" }}>
+                {track.label}
+              </h3>
+
+              <div className="s2-sem-grid" style={{ marginBottom: "18px" }}>
+                {track.semesters.slice(0, 2).map((s) => (
+                  <SemesterBlock key={s.sem} sem={s.sem} courses={s.courses} accentColor={track.color} />
+                ))}
+              </div>
+              <div className="s2-sem-grid">
+                {track.semesters.slice(2, 4).map((s) => (
+                  <SemesterBlock key={s.sem} sem={s.sem} courses={s.courses} accentColor={track.color} />
+                ))}
+              </div>
+
+              <FootnoteLegend footnotes={FOOTNOTES} />
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* ── Elective Catalog ── */}
+      <section className="gd-page-section">
+        <div className="gd-container">
+          <p className="gd-section-kicker">{t("academics.master.catalogKicker")}</p>
+          <h2 className="gd-section-title">{t("academics.master.catalogTitle")}</h2>
+          <div className="gd-section-divider" />
+          <p
+            style={{
+              fontFamily: "Inter, sans-serif",
+              fontSize: "14px",
+              color: "var(--gray-600)",
+              lineHeight: 1.75,
+              marginBottom: "24px",
+              maxWidth: "760px",
+            }}
+          >
+            {t("academics.master.catalogDesc")}
+          </p>
+          <CatalogTable items={CATALOG} />
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════
+          ADMISSION
+      ════════════════════════════════════════════ */}
+      <section id="s2-admission" className="gd-page-section-alt">
+        <div className="gd-container">
+          <p className="gd-section-kicker">{t("academics.master.admission.kicker")}</p>
+          <h2 className="gd-section-title">{t("academics.master.admission.title")}</h2>
+          <div className="gd-section-divider" />
+
+          <div className="s2-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
+            <div>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
+                {t("academics.master.admission.body")}
+              </p>
+              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
+                {ADMISSION_REQS.map((item) => (
+                  <div key={item.label} style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: "3px solid var(--navy)", padding: "12px 16px" }}>
+                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
+                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>{item.value}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
+                <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.master.admission.portalKicker")}</div>
+                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.master.admission.portalTitle")}</h3>
+                  <p style={{ fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
+                    {t("academics.master.admission.portalBody")}
+                  </p>
+                  <a href="https://admission.itb.ac.id/id/program/pascasarjana" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
+                    {t("academics.master.admission.portalBtn")}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
