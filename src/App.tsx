@@ -21,6 +21,7 @@ import { AcademicsPage, UndergraduatePage, InternationalUndergraduatePage, Maste
 import { ResearchPage }       from "./components/pages/research/ResearchPage";
 import { ResearchGroupsPage } from "./components/pages/research/ResearchGroupsPage";
 import { StudentAffairsPage } from "./components/pages/student-affairs/StudentAffairsPage";
+import { AchievementsPage }   from "./components/pages/student-affairs/AchievementsPage";
 import { ContactPage }        from "./components/pages/contact/ContactPage";
 
 // ── Shared primitives ──────────────────────────────────────────
@@ -180,7 +181,7 @@ function PageRouter({
     case "student-achievements":
     case "students-achievements":
       return (
-        <GenericPage title="Student Achievements" parent="Student Affairs" onNavigate={onNavigate} />
+        <AchievementsPage onNavigate={onNavigate} />
       );
 
     case "student-activities":

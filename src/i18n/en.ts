@@ -1283,6 +1283,18 @@ const en = {
         "International Research Institutions",
       ],
     },
+    achievements: {
+      kicker: "Recognition",
+      title: "Student Achievements",
+      subtitle: "Celebrating the accomplishments of our students in competitions, publications, and awards at the regional, national, and international level.",
+      loading: "Loading achievements…",
+      empty: "No achievements have been published yet. Check back soon!",
+      error: "Could not load achievements right now. Please try again later.",
+      filterAll: "All Categories",
+      filterByLevel: "Level",
+      readSource: "Read more",
+      dateLabel: "Date",
+    },
   },
 
   // ── CONTACT ────────────────────────────────────────────────

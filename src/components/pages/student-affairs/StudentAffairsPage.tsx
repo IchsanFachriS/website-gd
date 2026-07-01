@@ -73,6 +73,37 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
           </div>
         </div>
       </section>
+
+      <section className="gd-page-section">
+        <div className="gd-container">
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap" as const,
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "20px",
+              background: "var(--navy)",
+              padding: "32px 36px",
+            }}
+          >
+            <div>
+              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "8px" }}>
+                {t("studentAffairs.achievements.kicker")}
+              </p>
+              <h2 style={{ fontFamily: "Inter, sans-serif", fontSize: "20px", fontWeight: 700, color: "var(--white)", margin: 0 }}>
+                {t("studentAffairs.achievements.title")}
+              </h2>
+            </div>
+            <button
+              onClick={() => onNavigate("student-achievements")}
+              className="gd-btn gd-btn--primary"
+            >
+              {t("studentAffairs.achievements.title")} →
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

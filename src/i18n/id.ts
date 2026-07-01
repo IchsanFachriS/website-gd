@@ -1284,6 +1284,18 @@ const id = {
         "Institusi Penelitian Internasional",
       ],
     },
+    achievements: {
+      kicker: "Penghargaan",
+      title: "Prestasi Mahasiswa",
+      subtitle: "Merayakan capaian mahasiswa kami dalam kompetisi, publikasi, dan penghargaan di tingkat regional, nasional, dan internasional.",
+      loading: "Memuat prestasi…",
+      empty: "Belum ada prestasi yang dipublikasikan. Silakan kunjungi kembali nanti!",
+      error: "Prestasi tidak dapat dimuat saat ini. Silakan coba lagi nanti.",
+      filterAll: "Semua Kategori",
+      filterByLevel: "Tingkat",
+      readSource: "Selengkapnya",
+      dateLabel: "Tanggal",
+    },
   },
 
   // ── CONTACT ────────────────────────────────────────────────
