@@ -1,87 +1,232 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { imgUrl } from "../../utils/basePath";
 import { useLanguage } from "../../i18n";
+import { fetchBannerSlides, type BannerSlide } from "../../utils/bannersApi";
 
 interface BannerSliderProps {
   onNavigate?: (page: string) => void;
 }
 
-const IUP_SLIDES = [
+// ── Hardcoded fallback data ───────────────────────────────────
+// Used ONLY when the database API cannot be reached (network
+// error, API not yet deployed, etc.). Once the DB is populated
+// and the API is live, these values are never shown in production.
+// Kept as a safety net so the home page never renders empty.
+const FALLBACK_SLIDES: BannerSlide[] = [
   {
-    image: "img/banner/banner-iup-1.jpg",
+    id: -1, displayOrder: 1, isPublished: true,
+    kicker:   { en: "International Undergraduate Program", id: "Program Sarjana Internasional" },
+    title:    { en: "Batch 3: Now Open\nInternational Undergraduate Program (IUP)", id: "Gelombang 3: Telah Dibuka\nProgram Sarjana Internasional (IUP)" },
+    subtitle: { en: "Registration: June 5 – July 1, 2026", id: "Pendaftaran: 5 Juni – 1 Juli 2026" },
+    cta:      { en: "Join IUP Geodesy & Geomatics Engineering", id: "Daftar IUP Teknik Geodesi & Geomatika" },
+    href: "iup", isExternal: false,
+    imagePath: null,
     fallbackBg: "linear-gradient(135deg, #111b36 0%, #1a284d 55%, #0d3060 100%)",
-    title: "Batch 3: Now Open\nInternational Undergraduate Program (IUP)",
-    subtitle: "Registration: June 5 – July 1, 2026",
-    cta: "Join IUP Geodesy & Geomatics Engineering",
-    href: "iup",
-    external: false,
   },
   {
-    image: "img/banner/banner-iup-2.jpg",
+    id: -2, displayOrder: 2, isPublished: true,
+    kicker:   { en: "International Undergraduate Program", id: "Program Sarjana Internasional" },
+    title:    { en: "Recognized Worldwide.\nAccredited Internationally.", id: "Diakui di Seluruh Dunia.\nTerakreditasi Internasional." },
+    subtitle: { en: "ASIIN-accredited · Global university partnerships · Exchange programs abroad", id: "Terakreditasi ASIIN · Kemitraan universitas global · Program pertukaran ke luar negeri" },
+    cta:      { en: "Discover IUP — Explore the Program", id: "Temukan IUP — Jelajahi Programnya" },
+    href: "iup", isExternal: false,
+    imagePath: null,
     fallbackBg: "linear-gradient(135deg, #0a1e38 0%, #0a3a6e 60%, #0c2340 100%)",
-    title: "Recognized Worldwide.\nAccredited Internationally.",
-    subtitle: "ASIIN-accredited · Global university partnerships · Exchange programs abroad",
-    cta: "Discover IUP — Explore the Program",
-    href: "iup",
-    external: false,  
   },
   {
-    image: "img/banner/banner-iup-3.jpg",
+    id: -3, displayOrder: 3, isPublished: true,
+    kicker:   { en: "International Undergraduate Program", id: "Program Sarjana Internasional" },
+    title:    { en: "The Science Behind\nEverything", id: "Sains di Balik\nSegalanya" },
+    subtitle: { en: "GPS · Maritime boundaries · Climate monitoring · Smart cities — all built on Geodesy & Geomatics", id: "GPS · Batas maritim · Pemantauan iklim · Kota pintar — semuanya dibangun di atas Geodesi & Geomatika" },
+    cta:      { en: "Join IUP", id: "Bergabung dengan IUP" },
+    href: "https://admission.itb.ac.id/registration/international", isExternal: true,
+    imagePath: null,
     fallbackBg: "linear-gradient(135deg, #111b36 0%, #1a284d 40%, #060e20 100%)",
-    title: "The Science Behind\nEverything",
-    subtitle: "GPS · Maritime boundaries · Climate monitoring · Smart cities — all built on Geodesy & Geomatics",
-    cta: "Join IUP",
-    href: "https://admission.itb.ac.id/registration/international",
-    external: true,
+  },
+  {
+    id: -4, displayOrder: 4, isPublished: true,
+    kicker: { en: null, id: null },
+    title:    { en: "Mapping the World,\nShaping the Future", id: "Memetakan Dunia,\nMembentuk Masa Depan" },
+    subtitle: { en: "Department of Geodesy & Geomatics Engineering — FITB ITB", id: "Departemen Teknik Geodesi dan Geomatika — FITB ITB" },
+    cta:      { en: "Explore Our Programs", id: "Jelajahi Program Kami" },
+    href: "academics", isExternal: false,
+    imagePath: null, fallbackBg: "linear-gradient(135deg, #1a2744 0%, #0d1a33 100%)",
+  },
+  {
+    id: -5, displayOrder: 5, isPublished: true,
+    kicker: { en: null, id: null },
+    title:    { en: "Precision in Every\nMeasurement", id: "Presisi dalam Setiap\nPengukuran" },
+    subtitle: { en: "Leading research in geospatial technology since 1950", id: "Riset terdepan dalam teknologi geospasial sejak 1950" },
+    cta:      { en: "Our Research", id: "Riset Kami" },
+    href: "research", isExternal: false,
+    imagePath: null, fallbackBg: "linear-gradient(135deg, #1a2744 0%, #0d1a33 100%)",
+  },
+  {
+    id: -6, displayOrder: 6, isPublished: true,
+    kicker: { en: null, id: null },
+    title:    { en: "From Earth's Surface\nto the Stars", id: "Dari Permukaan Bumi\nhingga Bintang-bintang" },
+    subtitle: { en: "Geodesy, Cadastre, Remote Sensing, Hydrography and Geographic Information Systems", id: "Geodesi, Kadaster, Penginderaan Jauh, Hidrografi dan Sistem Informasi Geografis" },
+    cta:      { en: "Discover More", id: "Pelajari Lebih Lanjut" },
+    href: "what-is-geodesy", isExternal: false,
+    imagePath: null, fallbackBg: "linear-gradient(135deg, #1a2744 0%, #0d1a33 100%)",
+  },
+  {
+    id: -7, displayOrder: 7, isPublished: true,
+    kicker: { en: null, id: null },
+    title:    { en: "Global Standards,\nLocal Impact", id: "Standar Global,\nDampak Lokal" },
+    subtitle: { en: "Collaborating with industry and government for Indonesia's geospatial future", id: "Berkolaborasi dengan industri dan pemerintah untuk masa depan geospasial Indonesia" },
+    cta:      { en: "About Us", id: "Tentang Kami" },
+    href: "research", isExternal: false,
+    imagePath: null, fallbackBg: "linear-gradient(135deg, #1a2744 0%, #0d1a33 100%)",
+  },
+  {
+    id: -8, displayOrder: 8, isPublished: true,
+    kicker: { en: null, id: null },
+    title:    { en: "75+ Years of\nAcademic Excellence", id: "75+ Tahun\nKeunggulan Akademik" },
+    subtitle: { en: "Educating Indonesia's finest geodesists and geomatics engineers", id: "Mendidik geodesist dan insinyur geomatika terbaik Indonesia" },
+    cta:      { en: "Our History", id: "Sejarah Kami" },
+    href: "our-history", isExternal: false,
+    imagePath: null, fallbackBg: "linear-gradient(135deg, #1a2744 0%, #0d1a33 100%)",
   },
 ];
 
-const SLIDE_IMAGES = [
-  "img/banner/banner-4.jpg",
-  "img/banner/banner-2.jpeg",
-  "img/banner/banner-3.png",
-  "img/banner/banner-1.png",
-  "img/banner/banner-5.jpg",
-];
+// ── Slide component ───────────────────────────────────────────
+function Slide({
+  slide,
+  isActive,
+  lang,
+  onNavigate,
+}: {
+  slide: BannerSlide;
+  isActive: boolean;
+  lang: "en" | "id";
+  onNavigate?: (page: string) => void;
+}) {
+  const [imgError, setImgError] = useState(false);
+  const title    = slide.title[lang]    || slide.title.en;
+  const subtitle = slide.subtitle[lang] || slide.subtitle.en;
+  const cta      = slide.cta[lang]      || slide.cta.en;
+  const kicker   = slide.kicker[lang]   || slide.kicker.en;
 
-const SLIDE_HREFS = [
-  "academics",
-  "research",
-  "what-is-geodesy",
-  "research",
-  "our-history",
-];
+  // imagePath: could be a local path ("img/banner/...") or a full URL
+  const resolvedImage = slide.imagePath
+    ? (slide.imagePath.startsWith("http") ? slide.imagePath : imgUrl(slide.imagePath))
+    : null;
 
-const TOTAL_SLIDES = IUP_SLIDES.length + SLIDE_IMAGES.length;
+  return (
+    <div
+      className={`gd-banner-slide ${isActive ? "active" : ""}`}
+      aria-hidden={!isActive}
+    >
+      <div className="gd-banner-img-wrap">
+        {resolvedImage && !imgError ? (
+          <img
+            src={resolvedImage}
+            alt=""
+            className="gd-banner-img"
+            loading="eager"
+            onError={() => setImgError(true)}
+          />
+        ) : slide.fallbackBg ? (
+          <div style={{ width: "100%", height: "100%", background: slide.fallbackBg }} />
+        ) : null}
+        <div className="gd-banner-overlay" />
+      </div>
 
+      <div className="gd-banner-content">
+        <div className="gd-container gd-banner-container">
+          <div className="gd-banner-text-wrap">
+
+            {/* Optional kicker label above title */}
+            {kicker && (
+              <p style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "12px",
+                fontWeight: 700,
+                letterSpacing: "0.16em",
+                textTransform: "uppercase",
+                color: "var(--orange)",
+                marginBottom: "12px",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}>
+                <span style={{
+                  display: "inline-block",
+                  width: "20px",
+                  height: "2px",
+                  background: "var(--orange)",
+                  flexShrink: 0,
+                }} />
+                {kicker}
+              </p>
+            )}
+
+            <h2 className="gd-banner-title">
+              {title.split("\n").map((line, i) => (
+                <span key={i}>{line}<br /></span>
+              ))}
+            </h2>
+
+            {subtitle && (
+              <p className="gd-banner-subtitle">{subtitle}</p>
+            )}
+
+            {cta && (
+              slide.isExternal && slide.href ? (
+                <a
+                  href={slide.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="gd-btn gd-btn--banner"
+                  style={{ display: "inline-flex" }}
+                >
+                  {cta}
+                </a>
+              ) : slide.href ? (
+                <button
+                  className="gd-btn gd-btn--banner"
+                  onClick={() => onNavigate?.(slide.href!)}
+                >
+                  {cta}
+                </button>
+              ) : null
+            )}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Main component ────────────────────────────────────────────
 export function BannerSlider({ onNavigate }: BannerSliderProps) {
+  const { t, lang } = useLanguage();
+  const [slides, setSlides] = useState<BannerSlide[]>(FALLBACK_SLIDES);
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [paused,  setPaused]  = useState(false);
   const [progress, setProgress] = useState(0);
-  const [iupImgError, setIupImgError] = useState([false, false, false]);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const { t } = useLanguage();
   const DURATION = 10000;
   const TICK = 50;
 
-  const fallbackSlides = [
-    { title: "Mapping the World,\nShaping the Future", subtitle: "Department of Geodesy & Geomatics Engineering — FITB ITB", cta: "Explore Our Programs" },
-    { title: "Precision in Every\nMeasurement", subtitle: "Leading research in geospatial technology since 1950", cta: "Our Research" },
-    { title: "From Earth's Surface\nto the Stars", subtitle: "Geodesy, Cadastre, Remote Sensing, Hydrography and Geographic Information Systems", cta: "Discover More" },
-    { title: "Global Standards,\nLocal Impact", subtitle: "Collaborating with industry and government for Indonesia's geospatial future", cta: "About Us" },
-    { title: "75+ Years of\nAcademic Excellence", subtitle: "Educating Indonesia's finest geodesists and geomatics engineers", cta: "Our History" },
-  ];
+  // Fetch slides from DB on mount; keep fallback if API unavailable
+  useEffect(() => {
+    let cancelled = false;
+    fetchBannerSlides().then((data) => {
+      if (!cancelled && data && data.length > 0) {
+        setSlides(data);
+        // Reset to first slide when fresh data arrives
+        setCurrent(0);
+        setProgress(0);
+      }
+    });
+    return () => { cancelled = true; };
+  }, []);
 
-  const getRegularSlideData = (i: number) => {
-    const title = t(`home.slides.${i}.title`);
-    if (title === `home.slides.${i}.title`) return fallbackSlides[i];
-    return {
-      title,
-      subtitle: t(`home.slides.${i}.subtitle`),
-      cta: t(`home.slides.${i}.cta`),
-    };
-  };
+  const TOTAL = slides.length;
 
   const clearTimers = () => {
     if (intervalRef.current) clearInterval(intervalRef.current);
@@ -96,157 +241,35 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
       setProgress((p) => Math.min(p + (TICK / DURATION) * 100, 100));
     }, TICK);
     intervalRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % TOTAL_SLIDES);
+      setCurrent((c) => (c + 1) % TOTAL);
       setProgress(0);
     }, DURATION);
-  }, [paused]);
+  }, [paused, TOTAL]);
 
-  useEffect(() => { startTimers(); return clearTimers; }, [startTimers, current]);
+  useEffect(() => {
+    startTimers();
+    return clearTimers;
+  }, [startTimers, current]);
 
   const goTo = (idx: number) => { clearTimers(); setCurrent(idx); startTimers(); };
-  const prev = () => goTo((current - 1 + TOTAL_SLIDES) % TOTAL_SLIDES);
-  const next = () => goTo((current + 1) % TOTAL_SLIDES);
+  const prev  = () => goTo((current - 1 + TOTAL) % TOTAL);
+  const next  = () => goTo((current + 1) % TOTAL);
 
   return (
     <section id="profile" className="gd-banner" aria-label="Featured content slideshow">
       <div className="gd-banner-track">
-
-        {/* ── IUP slides (0, 1, 2) ── */}
-        {IUP_SLIDES.map((slide, i) => (
-          <div
-            key={`iup-${i}`}
-            className={`gd-banner-slide ${i === current ? "active" : ""}`}
-            aria-hidden={i !== current}
-          >
-            <div className="gd-banner-img-wrap">
-              {!iupImgError[i] ? (
-                <img
-                  src={imgUrl(slide.image)}
-                  alt=""
-                  className="gd-banner-img"
-                  loading="eager"
-                  onError={() =>
-                    setIupImgError((prev) => {
-                      const next = [...prev];
-                      next[i] = true;
-                      return next;
-                    })
-                  }
-                />
-              ) : (
-                <div style={{ width: "100%", height: "100%", background: slide.fallbackBg }} />
-              )}
-              <div className="gd-banner-overlay" />
-            </div>
-
-            <div className="gd-banner-content">
-              <div className="gd-container gd-banner-container">
-                <div className="gd-banner-text-wrap">
-
-                  <p style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "12px",
-                    fontWeight: 700,
-                    letterSpacing: "0.16em",
-                    textTransform: "uppercase",
-                    color: "var(--orange)",
-                    marginBottom: "12px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                  }}>
-                    <span style={{
-                      display: "inline-block",
-                      width: "20px",
-                      height: "2px",
-                      background: "var(--orange)",
-                      flexShrink: 0,
-                    }} />
-                    International Undergraduate Program
-                  </p>
-
-                  <h2 className="gd-banner-title">
-                    {slide.title.split("\n").map((line, li) => (
-                      <span key={li}>{line}<br /></span>
-                    ))}
-                  </h2>
-
-                  <p className="gd-banner-subtitle">{slide.subtitle}</p>
-
-                  {slide.external ? (
-                    <a
-                      href={slide.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="gd-btn gd-btn--banner"
-                      style={{ display: "inline-flex" }}
-                    >
-                      {slide.cta}
-                    </a>
-                  ) : (
-                    <button
-                      className="gd-btn gd-btn--banner"
-                      onClick={() => onNavigate?.(slide.href)}
-                    >
-                      {slide.cta}
-                    </button>
-                  )}
-
-                </div>
-              </div>
-            </div>
-          </div>
+        {slides.map((slide, i) => (
+          <Slide
+            key={slide.id}
+            slide={slide}
+            isActive={i === current}
+            lang={lang}
+            onNavigate={onNavigate}
+          />
         ))}
-
-        {/* ── Regular slides (3–7) ── */}
-        {SLIDE_IMAGES.map((image, i) => {
-          const globalIdx = IUP_SLIDES.length + i;
-          const slide = getRegularSlideData(i);
-          return (
-            <div
-              key={`reg-${i}`}
-              className={`gd-banner-slide ${globalIdx === current ? "active" : ""}`}
-              aria-hidden={globalIdx !== current}
-            >
-              <div className="gd-banner-img-wrap">
-                <img
-                  src={imgUrl(image)}
-                  alt=""
-                  className="gd-banner-img"
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
-                <div className="gd-banner-overlay" />
-              </div>
-              <div className="gd-banner-content">
-                <div className="gd-container gd-banner-container">
-                  <div className="gd-banner-text-wrap">
-                    {slide.title && (
-                      <h2 className="gd-banner-title">
-                        {slide.title.split("\n").map((line, li) => (
-                          <span key={li}>{line}<br /></span>
-                        ))}
-                      </h2>
-                    )}
-                    {slide.subtitle && (
-                      <p className="gd-banner-subtitle">{slide.subtitle}</p>
-                    )}
-                    {slide.cta && (
-                      <button
-                        className="gd-btn gd-btn--banner"
-                        onClick={() => onNavigate?.(SLIDE_HREFS[i])}
-                      >
-                        {slide.cta}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
       </div>
 
-      {/* ── Controls ── */}
+      {/* ── Controls (identical to original) ── */}
       <div className="gd-banner-controls">
         <div className="gd-banner-progress-wrap">
           <div className="gd-banner-progress" style={{ width: `${progress}%` }} />
@@ -282,7 +305,7 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
           </button>
         </div>
         <div className="gd-banner-dots" role="tablist" aria-label="Slide indicators">
-          {Array.from({ length: TOTAL_SLIDES }, (_, i) => (
+          {slides.map((_, i) => (
             <button
               key={i}
               role="tab"

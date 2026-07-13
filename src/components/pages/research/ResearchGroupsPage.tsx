@@ -1,27 +1,42 @@
 // ============================================================
-// research/ResearchGroupsPage.tsx  — with anchor IDs for CTA nav
+// research/ResearchGroupsPage.tsx
 // ============================================================
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Breadcrumb, PageHero } from "../_shared/PageShell";
 import type { PageProps } from "../_shared/PageShell";
 import { imgUrl } from "../../../utils/basePath";
 import { useLanguage } from "../../../i18n";
+import {
+  fetchResearchGroups,
+  type ResearchGroupData,
+} from "../../../utils/researchGroupsApi";
 
-// ── Types ─────────────────────────────────────────────────────
+// ── Types for the accordion ───────────────────────────────────
 interface Lecturer { name: string; image: string; }
 interface ResearchGroup {
-  id: string; abbr: string; name: string; fullName: string;
-  intro: string; focus: string[]; lecturers: Lecturer[];
+  id: string; abbr: string; name: string;
+  fullName: string; intro: string;
+  focus: string[]; lecturers: Lecturer[];
 }
 
-// ── Static data: official names (kept fixed across languages, like an
-//    institutional name) and lecturers (proper names/photos aren't
-//    translatable). fullName/intro/focus come from translations.
-const RESEARCH_GROUPS_BASE: { id: string; abbr: string; name: string; lecturers: Lecturer[] }[] = [
-  {
-    id: "srig", abbr: "SRIG",
-    name: "Sains Rekayasa dan Inovasi Geodesi",
-    lecturers: [
+// ── Fallback data (shown when API is unreachable) ─────────────
+// Populated from i18n via the translation-based path as before.
+// We build this lazily inside the component using the current lang.
+function buildFallback(
+  lang: "en" | "id",
+  t: (k: string) => string,
+  tr: <T>(k: string, fb?: T) => T
+): ResearchGroup[] {
+  const slugs = ["srig", "stig", "hidro", "siska"] as const;
+  const abbrMap  = { srig: "SRIG", stig: "STIG", hidro: "HIDROGRAFI", siska: "SISKA" };
+  const nameMap  = {
+    srig:  "Sains Rekayasa dan Inovasi Geodesi",
+    stig:  "Sains dan Teknologi Informasi Geografis",
+    hidro: "Hidrografi",
+    siska: "Sistem Spasial dan Kadaster",
+  };
+  const lecturerMap: Record<string, Lecturer[]> = {
+    srig: [
       { name: "Prof. Ir. Hasanuddin Zainal Abidin, M.Sc., Ph.D.", image: "img/kk/dosen-srig/srig-1.png" },
       { name: "Dr. Ir. Wedyanto, M.Sc.", image: "img/kk/dosen-srig/srig-2.png" },
       { name: "Dr. techn. Dudy Darmawan Wijaya, S.T, M.Sc.", image: "img/kk/dosen-srig/srig-3.png" },
@@ -35,11 +50,7 @@ const RESEARCH_GROUPS_BASE: { id: string; abbr: string; name: string; lecturers:
       { name: "Dr. Techn. Dhota Pradipta, S.T, M.T.", image: "img/kk/dosen-srig/srig-11.png" },
       { name: "Brian Bramanto, S.T., M.T., Ph.D.", image: "img/kk/dosen-srig/srig-12.png" },
     ],
-  },
-  {
-    id: "stig", abbr: "STIG",
-    name: "Sains dan Teknologi Informasi Geografis",
-    lecturers: [
+    stig: [
       { name: "Prof. Ir. Ketut Wikantika, M.Eng., Ph.D.", image: "img/kk/dosen-stig/Pa Ketut.jpg" },
       { name: "Prof. Dr. Albertus Deliar, S.T., M.T.", image: "img/kk/dosen-stig/Pa Albert.jpg" },
       { name: "Dr. Akhmad Riqqi, M.Si.", image: "img/kk/dosen-stig/Pa Riqqi.jpg" },
@@ -49,11 +60,7 @@ const RESEARCH_GROUPS_BASE: { id: string; abbr: string; name: string; lecturers:
       { name: "Dr. Eng. Anjar Dimara Sakti, S.T., M.Sc.", image: "img/kk/dosen-stig/Pa Anjar.jpg" },
       { name: "Dr. Rio Raharja, S.T., M.T.", image: "img/kk/dosen-stig/Pa Rio.jpg" },
     ],
-  },
-  {
-    id: "hidro", abbr: "HIDROGRAFI",
-    name: "Hidrografi",
-    lecturers: [
+    hidro: [
       { name: "Prof. Dr.rer.nat. Poerbandono, S.T., M.M.", image: "img/kk/dosen-hidro/hidro-1.png" },
       { name: "Prof. Dr. Ir. Eka Djunarsjah, M.T.", image: "img/kk/dosen-hidro/hidro-2.png" },
       { name: "Dr. rer. nat. Wiwin Windupranata, S.T., M.Si.", image: "img/kk/dosen-hidro/hidro-3.png" },
@@ -64,11 +71,7 @@ const RESEARCH_GROUPS_BASE: { id: string; abbr: string; name: string; lecturers:
       { name: "Miga Magenika Julian, S.T, M.T.", image: "img/kk/dosen-hidro/hidro-8.png" },
       { name: "Dr. Madam Taqiyya, S.Si., M.Sc.", image: "img/kk/dosen-hidro/hidro-9.jpg" },
     ],
-  },
-  {
-    id: "siska", abbr: "SISKA",
-    name: "Sistem Spasial dan Kadaster",
-    lecturers: [
+    siska: [
       { name: "Prof. Dr. Irwan Meilano, S.T., M.Sc.", image: "img/kk/dosen-siska/siska-1.png" },
       { name: "Dr. Andri Hernandi, S.T, M.T.", image: "img/kk/dosen-siska/siska-2.png" },
       { name: "Dr. Asep Yusup Saptari, S.T, M.Sc.", image: "img/kk/dosen-siska/siska-3.png" },
@@ -79,8 +82,33 @@ const RESEARCH_GROUPS_BASE: { id: string; abbr: string; name: string; lecturers:
       { name: "Dr. Ratri Widyastuti, S.T., M.T.", image: "img/kk/dosen-siska/siska-8.png" },
       { name: "Sella Lestari Nurmaulia, S.T, M.T.", image: "img/kk/dosen-siska/siska-9.png" },
     ],
-  },
-];
+  };
+  return slugs.map((slug) => ({
+    id: slug,
+    abbr: abbrMap[slug],
+    name: nameMap[slug],
+    fullName: t(`research.groups_page.groups.${slug}.fullName`),
+    intro:    t(`research.groups_page.groups.${slug}.intro`),
+    focus:    tr<string[]>(`research.groups_page.groups.${slug}.focus`, []),
+    lecturers: lecturerMap[slug],
+  }));
+}
+
+// ── Convert API data → ResearchGroup ─────────────────────────
+function apiToGroup(d: ResearchGroupData, lang: "en" | "id"): ResearchGroup {
+  return {
+    id:        d.slug,
+    abbr:      d.abbr,
+    name:      d.nameId,
+    fullName:  d.fullName[lang] || d.fullName.en,
+    intro:     d.intro[lang]    || d.intro.en,
+    focus:     d.focusAreas.map((f) => f[lang] || f.en),
+    lecturers: d.lecturers.map((l) => ({
+      name:  l.name,
+      image: l.imagePath ?? "",
+    })),
+  };
+}
 
 // ── Lecturer Card ─────────────────────────────────────────────
 function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
@@ -96,12 +124,22 @@ function LecturerCard({ lecturer }: { lecturer: Lecturer }) {
     .map((w) => w[0])
     .join("");
 
+  // Resolve image URL: uploaded paths (server/uploads/...) need /prefix;
+  // existing img/ paths use imgUrl(); empty paths show initials.
+  const resolvedImg = lecturer.image
+    ? (lecturer.image.startsWith("http")
+        ? lecturer.image
+        : lecturer.image.startsWith("server/")
+          ? "/" + lecturer.image
+          : imgUrl(lecturer.image))
+    : null;
+
   return (
     <div className="rg-lecturer-card">
       <div className="rg-lecturer-photo">
-        {!imgError ? (
+        {resolvedImg && !imgError ? (
           <img
-            src={imgUrl(lecturer.image)}
+            src={resolvedImg}
             alt={lecturer.name}
             onError={() => setImgError(true)}
           />
@@ -124,11 +162,10 @@ function GroupAccordion({
   index: number;
   defaultOpen?: boolean;
 }) {
-  const { t, tr } = useLanguage();
+  const { t } = useLanguage();
   const [open, setOpen] = useState(defaultOpen ?? false);
 
   return (
-    // ── id="rg-{id}" allows anchor scroll from ResearchPage CTA ──
     <div
       id={`rg-${group.id}`}
       className={`rg-accordion ${open ? "rg-accordion--open" : ""}`}
@@ -164,29 +201,33 @@ function GroupAccordion({
         <div className="rg-accordion-content">
           <div className="rg-section">
             <p className="gd-section-kicker">{t("research.groups_page.aboutKicker")}</p>
-            <h3 className="rg-group-heading">{t(`research.groups_page.groups.${group.id}.fullName`)}</h3>
+            <h3 className="rg-group-heading">{group.fullName}</h3>
             <div className="gd-section-divider" />
-            <p className="rg-group-intro">{t(`research.groups_page.groups.${group.id}.intro`)}</p>
+            <p className="rg-group-intro">{group.intro}</p>
           </div>
-          <div className="rg-section">
-            <p className="gd-section-kicker">{t("research.groups_page.researchKicker")}</p>
-            <ul className="rg-focus-list">
-              {(tr<string[]>(`research.groups_page.groups.${group.id}.focus`, [])).map((f) => (
-                <li key={f} className="rg-focus-item">
-                  <span className="rg-focus-bullet" aria-hidden="true" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rg-section">
-            <p className="gd-section-kicker">{t("research.groups_page.lecturersKicker")}</p>
-            <div className="rg-lecturers-grid">
-              {group.lecturers.map((lec) => (
-                <LecturerCard key={lec.name} lecturer={lec} />
-              ))}
+          {group.focus.length > 0 && (
+            <div className="rg-section">
+              <p className="gd-section-kicker">{t("research.groups_page.researchKicker")}</p>
+              <ul className="rg-focus-list">
+                {group.focus.map((f, i) => (
+                  <li key={i} className="rg-focus-item">
+                    <span className="rg-focus-bullet" aria-hidden="true" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          )}
+          {group.lecturers.length > 0 && (
+            <div className="rg-section">
+              <p className="gd-section-kicker">{t("research.groups_page.lecturersKicker")}</p>
+              <div className="rg-lecturers-grid">
+                {group.lecturers.map((lec, i) => (
+                  <LecturerCard key={`${lec.name}-${i}`} lecturer={lec} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -195,15 +236,26 @@ function GroupAccordion({
 
 // ── Page ──────────────────────────────────────────────────────
 export function ResearchGroupsPage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
-  // fullName/intro/focus are looked up inside GroupAccordion itself (by group.id),
-  // so we only need to pass through the static id/abbr/name/lecturers here.
-  const RESEARCH_GROUPS: ResearchGroup[] = RESEARCH_GROUPS_BASE.map((g) => ({
-    ...g,
-    fullName: "",
-    intro: "",
-    focus: [],
-  }));
+  const { t, tr, lang } = useLanguage();
+  const [groups, setGroups] = useState<ResearchGroup[] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchResearchGroups().then((data) => {
+      if (!cancelled) {
+        if (data && data.length > 0) {
+          setGroups(data.map((d) => apiToGroup(d, lang)));
+        } else {
+          // API unreachable — fall back to i18n
+          setGroups(buildFallback(lang, t, tr));
+        }
+      }
+    });
+    return () => { cancelled = true; };
+  }, [lang]); // re-run when language switches so text updates
+
+  const GROUPS = groups ?? buildFallback(lang, t, tr);
+
   return (
     <div>
       <Breadcrumb
@@ -224,7 +276,7 @@ export function ResearchGroupsPage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">{t("research.groups_page.sectionTitle")}</h2>
           <div className="gd-section-divider" />
           <div className="rg-accordion-list">
-            {RESEARCH_GROUPS.map((group, i) => (
+            {GROUPS.map((group, i) => (
               <GroupAccordion
                 key={group.id}
                 group={group}
