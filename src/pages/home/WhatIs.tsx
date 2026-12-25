@@ -131,15 +131,15 @@ function AlumniSlider() {
         }
 
         /* Font ukuran asli (mobile & tablet) */
-        .alumni-angkatan { font-size: 10px; }
-        .alumni-name     { font-size: 14px; }
-        .alumni-jabatan  { font-size: 11px; }
+        .alumni-angkatan { font-size: 14px; }
+        .alumni-name     { font-size: 17px; }
+        .alumni-jabatan  { font-size: 15px; }
 
         /* Font diperbesar hanya di desktop (≥ 1025px) */
         @media (min-width: 1025px) {
-          .alumni-angkatan { font-size: 13px; }
+          .alumni-angkatan { font-size: 16px; }
           .alumni-name     { font-size: 18px; }
-          .alumni-jabatan  { font-size: 14px; }
+          .alumni-jabatan  { font-size: 17px; }
         }
 
         /* Gradient overlay */
@@ -210,29 +210,14 @@ function AlumniSlider() {
             </p>
             <p className="alumni-jabatan" style={{
               fontFamily: "var(--font-display)",
-              color: "rgba(255,255,255,0.6)",
+              color: "rgba(255,255,255,0.8)",
               lineHeight: 1.4,
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
             }}>
-              {alumni.jabatan} · {alumni.perusahaan}
+              {alumni.jabatan}, {alumni.perusahaan}
             </p>
-          </div>
-
-          <div style={{ display: "flex", gap: "5px", marginTop: "10px" }}>
-            {ALUMNI.map((_, i) => (
-              <button key={i} onClick={() => { stopAuto(); setCurrent(i); }}
-                aria-label={`Alumni ${i + 1}`}
-                style={{
-                  width: i === current ? "18px" : "5px", height: "5px",
-                  borderRadius: "3px",
-                  background: i === current ? "var(--orange)" : "rgba(255,255,255,0.3)",
-                  border: "none", cursor: "pointer", padding: 0,
-                  transition: "width 0.3s ease, background 0.2s",
-                }}
-              />
-            ))}
           </div>
         </div>
 
@@ -245,9 +230,9 @@ function AlumniSlider() {
               position: "absolute", top: "50%", transform: "translateY(-50%)",
               [dir === "prev" ? "left" : "right"]: "10px",
               zIndex: 10,
-              width: "28px", height: "28px",
+              width: "44px", height: "44px",
               background: "rgba(0,0,0,0.38)",
-              border: "1px solid rgba(255,255,255,0.18)",
+              border: "none",
               borderRadius: "50%",
               display: "flex", alignItems: "center", justifyContent: "center",
               cursor: "pointer", color: "rgba(255,255,255,0.8)",
@@ -257,7 +242,7 @@ function AlumniSlider() {
             onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,0,0,0.38)"}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-              style={{ width: "11px", height: "11px" }}>
+              style={{ width: "18px", height: "18px" }}>
               <path strokeLinecap="round" d={dir === "prev" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} />
             </svg>
           </button>
@@ -316,9 +301,9 @@ const IUP_HIGHLIGHTS = [
 // ── Batch 2 registration banner ──────────────────────────────
 function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
-    <div style={{ borderRadius: "16px",
-      background: "var(--navy)",
-      padding: "12px 16px",
+    <div style={{ 
+      background: "rgba(255,255,255,0.08)",
+      padding: "14px 18px",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -327,13 +312,13 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
     }}>
       <div>
         <p style={{
-          fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
+          fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
           color: "var(--orange)", marginBottom: "2px",
         }}>
-          Batch 2 — Now Open
+          Batch 2: Now Open
         </p>
         <p style={{
-          fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700,
+          fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 700,
           color: "rgba(255,255,255,0.9)", lineHeight: 1.3,
         }}>
           Registration: Apr 13 – May 15, 2026
@@ -345,8 +330,8 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
         rel="noreferrer"
         style={{ borderRadius: "999px",
           display: "inline-flex", alignItems: "center", gap: "6px",
-          fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
-          color: "var(--white)", background: "var(--orange)",
+          fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
+          color: "var(--navy-dark)", background: "var(--orange)",
           border: "none", padding: "8px 14px", textDecoration: "none",
           flexShrink: 0, cursor: "pointer",
           transition: "background 0.2s",
@@ -355,7 +340,7 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
         onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange)"}
       >
         Apply Now
-        <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "11px", height: "11px" }}>
+        <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "18px", height: "18px" }}>
           <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
         </svg>
       </a>
@@ -443,24 +428,23 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                         <div key={p.abbr} style={{
                           background: "rgba(255,255,255,0.12)",
                           backdropFilter: "blur(4px)",
-                          border: "1px solid rgba(255,255,255,0.2)",
                           padding: "4px 8px",
                           display: "flex", flexDirection: "column" as const, alignItems: "center",
                           gap: "1px",
                         }}>
                           <span style={{
-                            fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 800,
+                            fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 800,
                             color: "#fff", letterSpacing: "0.04em",
                           }}>{p.abbr}</span>
                           <span style={{
                             fontFamily: "var(--font-display)", fontSize: "8px", fontWeight: 500,
-                            color: "rgba(255,255,255,0.6)", letterSpacing: "0.06em",
+                            color: "rgba(255,255,255,0.8)", letterSpacing: "0.06em",
                           }}>{p.country}</span>
                         </div>
                       ))}
                     </div>
                     <p style={{
-                      fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 600,
+                      fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 600,
                       color: "rgba(255,255,255,0.7)", letterSpacing: "0.06em",
                     }}>
                       Partner universities for exchange
@@ -476,7 +460,6 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
             <div className="gd-tabblock-inner">
               <p className="gd-tabblock-kicker">{t("home.whatIs.sectionKicker")}</p>
               <h2 className="gd-tabblock-title" id="what-is-heading">{tab.title}</h2>
-              <div className="gd-tabblock-divider" />
               <p className="gd-tabblock-body">{tab.body}</p>
 
               {/* ── Career Paths tab: Explore IUP button ── */}
@@ -488,12 +471,12 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                     alignItems: "center",
                     gap: "8px",
                     fontFamily: "var(--font-display)",
-                    fontSize: "13px",
+                    fontSize: "16px",
                     fontWeight: 700,
-                    color: "var(--white)",
+                    color: "var(--navy-dark)",
                     background: "var(--orange)",
                     border: "2px solid var(--orange)",
-                    padding: "11px 22px",
+                    padding: "16px 36px", textTransform: "uppercase", letterSpacing: "0.06em",
                     cursor: "pointer",
                     transition: "background 0.2s, border-color 0.2s, transform 0.2s",
                     marginBottom: tab.links ? "12px" : "0",
@@ -539,12 +522,12 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                 <div style={{ display: "flex", flexDirection: "column" as const, gap: "16px" }}>
 
                   {/* Stats strip — 4 cells */}
-                  <div style={{ borderRadius: "16px", overflow: "hidden",
+                  <div style={{ overflow: "hidden",
                     display: "grid",
                     gridTemplateColumns: "repeat(4, 1fr)",
-                    gap: "2px",
-                    background: "var(--gray-200)",
-                    border: "1px solid var(--gray-200)",
+                    gap: "0",
+                    background: "var(--white)",
+                    boxShadow: "var(--shadow-sm)",
                   }}>
                     {IUP_STATS.map(s => (
                       <div key={s.label} style={{
@@ -553,13 +536,13 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                         textAlign: "center" as const,
                       }}>
                         <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
+                          fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: 700,
                           color: "var(--orange)", display: "block", marginBottom: "3px",
                           letterSpacing: "-0.01em",
                         }}>{s.value}</span>
                         <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 600,
-                          color: "var(--gray-400)",
+                          fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 600,
+                          color: "var(--gray-600)",
                         }}>{s.label}</span>
                       </div>
                     ))}
@@ -568,15 +551,15 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   {/* Highlights — 3 bullet rows */}
                   <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
                     {IUP_HIGHLIGHTS.map((h, i) => (
-                      <div key={i} style={{ borderRadius: "16px", overflow: "hidden",
+                      <div key={i} style={{ overflow: "hidden",
                         display: "flex", alignItems: "center", gap: "10px",
                         background: "var(--white)",
-                        border: "1px solid var(--gray-200)",
+                        boxShadow: "var(--shadow-sm)",
                         padding: "9px 12px",
                       }}>
                         <span style={{ color: "var(--orange)", flexShrink: 0, display: "flex" }}>{h.icon}</span>
                         <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "12px",
+                          fontFamily: "var(--font-display)", fontSize: "15px",
                           fontWeight: 600, color: "var(--navy)", lineHeight: 1.4,
                         }}>{h.text}</span>
                       </div>
@@ -593,21 +576,21 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       style={{ borderRadius: "999px",
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
-                        color: "var(--white)", background: "var(--navy)",
-                        border: "2px solid var(--navy)",
-                        padding: "11px 16px", cursor: "pointer",
+                        fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
+                        color: "var(--navy)", background: "var(--white)",
+                        border: "2px solid var(--white)",
+                        padding: "16px 24px", cursor: "pointer",
                         transition: "background 0.2s, border-color 0.2s",
                       }}
                       onMouseEnter={e => {
                         const el = e.currentTarget as HTMLButtonElement;
-                        el.style.background = "var(--blue)";
-                        el.style.borderColor = "var(--blue)";
+                        el.style.background = "var(--blue-pale)";
+                        el.style.borderColor = "var(--blue-pale)";
                       }}
                       onMouseLeave={e => {
                         const el = e.currentTarget as HTMLButtonElement;
-                        el.style.background = "var(--navy)";
-                        el.style.borderColor = "var(--navy)";
+                        el.style.background = "var(--white)";
+                        el.style.borderColor = "var(--white)";
                       }}
                     >
                       Explore IUP
@@ -622,10 +605,10 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       style={{ borderRadius: "999px",
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
-                        color: "var(--white)", background: "var(--orange)",
+                        fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
+                        color: "var(--navy-dark)", background: "var(--orange)",
                         border: "2px solid var(--orange)",
-                        padding: "11px 16px", textDecoration: "none",
+                        padding: "16px 24px", textDecoration: "none",
                         transition: "background 0.2s",
                       }}
                       onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange-dark)"}

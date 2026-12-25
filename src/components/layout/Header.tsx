@@ -97,7 +97,7 @@ function LangSwitcher() {
       </span>
       <span style={{
         fontFamily: "var(--font-display)", fontSize: "12.5px", fontWeight: 700,
-        letterSpacing: "0.08em", color: "rgba(255,255,255,0.65)", lineHeight: 1,
+        letterSpacing: "0.08em", color: "var(--white)", lineHeight: 1,
       }}>
         {lang.toUpperCase()}
       </span>
@@ -114,19 +114,19 @@ function NavbarLangSwitcher() {
     <button onClick={() => setLang(next)} title={label} aria-label={label}
       style={{
         display: "flex", alignItems: "center", gap: "5px",
-        padding: "6px 8px", background: "rgba(255,255,255,0.1)",
-        border: "1px solid rgba(255,255,255,0.2)", cursor: "pointer", borderRadius: "2px",
+        padding: "6px 8px", background: "none",
+        border: "none", cursor: "pointer",
       }}>
       <span style={{
         display: "flex", alignItems: "center",
-        border: "1px solid rgba(255,255,255,0.25)",
+        border: "1px solid rgba(26,40,77,0.25)",
         lineHeight: 0, borderRadius: "1px", overflow: "hidden", flexShrink: 0,
       }}>
         {lang === "id" ? <FlagID /> : <FlagUK />}
       </span>
       <span style={{
         fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700,
-        letterSpacing: "0.08em", color: "rgba(255,255,255,0.85)", lineHeight: 1,
+        letterSpacing: "0.08em", color: "var(--navy)", lineHeight: 1,
       }}>
         {lang.toUpperCase()}
       </span>
@@ -143,8 +143,8 @@ function MobileLangSwitcher() {
     <button onClick={() => setLang(next)} title={label}
       style={{
         display: "flex", alignItems: "center", gap: "8px",
-        background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.15)",
-        padding: "7px 12px", cursor: "pointer", borderRadius: "2px",
+        background: "none", border: "none",
+        padding: "7px 0", cursor: "pointer",
       }}>
       <span style={{
         display: "flex", alignItems: "center",
@@ -168,7 +168,7 @@ export function Topbar() {
       <div className="gd-container">
         <nav className="gd-topbar-nav" aria-label="auxiliary navigation">
           <ul>
-            <li style={{ paddingRight: "16px", marginRight: "8px", borderRight: "1px solid rgba(255,255,255,0.15)", display: "flex", alignItems: "center" }}>
+            <li>
               <LangSwitcher />
             </li>
             <li><a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.itbWebsite")}</a></li>
@@ -303,10 +303,10 @@ export function Navbar({ onNavigate }: HeaderProps) {
                     handleNavClick(item);
                     if (item.children) setActiveMenu(activeMenu === (item.path || item.label) ? null : (item.path || item.label));
                   }}>
-                  {item.label}
+                  <span className="gd-nav-label">{item.label}</span>
                   {item.children && (
                     <svg className="gd-nav-chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                      <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   )}
                 </button>

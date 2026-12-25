@@ -40,23 +40,15 @@ function AccredBadge({ href, src, alt, fallbackText, title }: {
 }) {
   const [imgError, setImgError] = useState(false);
   return (
-    <a href={href} target="_blank" rel="noreferrer" title={title}
-      style={{
-        display: "flex", alignItems: "center", justifyContent: "center",
-        width: "72px", height: "52px", padding: "8px", borderRadius: "12px",
-        background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)",
-        textDecoration: "none", transition: "background 0.2s, border-color 0.2s", flexShrink: 0,
-      }}
-      onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.14)"; (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.3)"; }}
-      onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.07)"; (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.12)"; }}>
+    <a href={href} target="_blank" rel="noreferrer" title={title} className="gd-footer-badge">
       {!imgError ? (
         <img src={src} alt={alt}
-          style={{ maxWidth: "56px", maxHeight: "38px", objectFit: "contain", opacity: 0.9 }}
+          
           onError={() => setImgError(true)} />
       ) : (
         <span style={{
           fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700,
-          color: "rgba(255,255,255,0.65)", textAlign: "center" as const,
+          color: "var(--navy)", textAlign: "center" as const,
           lineHeight: 1.2, letterSpacing: "0.04em",
         }}>{fallbackText}</span>
       )}
@@ -117,7 +109,6 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="gd-container">
         <div className="gd-footer-grid">
           <div className="gd-footer-brand">
-            <LogoBrand />
             <address className="gd-footer-address">
               {t("footer.address").split("\n").map((line, i) => (
                 <span key={i}>{line}<br /></span>
@@ -157,20 +148,6 @@ export function Footer({ onNavigate }: FooterProps) {
             <button className="gd-btn gd-btn--outline" onClick={() => navigate("contact-us")}>
               {t("common.contactUs")}
             </button>
-            <div>
-              <div style={{
-                fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
-                color: "rgba(255,255,255,0.3)", marginBottom: "8px",
-              }}>
-                {t("footer.accreditation")}
-              </div>
-              <div style={{ display: "flex", gap: "8px" }}>
-                <AccredBadge href="https://www.asiin.de" src={imgUrl("img/accreditation/asiin.png")}
-                  alt="ASIIN Accredited" fallbackText="ASIIN" title="ASIIN International Accreditation" />
-                <AccredBadge href="https://lamteknik.or.id" src={imgUrl("img/accreditation/lam-teknik.png")}
-                  alt="LAM TEKNIK Terakreditasi Unggul" fallbackText="LAM TEKNIK" title="LAM TEKNIK Terakreditasi Unggul" />
-              </div>
-            </div>
           </div>
         </div>
 
@@ -184,6 +161,20 @@ export function Footer({ onNavigate }: FooterProps) {
             aria-label={t("common.scrollToTop")}>
             {t("common.scrollToTop")}
           </button>
+        </div>
+      </div>
+
+      {/* Strip putih: logo dan akreditasi */}
+      <div className="gd-footer-strip">
+        <div className="gd-container">
+          <LogoBrand />
+          <div className="gd-footer-accred">
+            <div className="gd-footer-accred-label">{t("footer.accreditation")}</div>
+            <AccredBadge href="https://www.asiin.de" src={imgUrl("img/accreditation/asiin.png")}
+              alt="ASIIN Accredited" fallbackText="ASIIN" title="ASIIN International Accreditation" />
+            <AccredBadge href="https://lamteknik.or.id" src={imgUrl("img/accreditation/lam-teknik.png")}
+              alt="LAM TEKNIK Terakreditasi Unggul" fallbackText="LAM TEKNIK" title="LAM TEKNIK Terakreditasi Unggul" />
+          </div>
         </div>
       </div>
     </footer>

@@ -33,7 +33,7 @@ function FieldError({ message }: { message: string }) {
         display: "flex",
         alignItems: "center",
         gap: "5px",
-        fontSize: "12px",
+        fontSize: "15px",
         color: "#dc2626",
         marginTop: "4px",
         fontFamily: "var(--font-display)",
@@ -65,23 +65,23 @@ function validate(form: FormState, t: (key: string) => string): FieldErrors {
 function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: string }) {
   return (
     <div
-      style={{ borderRadius: "16px",
+      style={{ 
         marginTop: "24px",
         position: "relative",
         overflow: "hidden",
-        border: "1px solid var(--gray-200)",
+        boxShadow: "var(--shadow-sm)",
         background: "var(--gray-100)",
       }}
     >
       {/* Label strip at top */}
       <div
-        style={{ borderRadius: "20px 20px 0 0",
+        style={{ 
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           padding: "10px 14px",
           background: "var(--navy)",
-          borderBottom: "2px solid var(--orange)",
+          
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -99,7 +99,7 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
           <span
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "13px",
+              fontSize: "16px",
               fontWeight: 700,
               color: "rgba(255,255,255,0.85)",
             }}
@@ -306,7 +306,7 @@ export function ContactPage({ onNavigate }: PageProps) {
 
                   <p
                     style={{
-                      fontSize: "15px",
+                      fontSize: "18px",
                       lineHeight: 1.7,
                       color: "var(--gray-600)",
                       maxWidth: "360px",
@@ -353,7 +353,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                           clipRule="evenodd"
                         />
                       </svg>
-                      <p style={{ fontSize: "14px", color: "#dc2626", lineHeight: 1.5 }}>
+                      <p style={{ fontSize: "17px", color: "#dc2626", lineHeight: 1.5 }}>
                         {errorMsg}
                       </p>
                     </div>

@@ -159,7 +159,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         @keyframes acad-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .acad-hero-kicker {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 16px;
@@ -184,7 +184,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-hero-body {
           font-family: var(--font-body);
-          font-size: 15px;
+          font-size: 18px;
           line-height: 1.8;
           color: rgba(255,255,255,0.6);
           max-width: 420px;
@@ -238,7 +238,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-prog-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .acad-prog-tab-level {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           color: rgba(255,255,255,0.35);
           margin-bottom: 4px;
@@ -247,7 +247,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-prog-tab.active .acad-prog-tab-level { color: var(--orange); }
         .acad-prog-tab-name {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6);
@@ -299,7 +299,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-abbr {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 10px;
@@ -314,7 +314,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-subtitle {
           font-family: var(--font-body);
-          font-size: 14px;
+          font-size: 17px;
           font-weight: 400;
           font-style: italic;
           color: rgba(26,40,77,0.5);
@@ -327,7 +327,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-desc {
           font-family: var(--font-body);
-          font-size: 15px;
+          font-size: 18px;
           line-height: 1.8;
           color: #5a5a5a;
           margin-bottom: 36px;
@@ -350,7 +350,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-meta-lbl {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 600;
           color: #9a9a9a;
         }
@@ -359,7 +359,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           align-items: center;
           gap: 10px;
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--navy);
           background: none;
@@ -399,7 +399,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-kicker {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 10px;
@@ -415,7 +415,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-desc {
           font-family: var(--font-body);
-          font-size: 14px;
+          font-size: 17px;
           line-height: 1.8;
           color: #666;
           max-width: 400px;
@@ -477,7 +477,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-code {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--orange);
           display: block;
@@ -485,7 +485,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-name {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 18px;
           font-weight: 700;
           color: #fff;
           line-height: 1.25;
@@ -494,7 +494,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-body {
           font-family: var(--font-body);
-          font-size: 12px;
+          font-size: 15px;
           line-height: 1.65;
           color: rgba(255,255,255,0.65);
           margin-top: 8px;
@@ -541,7 +541,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-cta-kicker {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 14px;
@@ -557,7 +557,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-cta-body {
           font-family: var(--font-body);
-          font-size: 14px;
+          font-size: 17px;
           line-height: 1.8;
           color: rgba(255,255,255,0.5);
           max-width: 480px;
@@ -570,7 +570,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-cta-btn-primary {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           background: var(--orange);
           color: #fff;
@@ -585,7 +585,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-cta-btn-primary:hover { background: #e04500; }
         .acad-cta-btn-secondary {
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           background: transparent;
           color: rgba(255,255,255,0.5);
@@ -634,7 +634,6 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         ════════════════════════════════════════════════════ */}
         <section className="acad-hero">
           <div className="acad-hero-left">
-            <div className="acad-hero-rule" />
             <div className="acad-hero-kicker">{t("academics.hero.kicker")}</div>
             <h1 className="acad-hero-title">
               {t("academics.hero.title")}<br />
@@ -665,7 +664,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
                 className={`acad-prog-tab${activeProgram === i ? " active" : ""}`}
                 onClick={() => setActiveProgram(i)}
               >
-                <span className="acad-prog-tab-level">{p.level} — {p.abbr}</span>
+                <span className="acad-prog-tab-level">{p.level} {p.abbr}</span>
                 <span className="acad-prog-tab-name">{p.name}</span>
               </button>
             ))}
@@ -684,10 +683,9 @@ export function AcademicsPage({ onNavigate }: PageProps) {
                 <div className="acad-prog-level-badge">{p.level}</div>
               </div>
               <div className="acad-prog-content">
-                <div className="acad-prog-abbr">{p.abbr} Program — {p.level}</div>
+                <div className="acad-prog-abbr">{p.abbr} Program, {p.level}</div>
                 <h2 className="acad-prog-title">{p.name}</h2>
                 <div className="acad-prog-subtitle">{p.subtitle}</div>
-                <div className="acad-prog-rule" />
                 <p className="acad-prog-desc">{p.desc}</p>
                 <div className="acad-prog-meta">
                   <div className="acad-prog-meta-item">
@@ -739,7 +737,6 @@ export function AcademicsPage({ onNavigate }: PageProps) {
               >
                 <img className="acad-spec-img" src={spec.img} alt={spec.title} />
                 <div className="acad-spec-overlay" />
-                <div className="acad-spec-bar" />
                 <div className="acad-spec-text">
                   <span className="acad-spec-name">{spec.title}</span>
                   <p className="acad-spec-body">{spec.body}</p>
@@ -759,13 +756,12 @@ export function AcademicsPage({ onNavigate }: PageProps) {
             alt=""
             aria-hidden="true"
           />
-          <div className="acad-cta-accent" />
           <div className="acad-cta-inner">
             <Reveal dir="left">
               <p className="acad-cta-kicker">{t("academics.admission.kicker")}</p>
               <h2 className="acad-cta-title">
                 {t("academics.admission.title")}<br />
-                <em style={{ fontStyle: "italic", fontWeight: 300, color: "rgba(255,255,255,0.5)" }}>
+                <em style={{ fontStyle: "italic", fontWeight: 300, color: "rgba(255,255,255,0.8)" }}>
                   {t("academics.admission.titleItalic")}
                 </em>
               </h2>

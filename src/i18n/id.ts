@@ -400,7 +400,7 @@ const IUP_PARTNERS_ID = [
     desc: "Menduduki peringkat ke-22 dalam QS World University Rankings 2026, dengan keunggulan khusus di bidang Teknik (peringkat ke-19 dunia) dan Ilmu Pengetahuan Alam.",
     tuition: "€350", living: "€950–1.000 / bulan",
     sample: ["Satelit Altimetri dan Oseanografi Fisik", "Pengelolaan Lahan dan Air Terpadu", "Hidrogeodesi: Pemantauan Perairan Permukaan dari Luar Angkasa", "GIS Lanjutan untuk Teknik Lingkungan", "Kewirausahaan"],
-    social: ["Bahasa Inggris banyak digunakan; pengetahuan dasar bahasa Jerman berguna untuk kehidupan sehari-hari", "München sangat internasional — Bahasa Inggris dapat digunakan di sebagian besar wilayah perkotaan", "Ketepatan waktu (Pünktlichkeit) merupakan nilai budaya yang penting", "Perjalanan akhir pekan yang mudah ke Austria, Swiss, dan Italia Utara"],
+    social: ["Bahasa Inggris banyak digunakan; pengetahuan dasar bahasa Jerman berguna untuk kehidupan sehari-hari", "München sangat internasional: Bahasa Inggris dapat digunakan di sebagian besar wilayah perkotaan", "Ketepatan waktu (Pünktlichkeit) merupakan nilai budaya yang penting", "Perjalanan akhir pekan yang mudah ke Austria, Swiss, dan Italia Utara"],
     cost: "Makanan di kantin ~€4–5; warung Döner halal tersedia luas; pasar Asia mudah dijangkau",
   },
   {
@@ -424,7 +424,7 @@ const IUP_PARTNERS_ID = [
     desc: "Peringkat ke-153 dunia dan ke-25 di Asia (QS 2026). Menawarkan pembelajaran praktis yang kuat dan biaya hidup yang terjangkau.",
     tuition: "RM5.500", living: "Rp 5.000.000–10.000.000 / bulan",
     sample: ["Survei Industri", "Pemindaian Laser Darat (TLS)", "Pengolahan dan Analisis Pasang Surut", "Fotogrametri Digital", "Penentuan Posisi Satelit II"],
-    social: ["Bahasa Melayu mirip dengan bahasa Indonesia — komunikasi berjalan lancar", "Dosen dan teman sekelas menunjukkan ketertarikan terhadap mahasiswa Indonesia", "Sistem pra-universitas membuat banyak mahasiswa lokal berusia lebih tua"],
+    social: ["Bahasa Melayu mirip dengan bahasa Indonesia; komunikasi berjalan lancar", "Dosen dan teman sekelas menunjukkan ketertarikan terhadap mahasiswa Indonesia", "Sistem pra-universitas membuat banyak mahasiswa lokal berusia lebih tua"],
     cost: "Makan di kantin: RM 4,5 (~Rp 18.000); Restoran: RM 8–15",
   },
 ];
@@ -483,7 +483,7 @@ const id = {
     address: "Labtek IX-C\nJl. Ganesha No. 10, Bandung 40132\nJawa Barat, Indonesia",
     officeHours: "Senin – Jumat, 08:00 – 16:00 WIB",
     accreditation: "Akreditasi",
-    copyright: "© {year} Teknik Geodesi & Geomatika, FITB — Institut Teknologi Bandung",
+    copyright: "© {year} Teknik Geodesi & Geomatika, FITB, Institut Teknologi Bandung",
     columns: {
       profile: "Profil",
       academics: "Akademik",
@@ -515,7 +515,7 @@ const id = {
     slides: [
       {
         title: "Memetakan Dunia,\nMembentuk Masa Depan",
-        subtitle: "Departemen Teknik Geodesi dan Geomatika — FITB ITB",
+        subtitle: "Departemen Teknik Geodesi dan Geomatika, FITB ITB",
         cta: "Jelajahi Program Kami",
       },
       {
@@ -649,7 +649,7 @@ const id = {
     ourHistory: {
       kicker: "Profil",
       title: "Sejarah Kami",
-      subtitle: "75 tahun pendidikan geodesi — membentuk infrastruktur data spasial Indonesia sejak 1950.",
+      subtitle: "75 tahun pendidikan geodesi, membentuk infrastruktur data spasial Indonesia sejak 1950.",
       about: {
         kicker: "Tentang Departemen",
         title: "Tertua & Paling Bergengsi",
@@ -721,13 +721,13 @@ const id = {
     },
     // ── FITB ──────────────────────────────────────────────────
     fitb: {
-      headerTitle: "Fakultas Ilmu dan Teknologi Kebumian (FITB) — Institut Teknologi Bandung",
+      headerTitle: "Fakultas Ilmu dan Teknologi Kebumian (FITB), Institut Teknologi Bandung",
       headerSub:   "Fakultas Ilmu dan Teknologi Kebumian",
       visiTitle:   "Visi Fakultas",
       misiTitle:   "Misi Fakultas",
       aboutTitle:  "Tentang FITB",
       link:        "Kunjungi Situs Resmi FITB",
-      visi: "Fakultas Ilmu dan Teknologi Kebumian bercita-cita menjadi salah satu institusi terdepan dalam pendidikan, penelitian, dan inovasi ilmu dan teknologi kebumian — yang kompetitif, berkualitas tinggi, inisiatif, dan berkontribusi bagi kebutuhan bangsa dan negara.",
+      visi: "Fakultas Ilmu dan Teknologi Kebumian bercita-cita menjadi salah satu institusi terdepan dalam pendidikan, penelitian, dan inovasi ilmu dan teknologi kebumian, yang kompetitif, berkualitas tinggi, inisiatif, dan berkontribusi bagi kebutuhan bangsa dan negara.",
       misi: [
         "Membina, mengkaji, mengembangkan, dan menerapkan ilmu dan teknologi kebumian yang sesuai untuk memenuhi kebutuhan Indonesia.",
         "Membangun jejaring kerja sama internasional dengan universitas, pusat penelitian, dan lembaga strategis di dalam maupun luar negeri untuk mengembangkan kolaborasi berkelanjutan di bidang ilmu dan teknologi kebumian.",
@@ -735,13 +735,13 @@ const id = {
     },
     // ── Departemen / S1 ───────────────────────────────────────
     dept: {
-      headerTitle: "Departemen Teknik Geodesi & Geomatika ITB — Program Sarjana (S1)",
-      headerSub:   "Teknik Geodesi dan Geomatika — FITB ITB",
+      headerTitle: "Departemen Teknik Geodesi & Geomatika ITB, Program Sarjana (S1)",
+      headerSub:   "Teknik Geodesi dan Geomatika, FITB ITB",
     },
     // ── Magister S2 ───────────────────────────────────────────
     master: {
       headerTitle: "Program Studi Magister Teknik Geodesi dan Geomatika (S2)",
-      headerSub:   "Program Studi Magister — FITB ITB",
+      headerSub:   "Program Studi Magister, FITB ITB",
       visi: "Menjadi pusat pendidikan magister terdepan dengan reputasi nasional dan internasional di bidang rekayasa geospasial, yang menghasilkan lulusan dengan kemampuan sintesis, inovatif, dan etis, serta mampu mengembangkan solusi non-rutin dan kompleks lintas disiplin untuk menjawab tantangan nasional dan global.",
       misi: [
         "Menyelenggarakan pendidikan magister berkualitas berbasis rekayasa geospasial, dengan penekanan pada penguasaan sintesis keilmuan, pengembangan metode, dan inovasi untuk menyelesaikan masalah non-rutin dan kompleks.",
@@ -758,7 +758,7 @@ const id = {
     // ── Doktor S3 ─────────────────────────────────────────────
     doctor: {
       headerTitle: "Program Studi Doktor Teknik Geodesi dan Geomatika (S3)",
-      headerSub:   "Program Studi Doktor — FITB ITB",
+      headerSub:   "Program Studi Doktor, FITB ITB",
       visi: "Menjadi program studi terdepan dalam mengembangkan landasan keilmuan yang berdampak di bidang rekayasa geospasial, yang menghasilkan lulusan yang kompetitif, berkualitas tinggi, berinisiatif, dan berkontribusi bagi kebutuhan bangsa dan negara.",
       misi: [
         "Menyelenggarakan pendidikan tinggi berkualitas di bidang rekayasa geospasial berbasis perkembangan ilmu dan teknologi terkini.",
@@ -777,7 +777,7 @@ const id = {
   // ── ACADEMICS ─────────────────────────────────────────────
   academics: {
     hero: {
-      kicker: "Fakultas Ilmu dan Teknologi Kebumian — FITB ITB",
+      kicker: "Fakultas Ilmu dan Teknologi Kebumian, FITB ITB",
       title: "Program Studi",
       titleItalic: "Akademik",
       titleLine3: "Studi",
@@ -822,7 +822,7 @@ const id = {
       kicker: "Bidang Keahlian",
       title: "Bidang",
       titleLine2: "Spesialisasi",
-      desc: "Program kami mencakup spektrum ilmu geospasial secara menyeluruh — dari penentuan posisi satelit sub-sentimeter hingga hidrografi maritim dan pemodelan kota 3D.",
+      desc: "Program kami mencakup spektrum ilmu geospasial secara menyeluruh, dari penentuan posisi satelit sub-sentimeter hingga hidrografi maritim dan pemodelan kota 3D.",
       items: [
         {
           title: "Geodesi Fisis & GNSS",
@@ -873,7 +873,7 @@ const id = {
     undergraduate: {
       kicker: "Akademik",
       title: "Program Sarjana (S1)",
-      subtitle: "Program Sarjana Teknik Geodesi dan Geomatika — 144 SKS · 8 Semester",
+      subtitle: "Program Sarjana Teknik Geodesi dan Geomatika, 144 SKS, 8 Semester",
       tabs: { overview: "Gambaran Umum", curriculum: "Kurikulum", admission: "Penerimaan" },
       overview: {
         kicker: "Gambaran Program",
@@ -931,7 +931,7 @@ const id = {
     master: {
       kicker: "Akademik",
       title: "Program Magister (S2)",
-      subtitle: "Geodesi dan Geomatika — Jenjang S2 · 4 Jalur Minat",
+      subtitle: "Geodesi dan Geomatika, Jenjang S2, 4 Jalur Minat",
       overview: {
         kicker: "Gambaran Program",
         title: "Program Magister Teknik Geodesi dan Geomatika",
@@ -941,11 +941,11 @@ const id = {
           { label: "Jalur Minat", value: "4" },
           { label: "Jalur Studi", value: "4" },
         ],
-        body: "Program Magister menawarkan empat jalur minat yang sesuai dengan kelompok keahlian departemen, serta empat jalur studi — berbasis riset maupun berbasis perkuliahan dengan pilihan tugas akhir penelitian, proyek, atau studi kasus — sehingga mahasiswa dapat menyesuaikan studi dengan tujuan kariernya.",
+        body: "Program Magister menawarkan empat jalur minat yang sesuai dengan kelompok keahlian departemen, serta empat jalur studi (berbasis riset maupun berbasis perkuliahan dengan pilihan tugas akhir penelitian, proyek, atau studi kasus), sehingga mahasiswa dapat menyesuaikan studi dengan tujuan kariernya.",
       },
       curriculumKicker: "Kurikulum",
       curriculumTitle: "Mata Kuliah Wajib per Jalur Minat",
-      curriculumDesc: "Pilih jalur minat untuk melihat mata kuliah wajib di keempat semester. Semester 3 dan 4 (tahapan tesis) berlaku sama untuk seluruh jalur minat; mata kuliah spesifik yang wajib ditempuh bergantung pada jalur program Magister yang dipilih — lihat catatan kaki di bawah setiap tabel.",
+      curriculumDesc: "Pilih jalur minat untuk melihat mata kuliah wajib di keempat semester. Semester 3 dan 4 (tahapan tesis) berlaku sama untuk seluruh jalur minat; mata kuliah spesifik yang wajib ditempuh bergantung pada jalur program Magister yang dipilih; lihat catatan kaki di bawah setiap tabel.",
       trackLabel: "Jalur Minat",
       footnoteLegendTitle: "Catatan Kaki",
       catalogKicker: "Katalog Mata Kuliah Pilihan",
@@ -967,7 +967,7 @@ const id = {
           { label: "Bahasa & Tes Potensi", value: "Skor Tes Potensi Akademik (TPA) dan kemampuan bahasa Inggris sesuai persyaratan ITB" },
         ],
         portalKicker: "Portal Pendaftaran",
-        portalTitle: "Daftar ke Program Magister Teknik Geodesi dan Geomatika — ITB",
+        portalTitle: "Daftar ke Program Magister Teknik Geodesi dan Geomatika, ITB",
         portalBody: "Informasi lengkap mengenai jadwal, persyaratan, dan pendaftaran penerimaan mahasiswa pascasarjana (Magister dan Doktor) ITB tersedia di portal resmi penerimaan ITB.",
         portalBtn: "Portal Admisi Pascasarjana ITB",
       },
@@ -975,7 +975,7 @@ const id = {
     doctoral: {
       kicker: "Akademik",
       title: "Program Doktoral (S3)",
-      subtitle: "Geodesi dan Geomatika — Jenjang S3",
+      subtitle: "Geodesi dan Geomatika, Jenjang S3",
       overview: {
         kicker: "Gambaran Program",
         title: "Program Doktor Teknik Geodesi dan Geomatika",
@@ -1005,7 +1005,7 @@ const id = {
           { label: "Bahasa & Tes Potensi", value: "Skor Tes Potensi Akademik (TPA) dan kemampuan bahasa Inggris sesuai persyaratan ITB" },
         ],
         portalKicker: "Portal Pendaftaran",
-        portalTitle: "Daftar ke Program Doktor Teknik Geodesi dan Geomatika — ITB",
+        portalTitle: "Daftar ke Program Doktor Teknik Geodesi dan Geomatika, ITB",
         portalBody: "Informasi lengkap mengenai jadwal, persyaratan, dan pendaftaran penerimaan mahasiswa pascasarjana (Magister dan Doktor) ITB tersedia di portal resmi penerimaan ITB.",
         portalBtn: "Portal Admisi Pascasarjana ITB",
       },
@@ -1013,7 +1013,7 @@ const id = {
     iup: {
       kicker: "Akademik",
       title: "Program Sarjana Internasional (IUP)",
-      subtitle: "S.T. dalam Teknik Geodesi & Geomatika — 144 SKS · 8 Semester",
+      subtitle: "S.T. dalam Teknik Geodesi & Geomatika, 144 SKS, 8 Semester",
       // Sub-nav tabs
       subNav: {
         overview: "Gambaran Umum",
@@ -1035,7 +1035,7 @@ const id = {
           { label: "Bahasa",   value: "100% Inggris" },
         ],
         batchBanner: {
-          label: "Gelombang 3 — Telah Dibuka",
+          label: "Gelombang 3: Telah Dibuka",
           title: "Pendaftaran: 5 Juni – 1 Juli 2026",
           btn: "Daftar Sekarang",
         },
@@ -1113,7 +1113,7 @@ const id = {
           { label: "Pelamar Internasional", value: "Verifikasi dokumen tambahan oleh Kantor Internasional ITB" },
         ],
         ctaKicker: "Daftar Sekarang",
-        ctaTitle: "Program Studi Geodesi & Geomatika IUP — ITB",
+        ctaTitle: "Program Studi Geodesi & Geomatika IUP, ITB",
         ctaBody: "Temukan informasi lengkap mengenai jadwal penerimaan, dokumen yang diperlukan, biaya kuliah, dan pendaftaran di situs web resmi Penerimaan Mahasiswa Baru ITB dan FITB.",
         ctaBtn: "Daftar IUP",
         downloadsKicker: "Unduhan",
@@ -1175,7 +1175,7 @@ const id = {
   // ── RESEARCH ───────────────────────────────────────────────
   research: {
     hero: {
-      kicker: "Fakultas Ilmu Bumi & Teknologi — FITB ITB",
+      kicker: "Fakultas Ilmu Bumi & Teknologi, FITB ITB",
       title: "Penelitian &",
       titleItalic: "Inovasi dalam",
       titleLine3: "Ilmu Geospasial",
@@ -1302,12 +1302,12 @@ const id = {
   contact: {
     kicker: "Hubungi Kami",
     title: "Hubungi Kami",
-    subtitle: "Kami senang mendengar dari Anda — baik Anda calon mahasiswa, peneliti, maupun mitra industri.",
+    subtitle: "Kami senang mendengar dari Anda, baik Anda calon mahasiswa, peneliti, maupun mitra industri.",
     locationKicker: "Lokasi Kami",
     infoTitle: "Informasi Kontak",
     address: "Labtek IX-C Institut Teknologi Bandung\nJl. Ganesha No. 10, Bandung 40132\nJawa Barat, Indonesia",
     hours: "Senin – Jumat, 08:00 – 16:00 WIB",
-    mapLabel: "Gedung Labtek IX-C — ITB, Bandung",
+    mapLabel: "Gedung Labtek IX-C, ITB, Bandung",
     mapTitle: "Lokasi Departemen Teknik Geodesi dan Geomatika ITB",
     form: {
       title: "Kirim Pesan",

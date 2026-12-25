@@ -398,7 +398,7 @@ const IUP_PARTNERS_EN = [
     desc: "Ranked #22 in QS World University Rankings 2026, particularly strong in Engineering (19th globally) and Natural Sciences.",
     tuition: "€350", living: "€950–1,000 / month",
     sample: ["Satellite Altimetry and Physical Oceanography", "Integrated Land and Water Management", "Hydrogeodesy: Monitoring Surface Waters from Space", "Advanced GIS for Environmental Engineering", "Entrepreneurship"],
-    social: ["English widely used; basic German helpful for daily life", "Munich is highly international — English works in most urban areas", "Punctuality (Pünktlichkeit) is a key cultural value", "Easy weekend trips to Austria, Switzerland, northern Italy"],
+    social: ["English widely used; basic German helpful for daily life", "Munich is highly international: English works in most urban areas", "Punctuality (Pünktlichkeit) is a key cultural value", "Easy weekend trips to Austria, Switzerland, northern Italy"],
     cost: "Mensa meals ~€4–5; halal Döner shops widely available; Asian markets accessible",
   },
   {
@@ -422,7 +422,7 @@ const IUP_PARTNERS_EN = [
     desc: "Ranked #153 globally and #25 in Asia (QS 2026). Offers strong hands-on learning and affordable cost of living.",
     tuition: "RM5,500", living: "Rp 5,000,000–10,000,000 / month",
     sample: ["Industrial Survey", "Terrestrial Laser Scanning (TLS)", "Tidal Processing and Analysis", "Digital Photogrammetry", "Satellite Positioning II"],
-    social: ["Malay is close to Indonesian — communication is seamless", "Lecturers and peers show curiosity toward Indonesian students", "The pre-university system means many local students are older"],
+    social: ["Malay is close to Indonesian; communication is seamless", "Lecturers and peers show curiosity toward Indonesian students", "The pre-university system means many local students are older"],
     cost: "Canteen meals: RM 4.5 (~Rp 18,000); Restaurants: RM 8–15",
   },
 ];
@@ -481,7 +481,7 @@ const en = {
     address: "Labtek IX-C\nJl. Ganesha No. 10, Bandung 40132\nWest Java, Indonesia",
     officeHours: "Monday – Friday, 08:00 – 16:00 WIB",
     accreditation: "Accreditation",
-    copyright: "© {year} Geodesy & Geomatics Engineering, FITB — Institut Teknologi Bandung",
+    copyright: "© {year} Geodesy & Geomatics Engineering, FITB, Institut Teknologi Bandung",
     columns: {
       profile: "Profile",
       academics: "Academics",
@@ -513,7 +513,7 @@ const en = {
     slides: [
       {
         title: "Mapping the World,\nShaping the Future",
-        subtitle: "Department of Geodesy & Geomatics Engineering — FITB ITB",
+        subtitle: "Department of Geodesy & Geomatics Engineering, FITB ITB",
         cta: "Explore Our Programs",
       },
       {
@@ -647,7 +647,7 @@ const en = {
     ourHistory: {
       kicker: "Profile",
       title: "Our History",
-      subtitle: "75 years of geodesy education — shaping Indonesia's spatial data infrastructure since 1950.",
+      subtitle: "75 years of geodesy education, shaping Indonesia's spatial data infrastructure since 1950.",
       about: {
         kicker: "About the Department",
         title: "Oldest & Most Prestigious",
@@ -720,13 +720,13 @@ const en = {
     },
     // ── FITB ──────────────────────────────────────────────────
     fitb: {
-      headerTitle: "Faculty of Earth Sciences and Technology (FITB) — Institut Teknologi Bandung",
+      headerTitle: "Faculty of Earth Sciences and Technology (FITB), Institut Teknologi Bandung",
       headerSub:   "Fakultas Ilmu dan Teknologi Kebumian",
       visiTitle:   "Faculty Vision",
       misiTitle:   "Faculty Mission",
       aboutTitle:  "About FITB",
       link:        "Visit FITB Official Website",
-      visi: "The Faculty of Earth Sciences and Technology aims to become one of the leading institutions in earth science and technology education, research, and innovation — competitive, high-quality, initiative-driven, and contributing to the needs of the nation and state.",
+      visi: "The Faculty of Earth Sciences and Technology aims to become one of the leading institutions in earth science and technology education, research, and innovation: competitive, high-quality, initiative-driven, and contributing to the needs of the nation and state.",
       misi: [
         "Guiding, reviewing, developing, and applying appropriate earth science and technology to meet Indonesia's needs.",
         "Building international cooperation networks with universities, research centers, and strategic institutions both domestically and abroad to develop sustainable collaboration in earth science and technology.",
@@ -734,13 +734,13 @@ const en = {
     },
     // ── Departemen / S1 ───────────────────────────────────────
     dept: {
-      headerTitle: "Department of Geodesy & Geomatics Engineering ITB — Undergraduate Program (S1)",
-      headerSub:   "Teknik Geodesi dan Geomatika — FITB ITB",
+      headerTitle: "Department of Geodesy & Geomatics Engineering ITB, Undergraduate Program (S1)",
+      headerSub:   "Teknik Geodesi dan Geomatika, FITB ITB",
     },
     // ── Magister S2 ───────────────────────────────────────────
     master: {
       headerTitle: "Master's Study Program in Geodesy and Geomatics Engineering (S2)",
-      headerSub:   "Program Studi Magister — FITB ITB",
+      headerSub:   "Program Studi Magister, FITB ITB",
       visi: "To become a leading master's education center with national and international reputation in geospatial engineering, producing graduates with synthesis capabilities, innovative, and ethical, able to develop non-routine and complex solutions across disciplines to address national and global challenges.",
       misi: [
         "Providing quality master's education based on geospatial engineering, with emphasis on mastery of scientific synthesis, method development, and innovation for solving non-routine and complex problems.",
@@ -757,7 +757,7 @@ const en = {
     // ── Doktor S3 ─────────────────────────────────────────────
     doctor: {
       headerTitle: "Doctoral Study Program in Geodesy and Geomatics Engineering (S3)",
-      headerSub:   "Program Studi Doktor — FITB ITB",
+      headerSub:   "Program Studi Doktor, FITB ITB",
       visi: "To become a leading study program in developing impactful scientific foundations in geospatial engineering, producing graduates who are competitive, high-quality, have initiative, and contribute to the needs of the nation and state.",
       misi: [
         "Providing quality higher education in geospatial engineering based on the latest developments in science and technology.",
@@ -776,7 +776,7 @@ const en = {
   // ── ACADEMICS ─────────────────────────────────────────────
   academics: {
     hero: {
-      kicker: "Faculty of Earth Sciences & Technology — FITB ITB",
+      kicker: "Faculty of Earth Sciences & Technology, FITB ITB",
       title: "Academic",
       titleItalic: "Programs of",
       titleLine3: "Study",
@@ -821,7 +821,7 @@ const en = {
       kicker: "Fields of Expertise",
       title: "Areas of",
       titleLine2: "Specialization",
-      desc: "Our programs span the complete geospatial sciences spectrum — from sub-centimeter satellite positioning to maritime hydrography and urban 3D modeling.",
+      desc: "Our programs span the complete geospatial sciences spectrum, from sub-centimeter satellite positioning to maritime hydrography and urban 3D modeling.",
       items: [
         {
           title: "Physical Geodesy & GNSS",
@@ -872,7 +872,7 @@ const en = {
     undergraduate: {
       kicker: "Academics",
       title: "Undergraduate Program (S1)",
-      subtitle: "Bachelor of Geodesy and Geomatics Engineering — 144 Credits · 8 Semesters",
+      subtitle: "Bachelor of Geodesy and Geomatics Engineering, 144 Credits, 8 Semesters",
       tabs: { overview: "Overview", curriculum: "Curriculum", admission: "Admission" },
       overview: {
         kicker: "Program Overview",
@@ -930,7 +930,7 @@ const en = {
     master: {
       kicker: "Academics",
       title: "Master Program (S2)",
-      subtitle: "Geodesy and Geomatics Engineering — S2 Level · 4 Tracks",
+      subtitle: "Geodesy and Geomatics Engineering, S2 Level, 4 Tracks",
       overview: {
         kicker: "Program Overview",
         title: "Master Program in Geodesy and Geomatics Engineering",
@@ -940,11 +940,11 @@ const en = {
           { label: "Tracks", value: "4" },
           { label: "Study Pathways", value: "4" },
         ],
-        body: "The Master Program offers four tracks aligned with the department's research groups, and four study pathways — research-based or coursework-based with a choice of research, project, or case-study final projects — allowing students to tailor their studies to their career goals.",
+        body: "The Master Program offers four tracks aligned with the department's research groups, and four study pathways (research-based or coursework-based with a choice of research, project, or case-study final projects), allowing students to tailor their studies to their career goals.",
       },
       curriculumKicker: "Curriculum",
       curriculumTitle: "Mandatory Courses by Track",
-      curriculumDesc: "Select a track to view its mandatory courses across all 4 semesters. Semesters 3 and 4 (thesis milestones) are shared across all tracks; the specific courses required depend on your chosen Master's pathway — see the footnotes below each table.",
+      curriculumDesc: "Select a track to view its mandatory courses across all 4 semesters. Semesters 3 and 4 (thesis milestones) are shared across all tracks; the specific courses required depend on your chosen Master's pathway; see the footnotes below each table.",
       trackLabel: "Track",
       footnoteLegendTitle: "Footnotes",
       catalogKicker: "Elective Catalog",
@@ -966,7 +966,7 @@ const en = {
           { label: "Language & Aptitude", value: "Academic Potential Test (TPA) and English proficiency score as required by ITB" },
         ],
         portalKicker: "Application Portal",
-        portalTitle: "Apply to the Master Program in Geodesy and Geomatics — ITB",
+        portalTitle: "Apply to the Master Program in Geodesy and Geomatics, ITB",
         portalBody: "Complete information on schedules, requirements, and registration for ITB's graduate admission (Master's and Doctoral) is available on the official ITB admission portal.",
         portalBtn: "ITB Graduate Admission Portal",
       },
@@ -974,7 +974,7 @@ const en = {
     doctoral: {
       kicker: "Academics",
       title: "Doctoral Program (S3)",
-      subtitle: "Geodesy and Geomatics Engineering — S3 Level",
+      subtitle: "Geodesy and Geomatics Engineering, S3 Level",
       overview: {
         kicker: "Program Overview",
         title: "Doctoral Program in Geodesy and Geomatics Engineering",
@@ -1004,7 +1004,7 @@ const en = {
           { label: "Language & Aptitude", value: "Academic Potential Test (TPA) and English proficiency score as required by ITB" },
         ],
         portalKicker: "Application Portal",
-        portalTitle: "Apply to the Doctoral Program in Geodesy and Geomatics — ITB",
+        portalTitle: "Apply to the Doctoral Program in Geodesy and Geomatics, ITB",
         portalBody: "Complete information on schedules, requirements, and registration for ITB's graduate admission (Master's and Doctoral) is available on the official ITB admission portal.",
         portalBtn: "ITB Graduate Admission Portal",
       },
@@ -1012,7 +1012,7 @@ const en = {
     iup: {
       kicker: "Academics",
       title: "International Undergraduate Program (IUP)",
-      subtitle: "B.Sc. in Geodesy & Geomatics Engineering — 144 Credits · 8 Semesters",
+      subtitle: "B.Sc. in Geodesy & Geomatics Engineering, 144 Credits, 8 Semesters",
       // Sub-nav tabs
       subNav: {
         overview: "Overview",
@@ -1034,7 +1034,7 @@ const en = {
           { label: "Language", value: "100% English" },
         ],
         batchBanner: {
-          label: "Batch 3 — Now Open",
+          label: "Batch 3: Now Open",
           title: "Registration: June 5 – July 1, 2026",
           btn: "Apply Now",
         },
@@ -1112,7 +1112,7 @@ const en = {
           { label: "International applicants",   value: "Additional document verification by ITB International Office" },
         ],
         ctaKicker: "Apply Now",
-        ctaTitle: "IUP Geodesy & Geomatics — ITB",
+        ctaTitle: "IUP Geodesy & Geomatics, ITB",
         ctaBody: "Find complete information about admission schedules, required documents, tuition fees, and registration at the official ITB Admission and FITB websites.",
         ctaBtn: "Apply IUP",
         downloadsKicker: "Downloads",
@@ -1174,7 +1174,7 @@ const en = {
   // ── RESEARCH ───────────────────────────────────────────────
   research: {
     hero: {
-      kicker: "Faculty of Earth Sciences & Technology — FITB ITB",
+      kicker: "Faculty of Earth Sciences & Technology, FITB ITB",
       title: "Research &",
       titleItalic: "Innovation in",
       titleLine3: "Geospatial Science",
@@ -1246,7 +1246,7 @@ const en = {
         },
         siska: {
           fullName: "Spatial Systems and Cadastre Research Group",
-          intro: "The Spatial Systems and Cadastre Research Group was previously part of the Faculty of Civil and Environmental Engineering. In 2007, the group moved to the Faculty of Earth Sciences and Technology. The group's research focuses on cadastre — a parcel-based land information system that provides up-to-date information on land matters, such as land rights and the boundaries and responsibilities of land ownership and management.",
+          intro: "The Spatial Systems and Cadastre Research Group was previously part of the Faculty of Civil and Environmental Engineering. In 2007, the group moved to the Faculty of Earth Sciences and Technology. The group's research focuses on cadastre, a parcel-based land information system that provides up-to-date information on land matters, such as land rights and the boundaries and responsibilities of land ownership and management.",
           focus: ["Disaster Management Research", "Surveying Research", "3D Cadastral Infrastructure Research", "Cadastre Research"],
         },
       },
@@ -1301,12 +1301,12 @@ const en = {
   contact: {
     kicker: "Contact Us",
     title: "Get in Touch",
-    subtitle: "We'd love to hear from you — whether you're a prospective student, researcher, or industry partner.",
+    subtitle: "We'd love to hear from you, whether you're a prospective student, researcher, or industry partner.",
     locationKicker: "Our Location",
     infoTitle: "Contact Information",
     address: "Labtek IX-C Institut Teknologi Bandung\nJl. Ganesha No. 10, Bandung 40132\nWest Java, Indonesia",
     hours: "Monday – Friday, 08:00 – 16:00 WIB",
-    mapLabel: "Gedung Labtek IX-C — ITB, Bandung",
+    mapLabel: "Gedung Labtek IX-C, ITB, Bandung",
     mapTitle: "Location of the Department of Geodesy and Geomatics Engineering ITB",
     form: {
       title: "Send a Message",

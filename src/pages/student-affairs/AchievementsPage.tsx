@@ -33,11 +33,11 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
 
   return (
     <div
-      style={{ borderRadius: "16px",
+      style={{ 
         display: "flex",
         flexDirection: "column" as const,
         background: "var(--white, #fff)",
-        border: "1px solid var(--gray-200)",
+        boxShadow: "var(--shadow-sm)",
         overflow: "hidden",
         height: "100%",
       }}
@@ -55,9 +55,9 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
       <div style={{ padding: "20px", display: "flex", flexDirection: "column" as const, gap: "10px", flex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" as const }}>
           <span
-            style={{ borderRadius: "16px",
+            style={{ 
               fontFamily: "var(--font-body)",
-              fontSize: "13px",
+              fontSize: "16px",
               fontWeight: 700,
               color: accent,
               background: "var(--off-white)",
@@ -69,9 +69,9 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
           <span
             style={{
               fontFamily: "var(--font-body)",
-              fontSize: "13px",
+              fontSize: "16px",
               fontWeight: 600,
-              color: "var(--gray-400)",
+              color: "var(--gray-600)",
             }}
           >
             {item.category}
@@ -81,7 +81,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
         <h3
           style={{
             fontFamily: "var(--font-body)",
-            fontSize: "16px",
+            fontSize: "18px",
             fontWeight: 700,
             color: "var(--navy)",
             lineHeight: 1.35,
@@ -95,7 +95,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
           <p
             style={{
               fontFamily: "var(--font-body)",
-              fontSize: "13px",
+              fontSize: "16px",
               lineHeight: 1.6,
               color: "var(--gray-600)",
               margin: 0,
@@ -106,11 +106,11 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
           </p>
         )}
 
-        <div style={{ marginTop: "auto", paddingTop: "10px", borderTop: "1px solid var(--gray-100)" }}>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 700, color: "var(--navy)", margin: 0 }}>
+        <div style={{ marginTop: "auto", paddingTop: "10px", }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--navy)", margin: 0 }}>
             {item.studentName}
           </p>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "var(--gray-400)", margin: "2px 0 0" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--gray-600)", margin: "2px 0 0" }}>
             {dateFormatted}
           </p>
           {item.sourceUrl && (
@@ -122,7 +122,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
                 display: "inline-block",
                 marginTop: "8px",
                 fontFamily: "var(--font-body)",
-                fontSize: "12px",
+                fontSize: "15px",
                 fontWeight: 700,
                 color: accent,
               }}
@@ -138,7 +138,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
 
 function SkeletonCard() {
   return (
-    <div style={{ borderRadius: "16px", border: "1px solid var(--gray-200)", overflow: "hidden" }}>
+    <div style={{ boxShadow: "var(--shadow-sm)", overflow: "hidden" }}>
       <div style={{ width: "100%", aspectRatio: "16/9", background: "var(--gray-100, #f3f4f6)" }} />
       <div style={{ padding: "20px", display: "flex", flexDirection: "column" as const, gap: "10px" }}>
         <div style={{ width: "60%", height: "10px", background: "var(--gray-100, #f3f4f6)" }} />
@@ -212,7 +212,7 @@ export function AchievementsPage({ onNavigate }: PageProps) {
                 onClick={() => setActiveCategory(null)}
                 style={{
                   fontFamily: "var(--font-body)",
-                  fontSize: "12px",
+                  fontSize: "15px",
                   fontWeight: 700,
                   padding: "8px 14px",
                   border: `1.5px solid ${activeCategory === null ? "var(--navy)" : "var(--gray-200)"}`,
@@ -229,7 +229,7 @@ export function AchievementsPage({ onNavigate }: PageProps) {
                   onClick={() => setActiveCategory(cat)}
                   style={{
                     fontFamily: "var(--font-body)",
-                    fontSize: "12px",
+                    fontSize: "15px",
                     fontWeight: 700,
                     padding: "8px 14px",
                     border: `1.5px solid ${activeCategory === cat ? "var(--navy)" : "var(--gray-200)"}`,
@@ -256,8 +256,8 @@ export function AchievementsPage({ onNavigate }: PageProps) {
             <p
               style={{
                 fontFamily: "var(--font-body)",
-                fontSize: "14px",
-                color: "var(--gray-400)",
+                fontSize: "17px",
+                color: "var(--gray-600)",
                 textAlign: "center" as const,
                 padding: "60px 20px",
               }}

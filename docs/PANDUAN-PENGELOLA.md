@@ -13,7 +13,7 @@
 | Menu dan tautan di footer | `src/components/layout/Footer.tsx` |
 | Tampilan satu halaman | `src/pages/<menu>/` |
 | Warna dan font | `src/styles/01-base.css` |
-| Bentuk (lengkung, sudut, tombol, garis kontur) | `src/styles/11-bentuk-luwes.css` |
+| Tampilan akhir (menu, slider, tombol, foto judul, kaki halaman) | `src/styles/11-tampilan-akhir.css` |
 | Akun pengirim form kontak | `src/config/emailjs.ts` |
 
 Di `en.ts` dan `id.ts`, ubah hanya teks di dalam tanda kutip. Nama kunci di sebelah kiri harus sama di kedua file.

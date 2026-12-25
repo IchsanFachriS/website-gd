@@ -1,6 +1,6 @@
 /* ================================================================
    GD ITB Frontend — Oxford-Inspired Institutional Design System
-   Fonts: Bricolage Grotesque (display) + Figtree (body)
+   Font: Barlow Semi Condensed (judul dan isi)
    Palette: Dark Navy (#1a284d) + Blue (#005aab) + Orange (#fd5308)
    ================================================================ */
 
@@ -26,18 +26,21 @@
   --gray-800:  #2a2a2a;
   --text:      #1a1a1a;
 
-  --font-display: 'Bricolage Grotesque', 'Figtree', sans-serif;
-  --font-body:    'Figtree', system-ui, sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-body:    'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
 
   --radius:    16px;
   --transition: 220ms cubic-bezier(0.4,0,0.2,1);
+  --shadow-sm: 0 2px 18px rgba(26,40,77,0.08);
   --shadow-md: 0 4px 24px rgba(0,0,0,0.10);
   --shadow-lg: 0 8px 48px rgba(0,0,0,0.16);
 
   /* Header heights */
-  --topbar-h: 44px;
-  --navbar-h: 72px;
+  --topbar-h: 46px;
+  --navbar-h: 112px;
   --header-h: calc(var(--topbar-h) + var(--navbar-h));
+  /* Di layar lebar menu ikut tergulung, jadi sub-menu menempel di paling atas */
+  --sticky-top: 0px;
 }
 
 /* ---- Reset & Base ---- */

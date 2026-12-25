@@ -52,15 +52,14 @@ export function HistorySection({ onNavigate }: HistorySectionProps) {
 
           {/* Right: timeline */}
           <div className="gd-timeline" aria-label="Department history timeline">
-            <div className="gd-timeline-line" aria-hidden="true" />
             {timeline.map((item, i) => (
               <div key={i} className={`gd-timeline-item ${expanded === i ? "expanded" : ""}`}>
                 <button className="gd-timeline-trigger" aria-expanded={expanded === i}
                   onClick={() => setExpanded(expanded === i ? null : i)}>
-                  <div className="gd-timeline-dot" aria-hidden="true" />
                   <span className="gd-timeline-year">{item.year}</span>
-                  <svg className="gd-timeline-chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                    <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <svg className="gd-timeline-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path className="gd-timeline-plus" d="M8 2v12" stroke="currentColor" strokeWidth="3.5" />
+                    <path d="M2 8h12" stroke="currentColor" strokeWidth="3.5" />
                   </svg>
                 </button>
                 <div className="gd-timeline-body" aria-hidden={expanded !== i}>

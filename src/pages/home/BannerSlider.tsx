@@ -27,8 +27,8 @@ const FALLBACK_SLIDES: BannerSlide[] = [
     id: -2, displayOrder: 2, isPublished: true,
     kicker:   { en: "International Undergraduate Program", id: "Program Sarjana Internasional" },
     title:    { en: "Recognized Worldwide.\nAccredited Internationally.", id: "Diakui di Seluruh Dunia.\nTerakreditasi Internasional." },
-    subtitle: { en: "ASIIN-accredited · Global university partnerships · Exchange programs abroad", id: "Terakreditasi ASIIN · Kemitraan universitas global · Program pertukaran ke luar negeri" },
-    cta:      { en: "Discover IUP — Explore the Program", id: "Temukan IUP — Jelajahi Programnya" },
+    subtitle: { en: "ASIIN-accredited, Global university partnerships, Exchange programs abroad", id: "Terakreditasi ASIIN, Kemitraan universitas global, Program pertukaran ke luar negeri" },
+    cta:      { en: "Discover IUP: Explore the Program", id: "Temukan IUP: Jelajahi Programnya" },
     href: "iup", isExternal: false,
     imagePath: null,
     fallbackBg: "linear-gradient(135deg, #0a1e38 0%, #0a3a6e 60%, #0c2340 100%)",
@@ -37,7 +37,7 @@ const FALLBACK_SLIDES: BannerSlide[] = [
     id: -3, displayOrder: 3, isPublished: true,
     kicker:   { en: "International Undergraduate Program", id: "Program Sarjana Internasional" },
     title:    { en: "The Science Behind\nEverything", id: "Sains di Balik\nSegalanya" },
-    subtitle: { en: "GPS · Maritime boundaries · Climate monitoring · Smart cities — all built on Geodesy & Geomatics", id: "GPS · Batas maritim · Pemantauan iklim · Kota pintar — semuanya dibangun di atas Geodesi & Geomatika" },
+    subtitle: { en: "GPS, Maritime boundaries, Climate monitoring, Smart cities, all built on Geodesy & Geomatics", id: "GPS, Batas maritim, Pemantauan iklim, Kota pintar, semuanya dibangun di atas Geodesi & Geomatika" },
     cta:      { en: "Join IUP", id: "Bergabung dengan IUP" },
     href: "https://admission.itb.ac.id/registration/international", isExternal: true,
     imagePath: null,
@@ -47,7 +47,7 @@ const FALLBACK_SLIDES: BannerSlide[] = [
     id: -4, displayOrder: 4, isPublished: true,
     kicker: { en: null, id: null },
     title:    { en: "Mapping the World,\nShaping the Future", id: "Memetakan Dunia,\nMembentuk Masa Depan" },
-    subtitle: { en: "Department of Geodesy & Geomatics Engineering — FITB ITB", id: "Departemen Teknik Geodesi dan Geomatika — FITB ITB" },
+    subtitle: { en: "Department of Geodesy & Geomatics Engineering, FITB ITB", id: "Departemen Teknik Geodesi dan Geomatika, FITB ITB" },
     cta:      { en: "Explore Our Programs", id: "Jelajahi Program Kami" },
     href: "academics", isExternal: false,
     imagePath: null, fallbackBg: "linear-gradient(135deg, #1a2744 0%, #0d1a33 100%)",
@@ -90,23 +90,31 @@ const FALLBACK_SLIDES: BannerSlide[] = [
   },
 ];
 
+/** Teks banner dari admin sering memakai " · " dan " — ". Di layar diganti
+ *  koma atau titik dua supaya bersih; isi di database tidak berubah. */
+function cleanMarks(text: string | null): string | null {
+  return text && text
+    .replace(/^([^·—]{1,30}) — /, "$1: ")
+    .replace(/\s+[·—]\s+/g, ", ");
+}
+
 // ── Slide component ───────────────────────────────────────────
 function Slide({
   slide,
-  isActive,
+  state,
   lang,
   onNavigate,
 }: {
   slide: BannerSlide;
-  isActive: boolean;
+  state: "active" | "leaving" | "idle";
   lang: "en" | "id";
   onNavigate?: (page: string) => void;
 }) {
   const [imgError, setImgError] = useState(false);
-  const title    = slide.title[lang]    || slide.title.en;
-  const subtitle = slide.subtitle[lang] || slide.subtitle.en;
-  const cta      = slide.cta[lang]      || slide.cta.en;
-  const kicker   = slide.kicker[lang]   || slide.kicker.en;
+  const title    = cleanMarks(slide.title[lang]    || slide.title.en) ?? "";
+  const subtitle = cleanMarks(slide.subtitle[lang] || slide.subtitle.en);
+  const cta      = cleanMarks(slide.cta[lang]      || slide.cta.en);
+  const kicker   = cleanMarks(slide.kicker[lang]   || slide.kicker.en);
 
   // imagePath: could be a local path ("img/banner/...") or a full URL
   const resolvedImage = slide.imagePath
@@ -115,8 +123,8 @@ function Slide({
 
   return (
     <div
-      className={`gd-banner-slide ${isActive ? "active" : ""}`}
-      aria-hidden={!isActive}
+      className={`gd-banner-slide ${state}`}
+      aria-hidden={state !== "active"}
     >
       <div className="gd-banner-img-wrap">
         {resolvedImage && !imgError ? (
@@ -139,16 +147,7 @@ function Slide({
 
             {/* Optional kicker label above title */}
             {kicker && (
-              <p style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "16px",
-                fontWeight: 700,
-                color: "var(--white)",
-                marginBottom: "12px",
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-              }}>
+              <p className="gd-banner-kicker">
                 {kicker}
               </p>
             )}
@@ -196,6 +195,8 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
   const { t, lang } = useLanguage();
   const [slides, setSlides] = useState<BannerSlide[]>(FALLBACK_SLIDES);
   const [current, setCurrent] = useState(0);
+  const [move, setMove] = useState<{ from: number; dir: "next" | "prev" } | null>(null);
+  const touchX = useRef<number | null>(null);
   const [paused,  setPaused]  = useState(false);
   const [progress, setProgress] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -211,6 +212,7 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
         setSlides(data);
         // Reset to first slide when fresh data arrives
         setCurrent(0);
+        setMove(null);
         setProgress(0);
       }
     });
@@ -232,81 +234,76 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
       setProgress((p) => Math.min(p + (TICK / DURATION) * 100, 100));
     }, TICK);
     intervalRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % TOTAL);
+      setMove({ from: current, dir: "next" });
+      setCurrent((current + 1) % TOTAL);
       setProgress(0);
     }, DURATION);
-  }, [paused, TOTAL]);
+  }, [paused, TOTAL, current]);
 
   useEffect(() => {
     startTimers();
     return clearTimers;
-  }, [startTimers, current]);
+  }, [startTimers]);
 
-  const goTo = (idx: number) => { clearTimers(); setCurrent(idx); startTimers(); };
-  const prev  = () => goTo((current - 1 + TOTAL) % TOTAL);
-  const next  = () => goTo((current + 1) % TOTAL);
+  const go = (dir: "next" | "prev") => {
+    if (TOTAL < 2) return;
+    setMove({ from: current, dir });
+    setCurrent((current + (dir === "next" ? 1 : -1) + TOTAL) % TOTAL);
+  };
+
+  // Geser dengan jari di layar sentuh
+  const onTouchEnd = (x: number) => {
+    const start = touchX.current;
+    touchX.current = null;
+    if (start !== null && Math.abs(x - start) > 50) go(x < start ? "next" : "prev");
+  };
 
   return (
     <section id="profile" className="gd-banner" aria-label="Featured content slideshow">
-      <div className="gd-banner-track">
+      <div
+        className="gd-banner-track"
+        data-move={move?.dir}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+        onTouchEnd={(e) => onTouchEnd(e.changedTouches[0].clientX)}
+      >
         {slides.map((slide, i) => (
           <Slide
             key={slide.id}
             slide={slide}
-            isActive={i === current}
+            state={i === current ? "active" : i === move?.from ? "leaving" : "idle"}
             lang={lang}
             onNavigate={onNavigate}
           />
         ))}
       </div>
 
-      {/* ── Controls (identical to original) ── */}
+      {/* ── Panel Previous / Next di sisi kanan ── */}
       <div className="gd-banner-controls">
-        <div className="gd-banner-progress-wrap">
-          <div className="gd-banner-progress" style={{ width: `${progress}%` }} />
+        <button
+          className="gd-banner-pause"
+          onClick={() => setPaused(!paused)}
+          aria-label={paused ? t("common.play") : t("common.pause")}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={paused ? "M6 4v16l14-8z" : "M4 4h6v16H4zm10 0h6v16h-6z"} />
+          </svg>
+          <span className="gd-sr">{paused ? t("common.play") : t("common.pause")}</span>
+        </button>
+        <button className="gd-banner-prev" onClick={() => go("prev")} aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M21 12H3m6-6l-6 6 6 6" />
+          </svg>
+          <span>{t("common.previousSlide")}</span>
+        </button>
+        <div className="gd-banner-progress-wrap" aria-hidden="true">
+          <div className="gd-banner-progress" style={{ height: `${progress}%` }} />
         </div>
-        <div className="gd-banner-ctrl-row">
-          <button
-            className={`gd-banner-pause ${paused ? "paused" : ""}`}
-            onClick={() => setPaused(!paused)}
-            aria-label={paused ? t("common.play") : t("common.pause")}
-          >
-            {paused ? (
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M6 19h4V5H6zm8-14v14h4V5z" />
-              </svg>
-            )}
-            <span className="gd-sr">{paused ? t("common.play") : t("common.pause")}</span>
-          </button>
-          <button className="gd-banner-prev" onClick={prev} aria-label="Previous slide">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path strokeLinecap="round" d="M15 18l-6-6 6-6" />
-            </svg>
-            <span>{t("common.previousSlide")}</span>
-          </button>
-          <button className="gd-banner-next" onClick={next} aria-label="Next slide">
-            <span>{t("common.nextSlide")}</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path strokeLinecap="round" d="M9 18l6-6-6-6" />
-            </svg>
-          </button>
-        </div>
-        <div className="gd-banner-dots" role="tablist" aria-label="Slide indicators">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              role="tab"
-              aria-selected={i === current}
-              aria-label={`Slide ${i + 1}`}
-              className={`gd-banner-dot ${i === current ? "active" : ""}`}
-              onClick={() => goTo(i)}
-            />
-          ))}
-        </div>
+        <button className="gd-banner-next" onClick={() => go("next")} aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h18m-6-6l6 6-6 6" />
+          </svg>
+          <span>{t("common.nextSlide")}</span>
+        </button>
       </div>
     </section>
   );

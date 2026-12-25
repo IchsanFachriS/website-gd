@@ -43,8 +43,8 @@ function SemesterRow({ semester }: { semester: Semester }) {
   const isTpb = semester.sem <= 1;
 
   return (
-    <div style={{ borderRadius: "16px", overflow: "hidden",
-      border: "1px solid var(--gray-200)",
+    <div style={{ overflow: "hidden",
+      boxShadow: "var(--shadow-sm)",
       marginBottom: "10px",
       background: "var(--white)",
     }}>
@@ -62,43 +62,42 @@ function SemesterRow({ semester }: { semester: Semester }) {
           flexShrink: 0, width: "32px", height: "32px",
           background: isTpb ? "var(--navy)" : "var(--orange)",
           color: "var(--white)", fontFamily: "var(--font-body)",
-          fontSize: "13px", fontWeight: 700,
+          fontSize: "16px", fontWeight: 700,
           display: "flex", alignItems: "center", justifyContent: "center",
         }}>
           {semester.sem}
         </div>
         <div style={{ flex: 1, textAlign: "left" as const, display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", whiteSpace: "nowrap" as const }}>
+          <span style={{ fontFamily: "var(--font-body)", fontSize: "17px", fontWeight: 700, color: "var(--navy)", whiteSpace: "nowrap" as const }}>
             {t("academics.tableLabels.semester")} {semester.sem}
           </span>
           {isTpb && (
-            <span style={{ borderRadius: "16px",
-              fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700,
+            <span style={{ 
+              fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700,
               background: "var(--navy)", color: "var(--white)",
               padding: "2px 6px", flexShrink: 0,
             }}>{t("academics.tableLabels.tpb")}</span>
           )}
         </div>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 700, color: isTpb ? "var(--navy)" : "var(--orange)", marginRight: "8px", flexShrink: 0 }}>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: isTpb ? "var(--navy)" : "var(--orange)", marginRight: "8px", flexShrink: 0 }}>
           {semester.courses.length} {t("academics.iup.curriculum.coursesLabel")}
         </span>
         <svg viewBox="0 0 12 8" fill="none" style={{
-          width: "11px", height: "8px", color: "var(--gray-400)",
+          width: "11px", height: "8px", color: "var(--gray-600)",
           transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s", flexShrink: 0,
         }}>
           <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </button>
       {open && (
-        <div style={{ borderTop: "1px solid var(--gray-200)" }}>
+        <div style={{ }}>
           {semester.courses.map((c, i) => (
             <div key={i} style={{
               display: "flex", alignItems: "center", padding: "10px 16px 10px 60px",
-              borderBottom: i < semester.courses.length - 1 ? "1px solid var(--gray-100)" : "none",
+              
               background: i % 2 === 0 ? "var(--white)" : "var(--off-white)", gap: "10px",
             }}>
-              <div style={{ flexShrink: 0, width: "6px", height: "6px", borderRadius: "50%", background: isTpb ? "var(--navy)" : "var(--orange)", opacity: 0.5 }} />
-              <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
+              <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
             </div>
           ))}
         </div>
@@ -120,7 +119,7 @@ function PartnerLogo({ partner }: { partner: PartnerItem }) {
     <div style={{
       width: "72px", height: "48px",
       display: "flex", alignItems: "center", justifyContent: "center",
-      background: "var(--white)", border: "1px solid var(--gray-200)",
+      background: "var(--white)", boxShadow: "var(--shadow-sm)",
       borderRadius: "2px", overflow: "hidden", flexShrink: 0,
     }}>
       {!imgError ? (
@@ -128,7 +127,7 @@ function PartnerLogo({ partner }: { partner: PartnerItem }) {
           onError={() => setImgError(true)}
           style={{ maxWidth: "60px", maxHeight: "38px", objectFit: "contain" }} />
       ) : (
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", fontWeight: 800, color: partner.accent, letterSpacing: "0.04em", textAlign: "center" as const, lineHeight: 1.2, padding: "4px" }}>{partner.abbr}</span>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 800, color: partner.accent, letterSpacing: "0.04em", textAlign: "center" as const, lineHeight: 1.2, padding: "4px" }}>{partner.abbr}</span>
       )}
     </div>
   );
@@ -140,64 +139,62 @@ function PartnerCard({ partner }: { partner: PartnerItem }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--gray-200)", background: "var(--white)" }}>
+    <div style={{ overflow: "hidden", boxShadow: "var(--shadow-sm)", background: "var(--white)" }}>
       <button
         onClick={() => setOpen(!open)}
         style={{ display: "flex", width: "100%", alignItems: "flex-start", padding: "20px", background: "none", border: "none", cursor: "pointer", gap: "14px", textAlign: "left" as const }}
       >
         <PartnerLogo partner={partner} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: partner.accent, marginBottom: "3px" }}>
-            {partner.country} — {partner.program}
+          <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: partner.accent, marginBottom: "3px" }}>
+            {partner.country}, {partner.program}
           </div>
-          <div style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--navy)", lineHeight: 1.3, marginBottom: "6px" }}>
+          <div style={{ fontFamily: "var(--font-body)", fontSize: "18px", fontWeight: 700, color: "var(--navy)", lineHeight: 1.3, marginBottom: "6px" }}>
             {partner.name}
           </div>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-400)", margin: 0 }}>{partner.desc}</p>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{partner.desc}</p>
         </div>
         <div style={{ flexShrink: 0, display: "flex", flexDirection: "column" as const, gap: "4px", alignItems: "flex-end", minWidth: "70px" }}>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", fontWeight: 700, color: "var(--gray-400)", whiteSpace: "nowrap" as const }}>
+          <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--gray-600)", whiteSpace: "nowrap" as const }}>
             {t("academics.iup.partners.tuitionLabel")} <span style={{ color: partner.accent }}>{partner.tuition}</span>
           </span>
-          <svg viewBox="0 0 12 8" fill="none" style={{ width: "11px", height: "8px", color: "var(--gray-400)", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s", marginTop: "4px" }}>
+          <svg viewBox="0 0 12 8" fill="none" style={{ width: "11px", height: "8px", color: "var(--gray-600)", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s", marginTop: "4px" }}>
             <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </div>
       </button>
 
       {open && (
-        <div className="partner-detail-grid" style={{ borderRadius: "16px",
-          borderTop: "1px solid var(--gray-200)",
+        <div className="partner-detail-grid" style={{ 
+          
           padding: "20px", background: "var(--off-white)",
           display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "20px",
         }}>
           <div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.sampleCourses")}</p>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.sampleCourses")}</p>
             {partner.sample.map((s, i) => (
               <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
-                <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: partner.accent, marginTop: "6px" }} />
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--navy)", lineHeight: 1.5 }}>{s}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--navy)", lineHeight: 1.5 }}>{s}</span>
               </div>
             ))}
           </div>
           <div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.lifeKicker")}</p>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.lifeKicker")}</p>
             {partner.social.map((s, i) => (
               <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
-                <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: "var(--gray-400)", marginTop: "6px" }} />
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{s}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--gray-600)", lineHeight: 1.5 }}>{s}</span>
               </div>
             ))}
           </div>
           <div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.costKicker")}</p>
-            <div style={{ borderRadius: "16px", overflow: "hidden", background: "var(--white)", border: "1px solid var(--gray-200)", padding: "12px 14px", marginBottom: "10px" }}>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--navy)", fontWeight: 700, marginBottom: "4px" }}>{t("academics.iup.partners.estimated")} {partner.living}</p>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{partner.cost}</p>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.costKicker")}</p>
+            <div style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "12px 14px", marginBottom: "10px" }}>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--navy)", fontWeight: 700, marginBottom: "4px" }}>{t("academics.iup.partners.estimated")} {partner.living}</p>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--gray-600)", lineHeight: 1.5 }}>{partner.cost}</p>
             </div>
-            <div style={{ borderRadius: "16px", overflow: "hidden", background: "var(--white)", border: "1px solid var(--gray-200)", padding: "12px 14px" }}>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--gray-400)", marginBottom: "4px" }}>{t("academics.iup.partners.exchangeTiming")}</p>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--navy)", fontWeight: 600 }}>{t("academics.iup.partners.semester78")}</p>
+            <div style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "12px 14px" }}>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--gray-600)", marginBottom: "4px" }}>{t("academics.iup.partners.exchangeTiming")}</p>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--navy)", fontWeight: 600 }}>{t("academics.iup.partners.semester78")}</p>
             </div>
           </div>
         </div>
@@ -215,19 +212,17 @@ function AdmissionTimeline() {
     <div className="iup-timeline-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
       {/* Left: steps */}
       <div>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--orange)", marginBottom: "24px" }}>
+        <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "24px" }}>
           {t("academics.iup.timeline.selectionKicker")}
         </p>
         <div style={{ position: "relative" }}>
-          <div style={{ position: "absolute", left: "52px", top: "8px", bottom: "8px", width: "1px", background: "linear-gradient(to bottom, var(--blue) 0%, var(--gray-200) 100%)" }} />
           {ADMISSION_STEPS.map((item, i) => (
             <div key={i} style={{ display: "flex", alignItems: "flex-start", position: "relative" }}>
-              <div style={{ flexShrink: 0, width: "52px", fontFamily: "var(--font-body)", fontSize: "11px", fontWeight: 700, color: "var(--blue)", letterSpacing: "0.06em", paddingTop: "14px", paddingBottom: "14px", lineHeight: 1.2 }}>
-                {item.step.split(" ")[0]}<br />{item.step.split(" ")[1]}
+              <div style={{ flexShrink: 0, width: "78px", fontFamily: "var(--font-body)", fontSize: "17px", fontWeight: 700, color: "var(--blue)", letterSpacing: "0.06em", paddingTop: "14px", paddingBottom: "14px", lineHeight: 1.2 }}>
+                {item.step}
               </div>
-              <div style={{ flexShrink: 0, width: "9px", height: "9px", borderRadius: "50%", background: "var(--white)", border: "2px solid var(--blue)", marginTop: "17px", marginLeft: "-4px", position: "relative", zIndex: 1 }} />
-              <div style={{ flex: 1, paddingLeft: "14px", paddingTop: "12px", paddingBottom: "12px", borderBottom: i < ADMISSION_STEPS.length - 1 ? "1px solid var(--gray-200)" : "none" }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", fontWeight: 500, lineHeight: 1.5 }}>{item.label}</span>
+              <div style={{ flex: 1, paddingLeft: "14px", paddingTop: "12px", paddingBottom: "12px",  }}>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "17px", color: "var(--navy)", fontWeight: 500, lineHeight: 1.5 }}>{item.label}</span>
               </div>
             </div>
           ))}
@@ -236,17 +231,17 @@ function AdmissionTimeline() {
 
       {/* Right: batch schedule */}
       <div>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--orange)", marginBottom: "16px" }}>
+        <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "16px" }}>
           {t("academics.iup.timeline.batchKicker")}
         </p>
-        <div style={{ borderRadius: "16px", display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--navy)", padding: "6px 14px", marginBottom: "16px" }}>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.6)" }}>{t("academics.iup.timeline.batchLabel")}</span>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 800, color: "var(--white)" }}>3 — 2026</span>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--navy)", padding: "6px 14px", marginBottom: "16px" }}>
+          <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.iup.timeline.batchLabel")}</span>
+          <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 800, color: "var(--white)" }}>3, 2026</span>
         </div>
-        <div style={{ borderRadius: "16px", border: "1px solid var(--gray-200)", overflow: "hidden" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", background: "var(--navy)", padding: "10px 14px", borderBottom: "2px solid var(--blue)" }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.55)" }}>{t("academics.iup.timeline.activityHeader")}</span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.55)", textAlign: "right" as const }}>{t("academics.iup.timeline.dateHeader")}</span>
+        <div style={{ boxShadow: "var(--shadow-sm)", overflow: "hidden" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", background: "var(--navy)", padding: "10px 14px" }}>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.iup.timeline.activityHeader")}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.8)", textAlign: "right" as const }}>{t("academics.iup.timeline.dateHeader")}</span>
           </div>
           {BATCH_SCHEDULE.map((row, i) => {
             const isLast = i === BATCH_SCHEDULE.length - 1;
@@ -257,17 +252,16 @@ function AdmissionTimeline() {
                 display: "grid", gridTemplateColumns: "1fr auto",
                 padding: "10px 14px",
                 background: isHighlighted ? "rgba(253,83,8,0.04)" : i % 2 === 0 ? "var(--white)" : "var(--off-white)",
-                borderBottom: i < BATCH_SCHEDULE.length - 1 ? "1px solid var(--gray-200)" : "none",
-                borderLeft: isHighlighted ? "3px solid var(--orange)" : "3px solid transparent",
+                
                 gap: "10px", alignItems: "center",
               }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: isHighlighted ? "var(--navy)" : "var(--gray-600)", fontWeight: isHighlighted ? 600 : 400, lineHeight: 1.4 }}>{row.activity}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 700, color: isHighlighted ? "var(--orange)" : "var(--navy)", whiteSpace: "nowrap" as const, textAlign: "right" as const }}>{row.date}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: isHighlighted ? "var(--navy)" : "var(--gray-600)", fontWeight: isHighlighted ? 600 : 400, lineHeight: 1.4 }}>{row.activity}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: isHighlighted ? "var(--orange)" : "var(--navy)", whiteSpace: "nowrap" as const, textAlign: "right" as const }}>{row.date}</span>
               </div>
             );
           })}
         </div>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "var(--gray-400)", fontStyle: "italic" as const, marginTop: "10px", lineHeight: 1.6 }}>
+        <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--gray-600)", fontStyle: "italic" as const, marginTop: "10px", lineHeight: 1.6 }}>
           {t("academics.iup.timeline.note")}
         </p>
       </div>
@@ -285,13 +279,13 @@ function PartnerLogoItem({ p }: { p: PartnerItem }) {
           <img src={imgUrl(p.logo)} alt={`${p.abbr} logo`} onError={() => setLogoError(true)} style={{ maxWidth: "72px", maxHeight: "48px", objectFit: "contain" }} />
         ) : (
           <div style={{ width: "72px", height: "48px", background: "var(--off-white)", border: "1px dashed var(--gray-200)", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "2px" }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 800, color: p.accent, letterSpacing: "0.04em" }}>{p.abbr}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 800, color: p.accent, letterSpacing: "0.04em" }}>{p.abbr}</span>
           </div>
         )}
       </div>
       <div style={{ textAlign: "center" as const }}>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", fontWeight: 700, color: p.accent, display: "block", letterSpacing: "0.08em" }}>{p.abbr}</span>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "10px", color: "var(--gray-400)", display: "block", marginTop: "2px" }}>{p.country}</span>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: p.accent, display: "block", letterSpacing: "0.08em" }}>{p.abbr}</span>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", display: "block", marginTop: "2px" }}>{p.country}</span>
       </div>
     </div>
   );
@@ -331,7 +325,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
     setActiveTab(id);
     const el = document.getElementById(`iup-${id}`);
     if (el) {
-      const offset = el.getBoundingClientRect().top + window.scrollY - 140;
+      const offset = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 1024 ? 80 : 140);
       window.scrollTo({ top: offset, behavior: "smooth" });
     }
   };
@@ -356,9 +350,9 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         .iup-stat-strip {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          gap: 1px;
-          background: var(--gray-200);
-          border: 1px solid var(--gray-200);
+          gap: 0;
+          background: var(--white);
+          box-shadow: var(--shadow-sm);
           margin-bottom: 48px;
         }
         @media (max-width: 640px) {
@@ -369,9 +363,9 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         .iup-partner-logo-strip {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          gap: 1px;
-          background: var(--gray-200);
-          border: 1px solid var(--gray-200);
+          gap: 0;
+          background: var(--white);
+          box-shadow: var(--shadow-sm);
           margin-bottom: 28px;
         }
         @media (max-width: 640px) {
@@ -403,9 +397,9 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         .iup-credit-strip {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          gap: 1px;
-          background: var(--gray-200);
-          border: 1px solid var(--gray-200);
+          gap: 0;
+          background: var(--white);
+          box-shadow: var(--shadow-sm);
           margin-bottom: 28px;
         }
         @media (max-width: 640px) {
@@ -417,7 +411,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           display: flex;
           gap: 0;
           background: var(--white);
-          border: 1px solid var(--gray-200);
+          box-shadow: var(--shadow-sm);
           overflow: hidden;
         }
         .iup-req-label {
@@ -425,7 +419,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           background: var(--navy);
           color: var(--white);
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 700;
           padding: 14px 14px;
           display: flex;
@@ -440,14 +434,14 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           display: flex;
           align-items: center;
           font-family: var(--font-body);
-          font-size: 14px;
+          font-size: 17px;
           color: var(--navy);
           font-weight: 500;
           line-height: 1.5;
         }
         @media (max-width: 480px) {
-          .iup-req-label { min-width: 88px; font-size: 10px; padding: 10px 10px; }
-          .iup-req-value { font-size: 13px; padding: 12px 12px; }
+          .iup-req-label { min-width: 88px; font-size: 14px; padding: 10px 10px; }
+          .iup-req-value { font-size: 16px; padding: 12px 12px; }
         }
 
         /* Batch schedule: wrap date on tiny screens */
@@ -460,7 +454,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         }
         @media (max-width: 420px) {
           .iup-schedule-row { grid-template-columns: 1fr; gap: 3px; }
-          .iup-schedule-date { text-align: left !important; font-size: 11px !important; }
+          .iup-schedule-date { text-align: left !important; font-size: 15px !important; }
         }
 
         /* Sub-nav scroll */
@@ -474,7 +468,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         .iup-subnav-btn {
           flex-shrink: 0;
           font-family: var(--font-body);
-          font-size: 13px;
+          font-size: 16px;
           font-weight: 600;
           padding: 16px 20px;
           background: none;
@@ -485,10 +479,10 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           white-space: nowrap;
         }
         @media (max-width: 640px) {
-          .iup-subnav-btn { padding: 13px 12px; font-size: 11px; letter-spacing: 0.04em; }
+          .iup-subnav-btn { padding: 13px 12px; font-size: 15px; letter-spacing: 0.04em; }
         }
         @media (max-width: 480px) {
-          .iup-subnav-btn { padding: 12px 10px; font-size: 10px; }
+          .iup-subnav-btn { padding: 12px 10px; font-size: 14px; }
         }
 
         /* Tuition table overflow */
@@ -498,9 +492,9 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         .iup-career-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          gap: 2px;
-          background: var(--gray-200);
-          border: 1px solid var(--gray-200);
+          gap: 0;
+          background: var(--white);
+          box-shadow: var(--shadow-sm);
         }
         @media (max-width: 1024px) {
           .iup-career-grid { grid-template-columns: repeat(2, 1fr); }
@@ -516,9 +510,9 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         .iup-cta-banner { padding: 40px 48px; }
         @media (max-width: 768px) {
           .iup-cta-banner { padding: 24px 20px !important; }
-          .iup-cta-banner-label { font-size: 11px !important; }
-          .iup-cta-banner-title { font-size: 16px !important; }
-          .iup-cta-banner-btn { font-size: 13px !important; padding: 13px 22px !important; }
+          .iup-cta-banner-label { font-size: 15px !important; }
+          .iup-cta-banner-title { font-size: 18px !important; }
+          .iup-cta-banner-btn { font-size: 16px !important; padding: 13px 22px !important; }
         }
       `}</style>
 
@@ -537,7 +531,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       />
 
       {/* ── Sticky sub-nav ── */}
-      <div style={{ position: "sticky", top: "var(--header-h)", zIndex: 50, background: "var(--navy)", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+      <div style={{ position: "sticky", top: "var(--sticky-top)", zIndex: 50, background: "var(--navy)",  }}>
         <div className="gd-container">
           <div className="iup-subnav-inner">
             {SUB_TABS.map((tab) => (
@@ -567,7 +561,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             {(tr<{ label: string; value: string }[]>("academics.iup.overview.stats", [])).map((item) => (
               <div key={item.label} style={{ background: "var(--white)", padding: "22px 12px", textAlign: "center" as const }}>
                 <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 2.5vw, 18px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "5px" }}>{item.value}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 600, color: "var(--gray-400)" }}>{item.label}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 600, color: "var(--gray-600)" }}>{item.label}</span>
               </div>
             ))}
           </div>
@@ -577,13 +571,13 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             display: "flex",
             alignItems: "center",
             gap: "24px",
-            borderRadius: "24px",
+            
             background: "var(--navy)",
             marginBottom: "40px",
             flexWrap: "wrap" as const,
           }}>
             <div style={{ flex: 1, minWidth: "200px" }}>
-              <p className="iup-cta-banner-label" style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--orange)", marginBottom: "6px" }}>
+              <p className="iup-cta-banner-label" style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "6px" }}>
                 {t("academics.iup.overview.batchBanner.label")}
               </p>
               <p className="iup-cta-banner-title" style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3 }}>
@@ -603,7 +597,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                 background: "var(--orange)",
                 color: "var(--white)",
                 fontFamily: "var(--font-body)",
-                fontSize: "15px",
+                fontSize: "18px",
                 fontWeight: 700,
                 
                 padding: "18px 36px",
@@ -624,20 +618,20 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
           <div className="iup-two-col">
             <div>
-              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
+              <p style={{ fontSize: "18px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
                 {t("academics.iup.overview.bodyPre")}
               </p>
-              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
+              <p style={{ fontSize: "18px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
                 {t("academics.iup.overview.bodyPost")}
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
               {HIGHLIGHTS.map((h) => (
-                <div key={h.title} style={{ borderRadius: "16px", overflow: "hidden", display: "flex", gap: "14px", alignItems: "flex-start", background: "var(--off-white)", border: "1px solid var(--gray-200)", padding: "16px 18px" }}>
+                <div key={h.title} style={{ overflow: "hidden", display: "flex", gap: "14px", alignItems: "flex-start", background: "var(--off-white)", boxShadow: "var(--shadow-sm)", padding: "16px 18px" }}>
                   <div style={{ flexShrink: 0, color: h.color, marginTop: "2px" }}>{h.icon}</div>
                   <div>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{h.title}</strong>
-                    <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{h.desc}</p>
+                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "17px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{h.title}</strong>
+                    <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{h.desc}</p>
                   </div>
                 </div>
               ))}
@@ -673,7 +667,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
               <thead>
                 <tr style={{ background: "var(--navy)" }}>
                   {(tr<string[]>("academics.iup.tuition.headers", [])).map((h) => (
-                    <th key={h} style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.7)", padding: "14px 16px", textAlign: "left" as const, borderBottom: "2px solid var(--orange)" }}>{h}</th>
+                    <th key={h} style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.7)", padding: "14px 16px", textAlign: "left" as const, borderBottom: "2px solid var(--orange)" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -681,14 +675,14 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                 {(tr<string[][]>("academics.iup.tuition.rows", [])).map((row, ri) => (
                   <tr key={ri} style={{ background: "var(--white)" }}>
                     {row.map((cell, ci) => (
-                      <td key={ci} style={{ fontFamily: "var(--font-body)", fontSize: ci < 2 ? "13px" : "14px", fontWeight: ci === 1 ? 400 : 700, color: ci === 1 ? "var(--gray-600)" : "var(--navy)", padding: "18px 16px", borderBottom: "1px solid var(--gray-200)" }}>{cell}</td>
+                      <td key={ci} style={{ fontFamily: "var(--font-body)", fontSize: ci < 2 ? "16px" : "17px", fontWeight: ci === 1 ? 400 : 700, color: ci === 1 ? "var(--gray-600)" : "var(--navy)", padding: "18px 16px",  }}>{cell}</td>
                     ))}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic" as const, marginTop: "8px" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--gray-600)", fontStyle: "italic" as const, marginTop: "8px" }}>
             {t("academics.iup.tuition.note")}
           </p>
         </div>
@@ -706,7 +700,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           <div className="iup-two-col">
             {/* Requirements list */}
             <div>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "18px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
                 {t("academics.iup.admission.body")}
               </p>
               <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
@@ -721,17 +715,17 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
             {/* CTA box */}
             <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
-              <div style={{ borderRadius: "24px", background: "var(--navy)", padding: "32px", position: "relative", overflow: "hidden" }}>
+              <div style={{ background: "var(--navy)", padding: "32px", position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", inset: 0, backgroundImage: `url("data:Image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.065)' stroke-width='1' fill='none'%3E%3Cpath d='M-20%2C320 Q80%2C275 180%2C295 Q280%2C315 380%2C270 Q480%2C225 580%2C250 Q650%2C265 720%2C240'/%3E%3Cpath d='M-20%2C290 Q80%2C242 180%2C264 Q280%2C286 380%2C238 Q480%2C190 580%2C216 Q650%2C233 720%2C206'/%3E%3Cpath d='M-20%2C260 Q80%2C209 180%2C233 Q280%2C257 380%2C206 Q480%2C155 580%2C182 Q650%2C200 720%2C172'/%3E%3Cpath d='M-20%2C230 Q80%2C176 180%2C202 Q280%2C228 380%2C174 Q480%2C120 580%2C148 Q650%2C168 720%2C138'/%3E%3Cpath d='M-20%2C200 Q80%2C143 180%2C171 Q280%2C199 380%2C142 Q480%2C85 580%2C114 Q650%2C136 720%2C104'/%3E%3Cpath d='M-20%2C170 Q80%2C110 180%2C140 Q280%2C170 380%2C110 Q480%2C50 580%2C80 Q650%2C104 720%2C70'/%3E%3C/g%3E%3C/svg%3E")`, backgroundSize: "700px 400px", pointerEvents: "none" }} />
                 <div style={{ position: "relative", zIndex: 1 }}>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.iup.admission.ctaKicker")}</p>
+                  <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.iup.admission.ctaKicker")}</p>
                   <h3 style={{ fontFamily: "var(--font-body)", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.iup.admission.ctaTitle")}</h3>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "22px" }}>
+                  <p style={{ fontFamily: "var(--font-body)", fontSize: "17px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "22px" }}>
                     {t("academics.iup.admission.ctaBody")}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
                     <a href="https://admission.itb.ac.id/registration/international" target="_blank" rel="noreferrer"
-                      style={{ borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--orange)", color: "#fff", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, padding: "16px 18px", textDecoration: "none" }}>
+                      style={{ borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--orange)", color: "#fff", fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, padding: "16px 18px", textDecoration: "none" }}>
                       {t("academics.iup.admission.ctaBtn")}
                       <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0, marginLeft: "8px" }}><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
                     </a>
@@ -740,15 +734,15 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
               </div>
 
               {/* Downloads */}
-              <div style={{ borderRadius: "16px", overflow: "hidden", background: "var(--white)", border: "1px solid var(--gray-200)", padding: "18px" }}>
-                <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--blue)", marginBottom: "10px" }}>{t("academics.iup.admission.downloadsKicker")}</p>
+              <div style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "18px" }}>
+                <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--blue)", marginBottom: "10px" }}>{t("academics.iup.admission.downloadsKicker")}</p>
                 <div className="iup-downloads">
                   {[
                     { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/Geodesy-Handbook.pdf", label: t("academics.iup.admission.downloads.0.label") },
                     { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf", label: t("academics.iup.admission.downloads.1.label") },
                   ].map((dl) => (
                     <a key={dl.label} href={dl.href} target="_blank" rel="noreferrer"
-                      style={{ borderRadius: "999px", display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--navy)", background: "var(--off-white)", border: "1px solid var(--gray-200)", padding: "8px 12px", textDecoration: "none" }}>
+                      style={{ borderRadius: "999px", display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--navy)", background: "var(--off-white)", boxShadow: "var(--shadow-sm)", padding: "8px 12px", textDecoration: "none" }}>
                       <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
                       {dl.label}
                     </a>
@@ -773,7 +767,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             {PARTNERS.map((p) => <PartnerLogoItem key={p.abbr} p={p} />)}
           </div>
 
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "8px", maxWidth: "720px" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "18px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "8px", maxWidth: "720px" }}>
             {t("academics.iup.partners.body")}
           </p>
 
@@ -794,29 +788,28 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
           <div className="iup-two-col">
             <div>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "18px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
                 {t("academics.iup.learning.body")}
               </p>
               {(tr<{ title: string; desc: string }[]>("academics.iup.learning.methods", [])).map((item, i) => (
-                <div key={i} style={{ display: "flex", gap: "14px", alignItems: "flex-start", padding: "16px 0", borderBottom: i < 3 ? "1px solid var(--gray-200)" : "none" }}>
-                  <div style={{ borderRadius: "50%", flexShrink: 0, width: "32px", height: "32px", background: "var(--orange)", color: "var(--white)", fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
+                <div key={i} style={{ display: "flex", gap: "14px", alignItems: "flex-start", padding: "16px 0",  }}>
+                  <div style={{ borderRadius: "50%", flexShrink: 0, width: "32px", height: "32px", background: "var(--orange)", color: "var(--white)", fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
                   <div>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{item.title}</strong>
-                    <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", lineHeight: 1.7, color: "var(--gray-600)" }}>{item.desc}</p>
+                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "17px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{item.title}</strong>
+                    <p style={{ fontFamily: "var(--font-body)", fontSize: "17px", lineHeight: 1.7, color: "var(--gray-600)" }}>{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             <div>
-              <div style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--orange)", marginBottom: "14px" }}>{t("academics.iup.learning.fieldCoursesKicker")}</div>
+              <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "14px" }}>{t("academics.iup.learning.fieldCoursesKicker")}</div>
               {FIELD_COURSES.map((fc, i) => (
-                <div key={i} style={{ borderRadius: "16px", overflow: "hidden", background: "var(--off-white)", border: "1px solid var(--gray-200)", padding: "16px 18px", marginBottom: "8px" }}>
-                  <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "10px" }}>{fc.title}</strong>
+                <div key={i} style={{ overflow: "hidden", background: "var(--off-white)", boxShadow: "var(--shadow-sm)", padding: "16px 18px", marginBottom: "8px" }}>
+                  <strong style={{ fontFamily: "var(--font-body)", fontSize: "17px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "10px" }}>{fc.title}</strong>
                   {fc.items.map((item, j) => (
                     <div key={j} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "6px" }}>
-                      <div style={{ flexShrink: 0, width: "5px", height: "5px", borderRadius: "50%", background: "var(--orange)", marginTop: "6px" }} />
-                      <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--gray-600)", lineHeight: 1.5 }}>{item}</span>
+                      <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--gray-600)", lineHeight: 1.5 }}>{item}</span>
                     </div>
                   ))}
                 </div>
@@ -835,7 +828,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">{t("academics.iup.curriculum.title")}</h2>
           <div className="gd-section-divider" />
 
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "12px", maxWidth: "720px" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "18px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "12px", maxWidth: "720px" }}>
             {t("academics.iup.curriculum.body")}
           </p>
 
@@ -843,12 +836,12 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             {(tr<{ label: string; value: string }[]>("academics.iup.curriculum.credits", [])).map((item) => (
               <div key={item.label} style={{ background: "var(--white)", padding: "14px 10px", textAlign: "center" as const }}>
                 <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 2.5vw, 16px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.value}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--gray-400)", }}>{item.label}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--gray-600)", }}>{item.label}</span>
               </div>
             ))}
           </div>
 
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "var(--gray-400)", fontStyle: "italic" as const, marginBottom: "20px", maxWidth: "720px" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--gray-600)", fontStyle: "italic" as const, marginBottom: "20px", maxWidth: "720px" }}>
             {t("academics.iup.curriculum.note")}
           </p>
 

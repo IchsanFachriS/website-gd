@@ -136,8 +136,6 @@ export function ResearchPage({ onNavigate }: PageProps) {
     <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
         .res-root { --easing: cubic-bezier(.16,1,.3,1); }
 
         /* ── HERO ── */
@@ -183,7 +181,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         @keyframes res-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .res-hero-kicker {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 16px;
           opacity: 0; animation: res-fade-up 0.7s ease 0.2s both;
         }
@@ -202,7 +200,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-hero-body {
           font-family: var(--font-body);
-          font-size: 15px; line-height: 1.8;
+          font-size: 18px; line-height: 1.8;
           color: rgba(255,255,255,0.58); max-width: 420px;
           opacity: 0; animation: res-fade-up 0.8s ease 0.5s both;
         }
@@ -228,7 +226,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-hero-stat-lbl {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 600;
+          font-size: 16px; font-weight: 600;
           color: rgba(255,255,255,0.32); margin-top: 5px;
         }
         @keyframes res-fade-up {
@@ -266,13 +264,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-groups-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .res-groups-tab-abbr {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           color: rgba(255,255,255,0.35); margin-bottom: 4px; text-align: left;
         }
         .res-groups-tab.active .res-groups-tab-abbr { color: var(--orange); }
         .res-groups-tab-name {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6); text-align: left;
         }
@@ -312,7 +310,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-group-kicker {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-group-title {
@@ -323,7 +321,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-group-subtitle {
           font-family: var(--font-body);
-          font-size: 14px; font-weight: 400;
+          font-size: 17px; font-weight: 400;
           font-style: italic; color: rgba(26,40,77,0.45);
           margin-bottom: 24px;
         }
@@ -333,7 +331,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-group-desc {
           font-family: var(--font-body);
-          font-size: 15px; line-height: 1.8;
+          font-size: 18px; line-height: 1.8;
           color: #5a5a5a; margin-bottom: 32px;
         }
         .res-group-meta {
@@ -350,13 +348,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-group-meta-lbl {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 600;
+          font-size: 16px; font-weight: 600;
           color: #9a9a9a;
         }
         .res-group-cta {
           display: inline-flex; align-items: center; gap: 10px;
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           color: var(--navy); background: none;
           border: 2px solid var(--navy);
           padding: 12px 24px; cursor: pointer;
@@ -386,7 +384,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-labs-kicker {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-labs-title {
@@ -397,7 +395,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-labs-desc {
           font-family: var(--font-body);
-          font-size: 14px; line-height: 1.8;
+          font-size: 17px; line-height: 1.8;
           color: #666; max-width: 400px;
           padding-left: 20px;
         }
@@ -406,7 +404,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           grid-template-columns: repeat(5, 1fr);
           gap: 2px;
           background: var(--gray-200);
-          border: 1px solid var(--gray-200);
+          box-shadow: var(--shadow-sm);
           max-width: 1200px;
         }
         .res-lab-card {
@@ -423,17 +421,17 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-lab-num {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           color: var(--orange);
         }
         .res-lab-name {
           font-family: var(--font-body);
-          font-size: 14px; font-weight: 700;
+          font-size: 17px; font-weight: 700;
           color: var(--navy); line-height: 1.35;
         }
         .res-lab-focus {
           font-family: var(--font-body);
-          font-size: 12px; line-height: 1.65;
+          font-size: 15px; line-height: 1.65;
           color: #888;
           flex: 1;
         }
@@ -472,7 +470,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-cta-kicker {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 14px;
         }
         .res-cta-title {
@@ -484,7 +482,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-cta-body {
           font-family: var(--font-body);
-          font-size: 14px; line-height: 1.8;
+          font-size: 17px; line-height: 1.8;
           color: rgba(255,255,255,0.5); max-width: 480px;
         }
         .res-cta-btns {
@@ -493,7 +491,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-cta-btn-primary {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           background: var(--orange); color: #fff;
           border: none; padding: 16px 28px;
           cursor: pointer; transition: background 0.2s;
@@ -502,7 +500,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-cta-btn-primary:hover { background: #e04500; }
         .res-cta-btn-secondary {
           font-family: var(--font-body);
-          font-size: 13px; font-weight: 700;
+          font-size: 16px; font-weight: 700;
           background: transparent; color: rgba(255,255,255,0.5);
           border: 1px solid rgba(255,255,255,0.2);
           padding: 16px 28px; cursor: pointer;
@@ -548,7 +546,6 @@ export function ResearchPage({ onNavigate }: PageProps) {
         ════════════════════════════════════════════════════ */}
         <section className="res-hero">
           <div className="res-hero-left">
-            <div className="res-hero-rule" />
             <div className="res-hero-kicker">{t("research.hero.kicker")}</div>
             <h1 className="res-hero-title">
               {t("research.hero.title")}<br />
@@ -570,7 +567,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           <div className="res-hero-right">
             <img
               src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90"
-              alt="Earth from orbit — geospatial research"
+              alt="Earth from orbit, geospatial research"
             />
           </div>
         </section>
@@ -606,10 +603,9 @@ export function ResearchPage({ onNavigate }: PageProps) {
                 <div className="res-group-abbr-badge">{g.abbr}</div>
               </div>
               <div className="res-group-content">
-                <div className="res-group-kicker">{t("research.groups.tabKicker")} — {g.abbr}</div>
+                <div className="res-group-kicker">{t("research.groups.tabKicker")} {g.abbr}</div>
                 <h2 className="res-group-title">{g.name}</h2>
                 <div className="res-group-subtitle">{g.shortName}</div>
-                <div className="res-group-rule" />
                 <p className="res-group-desc">{g.focus}</p>
                 <div className="res-group-meta">
                   <div className="res-group-meta-item">
@@ -625,7 +621,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
                     setTimeout(() => {
                       const el = document.getElementById(`rg-${g.anchor}`);
                       if (el) {
-                        const top = el.getBoundingClientRect().top + window.scrollY - 140;
+                        const top = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 1024 ? 80 : 140);
                         window.scrollTo({ top, behavior: "smooth" });
                       }
                     }, 120);
@@ -675,7 +671,6 @@ export function ResearchPage({ onNavigate }: PageProps) {
                   <span className="res-lab-num">{t("research.labs.lab")} {lab.num}</span>
                   <div className="res-lab-name">{lab.name}</div>
                   <p className="res-lab-focus">{lab.focus}</p>
-                  <div className="res-lab-divider" />
                 </div>
               ))}
             </div>
@@ -692,13 +687,12 @@ export function ResearchPage({ onNavigate }: PageProps) {
             alt=""
             aria-hidden="true"
           />
-          <div className="res-cta-accent" />
           <div className="res-cta-inner">
             <Reveal dir="left">
               <p className="res-cta-kicker">{t("research.cta.kicker")}</p>
               <h2 className="res-cta-title">
                 {t("research.cta.title")}<br />
-                <em style={{ fontStyle: "italic", fontWeight: 300, color: "rgba(255,255,255,0.5)" }}>
+                <em style={{ fontStyle: "italic", fontWeight: 300, color: "rgba(255,255,255,0.8)" }}>
                   {t("research.cta.titleItalic")}
                 </em>
               </h2>
