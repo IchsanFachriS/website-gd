@@ -19,23 +19,32 @@
   :is(a, button):active > .gd-line { background-size: 100% 3px; }
 }
 
+/* Di submenu dropdown cukup warna latar yang berubah */
+.gd-dropdown .gd-line { background: none; }
+
 /* ---- Garis pada tab dan sub-menu ---- */
-:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"]) { position: relative; }
-:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"])::before {
+:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, .gd-subnav-btn) { position: relative; }
+:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, .gd-subnav-btn)::before {
   content: ""; position: absolute; inset: -3px 0 auto; height: 3px; background: var(--orange);
   scale: 0 1; transform-origin: right; transition: scale 0.32s cubic-bezier(0.4,0,0.2,1);
 }
-[class$="-subnav-btn"]::before { inset: auto 0 -3px; }
+.gd-subnav-btn::before { inset: auto 0 -3px; }
 #root :is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab).active { border-top-color: transparent; }
-#root [class$="-subnav-btn"] { border-bottom-color: transparent !important; }
 :is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab).active::before,
-[class$="-subnav-btn"][aria-current]::before,
-:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"]):is(:focus-visible, :active)::before { scale: 1; transform-origin: left; }
+:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, .gd-subnav-btn):is(:focus-visible, :active)::before { scale: 1; transform-origin: left; }
 @media (hover: hover) {
-  :is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"]):hover::before { scale: 1; transform-origin: left; }
+  :is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, .gd-subnav-btn):hover::before { scale: 1; transform-origin: left; }
   .wiq-disc-tab:hover, #root :is(.res-groups-tab, .acad-prog-tab):hover :is(.res-groups-tab-name, .acad-prog-tab-name) { color: var(--blue); }
-  #root [class$="-subnav-btn"]:hover { color: var(--white) !important; background: var(--blue-dark) !important; }
+  .gd-subnav-btn:hover { background: var(--blue-dark); }
 }
+
+/* Sub-menu halaman: satu garis yang bergeser mengikuti bagian yang sedang dibaca */
+.gd-subnav { position: sticky; top: var(--sticky-top); z-index: 50; background: var(--blue); box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+.gd-subnav-track { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; }
+.gd-subnav-track::-webkit-scrollbar { display: none; }
+.gd-subnav-btn { flex-shrink: 0; padding: 16px 24px; border-bottom: 3px solid transparent; font-size: 16px; font-weight: 600; color: var(--white); white-space: nowrap; transition: background var(--transition); }
+.gd-subnav-line { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--orange); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), width 0.4s cubic-bezier(0.4,0,0.2,1); }
+@media (max-width: 640px) { .gd-subnav-btn { padding: 13px 14px; } }
 
 /* ---- Efek klik ---- */
 :is(a, button) { -webkit-tap-highlight-color: transparent; }
@@ -43,10 +52,10 @@
 /* Tombol yang menampilkan gelombang dari titik klik */
 :where(.gd-btn, .gd-pill, .res-group-cta, .acad-prog-cta, .res-cta-btn-primary, .res-cta-btn-secondary, .acad-cta-btn-primary, .acad-cta-btn-secondary,
   .gd-topbar-admission-link, .gd-mobile-admission, .gd-dropdown li a, .gd-ig-nav button, .gd-burger, .gd-mobile-close,
-  .gd-timeline-trigger, .rg-accordion-trigger, [class$="-subnav-btn"], .gd-ripple) { position: relative; }
+  .gd-timeline-trigger, .rg-accordion-trigger, .gd-subnav-btn, .gd-ripple) { position: relative; }
 :is(.gd-btn, .gd-pill, .res-group-cta, .acad-prog-cta, .res-cta-btn-primary, .res-cta-btn-secondary, .acad-cta-btn-primary, .acad-cta-btn-secondary,
   .gd-topbar-admission-link, .gd-mobile-admission, .gd-dropdown li a, .gd-ig-nav button, .gd-burger, .gd-mobile-close,
-  .gd-timeline-trigger, .rg-accordion-trigger, [class$="-subnav-btn"], .gd-banner-prev, .gd-banner-next, .gd-banner-pause, .gd-ripple)::after {
+  .gd-timeline-trigger, .rg-accordion-trigger, .gd-subnav-btn, .gd-banner-prev, .gd-banner-next, .gd-banner-pause, .gd-ripple)::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none;
 }
 :is(.gd-btn, .gd-pill)::after { inset: -2px; }

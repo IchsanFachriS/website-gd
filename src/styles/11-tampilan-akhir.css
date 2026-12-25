@@ -272,8 +272,6 @@ body { font-size: 16px; }
 #root :is(.res-cta-title, .acad-cta-title) em { font-weight: 700 !important; color: var(--white) !important; }
 #root :is(.res-cta-body, .acad-cta-body) { font-size: 17px; color: var(--white); }
 #root :is(.res-cta-bg, .acad-cta-bg) { opacity: 0.35; }
-#root .iup-subnav-btn { font-size: 16px; }
-#root [class$="-subnav-btn"] { font-size: 16px !important; }
 
 #root :is(.wiq-hero, .wiq-disc-header, .wiq-inner, .wiq-app-feat-text, .wiq-disc-text) :is(h1, h2, h3) { font-style: italic; letter-spacing: 0 !important; }
 #root .wiq-hero-text > div:first-child { color: var(--white) !important; font-size: 18px !important; font-weight: 500 !important; }

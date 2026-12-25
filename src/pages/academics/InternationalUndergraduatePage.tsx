@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { imgUrl } from "@/utils/basePath";
@@ -294,7 +295,6 @@ function PartnerLogoItem({ p }: { p: PartnerItem }) {
 // ── Main Page ─────────────────────────────────────────────────
 export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
   const { t, tr } = useLanguage();
-  const [activeTab, setActiveTab] = useState("overview");
 
   const SUB_TABS = [
     { id: "overview",   label: t("academics.iup.subNav.overview") },
@@ -320,15 +320,6 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
   const ADMISSION_REQS = tr<{ label: string; value: string }[]>("academics.iup.admission.reqs", []);
   const FIELD_COURSES = tr<{ title: string; items: string[] }[]>("academics.iup.learning.fieldCourses", []);
-
-  const scrollTo = (id: string) => {
-    setActiveTab(id);
-    const el = document.getElementById(`iup-${id}`);
-    if (el) {
-      const offset = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 1024 ? 80 : 140);
-      window.scrollTo({ top: offset, behavior: "smooth" });
-    }
-  };
 
   return (
     <div style={{ fontFamily: "var(--font-body)" }}>
@@ -457,34 +448,6 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           .iup-schedule-date { text-align: left !important; font-size: 14px !important; }
         }
 
-        /* Sub-nav scroll */
-        .iup-subnav-inner {
-          display: flex;
-          overflow-x: auto;
-          scrollbar-width: none;
-          -webkit-overflow-scrolling: touch;
-        }
-        .iup-subnav-inner::-webkit-scrollbar { display: none; }
-        .iup-subnav-btn {
-          flex-shrink: 0;
-          font-family: var(--font-body);
-          font-size: 14px;
-          font-weight: 600;
-          padding: 16px 20px;
-          background: none;
-          border: none;
-          border-bottom: 3px solid transparent;
-          cursor: pointer;
-          transition: color 0.2s, border-color 0.2s;
-          white-space: nowrap;
-        }
-        @media (max-width: 640px) {
-          .iup-subnav-btn { padding: 13px 12px; font-size: 14px; letter-spacing: 0.04em; }
-        }
-        @media (max-width: 480px) {
-          .iup-subnav-btn { padding: 12px 10px; font-size: 14px; }
-        }
-
         /* Tuition table overflow */
         .iup-tuition-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
@@ -530,23 +493,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         subtitle={t("academics.iup.subtitle")}
       />
 
-      {/* ── Sticky sub-nav ── */}
-      <div style={{ position: "sticky", top: "var(--sticky-top)", zIndex: 50, background: "var(--blue)",  }}>
-        <div className="gd-container">
-          <div className="iup-subnav-inner">
-            {SUB_TABS.map((tab) => (
-              <button key={tab.id} className="iup-subnav-btn" aria-current={activeTab === tab.id || undefined}
-                onClick={() => scrollTo(tab.id)}
-                style={{
-                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.88)",
-                  borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
-                }}>
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <SubNav tabs={SUB_TABS} prefix="iup-" />
 
       {/* ════════════════════════════════
           1. OVERVIEW

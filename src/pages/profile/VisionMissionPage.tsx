@@ -4,6 +4,7 @@
 // Fully bilingual via useLanguage()
 // ============================================================
 import { useState } from "react";
+import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
@@ -313,26 +314,13 @@ function DoctorTab() {
 // MAIN PAGE COMPONENT
 // ─────────────────────────────────────────────────────────────
 export function VisionMissionPage({ onNavigate }: PageProps) {
-  const [activeTab, setActiveTab] = useState("fitb");
   const { t } = useLanguage();
-
-  const scrollTo = (id: string) => {
-    setActiveTab(id);
-    const el = document.getElementById(`vmt-section-${id}`);
-    if (el) {
-      const offset = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 1024 ? 80 : 140);
-      window.scrollTo({ top: offset, behavior: "smooth" });
-    }
-  };
 
   return (
     <div>
       <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 768px) {
           .vmt-fitb-grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 480px) {
-          .vmt-subnav-btn { padding: 14px 14px !important; font-size: 14px !important; letter-spacing: 0.05em !important; }
         }
       ` }} />
 
@@ -349,41 +337,7 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
         subtitle={t("vmt.pageSubtitle")}
       />
 
-      {/* ── Sticky sub-nav ── */}
-      <div style={{
-        position: "sticky", top: "var(--sticky-top)", zIndex: 50,
-        background: "var(--blue)", 
-        boxShadow: "0 2px 12px rgba(0,0,0,0.2)",
-      }}>
-        <div className="gd-container">
-          <div style={{ display: "flex", overflowX: "auto" as const, scrollbarWidth: "none" as const }}>
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  className="vmt-subnav-btn"
-                  aria-current={isActive || undefined}
-                  onClick={() => scrollTo(tab.id)}
-                  style={{
-                    flexShrink: 0,
-                    fontFamily: "var(--font-body)", fontSize: "14px",
-                    fontWeight: 600, 
-                    color: isActive ? "#fff" : "rgba(255,255,255,0.88)",
-                    padding: "16px 24px", background: "none", border: "none",
-                    borderBottom: isActive ? "3px solid var(--orange)" : "3px solid transparent",
-                    cursor: "pointer",
-                    transition: "color 0.2s, border-color 0.2s",
-                    whiteSpace: "nowrap" as const,
-                  }}
-                >
-                  {t(tab.labelKey)}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <SubNav tabs={TABS.map((tab) => ({ id: tab.id, label: t(tab.labelKey) }))} prefix="vmt-section-" />
 
       {/* All sections rendered, scroll-targeted */}
       <section id="vmt-section-fitb" className="gd-page-section">

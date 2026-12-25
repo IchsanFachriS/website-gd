@@ -3,6 +3,7 @@
 // Program Magister (S2) — track selector + static 4-semester grid
 // ============================================================
 import { useState } from "react";
+import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
@@ -214,7 +215,6 @@ export function MasterPage({ onNavigate }: PageProps) {
   const OVERVIEW_STATS = tr<{ label: string; value: string }[]>("academics.master.overview.stats", []);
   const ADMISSION_REQS = tr<{ label: string; value: string }[]>("academics.master.admission.reqs", []);
   const [activeTrack, setActiveTrack] = useState(TRACKS[0]?.id ?? "");
-  const [activeTab, setActiveTab] = useState("overview");
 
   const track = TRACKS.find((tk) => tk.id === activeTrack) ?? TRACKS[0];
 
@@ -223,15 +223,6 @@ export function MasterPage({ onNavigate }: PageProps) {
     { id: "curriculum", label: t("academics.undergraduate.tabs.curriculum") },
     { id: "admission", label: t("academics.undergraduate.tabs.admission") },
   ];
-
-  const scrollTo = (id: string) => {
-    setActiveTab(id);
-    const el = document.getElementById(`s2-${id}`);
-    if (el) {
-      const offset = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 1024 ? 80 : 140);
-      window.scrollTo({ top: offset, behavior: "smooth" });
-    }
-  };
 
   return (
     <div style={{ fontFamily: "var(--font-body)" }}>
@@ -245,9 +236,6 @@ export function MasterPage({ onNavigate }: PageProps) {
           .s2-sem-grid { grid-template-columns: 1fr; }
           .s2-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .s2-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
-        }
-        @media (max-width: 480px) {
-          .s2-subnav-btn { padding: 13px 12px !important; font-size: 14px !important; }
         }
       ` }} />
 
@@ -264,43 +252,7 @@ export function MasterPage({ onNavigate }: PageProps) {
         subtitle={t("academics.master.subtitle")}
       />
 
-      {/* ── Sticky sub-nav ── */}
-      <div style={{
-        position: "sticky",
-        top: "var(--sticky-top)",
-        zIndex: 50,
-        background: "var(--blue)",
-        
-      }}>
-        <div className="gd-container">
-          <div style={{ display: "flex", overflowX: "auto" as const, scrollbarWidth: "none" as const }}>
-            {SUB_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                className="s2-subnav-btn"
-                aria-current={activeTab === tab.id || undefined}
-                onClick={() => scrollTo(tab.id)}
-                style={{
-                  flexShrink: 0,
-                  fontFamily: "var(--font-body)",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.88)",
-                  padding: "16px 24px",
-                  background: "none",
-                  border: "none",
-                  borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
-                  cursor: "pointer",
-                  transition: "color 0.2s, border-color 0.2s",
-                  whiteSpace: "nowrap" as const,
-                }}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      <SubNav tabs={SUB_TABS} prefix="s2-" />
 
       {/* ════════════════════════════════════════════
           OVERVIEW
