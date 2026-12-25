@@ -37,7 +37,7 @@ Membatalkan perubahan terakhir: `git revert HEAD`, lalu `git push origin main`.
 2. Tambahkan teksnya di `src/i18n/en.ts` dan `id.ts`.
 3. Tambahkan alamatnya di `src/config/routes.ts`.
 4. Tambahkan `case` di `src/PageRouter.tsx`.
-5. Tambahkan ke menu di `src/config/navigation.ts`, dan kuncinya di `PAGE_KEYS` pada `src/components/layout/Header.tsx`. Untuk halaman di bawah Profile, tambahkan juga ke `PROFILE_CHILD_PATHS` di file yang sama.
+5. Tambahkan ke menu di `src/config/navigation.ts`, dan kuncinya di `PAGE_KEYS` pada `src/components/layout/Header.tsx`. Untuk halaman di bawah Profile, tambahkan juga ke `PROFILE_CHILD_PATHS` di `src/config/routes.ts`.
 6. Tambahkan judul dan deskripsinya di `src/config/seo.ts`.
 
 Halaman "coming soon" memakai `GenericPage` di `PageRouter.tsx`. Kalau isinya sudah siap, ganti dengan komponen sebenarnya.

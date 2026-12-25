@@ -1,4 +1,4 @@
-import { pageUrl } from "@/utils/basePath";
+import { BASE, pageUrl } from "@/utils/basePath";
 
 /** Kunci halaman -> alamat URL. Beberapa kunci adalah alias untuk halaman yang sama. */
 const PAGE_URL_MAP: Record<string, string> = {
@@ -43,4 +43,24 @@ export function getUrlForPage(page: string): string {
   const path = PAGE_URL_MAP[page];
   if (path !== undefined) return pageUrl(path);
   return pageUrl(page);
+}
+
+const PROFILE_CHILD_PATHS = [
+  "what-is-geodesy",
+  "our-history",
+  "vision-mission",
+];
+
+/** Alamat URL -> kunci halaman (bagian terakhir dari alamat). */
+export function resolvePageFromPathname(pathname: string): string {
+  const base = BASE.endsWith("/") ? BASE.slice(0, -1) : BASE;
+  let clean = pathname;
+  if (base && clean.startsWith(base)) {
+    clean = clean.slice(base.length);
+  }
+  clean = clean.replace(/^\//, "").replace(/\/$/, "");
+  if (!clean) return "home";
+  if (PROFILE_CHILD_PATHS.includes(clean)) return clean;
+  const segments = clean.split("/");
+  return segments[segments.length - 1] || "home";
 }

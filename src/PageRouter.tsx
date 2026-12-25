@@ -1,18 +1,21 @@
-import { HomePage } from "@/pages/home/HomePage";
-import { WhatIsGeodesyPage, OurHistoryPage, VisionMissionPage } from "@/pages/profile";
-import {
-  AcademicsPage,
-  UndergraduatePage,
-  InternationalUndergraduatePage,
-  MasterPage,
-  DoctoralPage,
-} from "@/pages/academics";
-import { ResearchPage } from "@/pages/research/ResearchPage";
-import { ResearchGroupsPage } from "@/pages/research/ResearchGroupsPage";
-import { StudentAffairsPage } from "@/pages/student-affairs/StudentAffairsPage";
-import { AchievementsPage } from "@/pages/student-affairs/AchievementsPage";
-import { ContactPage } from "@/pages/contact/ContactPage";
+import { lazy } from "react";
 import { GenericPage } from "@/components/shared/GenericPage";
+
+// Tiap halaman menjadi file JavaScript sendiri, diunduh hanya saat halamannya dibuka.
+const HomePage = lazy(() => import("@/pages/home/HomePage").then((m) => ({ default: m.HomePage })));
+const WhatIsGeodesyPage = lazy(() => import("@/pages/profile/WhatIsGeodesyPage").then((m) => ({ default: m.WhatIsGeodesyPage })));
+const OurHistoryPage = lazy(() => import("@/pages/profile/OurHistoryPage").then((m) => ({ default: m.OurHistoryPage })));
+const VisionMissionPage = lazy(() => import("@/pages/profile/VisionMissionPage").then((m) => ({ default: m.VisionMissionPage })));
+const AcademicsPage = lazy(() => import("@/pages/academics/AcademicsPage").then((m) => ({ default: m.AcademicsPage })));
+const UndergraduatePage = lazy(() => import("@/pages/academics/UndergraduatePage").then((m) => ({ default: m.UndergraduatePage })));
+const InternationalUndergraduatePage = lazy(() => import("@/pages/academics/InternationalUndergraduatePage").then((m) => ({ default: m.InternationalUndergraduatePage })));
+const MasterPage = lazy(() => import("@/pages/academics/MasterPage").then((m) => ({ default: m.MasterPage })));
+const DoctoralPage = lazy(() => import("@/pages/academics/DoctoralPage").then((m) => ({ default: m.DoctoralPage })));
+const ResearchPage = lazy(() => import("@/pages/research/ResearchPage").then((m) => ({ default: m.ResearchPage })));
+const ResearchGroupsPage = lazy(() => import("@/pages/research/ResearchGroupsPage").then((m) => ({ default: m.ResearchGroupsPage })));
+const StudentAffairsPage = lazy(() => import("@/pages/student-affairs/StudentAffairsPage").then((m) => ({ default: m.StudentAffairsPage })));
+const AchievementsPage = lazy(() => import("@/pages/student-affairs/AchievementsPage").then((m) => ({ default: m.AchievementsPage })));
+const ContactPage = lazy(() => import("@/pages/contact/ContactPage").then((m) => ({ default: m.ContactPage })));
 
 /** Menentukan komponen untuk tiap kunci halaman. GenericPage = halaman "coming soon". */
 export function PageRouter({

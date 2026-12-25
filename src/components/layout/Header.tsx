@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { imgUrl, pageUrl, BASE } from "@/utils/basePath";
+import { imgUrl, pageUrl } from "@/utils/basePath";
 import { getNavItems } from "@/config/navigation";
+import { resolvePageFromPathname } from "@/config/routes";
 import type { NavItem } from "@/types";
 import { useLanguage, type Lang } from "@/i18n";
 
@@ -16,12 +17,6 @@ function labelToPageKey(label: string): string {
     .replace(/--+/g, "-")
     .replace(/-$/, "");
 }
-
-const PROFILE_CHILD_PATHS = [
-  "what-is-geodesy",
-  "our-history",
-  "vision-mission",
-];
 
 const PAGE_KEYS: Record<string, string> = {
   profile: "profile",
@@ -56,19 +51,6 @@ function buildUrl(parentPath: string | undefined, childPath?: string): string {
     return pageUrl(`${parentPath}/${childPath}`);
   }
   return pageUrl(parentPath);
-}
-
-function resolvePageFromPathname(pathname: string): string {
-  const base = BASE.endsWith("/") ? BASE.slice(0, -1) : BASE;
-  let clean = pathname;
-  if (base && clean.startsWith(base)) {
-    clean = clean.slice(base.length);
-  }
-  clean = clean.replace(/^\//, "").replace(/\/$/, "");
-  if (!clean) return "home";
-  if (PROFILE_CHILD_PATHS.includes(clean)) return clean;
-  const segments = clean.split("/");
-  return segments[segments.length - 1] || "home";
 }
 
 function FlagUK() {

@@ -13,6 +13,10 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       sourcemap: false,
+      rollupOptions: {
+        // React jarang berubah: dipisah supaya tetap tersimpan di browser antar-deploy
+        output: { manualChunks: { react: ['react', 'react-dom'] } },
+      },
     },
   }
 })

@@ -117,6 +117,71 @@ const PAGE_SEO: Record<string, SEOData> = {
     keywords: "kontak geodesi ITB, alamat geodesi ITB, labtek IX-C, telepon geodesi ITB",
     path: "/contact-us",
   },
+  "professional": {
+    title: "Program Profesi | Teknik Geodesi & Geomatika ITB",
+    description: "Program Profesi — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/academics/professional",
+  },
+  "community-services": {
+    title: "Pengabdian Masyarakat | Teknik Geodesi & Geomatika ITB",
+    description: "Pengabdian Masyarakat — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/research/community-services",
+  },
+  "publications": {
+    title: "Publikasi | Teknik Geodesi & Geomatika ITB",
+    description: "Publikasi — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/research/publications",
+  },
+  "laboratories": {
+    title: "Laboratorium | Teknik Geodesi & Geomatika ITB",
+    description: "Laboratorium — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/research/laboratories",
+  },
+  "collaboration": {
+    title: "Kolaborasi | Teknik Geodesi & Geomatika ITB",
+    description: "Kolaborasi — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/research/collaboration",
+  },
+  "student-organizations": {
+    title: "Organisasi Mahasiswa | Teknik Geodesi & Geomatika ITB",
+    description: "Organisasi Mahasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/student-organizations",
+  },
+  "scholarships": {
+    title: "Beasiswa | Teknik Geodesi & Geomatika ITB",
+    description: "Beasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/scholarships",
+  },
+  "student-achievements": {
+    title: "Prestasi Mahasiswa | Teknik Geodesi & Geomatika ITB",
+    description: "Prestasi Mahasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/student-achievements",
+  },
+  "student-activities": {
+    title: "Kegiatan Mahasiswa | Teknik Geodesi & Geomatika ITB",
+    description: "Kegiatan Mahasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/student-activities",
+  },
+  "student-data": {
+    title: "Data Mahasiswa | Teknik Geodesi & Geomatika ITB",
+    description: "Data Mahasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/student-data",
+  },
+  "announcements": {
+    title: "Pengumuman | Teknik Geodesi & Geomatika ITB",
+    description: "Pengumuman — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/announcements",
+  },
+  "career-alumni": {
+    title: "Karier & Alumni | Teknik Geodesi & Geomatika ITB",
+    description: "Karier & Alumni — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/career-alumni",
+  },
+  "student-facilities": {
+    title: "Fasilitas Mahasiswa | Teknik Geodesi & Geomatika ITB",
+    description: "Fasilitas Mahasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    path: "/student-affairs/student-facilities",
+  },
 };
 
 // ── Update document meta tags ────────────────────────────────
@@ -131,9 +196,7 @@ export function updateSEO(pageKey: string): void {
   setMeta("description", seo.description);
 
   // Meta keywords
-  if (seo.keywords) {
-    setMeta("keywords", seo.keywords);
-  }
+  setMeta("keywords", seo.keywords || PAGE_SEO.home.keywords || "");
 
   // Canonical URL
   setLink("canonical", url);

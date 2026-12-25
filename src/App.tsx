@@ -1,15 +1,17 @@
 import "./styles/main.css";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { getUrlForPage } from "@/config/routes";
+import { getUrlForPage, resolvePageFromPathname } from "@/config/routes";
 import { updateSEO } from "@/config/seo";
-import { LanguageProvider, translations } from "@/i18n";
+import { LanguageProvider } from "@/i18n";
 import { PageRouter } from "./PageRouter";
 
 // ── Inner App (inside LanguageProvider) ───────────────────────
 function AppInner() {
-  const [currentPage, setCurrentPage] = useState("home");
+  const [currentPage, setCurrentPage] = useState(() =>
+    resolvePageFromPathname(window.location.pathname)
+  );
 
   const handleNavigate = (page: string) => {
     const url = getUrlForPage(page);
@@ -17,11 +19,11 @@ function AppInner() {
       window.history.pushState(null, "", url);
     }
     setCurrentPage(page);
-    updateSEO(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  useEffect(() => { updateSEO(currentPage); }, []);
+  // Judul dan meta selalu mengikuti halaman yang sedang tampil
+  useEffect(() => { updateSEO(currentPage); }, [currentPage]);
 
   return (
     <>
@@ -50,7 +52,9 @@ function AppInner() {
       <Navbar onNavigate={handleNavigate} />
 
       <div className="gd-page-offset">
-        <PageRouter page={currentPage} onNavigate={handleNavigate} />
+        <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+          <PageRouter page={currentPage} onNavigate={handleNavigate} />
+        </Suspense>
         <Footer onNavigate={handleNavigate} />
       </div>
     </>
@@ -60,7 +64,7 @@ function AppInner() {
 // ── App root — wraps everything in LanguageProvider ───────────
 export default function App() {
   return (
-    <LanguageProvider translations={translations}>
+    <LanguageProvider>
       <AppInner />
     </LanguageProvider>
   );

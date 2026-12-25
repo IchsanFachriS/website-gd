@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
+import en from "./en";
 
 export type Lang = "en" | "id";
 
@@ -43,30 +44,48 @@ function lookupRaw(obj: Record<string, unknown>, key: string): unknown {
   return cur;
 }
 
-interface LanguageProviderProps {
-  children: ReactNode;
-  translations: Record<Lang, Record<string, unknown>>;
-}
+type Dictionary = Record<string, unknown>;
 
-export function LanguageProvider({ children, translations }: LanguageProviderProps) {
+// Situs dibuka dalam bahasa Inggris. Teks Indonesia menyusul setelah halaman tampil,
+// supaya tidak memperlambat kunjungan pertama.
+const loadIndonesian = (): Promise<Dictionary> => import("./id").then((m) => m.default);
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
-  const setLang = useCallback((l: Lang) => {
+  const [indonesian, setIndonesian] = useState<Dictionary | null>(null);
+  const dictionary: Dictionary = lang === "id" && indonesian ? indonesian : en;
+
+  useEffect(() => {
+    const preload = () => { loadIndonesian().then(setIndonesian).catch(() => {}); };
+    if (document.readyState === "complete") { preload(); return; }
+    window.addEventListener("load", preload, { once: true });
+    return () => window.removeEventListener("load", preload);
+  }, []);
+
+  const setLang = useCallback(async (l: Lang) => {
+    if (l === "id") {
+      try {
+        setIndonesian(await loadIndonesian());
+      } catch {
+        return; // gagal diunduh: tetap di bahasa sekarang, bisa dicoba lagi
+      }
+    }
     setLangState(l);
     document.documentElement.lang = l;
   }, []);
 
   const t = useCallback(
-    (key: string) => lookup(translations[lang], key),
-    [lang, translations]
+    (key: string) => lookup(dictionary, key),
+    [dictionary]
   );
 
   const tr = useCallback(
     <T = unknown>(key: string, fallback?: T): T => {
-      const val = lookupRaw(translations[lang], key);
+      const val = lookupRaw(dictionary, key);
       return (val === undefined ? fallback : val) as T;
     },
-    [lang, translations]
+    [dictionary]
   );
 
   return (
