@@ -6,7 +6,7 @@ import { BackToAcademics, Chevron, CourseTable, ProgramAdmission, ProgramStats, 
 import { useLanguage } from "@/i18n";
 
 interface CourseItem { code: string; name: string; credits: number; semester?: number }
-interface PackageItem { id: string; abbr: string; name: string; description: string; accent: string; courses: CourseItem[] }
+interface PackageItem { id: string; name: string; description: string; accent: string; courses: CourseItem[] }
 
 function SpecializationCard({ pkg }: { pkg: PackageItem }) {
   const { t } = useLanguage();
@@ -16,7 +16,6 @@ function SpecializationCard({ pkg }: { pkg: PackageItem }) {
     <div className="prog-acc">
       <button className="prog-pkg-head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="prog-pkg-text">
-          <span className="prog-pkg-kicker">{t("academics.undergraduate.overview.choosable")} {pkg.abbr}</span>
           <span className="prog-pkg-name">{pkg.name}</span>
           <span className="prog-pkg-desc">{pkg.description}</span>
         </span>

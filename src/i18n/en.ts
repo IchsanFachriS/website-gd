@@ -50,7 +50,7 @@ const UNDERGRAD_MANDATORY_COURSES_EN = [
 
 const UNDERGRAD_PACKAGES_EN = [
   {
-    id: "hidro", abbr: "HIDRO", name: "Hydrography (12 Credits)", accent: "var(--blue)",
+    id: "hidro", name: "Hydrography (12 Credits)", accent: "var(--blue)",
     description: "This hydrography specialization package provides more detailed, advanced material on hydrography. Combined with the mandatory courses of the Bachelor's Program in Geodesy and Geomatics Engineering, it is equivalent to the learning material for hydrographic surveyor education under the IHO S-5B international standard.",
     courses: [
       { code: "GD4110", name: "Nautical Sciences", credits: 3 },
@@ -60,7 +60,7 @@ const UNDERGRAD_PACKAGES_EN = [
     ],
   },
   {
-    id: "stig", abbr: "STIG", name: "Geographic Information Science and Technology (12 Credits)", accent: "var(--orange)",
+    id: "stig", name: "Geographic Information Science and Technology (12 Credits)", accent: "var(--orange)",
     description: "This specialization focuses on competency in data extraction and geospatial modeling development based on remote sensing and geographic information systems for environmental analysis.",
     courses: [
       { code: "GD4118", name: "Spatial Quantitative Analysis", credits: 3 },
@@ -70,7 +70,7 @@ const UNDERGRAD_PACKAGES_EN = [
     ],
   },
   {
-    id: "srig", abbr: "SRIG", name: "Geodesy Science, Engineering and Innovation (9 Credits)", accent: "var(--navy)",
+    id: "srig", name: "Geodesy Science, Engineering and Innovation (9 Credits)", accent: "var(--navy)",
     description: "This specialization focuses on reference frame systems, the Earth's gravity field, Earth rotation and geodynamics, and positioning and its implications, by studying the measurement and representation of the Earth's shape and size as they change over time.",
     courses: [
       { code: "GD4105", name: "Advanced Physical Geodesy", credits: 3 },
@@ -86,7 +86,7 @@ const UNDERGRAD_PACKAGES_EN = [
     ],
   },
   {
-    id: "siska", abbr: "SISKA", name: "Spatial Systems and Cadastre (9 Credits)", accent: "#4a7c59",
+    id: "siska", name: "Spatial Systems and Cadastre (9 Credits)", accent: "#4a7c59",
     description: "The Spatial Systems and Cadastre specialization consists of four focus areas: Disaster Management, Land Administration/Cadastre, Urban Spatial Data Infrastructure, and Road and Drainage Surveying.",
     courses: [
       { code: "GD4112", name: "Technical Aspects of 3D Cadastre", credits: 2 },

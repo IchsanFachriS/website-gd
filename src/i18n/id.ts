@@ -50,7 +50,7 @@ const UNDERGRAD_MANDATORY_COURSES_ID = [
 
 const UNDERGRAD_PACKAGES_ID = [
   {
-    id: "hidro", abbr: "HIDRO", name: "Hidrografi (12 SKS)", accent: "var(--blue)",
+    id: "hidro", name: "Hidrografi (12 SKS)", accent: "var(--blue)",
     description: "Paket spesialisasi hidrografi ini akan memberikan materi lanjutan yang lebih rinci mengenai hidrografi. Setelah menyelesaikan seluruh mata kuliah wajib di Prodi Sarjana Teknik Geodesi dan Geomatika serta pilihan pada paket ini, akan setara dengan materi pembelajaran untuk pendidikan surveyor hidrografi sesuai standar internasional S-5B IHO.",
     courses: [
       { code: "GD4110", name: "Dasar-dasar Ilmu Nautika", credits: 3 },
@@ -60,7 +60,7 @@ const UNDERGRAD_PACKAGES_ID = [
     ],
   },
   {
-    id: "stig", abbr: "STIG", name: "Sains dan Teknologi Informasi Geografis (12 SKS)", accent: "var(--orange)",
+    id: "stig", name: "Sains dan Teknologi Informasi Geografis (12 SKS)", accent: "var(--orange)",
     description: "Spesialisasi ini difokuskan untuk kompetensi dalam pengembangan ekstraksi data dan pemodelan geospasial berbasis penginderaan jauh dan sistem informasi geografis untuk analisis lingkungan (environmental).",
     courses: [
       { code: "GD4118", name: "Analisis Kuantitatif Spasial", credits: 3 },
@@ -70,7 +70,7 @@ const UNDERGRAD_PACKAGES_ID = [
     ],
   },
   {
-    id: "srig", abbr: "SRIG", name: "Sains, Rekayasa dan Inovasi Geodesi (9 SKS)", accent: "var(--navy)",
+    id: "srig", name: "Sains, Rekayasa dan Inovasi Geodesi (9 SKS)", accent: "var(--navy)",
     description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi Bumi dan geodinamika, dan penentuan posisi serta implikasinya dengan mempelajari pengukuran dan representasi bentuk dan ukuran Bumi yang berubah dengan waktu.",
     courses: [
       { code: "GD4105", name: "Geodesi Fisik Lanjut", credits: 3 },
@@ -86,7 +86,7 @@ const UNDERGRAD_PACKAGES_ID = [
     ],
   },
   {
-    id: "siska", abbr: "SISKA", name: "Sistem Spasial dan Kadaster (9 SKS)", accent: "#4a7c59",
+    id: "siska", name: "Sistem Spasial dan Kadaster (9 SKS)", accent: "#4a7c59",
     description: "Spesialisasi Sistem Spasial dan Kadaster terdiri dari 4 fokus: Kebencanaan, Administrasi Pertanahan/Kadaster, Infrastruktur Data Spasial Perkotaan, dan Survei Jalan dan Drainase.",
     courses: [
       { code: "GD4112", name: "Aspek Teknis Kadaster 3-Dimensi", credits: 2 },

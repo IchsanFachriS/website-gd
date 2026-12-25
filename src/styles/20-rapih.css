@@ -53,8 +53,6 @@
 .rg-accordion--open .rg-accordion-trigger, .rg-accordion--open .rg-accordion-trigger:hover { background: var(--navy-dark); }
 .rg-accordion-num { font-size: 16px; color: var(--gray-600); }
 .rg-accordion--open .rg-accordion-num { color: rgba(255,255,255,0.8); }
-.rg-accordion-abbr { font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--blue); }
-.rg-accordion--open .rg-accordion-abbr { color: #ff9a6b; }
 .rg-accordion-title { font-size: 19px; color: var(--navy-dark); }
 .rg-accordion-chevron { width: 14px; height: 10px; color: var(--navy-dark); }
 .rg-accordion--open .rg-accordion-chevron { color: var(--white); }

@@ -100,9 +100,9 @@ const PAGE_SEO: Record<string, SEOData> = {
   "research-groups": {
     title: "Kelompok Keahlian | Teknik Geodesi & Geomatika ITB",
     description:
-      "SRIG, STIG, Hidrografi, dan SISKA — empat kelompok keahlian yang mendorong riset geospasial kelas dunia di Teknik Geodesi ITB.",
+      "Geodesi, Informasi Geografis, Hidrografi, serta Sistem Spasial dan Kadaster: empat kelompok keahlian yang mendorong riset geospasial kelas dunia di Teknik Geodesi ITB.",
     keywords:
-      "kelompok keahlian geodesi ITB, SRIG, STIG, hidrografi, SISKA, dosen geodesi ITB",
+      "kelompok keahlian geodesi ITB, informasi geografis, hidrografi, kadaster, dosen geodesi ITB",
     path: "/research/research-groups",
   },
   "student-affairs": {

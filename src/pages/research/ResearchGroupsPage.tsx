@@ -14,7 +14,7 @@ import {
 // ── Types for the accordion ───────────────────────────────────
 interface Lecturer { name: string; image: string; }
 interface ResearchGroup {
-  id: string; abbr: string; name: string;
+  id: string; name: string;
   fullName: string; intro: string;
   focus: string[]; lecturers: Lecturer[];
 }
@@ -28,7 +28,6 @@ function buildFallback(
   tr: <T>(k: string, fb?: T) => T
 ): ResearchGroup[] {
   const slugs = ["srig", "stig", "hidro", "siska"] as const;
-  const abbrMap  = { srig: "SRIG", stig: "STIG", hidro: "HIDROGRAFI", siska: "SISKA" };
   const nameMap  = {
     srig:  "Sains Rekayasa dan Inovasi Geodesi",
     stig:  "Sains dan Teknologi Informasi Geografis",
@@ -85,7 +84,6 @@ function buildFallback(
   };
   return slugs.map((slug) => ({
     id: slug,
-    abbr: abbrMap[slug],
     name: nameMap[slug],
     fullName: t(`research.groups_page.groups.${slug}.fullName`),
     intro:    t(`research.groups_page.groups.${slug}.intro`),
@@ -98,7 +96,6 @@ function buildFallback(
 function apiToGroup(d: ResearchGroupData, lang: "en" | "id"): ResearchGroup {
   return {
     id:        d.slug,
-    abbr:      d.abbr,
     name:      d.nameId,
     fullName:  d.fullName[lang] || d.fullName.en,
     intro:     d.intro[lang]    || d.intro.en,
@@ -179,7 +176,6 @@ function GroupAccordion({
           {String(index).padStart(2, "0")}
         </span>
         <span className="rg-accordion-labels">
-          <span className="rg-accordion-abbr">{group.abbr}</span>
           <span className="rg-accordion-title">{group.name}</span>
         </span>
         <svg

@@ -65,7 +65,6 @@ function Reveal({
 const RESEARCH_GROUPS_BASE = [
   {
     id: "srig",
-    abbr: "SRIG",
     name: "Sains Rekayasa dan Inovasi Geodesi",
     shortName: "Geodesy Science & Innovation",
     image: imgUrl("img/kk/srig.png"),
@@ -75,7 +74,6 @@ const RESEARCH_GROUPS_BASE = [
   },
   {
     id: "stig",
-    abbr: "STIG",
     name: "Sains dan Teknologi Informasi Geografis",
     shortName: "Geographic Information Science & Technology",
     image: imgUrl("img/kk/stig.png"),
@@ -85,7 +83,6 @@ const RESEARCH_GROUPS_BASE = [
   },
   {
     id: "hidro",
-    abbr: "HIDRO",
     name: "Hidrografi",
     shortName: "Hydrography",
     image: imgUrl("img/kk/hidro.png"),
@@ -95,7 +92,6 @@ const RESEARCH_GROUPS_BASE = [
   },
   {
     id: "siska",
-    abbr: "SISKA",
     name: "Sistem Spasial dan Kadaster",
     shortName: "Spatial Systems & Cadastre",
     image: imgUrl("img/kk/siska.png"),
@@ -583,7 +579,6 @@ export function ResearchPage({ onNavigate }: PageProps) {
                 className={`res-groups-tab${activeGroup === i ? " active" : ""}`}
                 onClick={() => setActiveGroup(i)}
               >
-                <span className="res-groups-tab-abbr">{g.abbr}</span>
                 <span className="res-groups-tab-name">{lang === "id" ? g.name : g.shortName}</span>
               </button>
             ))}
@@ -599,10 +594,9 @@ export function ResearchPage({ onNavigate }: PageProps) {
               <div className="res-group-img">
                 <img src={g.image} alt={g.name} />
                 <div className="res-group-img-overlay" />
-                <div className="res-group-abbr-badge">{g.abbr}</div>
               </div>
               <div className="res-group-content">
-                <div className="res-group-kicker">{t("research.groups.tabKicker")} {g.abbr}</div>
+                <div className="res-group-kicker">{t("research.groups.tabKicker")}</div>
                 <h2 className="res-group-title">{g.name}</h2>
                 {lang === "en" && <div className="res-group-subtitle">{g.shortName}</div>}
                 <p className="res-group-desc">{g.focus}</p>

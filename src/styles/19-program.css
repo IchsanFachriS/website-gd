@@ -44,9 +44,8 @@
 .prog-pkgs:has([aria-expanded="true"]) { align-items: start; }
 .prog-pkg-head { height: 100%; align-items: flex-start; gap: 20px; padding: 28px 30px; }
 .prog-pkg-head[aria-expanded="true"] { height: auto; }
-.prog-pkg-head .prog-chevron { margin-top: 36px; }
+.prog-pkg-head .prog-chevron { margin-top: 8px; }
 .prog-pkg-text { flex: 1; min-width: 0; display: grid; gap: 4px; }
-.prog-pkg-kicker { font-size: 16px; font-weight: 600; color: var(--blue); }
 .prog-pkg-name { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--navy-dark); text-wrap: balance; }
 .prog-pkg-desc { margin-top: 6px; font-size: 17px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
 
