@@ -4,7 +4,7 @@
 
 | Yang diubah | Tempatnya |
 |---|---|
-| Banner, prestasi mahasiswa, kelompok keahlian dan dosen | Panel admin (`/server/admin/`), tanpa mengubah kode |
+| Banner, prestasi mahasiswa, kelompok keahlian dan dosen | Panel admin di [gd.fitb.itb.ac.id/admin](https://gd.fitb.itb.ac.id/admin), tanpa mengubah kode |
 | Teks halaman | `src/i18n/en.ts` **dan** `src/i18n/id.ts` |
 | Nama menu | bagian `nav` di kedua file `src/i18n` |
 | Susunan menu | `src/config/navigation.ts` |
