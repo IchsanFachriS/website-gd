@@ -134,6 +134,19 @@ body { font-size: 16px; }
 .gd-quicklinks-item a:hover, .gd-quicklinks-item button:hover { background: none; color: var(--orange); padding-left: 0; }
 .gd-quicklinks-item button svg { width: 22px; height: 22px; }
 
+/* Logo universitas mitra di atas foto (tab IUP) */
+.gd-partners { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.gd-partners li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 10px 8px; background: var(--white); border-radius: 10px; }
+.gd-partners img { width: 100%; height: 44px; object-fit: contain; }
+.gd-partners span { font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--gray-600); }
+.gd-partners-caption { font-size: 15px; font-weight: 600; color: var(--white); }
+@media (max-width: 520px) {
+  .gd-partners { gap: 6px; margin-bottom: 8px; }
+  .gd-partners li { padding: 7px 6px 5px; gap: 3px; border-radius: 8px; }
+  .gd-partners img { height: 30px; }
+  .gd-partners span { font-size: 12px; }
+}
+
 /* ---- Judul bagian ---- */
 .gd-section-title { font-size: clamp(28px, 3.17vw, 40px); font-style: italic; letter-spacing: 0; color: var(--navy-dark); text-wrap: balance; }
 .gd-section-kicker { font-family: var(--font-body); font-size: 17px; font-weight: 600; color: var(--blue); }

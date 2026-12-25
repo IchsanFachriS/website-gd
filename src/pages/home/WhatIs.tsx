@@ -253,10 +253,10 @@ function AlumniSlider() {
 
 // ── IUP Partner logos (inline, no external deps) ──────────────
 const IUP_PARTNERS = [
-  { abbr: "TUM",  country: "Germany", color: "#005baf" },
-  { abbr: "TUHH", country: "Germany", color: "#009b77" },
-  { abbr: "HCU",  country: "Germany", color: "#0e7490" },
-  { abbr: "UTM",  country: "Malaysia", color: "#4a7c59" },
+  { name: "Technical University of Munich", country: "Germany",  logo: "img/partner/tum-germany.svg" },
+  { name: "Technische Universität Hamburg", country: "Germany",  logo: "img/partner/tuhh-germany.png" },
+  { name: "HafenCity Universität Hamburg", country: "Germany",  logo: "img/partner/hcu-germany.svg" },
+  { name: "Universiti Teknologi Malaysia", country: "Malaysia", logo: "img/partner/utm-malaysia.png" },
 ];
 
 const IUP_STATS = [
@@ -419,30 +419,15 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                     position: "absolute", bottom: "20px", left: "20px", right: "20px",
                   }}>
                     {/* Partner logos strip */}
-                    <div style={{ display: "flex", gap: "6px", marginBottom: "10px" }}>
+                    <ul className="gd-partners">
                       {IUP_PARTNERS.map(p => (
-                        <div key={p.abbr} style={{
-                          background: "rgba(255,255,255,0.12)",
-                          backdropFilter: "blur(4px)",
-                          padding: "4px 8px",
-                          display: "flex", flexDirection: "column" as const, alignItems: "center",
-                          gap: "1px",
-                        }}>
-                          <span style={{
-                            fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 800,
-                            color: "#fff", letterSpacing: "0.04em",
-                          }}>{p.abbr}</span>
-                          <span style={{
-                            fontFamily: "var(--font-display)", fontSize: "8px", fontWeight: 500,
-                            color: "rgba(255,255,255,0.8)", letterSpacing: "0.06em",
-                          }}>{p.country}</span>
-                        </div>
+                        <li key={p.name}>
+                          <img src={imgUrl(p.logo)} alt={p.name} loading="lazy" />
+                          <span>{p.country}</span>
+                        </li>
                       ))}
-                    </div>
-                    <p style={{
-                      fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 600,
-                      color: "rgba(255,255,255,0.7)", letterSpacing: "0.06em",
-                    }}>
+                    </ul>
+                    <p className="gd-partners-caption">
                       Partner universities for exchange
                     </p>
                   </div>
