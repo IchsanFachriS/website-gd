@@ -984,7 +984,6 @@ const en = {
         { label: "Courses", value: "6" },
       ],
       coursesTitle: "Course List",
-      sourceBtn: "View on SIX ITB",
       courses: [
         { code: "PI5001", name: "Code of Ethics and Professional Ethics", credits: 2 },
         { code: "PI5002", name: "Engineering Professionalism", credits: 2 },

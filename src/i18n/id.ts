@@ -985,7 +985,6 @@ const id = {
         { label: "Mata Kuliah", value: "6" },
       ],
       coursesTitle: "Daftar Mata Kuliah",
-      sourceBtn: "Lihat di SIX ITB",
       courses: [
         { code: "PI5001", name: "Kode Etik dan Etika Profesi", credits: 2 },
         { code: "PI5002", name: "Profesionalisme Keinsinyuran", credits: 2 },

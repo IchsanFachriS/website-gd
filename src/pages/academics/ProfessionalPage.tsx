@@ -3,8 +3,6 @@ import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
 
-const SIX_URL = "https://six.itb.ac.id/pub/kur2024/900";
-
 export function ProfessionalPage({ onNavigate }: PageProps) {
   const { t, tr } = useLanguage();
   const stats = tr<{ label: string; value: string }[]>("academics.professional.stats", []);
@@ -71,9 +69,6 @@ export function ProfessionalPage({ onNavigate }: PageProps) {
             </tfoot>
           </table>
           <div className="pro-actions">
-            <a href={SIX_URL} target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary">
-              {t("academics.professional.sourceBtn")}
-            </a>
             <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
               {t("academics.tableLabels.backToAcademics")}
             </button>
