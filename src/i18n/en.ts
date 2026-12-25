@@ -1240,7 +1240,6 @@ const en = {
       title: "Laboratories",
       subtitle: "Four laboratories for geodesy, surveying, hydrography, and geospatial information.",
       headLabel: "Head of laboratory",
-      newTab: "opens in a new tab",
       items: [
         {
           id: "geodesy",
@@ -1252,16 +1251,6 @@ const en = {
           image: "img/laboratories/geodesy.jpg",
           alt: "Rows of stereoplotters beside a wall map of Indonesia",
           caption: "Stereoplotters in the Geodesy Laboratory. Photo: FITB ITB",
-          links: [
-            {
-              label: "FITB page",
-              url: "https://fitb.itb.ac.id/lab-geodesi/",
-            },
-            {
-              label: "Absolute gravity observation",
-              url: "https://fitb.itb.ac.id/2025/07/03/pengamatan-gayaberat-asbolut-di-laboratorium-geodesi-itb-kolaborasi-antara-itb-dan-badan-informasi-geospasial-big/",
-            },
-          ],
         },
         {
           id: "survey",
@@ -1273,16 +1262,6 @@ const en = {
           image: "img/laboratories/survey.jpg",
           alt: "Glass cabinets filled with theodolites and levels",
           caption: "Instrument cabinets in the laboratory. Photo: FITB ITB",
-          links: [
-            {
-              label: "FITB page",
-              url: "https://fitb.itb.ac.id/lab-survey-dan-pemetaan/",
-            },
-            {
-              label: "Jatinangor control network",
-              url: "https://mapping.fitb.itb.ac.id/2019/03/21/pemasangan-dan-pengukuran-bm-jaring-kerangka-dasar-pemetaan-itb-jatinangor/",
-            },
-          ],
         },
         {
           id: "hydrography",
@@ -1294,16 +1273,6 @@ const en = {
           image: "img/laboratories/hydrography.jpg",
           alt: "The research team on a boat near Pramuka Island",
           caption: "The research team at Pramuka Island, April 2019. Photo: Survey and Mapping Laboratory",
-          links: [
-            {
-              label: "FITB page",
-              url: "https://fitb.itb.ac.id/lab-hidrografi/",
-            },
-            {
-              label: "Pramuka Island research",
-              url: "https://mapping.fitb.itb.ac.id/2019/05/17/penelitian-rtppp-tide-multibeam-echosounder-di-perairan-pulau-pramuka/",
-            },
-          ],
         },
         {
           id: "geospatial",
@@ -1315,16 +1284,6 @@ const en = {
           image: "img/laboratories/geospatial.jpg",
           alt: "Two people preparing a multirotor drone for a LiDAR survey",
           caption: "Preparing the UAV LiDAR survey at ITB Jatinangor, July 2019. Photo: Survey and Mapping Laboratory",
-          links: [
-            {
-              label: "FITB page",
-              url: "https://fitb.itb.ac.id/lab-informasi-geospasial/",
-            },
-            {
-              label: "UAV LiDAR survey",
-              url: "https://mapping.fitb.itb.ac.id/2019/07/05/pengukuran-uav-lidar-di-kampus-itb-jatinangor/",
-            },
-          ],
         },
       ],
       instruments: {
@@ -1373,17 +1332,14 @@ const en = {
             alt: "An orange theodolite in front of the instrument collection",
           },
         ],
-        note: "Quantities follow the laboratory's website, last updated in 2019. Photos: FITB ITB.",
-        source: "View source",
+        note: "Quantities as of 2019. Photos: FITB ITB.",
       },
     },
     communityServices: {
       kicker: "Research",
       title: "Community Services",
       subtitle: "Work by lecturers and students of Geodesy and Geomatics Engineering ITB with communities across Indonesia.",
-      readMore: "View source",
-      newTab: "opens in a new tab",
-      photoCredit: "Photos: ITB and the activity teams, from the linked sources.",
+      photoCredit: "Photos: ITB and the activity teams.",
       themes: [
         {
           id: "disaster",

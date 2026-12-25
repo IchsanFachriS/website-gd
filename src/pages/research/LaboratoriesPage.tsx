@@ -1,13 +1,21 @@
-// Laboratorium. Nama lab dan kepalanya mengikuti halaman resmi FITB yang ditautkan di tiap bagian;
-// teksnya ada di src/i18n (research.laboratories), gayanya di src/styles/17-lab-beasiswa.css.
+// Laboratorium. Nama lab dan kepalanya mengikuti halaman resmi FITB; sumbernya dicatat di sini, tidak ditampilkan:
+//   https://fitb.itb.ac.id/lab-geodesi/
+//   https://fitb.itb.ac.id/2025/07/03/pengamatan-gayaberat-asbolut-di-laboratorium-geodesi-itb-kolaborasi-antara-itb-dan-badan-informasi-geospasial-big/
+//   https://fitb.itb.ac.id/lab-survey-dan-pemetaan/
+//   https://mapping.fitb.itb.ac.id/2019/03/21/pemasangan-dan-pengukuran-bm-jaring-kerangka-dasar-pemetaan-itb-jatinangor/
+//   https://fitb.itb.ac.id/lab-hidrografi/
+//   https://mapping.fitb.itb.ac.id/2019/05/17/penelitian-rtppp-tide-multibeam-echosounder-di-perairan-pulau-pramuka/
+//   https://fitb.itb.ac.id/lab-informasi-geospasial/
+//   https://mapping.fitb.itb.ac.id/2019/07/05/pengukuran-uav-lidar-di-kampus-itb-jatinangor/
+//   https://mapping.fitb.itb.ac.id/peralatan-dan-jadwal-peralatan/
+// Teksnya ada di src/i18n (research.laboratories), gayanya di src/styles/17-lab-beasiswa.css.
 import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
 import { imgUrl } from "@/utils/basePath";
 
-interface Link { label: string; url: string }
-interface Lab { id: string; tab: string; name: string; focus: string; head: string; text: string; image: string; alt: string; caption: string; links: Link[] }
+interface Lab { id: string; tab: string; name: string; focus: string; head: string; text: string; image: string; alt: string; caption: string }
 interface Instrument { name: string; count: string }
 interface Photo { image: string; alt: string }
 
@@ -44,21 +52,6 @@ export function LaboratoriesPage({ onNavigate }: PageProps) {
               <p className="lab-focus">{lab.focus}</p>
               <p className="lab-text">{lab.text}</p>
               <p className="lab-head"><span>{t("research.laboratories.headLabel")}</span> {lab.head}</p>
-              <ul className="lab-links">
-                {lab.links.map((link) => (
-                  <li key={link.url}>
-                    <a
-                      className="cs-link"
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${link.label}: ${lab.name} (${t("research.laboratories.newTab")})`}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
@@ -89,10 +82,7 @@ export function LaboratoriesPage({ onNavigate }: PageProps) {
             </div>
           </div>
           <p className="photo-credit">
-            {t("research.laboratories.instruments.note")}{" "}
-            <a href="https://mapping.fitb.itb.ac.id/peralatan-dan-jadwal-peralatan/" target="_blank" rel="noopener noreferrer">
-              {t("research.laboratories.instruments.source")}
-            </a>
+            {t("research.laboratories.instruments.note")}
           </p>
         </div>
       </section>

@@ -1,4 +1,4 @@
-// Pengabdian masyarakat. Isi tiap kegiatan diambil dari berita resmi ITB yang ditautkan di kartunya;
+// Pengabdian masyarakat. Isi tiap kegiatan diambil dari berita resmi ITB (alamatnya dicatat di `url`, tidak ditampilkan);
 // teksnya ada di src/i18n (research.communityServices), gayanya di src/styles/15-pengabdian.css.
 import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
@@ -42,15 +42,6 @@ export function CommunityServicesPage({ onNavigate }: PageProps) {
                     <h3 className="cs-title">{item.title}</h3>
                     <p className="cs-place">{item.place}</p>
                     <p className="cs-text">{item.text}</p>
-                    <a
-                      className="cs-link"
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${t("research.communityServices.readMore")}: ${item.title} (${t("research.communityServices.newTab")})`}
-                    >
-                      {t("research.communityServices.readMore")}
-                    </a>
                   </div>
                 </li>
               ))}
