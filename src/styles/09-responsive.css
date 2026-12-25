@@ -240,7 +240,7 @@ img, video, canvas, svg { max-width: 100%; }
  
 /* Program panel */
 @media (max-width: 1024px) {
-  .acad-prog-panel  { display: flex !important; flex-direction: column !important; min-height: auto !important; }
+  .acad-prog-panel  { min-height: auto !important; }
   .acad-prog-img    { height: 300px !important; order: 0 !important; }
   .acad-prog-content { order: 1 !important; padding: 44px 36px !important; border-left: none !important; border-top: 4px solid var(--orange) !important; }
 }
@@ -298,7 +298,7 @@ img, video, canvas, svg { max-width: 100%; }
   .res-hero-left  { padding: 60px 40px !important; min-height: auto !important; }
   .res-hero-stats { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
   .res-hero-stat  { border-right: none !important; margin-right: 0 !important; }
-  .res-group-panel { display: flex !important; flex-direction: column !important; min-height: auto !important; }
+  .res-group-panel { min-height: auto !important; }
   .res-group-img   { height: 280px !important; }
   .res-group-content { padding: 44px 36px !important; border-left: none !important; border-top: 4px solid var(--orange) !important; }
   .res-cta-inner { grid-template-columns: 1fr !important; gap: 32px !important; padding: 0 40px !important; }

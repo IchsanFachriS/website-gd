@@ -110,3 +110,30 @@
   #root .wiq-app-tile { grid-column: span 2; }
   #root .wiq-app-tile:nth-child(-n+2) { grid-column: span 3; }
 }
+
+/* ---- Riset: panel kelompok keahlian jadi kartu di dalam tepi halaman.
+   Gambarnya hanya 324px, jadi jangan dibesarkan jauh dari itu. ---- */
+#root .res-group-panel { width: calc(100% - 48px); max-width: 1152px; margin: 8px auto 0; border-radius: 14px; overflow: hidden; }
+@media (min-width: 1400px) {
+  #root .res-group-panel { max-width: 1272px; }
+  /* Layar lebar: menu atas dan semua isi memakai garis tepi yang sama dengan .gd-container */
+  .gd-header-inner, #root :is(.acad-spec-header, .acad-spec-grid, .wiq-inner, .wiq-app-grid) { max-width: 1320px; }
+  #root :is(.res-labs-header, .res-labs-grid, .wiq-disc-header-grid) { max-width: none; }
+  #root .wiq-app-feat { max-width: 1272px; }
+  #root :is(.res-hero-left, .acad-hero-left, .wiq-hero-text) { padding-left: calc((100vw - 1272px) / 2); }
+  #root :is(.res-groups-tabs, .acad-prog-tabs, .wiq-disc-tabnav, .wiq-disc-header) { padding-left: calc((100% - 1272px) / 2); padding-right: calc((100% - 1272px) / 2); }
+}
+@media (min-width: 769px) {
+  #root .res-group-panel { grid-template-columns: 400px 1fr; min-height: 400px; }
+  #root .res-group-img { height: auto !important; }
+  #root .res-group-img img { position: absolute; inset: 0; }
+  #root .res-group-content { padding: 40px 56px !important; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  #root .res-group-panel { grid-template-columns: 340px 1fr; min-height: 340px !important; }
+  #root .res-group-content { padding: 36px 36px !important; }
+}
+@media (max-width: 768px) {
+  #root .res-group-panel { width: calc(100% - 32px); margin-top: 16px; }
+  #root .res-group-content { padding: 28px 22px 32px !important; }
+}
