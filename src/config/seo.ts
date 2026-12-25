@@ -127,7 +127,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
   "community-services": {
     title: "Pengabdian Masyarakat | Teknik Geodesi & Geomatika ITB",
-    description: "Pengabdian Masyarakat — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    description: "Pengabdian masyarakat Teknik Geodesi dan Geomatika ITB: kesiapsiagaan bencana, pemetaan desa, serta kegiatan di wilayah pesisir dan kepulauan.",
     path: "/research/community-services",
   },
   "publications": {
@@ -192,7 +192,7 @@ const PAGE_SEO: Record<string, SEOData> = {
  * Kalau isinya sudah ada, hapus kuncinya dari daftar ini.
  */
 const COMING_SOON = new Set([
-  "community-services", "publications", "laboratories", "collaboration",
+  "publications", "laboratories", "collaboration",
   "student-organizations", "scholarships", "student-activities", "student-data",
   "announcements", "career-alumni", "student-facilities",
 ]);

@@ -14,6 +14,7 @@ const DoctoralPage = lazy(() => import("@/pages/academics/DoctoralPage").then((m
 const ProfessionalPage = lazy(() => import("@/pages/academics/ProfessionalPage").then((m) => ({ default: m.ProfessionalPage })));
 const ResearchPage = lazy(() => import("@/pages/research/ResearchPage").then((m) => ({ default: m.ResearchPage })));
 const ResearchGroupsPage = lazy(() => import("@/pages/research/ResearchGroupsPage").then((m) => ({ default: m.ResearchGroupsPage })));
+const CommunityServicesPage = lazy(() => import("@/pages/research/CommunityServicesPage").then((m) => ({ default: m.CommunityServicesPage })));
 const StudentAffairsPage = lazy(() => import("@/pages/student-affairs/StudentAffairsPage").then((m) => ({ default: m.StudentAffairsPage })));
 const AchievementsPage = lazy(() => import("@/pages/student-affairs/AchievementsPage").then((m) => ({ default: m.AchievementsPage })));
 const ContactPage = lazy(() => import("@/pages/contact/ContactPage").then((m) => ({ default: m.ContactPage })));
@@ -78,9 +79,7 @@ export function PageRouter({
       return <ResearchGroupsPage onNavigate={onNavigate} />;
 
     case "community-services":
-      return (
-        <GenericPage title="Community Services" parent="Research" onNavigate={onNavigate} />
-      );
+      return <CommunityServicesPage onNavigate={onNavigate} />;
 
     case "publications":
       return (
