@@ -102,11 +102,14 @@ function cleanMarks(text: string | null): string | null {
 function Slide({
   slide,
   state,
+  loadImage,
   lang,
   onNavigate,
 }: {
   slide: BannerSlide;
   state: "active" | "leaving" | "idle";
+  /** Hanya foto yang tampil dan tetangganya yang diunduh, supaya foto pertama cepat muncul. */
+  loadImage: boolean;
   lang: "en" | "id";
   onNavigate?: (page: string) => void;
 }) {
@@ -127,7 +130,7 @@ function Slide({
       aria-hidden={state !== "active"}
     >
       <div className="gd-banner-img-wrap">
-        {resolvedImage && !imgError ? (
+        {resolvedImage && !imgError ? loadImage && (
           <img
             src={resolvedImage}
             alt=""
@@ -271,6 +274,7 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
             key={slide.id}
             slide={slide}
             state={i === current ? "active" : i === move?.from ? "leaving" : "idle"}
+            loadImage={i === move?.from || [0, 1, slides.length - 1].includes((i - current + slides.length) % slides.length)}
             lang={lang}
             onNavigate={onNavigate}
           />

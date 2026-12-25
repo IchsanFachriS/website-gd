@@ -263,7 +263,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
 
   return (
     <div style={{ fontFamily: "var(--font-body)" }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 480px) {
           .s3-subnav-btn { padding: 13px 12px !important; font-size: 14px !important; }
         }
@@ -271,7 +271,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
           .s3-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .s3-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
         }
-      `}</style>
+      ` }} />
 
       <Breadcrumb
         items={[

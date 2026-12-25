@@ -10,7 +10,7 @@
  *
  * Contoh:
  *   imgUrl('img/logo.png')     → '/website-gd/img/logo.png'
- *   pageUrl('academics')       → '/website-gd/academics'
+ *   pageUrl('academics')       → '/website-gd/academics/'
  *   pageUrl('')                → '/website-gd/'
  */
 
@@ -34,6 +34,6 @@ export function imgUrl(path: string): string {
 export function pageUrl(path: string): string {
   if (!path) return BASE;
   const p = path.startsWith('/') ? path.slice(1) : path;
-  // Hilangkan trailing slash kecuali root
-  return `${BASE}${p}`.replace(/\/$/, '') || '/';
+  // Selalu diakhiri '/', sama dengan alamat resmi tiap halaman di server (folder berisi index.html)
+  return `${BASE}${p}`.replace(/\/*$/, '/');
 }

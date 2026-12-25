@@ -9,6 +9,8 @@
 | Nama menu | bagian `nav` di kedua file `src/i18n` |
 | Susunan menu | `src/config/navigation.ts` |
 | Judul dan deskripsi di Google | `src/config/seo.ts` |
+| Halaman "coming soon" yang isinya sudah siap | hapus dari daftar `COMING_SOON` di `src/config/seo.ts`, supaya masuk Google dan sitemap |
+| `robots.txt` | `public/robots.txt` (`sitemap.xml` dibuat otomatis saat build) |
 | Data alumni di home | `ALUMNI` di `src/pages/home/WhatIs.tsx` |
 | Postingan Instagram di home | tempel tautan postingan di baris paling atas `src/config/instagram.ts` |
 | Menu dan tautan di footer | `src/components/layout/Footer.tsx` |

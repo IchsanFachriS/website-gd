@@ -327,14 +327,14 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
 
   return (
     <div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 768px) {
           .vmt-fitb-grid { grid-template-columns: 1fr !important; }
         }
         @media (max-width: 480px) {
           .vmt-subnav-btn { padding: 14px 14px !important; font-size: 14px !important; letter-spacing: 0.05em !important; }
         }
-      `}</style>
+      ` }} />
 
       <Breadcrumb
         items={[

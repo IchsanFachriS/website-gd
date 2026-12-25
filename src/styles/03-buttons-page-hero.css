@@ -96,10 +96,10 @@
   color: rgba(255,255,255,0.45);
   margin-bottom: 16px;
 }
-.gd-breadcrumb button {
+.gd-breadcrumb :is(a, button) {
   color: rgba(255,255,255,0.45);
   transition: color var(--transition);
   cursor: pointer;
 }
-.gd-breadcrumb button:hover { color: var(--orange); }
+.gd-breadcrumb :is(a, button):hover { color: var(--orange); }
 .gd-breadcrumb span { color: rgba(255,255,255,0.25); }

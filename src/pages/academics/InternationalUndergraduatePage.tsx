@@ -334,7 +334,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
     <div style={{ fontFamily: "var(--font-body)" }}>
 
       {/* ── All responsive overrides via <style> ── */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* Two-col → single col at 900px */
         .iup-two-col {
           display: grid;
@@ -514,7 +514,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           .iup-cta-banner-title { font-size: 16px !important; }
           .iup-cta-banner-btn { font-size: 14px !important; padding: 13px 22px !important; }
         }
-      `}</style>
+      ` }} />
 
       {/* ── Breadcrumb ── */}
       <Breadcrumb

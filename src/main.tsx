@@ -1,6 +1,7 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
+import { resolvePageFromPathname } from "@/config/routes";
 
 // Kalau file halaman gagal diunduh (koneksi putus), muat ulang sekali saja.
 window.addEventListener("vite:preloadError", () => {
@@ -12,8 +13,14 @@ window.addEventListener("vite:preloadError", () => {
   } catch { /* sessionStorage diblokir: biarkan */ }
 });
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const root = document.getElementById("root")!;
+const app = <StrictMode><App /></StrictMode>;
+
+// HTML hasil build sudah berisi halamannya: React tinggal melanjutkan. Kalau alamatnya
+// tidak punya HTML sendiri (server mengirim HTML beranda), halaman digambar dari awal.
+if (root.dataset.page && root.dataset.page === resolvePageFromPathname(window.location.pathname)) {
+  hydrateRoot(root, app);
+} else {
+  root.textContent = "";
+  createRoot(root).render(app);
+}

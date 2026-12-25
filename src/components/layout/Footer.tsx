@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { imgUrl } from "@/utils/basePath";
 import { useLanguage } from "@/i18n";
+import { PageLink } from "@/components/shared/PageLink";
 
 interface FooterProps {
   onNavigate?: (page: string) => void;
@@ -13,7 +14,7 @@ function LogoBrand() {
   return (
     <div className="gd-footer-logo">
       {!imgError ? (
-        <img src={imgUrl("img/logo.png")} alt="Logo Institut Teknologi Bandung"
+        <img loading="lazy" src={imgUrl("img/logo.png")} alt="Logo Institut Teknologi Bandung"
           style={{ width: "52px", height: "52px", objectFit: "contain", flexShrink: 0 }}
           onError={() => setImgError(true)} />
       ) : (
@@ -42,8 +43,7 @@ function AccredBadge({ href, src, alt, fallbackText, title }: {
   return (
     <a href={href} target="_blank" rel="noreferrer" title={title} className="gd-footer-badge">
       {!imgError ? (
-        <img src={src} alt={alt}
-          
+        <img loading="lazy" src={src} alt={alt}
           onError={() => setImgError(true)} />
       ) : (
         <span style={{
@@ -57,7 +57,9 @@ function AccredBadge({ href, src, alt, fallbackText, title }: {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
-  const year = new Date().getFullYear();
+  // Tahun saat build dulu (harus sama dengan HTML hasil build), lalu tahun sebenarnya
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => { setYear(new Date().getFullYear()); }, []);
   const { t } = useLanguage();
 
   const navigate = (page: string) => {
@@ -136,7 +138,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <ul>
                 {col.links.map((link) => (
                   <li key={link.page}>
-                    <button onClick={() => navigate(link.page)}>{link.label}</button>
+                    <PageLink page={link.page} onGo={() => navigate(link.page)}>{link.label}</PageLink>
                   </li>
                 ))}
               </ul>
@@ -145,9 +147,9 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Contact CTA + Accreditation */}
           <div className="gd-footer-cta">
-            <button className="gd-btn gd-btn--outline" onClick={() => navigate("contact-us")}>
+            <PageLink page="contact-us" className="gd-btn gd-btn--outline" onGo={() => navigate("contact-us")}>
               {t("common.contactUs")}
-            </button>
+            </PageLink>
           </div>
         </div>
 

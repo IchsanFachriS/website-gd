@@ -235,7 +235,7 @@ export function MasterPage({ onNavigate }: PageProps) {
 
   return (
     <div style={{ fontFamily: "var(--font-body)" }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .s2-sem-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
@@ -249,7 +249,7 @@ export function MasterPage({ onNavigate }: PageProps) {
         @media (max-width: 480px) {
           .s2-subnav-btn { padding: 13px 12px !important; font-size: 14px !important; }
         }
-      `}</style>
+      ` }} />
 
       <Breadcrumb
         items={[

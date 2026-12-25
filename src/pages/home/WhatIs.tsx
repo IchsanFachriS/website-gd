@@ -113,7 +113,7 @@ function AlumniSlider() {
 
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .alumni-wrap {
           position: relative;
           width: 100%;
@@ -153,12 +153,13 @@ function AlumniSlider() {
             background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.72) 50%, rgba(0,0,0,0.25) 80%, transparent 100%);
           }
         }
-      `}</style>
+      ` }} />
 
       <div className="alumni-wrap">
         {!imgErrors[current] ? (
           <img
             key={current}
+            loading="lazy"
             src={imgUrl(alumni.photo)}
             alt={alumni.name}
             onError={() => setImgErrors(p => ({ ...p, [current]: true }))}
@@ -404,6 +405,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                 <AlumniSlider />
               ) : tab.image ? (
                 <img
+                  loading="lazy"
                   src={imgUrl(tab.image)}
                   alt={tab.imageAlt}
                   className="gd-tabblock-img"

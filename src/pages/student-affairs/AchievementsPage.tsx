@@ -175,7 +175,7 @@ export function AchievementsPage({ onNavigate }: PageProps) {
 
   return (
     <div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .ach-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -187,7 +187,7 @@ export function AchievementsPage({ onNavigate }: PageProps) {
         @media (max-width: 600px) {
           .ach-grid { grid-template-columns: 1fr; }
         }
-      `}</style>
+      ` }} />
 
       <Breadcrumb
         items={[

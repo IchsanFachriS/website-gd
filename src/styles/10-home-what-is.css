@@ -260,11 +260,11 @@
   .gd-footer-address        { font-size: 14px; }
   .gd-footer-contact-info a { font-size: 14px; }
   .gd-footer-col a,
-  .gd-footer-col button     { font-size: 14px; }
+  .gd-footer-col :is(a, button)     { font-size: 14px; }
 
   /* ── Dropdown nav ── */
   .gd-dropdown li a,
-  .gd-dropdown li button    { font-size: 15px; }
+  .gd-dropdown li :is(a, button)    { font-size: 15px; }
 
   /* ── Timeline body ── */
   .gd-timeline-body p       { font-size: 15px; line-height: 1.75; }

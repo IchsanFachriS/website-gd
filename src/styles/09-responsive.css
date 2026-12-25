@@ -51,7 +51,7 @@ img, video, canvas, svg { max-width: 100%; }
   .gd-mobile-menu  { width: 100%; }
   .gd-mobile-inner { padding: 68px 16px 36px; }
   .gd-mobile-link  { font-size: 14px; padding: 12px 0; }
-  .gd-mobile-sub li button { font-size: 12px; }
+  .gd-mobile-sub li :is(a, button) { font-size: 12px; }
 }
  
 /* ============================================================

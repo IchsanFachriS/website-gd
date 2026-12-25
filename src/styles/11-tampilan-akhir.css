@@ -60,20 +60,20 @@ body { font-size: 16px; }
 .gd-nav-item.active .gd-dropdown,
 .gd-nav-item:has(:focus-visible) .gd-dropdown { opacity: 1; visibility: visible; pointer-events: auto; clip-path: inset(0 -40px -50px -40px); }
 .gd-dropdown ul { padding: 10px 0 14px; }
-.gd-dropdown li a, .gd-dropdown li button { font-family: var(--font-body); font-size: 16px; font-weight: 500; letter-spacing: 0; line-height: 1.3; color: var(--white); border: none; padding: 11px 24px 11px 16px; transition: background var(--transition), padding var(--transition); }
-.gd-dropdown li a:hover, .gd-dropdown li button:hover, .gd-dropdown li button:focus-visible { background: var(--blue); color: var(--white); padding-left: 22px; padding-right: 18px; }
+.gd-dropdown li a, .gd-dropdown li :is(a, button) { font-family: var(--font-body); font-size: 16px; font-weight: 500; letter-spacing: 0; line-height: 1.3; color: var(--white); border: none; padding: 11px 24px 11px 16px; transition: background var(--transition), padding var(--transition); }
+.gd-dropdown li a:hover, .gd-dropdown li :is(a, button):hover, .gd-dropdown li :is(a, button):focus-visible { background: var(--blue); color: var(--white); padding-left: 22px; padding-right: 18px; }
 
 /* Menu HP */
 .gd-mobile-menu { background: var(--blue); }
-.gd-mobile-menu :is(.gd-mobile-link, .gd-mobile-sub li button, .gd-mobile-aux a:not(.gd-mobile-admission), .gd-mobile-aux button):hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.gd-mobile-menu :is(.gd-mobile-link, .gd-mobile-sub li :is(a, button), .gd-mobile-aux a:not(.gd-mobile-admission), .gd-mobile-aux :is(a, button)):hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .gd-burger span { background: var(--white); height: 3px; border-radius: 2px; }
 .gd-mobile-item, .gd-mobile-aux { border: none; }
 .gd-mobile-close { border: none; color: var(--white); }
 .gd-mobile-close svg { width: 28px; height: 28px; }
 .gd-mobile-link { font-size: 19px; letter-spacing: 0.03em; padding: 12px 0 6px; }
 .gd-mobile-sub { padding: 0 0 10px; }
-.gd-mobile-sub li button { font-size: 16px; color: rgba(255,255,255,0.92); padding: 7px 0; }
-.gd-mobile-aux a, .gd-mobile-aux button { font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+.gd-mobile-sub li :is(a, button) { font-size: 16px; color: rgba(255,255,255,0.92); padding: 7px 0; }
+.gd-mobile-aux a, .gd-mobile-aux :is(a, button) { font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
 .gd-mobile-aux .gd-mobile-admission { border-radius: 999px; padding: 10px 24px; color: var(--navy-dark) !important; }
 
 /* ---- Slider beranda ---- */
@@ -188,9 +188,9 @@ body { font-size: 16px; }
 /* ---- Halaman dalam: jejak halaman + judul di atas foto ---- */
 .gd-crumbbar { background: var(--white); padding: 14px 0; }
 .gd-breadcrumb { margin: 0; gap: 10px; flex-wrap: wrap; font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy-dark); }
-.gd-breadcrumb span, .gd-breadcrumb button { color: var(--navy-dark); }
-.gd-breadcrumb button { display: inline-flex; align-items: center; gap: 14px; letter-spacing: inherit; text-transform: inherit; }
-.gd-breadcrumb button:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.gd-breadcrumb span, .gd-breadcrumb :is(a, button) { color: var(--navy-dark); }
+.gd-breadcrumb :is(a, button) { display: inline-flex; align-items: center; gap: 14px; letter-spacing: inherit; text-transform: inherit; }
+.gd-breadcrumb :is(a, button):hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 .gd-breadcrumb svg { width: 20px; height: 20px; }
 .gd-breadcrumb-item { display: flex; align-items: center; gap: 10px; }
 
@@ -292,8 +292,8 @@ body { font-size: 16px; }
 .gd-footer-address, .gd-footer-contact-info a { font-size: 15px; line-height: 1.6; color: var(--white); }
 .gd-footer-col-title { border: none; padding: 0; margin-bottom: 14px; font-size: 18px; font-weight: 600; }
 .gd-footer-col ul { gap: 9px; }
-.gd-footer-col a, .gd-footer-col button { font-size: 17px; font-weight: 500; line-height: 1.3; color: var(--white); }
-.gd-footer-col button:hover, .gd-footer-contact-info a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+.gd-footer-col a, .gd-footer-col :is(a, button) { font-size: 17px; font-weight: 500; line-height: 1.3; color: var(--white); }
+.gd-footer-col :is(a, button):hover, .gd-footer-contact-info a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
 .gd-footer-cta .gd-btn--outline { color: var(--orange); border-color: var(--orange); }
 .gd-footer-cta .gd-btn--outline:hover { background: var(--orange); border-color: var(--orange); color: var(--navy-dark); }
 .gd-footer-social { gap: 14px; }
@@ -319,9 +319,9 @@ body { font-size: 16px; }
 @media (min-width: 769px) {
   .gd-page-section p, .gd-page-section-alt p, .gd-page-section-navy p, .gd-page-section-blue p { font-size: 16px; line-height: 1.65; }
   .gd-topbar-nav a { font-size: 15px; }
-  .gd-dropdown li button { font-size: 16px; }
+  .gd-dropdown li :is(a, button) { font-size: 16px; }
   .gd-footer-address, .gd-footer-contact-info a { font-size: 15px; }
-  .gd-footer-col button { font-size: 17px; }
+  .gd-footer-col :is(a, button) { font-size: 17px; }
   .gd-history-body, .gd-tabblock-body, .gd-coming-soon-body { font-size: 17px; line-height: 1.65; }
   .gd-section-kicker { font-size: 17px; }
   .gd-timeline-body p { font-size: 16px; }
@@ -402,7 +402,7 @@ body { font-size: 16px; }
   .gd-footer { padding-top: 56px; }
   .gd-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
   .gd-footer-brand, .gd-footer-cta { grid-column: 1 / -1; }
-  .gd-footer-col button { font-size: 16px; }
+  .gd-footer-col :is(a, button) { font-size: 16px; }
 }
 @media (max-width: 520px) {
   .gd-logo { gap: 9px; }

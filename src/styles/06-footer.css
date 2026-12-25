@@ -45,7 +45,7 @@
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 .gd-footer-col ul { display: flex; flex-direction: column; gap: 8px; }
-.gd-footer-col a, .gd-footer-col button {
+.gd-footer-col a, .gd-footer-col :is(a, button) {
   font-size: 13px;
   color: rgba(255,255,255,0.55);
   transition: color var(--transition);
@@ -56,7 +56,7 @@
   border: none;
   font-family: var(--font-body);
 }
-.gd-footer-col a:hover, .gd-footer-col button:hover { color: var(--orange); }
+.gd-footer-col a:hover, .gd-footer-col :is(a, button):hover { color: var(--orange); }
 
 .gd-footer-cta { display: flex; flex-direction: column; gap: 24px; }
 .gd-footer-cta .gd-btn--outline { color: var(--white); border-color: rgba(255,255,255,0.3); }

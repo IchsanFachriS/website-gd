@@ -4,13 +4,14 @@ import { Navbar } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getUrlForPage, resolvePageFromPathname } from "@/config/routes";
 import { updateSEO } from "@/config/seo";
+import { currentPath } from "@/utils/currentPath";
 import { LanguageProvider } from "@/i18n";
 import { PageRouter } from "./PageRouter";
 
 // ── Inner App (inside LanguageProvider) ───────────────────────
 function AppInner() {
   const [currentPage, setCurrentPage] = useState(() =>
-    resolvePageFromPathname(window.location.pathname)
+    resolvePageFromPathname(currentPath())
   );
 
   const handleNavigate = (page: string) => {

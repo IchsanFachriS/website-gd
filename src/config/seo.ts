@@ -1,6 +1,7 @@
 // ============================================================
-// utils/seo.ts
-// Dynamic meta tags & JSON-LD structured data per page
+// config/seo.ts
+// Judul, deskripsi, dan data terstruktur tiap halaman.
+// Dipakai dua kali: saat build (ditulis ke HTML) dan di browser (saat pindah halaman).
 // ============================================================
 
 interface SEOData {
@@ -10,6 +11,8 @@ interface SEOData {
   path: string;
   type?: "website" | "article";
 }
+
+import { getUrlForPage, resolvePageFromPathname } from "@/config/routes";
 
 const SITE_NAME = "Teknik Geodesi & Geomatika | FITB ITB";
 const BASE_URL = "https://gd.fitb.itb.ac.id";
@@ -81,9 +84,9 @@ const PAGE_SEO: Record<string, SEOData> = {
   iup: {
     title: "IUP Geodesi ITB — International Undergraduate Program Geodesy & Geomatics",
     description:
-      "IUP GD ITB: International Undergraduate Program Teknik Geodesi dan Geomatika ITB. Program sarjana internasional berbahasa Inggris, ASIIN-accredited, dengan wajib satu semester exchange ke universitas mitra di Jerman dan Malaysia. Pendaftaran Batch 2 dibuka April–Mei 2026.",
+      "IUP GD ITB: International Undergraduate Program Teknik Geodesi dan Geomatika ITB. Program sarjana internasional berbahasa Inggris, ASIIN-accredited, dengan wajib satu semester exchange ke universitas mitra di Jerman dan Malaysia.",
     keywords:
-      "IUP geodesi ITB, IUP GD ITB, IUP geomatics ITB, international undergraduate program geodesi, IUP FITB ITB, kuliah internasional geodesi ITB, geodesy international program ITB, program sarjana internasional geodesi, IUP teknik geodesi, IUP geomatika ITB, english program geodesi bandung, exchange geodesi ITB, TUM geodesi, TUHH geodesi, UTM Malaysia geodesi, ASIIN geodesi ITB, IUP batch 2 geodesi 2026, daftar IUP geodesi ITB, admission IUP geodesi, biaya IUP geodesi ITB, UKT IUP geodesi",
+      "IUP geodesi ITB, IUP GD ITB, IUP geomatics ITB, international undergraduate program geodesi, IUP FITB ITB, kuliah internasional geodesi ITB, geodesy international program ITB, program sarjana internasional geodesi, IUP teknik geodesi, IUP geomatika ITB, english program geodesi bandung, exchange geodesi ITB, TUM geodesi, TUHH geodesi, UTM Malaysia geodesi, ASIIN geodesi ITB, daftar IUP geodesi ITB, admission IUP geodesi, biaya IUP geodesi ITB, UKT IUP geodesi",
     path: "/academics/iup",
   },
   research: {
@@ -154,7 +157,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
   "student-achievements": {
     title: "Prestasi Mahasiswa | Teknik Geodesi & Geomatika ITB",
-    description: "Prestasi Mahasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    description: "Daftar prestasi mahasiswa Teknik Geodesi dan Geomatika ITB dalam lomba dan kompetisi, dari karya tulis dan poster ilmiah hingga jurnalistik.",
     path: "/student-affairs/student-achievements",
   },
   "student-activities": {
@@ -184,40 +187,99 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
 };
 
-// ── Update document meta tags ────────────────────────────────
+/**
+ * Halaman yang isinya masih "coming soon". Tidak dimasukkan ke Google dan sitemap dulu.
+ * Kalau isinya sudah ada, hapus kuncinya dari daftar ini.
+ */
+const COMING_SOON = new Set([
+  "professional", "community-services", "publications", "laboratories", "collaboration",
+  "student-organizations", "scholarships", "student-activities", "student-data",
+  "announcements", "career-alumni", "student-facilities",
+]);
+
+/** Semua halaman yang ditulis menjadi file HTML saat build. */
+export const PRERENDER_PAGES = Object.entries(PAGE_SEO).map(([key, seo]) => ({ key, path: seo.path }));
+
+/** Alamat resmi: selalu diakhiri "/", karena tiap halaman adalah folder berisi index.html. */
+const canonicalUrl = (path: string) => `${BASE_URL}${path}`.replace(/\/*$/, "/");
+
+/** Kunci alias (misalnya "students-data") disamakan dengan kunci utamanya. */
+function resolveKey(pageKey: string): string {
+  if (PAGE_SEO[pageKey]) return pageKey;
+  const main = resolvePageFromPathname(getUrlForPage(pageKey));
+  return PAGE_SEO[main] ? main : "home";
+}
+
+interface HeadTag { attr: "name" | "property"; key: string; value: string }
+
+function getHead(pageKey: string) {
+  const key = resolveKey(pageKey);
+  const seo = PAGE_SEO[key];
+  const url = canonicalUrl(seo.path);
+  const name = (k: string, value: string): HeadTag => ({ attr: "name", key: k, value });
+  const property = (k: string, value: string): HeadTag => ({ attr: "property", key: k, value });
+
+  return {
+    title: seo.title,
+    canonical: url,
+    tags: [
+      name("description", seo.description),
+      name("keywords", seo.keywords || PAGE_SEO.home.keywords || ""),
+      name("robots", COMING_SOON.has(key)
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"),
+      property("og:type", seo.type || "website"),
+      property("og:site_name", SITE_NAME),
+      property("og:title", seo.title),
+      property("og:description", seo.description),
+      property("og:url", url),
+      property("og:image", DEFAULT_IMAGE),
+      property("og:image:width", "1024"),
+      property("og:image:height", "576"),
+      property("og:locale", "id_ID"),
+      name("twitter:card", "summary_large_image"),
+      name("twitter:title", seo.title),
+      name("twitter:description", seo.description),
+      name("twitter:image", DEFAULT_IMAGE),
+    ],
+    jsonLd: getJsonLd(key, seo),
+  };
+}
+
+// ── Saat build: ditulis ke file HTML ─────────────────────────
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+export function getHeadHtml(pageKey: string): string {
+  const head = getHead(pageKey);
+  return [
+    `<title>${escapeHtml(head.title)}</title>`,
+    `<link rel="canonical" href="${head.canonical}" />`,
+    ...head.tags.map((t) => `<meta ${t.attr}="${t.key}" content="${escapeHtml(t.value)}" />`),
+    `<script type="application/ld+json" data-seo="jsonld">${head.jsonLd.replace(/</g, "\\u003c")}</script>`,
+  ].join("\n    ");
+}
+
+export function getSitemap(): string {
+  const urls = PRERENDER_PAGES
+    .filter(({ key }) => !COMING_SOON.has(key))
+    .map(({ path }) => `  <url><loc>${canonicalUrl(path)}</loc></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+}
+
+// ── Di browser: diperbarui saat pindah halaman ───────────────
 export function updateSEO(pageKey: string): void {
-  const seo = PAGE_SEO[pageKey] || PAGE_SEO.home;
-  const url = `${BASE_URL}${seo.path}`;
+  const head = getHead(pageKey);
+  document.title = head.title;
+  setLink("canonical", head.canonical);
+  for (const t of head.tags) setMeta(t.key, t.value, t.attr);
 
-  // Title
-  document.title = seo.title;
-
-  // Meta description
-  setMeta("description", seo.description);
-
-  // Meta keywords
-  setMeta("keywords", seo.keywords || PAGE_SEO.home.keywords || "");
-
-  // Canonical URL
-  setLink("canonical", url);
-
-  // Open Graph
-  setMeta("og:title", seo.title, "property");
-  setMeta("og:description", seo.description, "property");
-  setMeta("og:url", url, "property");
-  setMeta("og:type", seo.type || "website", "property");
-  setMeta("og:site_name", SITE_NAME, "property");
-  setMeta("og:image", DEFAULT_IMAGE, "property");
-  setMeta("og:locale", "id_ID", "property");
-
-  // Twitter Card
-  setMeta("twitter:card", "summary_large_image", "name");
-  setMeta("twitter:title", seo.title, "name");
-  setMeta("twitter:description", seo.description, "name");
-  setMeta("twitter:image", DEFAULT_IMAGE, "name");
-
-  // JSON-LD Structured Data
-  updateJsonLd(pageKey, seo);
+  document.querySelector('script[data-seo="jsonld"]')?.remove();
+  const script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.setAttribute("data-seo", "jsonld");
+  script.textContent = head.jsonLd;
+  document.head.appendChild(script);
 }
 
 // ── Helper: set or create meta tag ───────────────────────────
@@ -253,11 +315,7 @@ function setLink(rel: string, href: string): void {
 }
 
 // ── JSON-LD Structured Data ──────────────────────────────────
-function updateJsonLd(pageKey: string, seo: SEOData): void {
-  // Remove existing
-  const existing = document.querySelector('script[data-seo="jsonld"]');
-  if (existing) existing.remove();
-
+function getJsonLd(pageKey: string, seo: SEOData): string {
   const schemas: object[] = [];
 
   // Organization schema (always)
@@ -286,12 +344,12 @@ function updateJsonLd(pageKey: string, seo: SEOData): void {
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+62-22-2530701",
-      email: "info@gd.fitb.itb.ac.id",
+      email: "geodesigeomatikaitb@gmail.com",
       contactType: "general inquiry",
     },
     sameAs: [
       "https://www.instagram.com/geodesigeomatika.itb/",
-      "https://www.youtube.com/@geodesigeomatika",
+      "https://www.youtube.com/@programstuditeknikgeodesid117",
       "https://www.linkedin.com/school/geodesy-and-geomatics-engineering-itb/",
     ],
   });
@@ -302,11 +360,6 @@ function updateJsonLd(pageKey: string, seo: SEOData): void {
       "@type": "WebSite",
       name: SITE_NAME,
       url: BASE_URL,
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${BASE_URL}/?s={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
     });
   }
 
@@ -331,15 +384,7 @@ function updateJsonLd(pageKey: string, seo: SEOData): void {
     schemas.push(getCourseSchema(pageKey));
   }
 
-  // Create script tag
-  const script = document.createElement("script");
-  script.type = "application/ld+json";
-  script.setAttribute("data-seo", "jsonld");
-  script.textContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": schemas,
-  });
-  document.head.appendChild(script);
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": schemas });
 }
 
 // ── Breadcrumb helper ────────────────────────────────────────
@@ -348,13 +393,13 @@ function getBreadcrumbs(
   seo: SEOData
 ): { name: string; url: string }[] {
   const crumbs: { name: string; url: string }[] = [
-    { name: "Home", url: BASE_URL },
+    { name: "Home", url: canonicalUrl("/") },
   ];
 
   const parts = seo.path.split("/").filter(Boolean);
 
   if (parts.length === 1) {
-    crumbs.push({ name: seo.title.split("|")[0].trim(), url: `${BASE_URL}${seo.path}` });
+    crumbs.push({ name: seo.title.split("|")[0].trim(), url: canonicalUrl(seo.path) });
   } else if (parts.length === 2) {
     // Parent
     const parentMap: Record<string, string> = {
@@ -364,11 +409,11 @@ function getBreadcrumbs(
     };
     crumbs.push({
       name: parentMap[parts[0]] || parts[0],
-      url: `${BASE_URL}/${parts[0]}`,
+      url: canonicalUrl(`/${parts[0]}`),
     });
     crumbs.push({
       name: seo.title.split("|")[0].trim(),
-      url: `${BASE_URL}${seo.path}`,
+      url: canonicalUrl(seo.path),
     });
   }
 
@@ -426,7 +471,7 @@ function getCourseSchema(pageKey: string): object {
       timeRequired: "P4Y",
       inLanguage: "en",
       availableLanguage: "en",
-      url: `${BASE_URL}/academics/iup`,
+      url: canonicalUrl("/academics/iup"),
       courseCode: "IUP-GD-ITB",
       teaches: [
         "Geodesy",

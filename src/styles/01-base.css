@@ -56,6 +56,9 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; border: none; background: none; font: inherit; }
+.gd-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Tautan antarhalaman, tampil seperti tombol */
+.gd-pagelink { display: inline-block; cursor: pointer; letter-spacing: normal; text-transform: none; text-align: center; }
 ul { list-style: none; }
 address { font-style: normal; }
 

@@ -21,7 +21,7 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
 
   return (
     <div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .history-layout {
           display: grid;
           grid-template-columns: 1fr 1fr;
@@ -43,7 +43,7 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
         }
         .history-timeline { position: relative; }
         .history-timeline-item { background: var(--off-white); padding: 8px 24px; margin-bottom: 8px; }
-      `}</style>
+      ` }} />
 
       <Breadcrumb
         items={[

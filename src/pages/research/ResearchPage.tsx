@@ -135,7 +135,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
   return (
     <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .res-root { --easing: cubic-bezier(.16,1,.3,1); }
 
         /* ── HERO ── */
@@ -534,7 +534,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           .res-labs-grid { grid-template-columns: 1fr; }
           .res-cta-inner { padding: 0 24px; }
         }
-      `}</style>
+      ` }} />
 
       <div className="res-root">
 

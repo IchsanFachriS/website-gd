@@ -121,7 +121,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
           HERO — split: text left (top-aligned), 1 photo right
           Responsive: stacks on mobile
       ════════════════════════════════════════════════ */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .wiq-hero {
           display: grid;
           grid-template-columns: 1fr 1fr;
@@ -184,7 +184,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             flex: 1 1 40% !important;
           }
         }
-      `}</style>
+      ` }} />
 
       <section className="wiq-hero">
         {/* Left: text — top-aligned */}
@@ -261,7 +261,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
       {/* ════════════════════════════════════════════════
           RESPONSIVE CSS FOR ALL SECTIONS
       ════════════════════════════════════════════════ */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         /* ─ Section wrapper ─ */
         .wiq-section-pad { padding: 88px 80px; }
         .wiq-inner       { max-width: 1200px; margin: 0 auto; }
@@ -327,7 +327,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
           .wiq-tech-grid  { grid-template-columns: 1fr; }
           .wiq-app-grid   { grid-template-columns: 1fr; }
         }
-      `}</style>
+      ` }} />
 
       {/* ════════════════════════════════════════════════
           TWO DISCIPLINES
@@ -489,12 +489,12 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
       </section>
 
       {/* ── Keyframes ── */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes wiq-fadein {
           from { opacity: 0; transform: translateY(20px); }
           to   { opacity: 1; transform: translateY(0); }
         }
-      `}</style>
+      ` }} />
     </main>
   );
 }

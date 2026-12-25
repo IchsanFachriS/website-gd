@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { imgUrl, pageUrl } from "@/utils/basePath";
 import { getNavItems } from "@/config/navigation";
 import { resolvePageFromPathname } from "@/config/routes";
+import { PageLink } from "@/components/shared/PageLink";
 import type { NavItem } from "@/types";
 import { useLanguage, type Lang } from "@/i18n";
 
@@ -275,7 +276,7 @@ export function Navbar({ onNavigate }: HeaderProps) {
         <div className="gd-header-inner">
 
           {/* ── Logo ── */}
-          <button className="gd-logo" onClick={handleHomeClick} aria-label="GD ITB Home"
+          <PageLink page="home" className="gd-logo" onGo={handleHomeClick} aria-label="GD ITB Home"
             style={{ background: "none", border: "none", cursor: "pointer" }}>
             <div className="gd-logo-mark">
               <img src={imgUrl("img/logo.png")} alt="Logo ITB"
@@ -289,7 +290,7 @@ export function Navbar({ onNavigate }: HeaderProps) {
                 INSTITUT TEKNOLOGI BANDUNG
               </span>
             </div>
-          </button>
+          </PageLink>
 
           {/* ── Desktop Nav ── */}
           <nav className="gd-nav" aria-label="primary navigation">
@@ -298,8 +299,8 @@ export function Navbar({ onNavigate }: HeaderProps) {
                 className={["gd-nav-item", item.children ? "has-dropdown" : "", activeMenu === (item.path || item.label) ? "active" : ""].filter(Boolean).join(" ")}
                 onMouseEnter={() => item.children && setActiveMenu(item.path || item.label)}
                 onMouseLeave={() => setActiveMenu(null)}>
-                <button className="gd-nav-link"
-                  onClick={() => {
+                <PageLink page={item.path ?? "home"} className="gd-nav-link"
+                  onGo={() => {
                     handleNavClick(item);
                     if (item.children) setActiveMenu(activeMenu === (item.path || item.label) ? null : (item.path || item.label));
                   }}>
@@ -309,13 +310,13 @@ export function Navbar({ onNavigate }: HeaderProps) {
                       <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   )}
-                </button>
+                </PageLink>
                 {item.children && (
                   <div className="gd-dropdown" aria-hidden={activeMenu !== (item.path || item.label)}>
                     <ul>
                       {item.children.map((child) => (
                         <li key={child.path || child.label}>
-                          <button onClick={() => handleChildClick(child, item)}>{child.label}</button>
+                          <PageLink page={child.path ?? "home"} onGo={() => handleChildClick(child, item)}>{child.label}</PageLink>
                         </li>
                       ))}
                     </ul>
@@ -360,14 +361,14 @@ export function Navbar({ onNavigate }: HeaderProps) {
             <nav aria-label="mobile navigation">
               {NAV_ITEMS.map((item) => (
                 <div key={item.path || item.label} className="gd-mobile-item">
-                  <button className="gd-mobile-link" onClick={() => handleNavClick(item)}>
+                  <PageLink page={item.path ?? "home"} className="gd-mobile-link" onGo={() => handleNavClick(item)}>
                     {item.label}
-                  </button>
+                  </PageLink>
                   {item.children && (
                     <ul className="gd-mobile-sub">
                       {item.children.map((child) => (
                         <li key={child.path || child.label}>
-                          <button onClick={() => handleChildClick(child, item)}>{child.label}</button>
+                          <PageLink page={child.path ?? "home"} onGo={() => handleChildClick(child, item)}>{child.label}</PageLink>
                         </li>
                       ))}
                     </ul>
@@ -379,9 +380,9 @@ export function Navbar({ onNavigate }: HeaderProps) {
             <div className="gd-mobile-aux">
               <a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.itbWebsite")}</a>
               <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer">FITB</a>
-              <button onClick={() => { window.history.pushState(null, "", pageUrl("student-affairs")); onNavigate("student-affairs"); setMobileOpen(false); }}>
+              <PageLink page="student-affairs" onGo={() => { window.history.pushState(null, "", pageUrl("student-affairs")); onNavigate("student-affairs"); setMobileOpen(false); }}>
                 {t("nav.mahasiswa")}
-              </button>
+              </PageLink>
               <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-mobile-admission">
                 {t("nav.admission")}
               </a>

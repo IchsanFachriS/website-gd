@@ -1,3 +1,4 @@
+import { PageLink } from "./PageLink";
 import { Breadcrumb, PageHero } from "./PageShell";
 import type { PageProps } from "./PageShell";
 import { useLanguage } from "@/i18n";
@@ -37,9 +38,9 @@ export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
             <p className="gd-section-kicker">{parent || t("generic.section")}</p>
             <h2 className="gd-coming-soon-title">{title}</h2>
             <p className="gd-coming-soon-body">{t("generic.body")}</p>
-            <button className="gd-btn gd-btn--primary" onClick={() => onNavigate("home")}>
+            <PageLink page="home" className="gd-btn gd-btn--primary" onGo={() => onNavigate("home")}>
               {t("generic.backToHome")}
-            </button>
+            </PageLink>
           </div>
         </div>
       </section>

@@ -464,12 +464,12 @@ export function ContactPage({ onNavigate }: PageProps) {
       </section>
 
       {/* Spinner keyframe */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes gd-spin {
           from { transform: rotate(0deg); }
           to   { transform: rotate(360deg); }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

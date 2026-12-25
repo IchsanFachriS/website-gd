@@ -111,7 +111,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
     <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>
 
       {/* Injected styles */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
         .acad-root { --easing: cubic-bezier(.16,1,.3,1); }
@@ -623,7 +623,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           .acad-spec-card:nth-child(n) { height: 260px; }
           .acad-cta-inner { padding: 0 24px; }
         }
-      `}</style>
+      ` }} />
 
       <div className="acad-root">
         {/* ── BREADCRUMB ─────────────────────────────────────── */}

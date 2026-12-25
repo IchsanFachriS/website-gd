@@ -18,7 +18,7 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
 
   return (
     <div>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .sa-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
@@ -30,7 +30,7 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
         @media (max-width: 480px) {
           .sa-grid { gap: 28px; }
         }
-      `}</style>
+      ` }} />
 
       <Breadcrumb items={[{ label: t("studentAffairs.title"), page: "student-affairs" }]} onNavigate={onNavigate} />
       <PageHero

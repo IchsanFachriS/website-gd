@@ -1,4 +1,6 @@
 import { imgUrl } from "@/utils/basePath";
+import { currentPath } from "@/utils/currentPath";
+import { PageLink } from "./PageLink";
 
 /** Foto di belakang judul halaman, menurut bagian terakhir alamatnya. */
 const HERO_PHOTOS: Record<string, string> = {
@@ -28,7 +30,7 @@ export function PageHero({
   title: string;
   subtitle?: string;
 }) {
-  const slug = window.location.pathname.split("/").filter(Boolean).pop() ?? "";
+  const slug = currentPath().split("/").filter(Boolean).pop() ?? "";
   const photo = imgUrl(HERO_PHOTOS[slug] ?? DEFAULT_HERO_PHOTO);
 
   return (
@@ -54,19 +56,19 @@ export function Breadcrumb({
     <div className="gd-crumbbar">
       <div className="gd-container">
         <div className="gd-breadcrumb">
-          <button onClick={() => onNavigate("home")}>
+          <PageLink page="home" onGo={() => onNavigate("home")}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4m6-6l-6 6 6 6" />
             </svg>
             Home
-          </button>
+          </PageLink>
           {items.map((item, i) => (
             <span key={item.label} className="gd-breadcrumb-item">
               <span aria-hidden="true">/</span>
               {i === items.length - 1 ? (
                 <span>{item.label}</span>
               ) : (
-                <button onClick={() => onNavigate(item.page)}>{item.label}</button>
+                <PageLink page={item.page} onGo={() => onNavigate(item.page)}>{item.label}</PageLink>
               )}
             </span>
           ))}

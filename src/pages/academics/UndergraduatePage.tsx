@@ -324,7 +324,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
     <div style={{ fontFamily: "var(--font-body)" }}>
 
       {/* Responsive style overrides */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 900px) {
           .s1-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
         }
@@ -340,7 +340,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           .s1-gen-electives-header { grid-template-columns: 60px 1fr 44px !important; }
           .s1-gen-electives-row    { grid-template-columns: 60px 1fr 44px !important; }
         }
-      `}</style>
+      ` }} />
 
       {/* ── Breadcrumb ── */}
       <Breadcrumb
