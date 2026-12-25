@@ -1,4 +1,4 @@
-import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react-wGySg1uH.js";function x(r=.1){const e=d.useRef(null),[s,n]=d.useState(!1);return d.useEffect(()=>{const c=e.current;if(!c)return;const i=new IntersectionObserver(([l])=>{l.isIntersecting&&(n(!0),i.disconnect())},{threshold:r});return i.observe(c),()=>i.disconnect()},[]),{ref:e,on:s}}function p({children:r,delay:e=0,dir:s="up",style:n={}}){const{ref:c,on:i}=x(),l=s==="left"?"translateX(-40px)":s==="right"?"translateX(40px)":s==="none"?"none":"translateY(36px)";return a.jsx("div",{ref:c,style:{opacity:i?1:0,transform:i?"translate(0,0)":l,transition:`opacity 0.8s ease ${e}ms, transform 0.9s cubic-bezier(.16,1,.3,1) ${e}ms`,...n},children:r})}const b=[{level:"S1",image:"https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1400&q=90",accent:"var(--orange)",page:"undergraduate-program-s1"},{level:"S2",image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=90",accent:"var(--blue)",page:"graduate-program-s2"},{level:"S3",image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",accent:"var(--navy)",page:"doctoral-program-s3"}],v=["https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900&q=85","https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=900&q=85","https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85","https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85","https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85","https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=85"];function j({onNavigate:r}){const{t:e}=h(),[s,n]=d.useState(null),[c,i]=d.useState(0),g=["s1","s2","s3"].map((t,o)=>({...b[o],abbr:e(`academics.programs.${t}.abbr`),name:e(`academics.programs.${t}.name`),subtitle:e(`academics.programs.${t}.subtitle`),duration:e(`academics.programs.${t}.duration`),credits:e(`academics.programs.${t}.credits`),desc:e(`academics.programs.${t}.desc`),stat:e(`academics.programs.${t}.stat`),statLabel:e(`academics.programs.${t}.statLabel`)})),m=v.map((t,o)=>({img:t,title:e(`academics.specializations.items.${o}.title`),body:e(`academics.specializations.items.${o}.body`)}));return a.jsxs("main",{id:"main-content",style:{fontFamily:"var(--font-body)",background:"#fff"},children:[a.jsx("style",{children:`
+import{u as h,j as a,B as f}from"./index-gRbl1xfF.js";import{r as d}from"./react-wGySg1uH.js";function x(r=.1){const e=d.useRef(null),[s,n]=d.useState(!1);return d.useEffect(()=>{const c=e.current;if(!c)return;const i=new IntersectionObserver(([l])=>{l.isIntersecting&&(n(!0),i.disconnect())},{threshold:r});return i.observe(c),()=>i.disconnect()},[]),{ref:e,on:s}}function p({children:r,delay:e=0,dir:s="up",style:n={}}){const{ref:c,on:i}=x(),l=s==="left"?"translateX(-40px)":s==="right"?"translateX(40px)":s==="none"?"none":"translateY(36px)";return a.jsx("div",{ref:c,style:{opacity:i?1:0,transform:i?"translate(0,0)":l,transition:`opacity 0.8s ease ${e}ms, transform 0.9s cubic-bezier(.16,1,.3,1) ${e}ms`,...n},children:r})}const b=[{level:"S1",image:"https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1400&q=90",accent:"var(--orange)",page:"undergraduate-program-s1"},{level:"S2",image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=90",accent:"var(--blue)",page:"graduate-program-s2"},{level:"S3",image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",accent:"var(--navy)",page:"doctoral-program-s3"}],v=["https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900&q=85","https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=900&q=85","https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85","https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85","https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85","https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=85"];function j({onNavigate:r}){const{t:e}=h(),[s,n]=d.useState(null),[c,i]=d.useState(0),g=["s1","s2","s3"].map((t,o)=>({...b[o],abbr:e(`academics.programs.${t}.abbr`),name:e(`academics.programs.${t}.name`),subtitle:e(`academics.programs.${t}.subtitle`),duration:e(`academics.programs.${t}.duration`),credits:e(`academics.programs.${t}.credits`),desc:e(`academics.programs.${t}.desc`),stat:e(`academics.programs.${t}.stat`),statLabel:e(`academics.programs.${t}.statLabel`)})),m=v.map((t,o)=>({img:t,title:e(`academics.specializations.items.${o}.title`),body:e(`academics.specializations.items.${o}.body`)}));return a.jsxs("main",{id:"main-content",style:{fontFamily:"var(--font-body)",background:"#fff"},children:[a.jsx("style",{children:`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
         .acad-root { --easing: cubic-bezier(.16,1,.3,1); }
@@ -35,7 +35,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(to right, rgba(17,27,54,0.7) 0%, transparent 40%);
+          background: linear-gradient(to right, rgba(11,36,71,0.7) 0%, transparent 40%);
         }
         .acad-hero-rule {
           width: 48px; height: 2px;
@@ -46,7 +46,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         @keyframes acad-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .acad-hero-kicker {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 16px;
@@ -55,7 +55,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-hero-title {
           font-family: var(--font-display);
-          font-size: clamp(40px, 5.5vw, 72px);
+          font-size: clamp(35px, 4.84vw, 63px);
           font-weight: 800;
           color: #fff;
           line-height: 1.0;
@@ -71,7 +71,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-hero-body {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           line-height: 1.8;
           color: rgba(255,255,255,0.6);
           max-width: 420px;
@@ -103,7 +103,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-prog-tabs {
           display: flex;
-          background: var(--navy-dark, #111b36);
+          background: var(--navy-dark, #0b2447);
           border-bottom: 1px solid rgba(255,255,255,0.07);
           overflow-x: auto;
           scrollbar-width: none;
@@ -125,7 +125,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         .acad-prog-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .acad-prog-tab-level {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: rgba(255,255,255,0.35);
           margin-bottom: 4px;
@@ -134,7 +134,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         .acad-prog-tab.active .acad-prog-tab-level { color: var(--orange); }
         .acad-prog-tab-name {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6);
@@ -162,7 +162,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         .acad-prog-img-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(17,27,54,0.3) 0%, transparent 60%);
+          background: linear-gradient(135deg, rgba(11,36,71,0.3) 0%, transparent 60%);
         }
         .acad-prog-level-badge {
           position: absolute;
@@ -186,14 +186,14 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-prog-abbr {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-prog-title {
           font-family: var(--font-display);
-          font-size: clamp(24px, 3vw, 36px);
+          font-size: clamp(21px, 2.64vw, 32px);
           font-weight: 700;
           color: var(--navy);
           line-height: 1.15;
@@ -201,10 +201,10 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-prog-subtitle {
           font-family: var(--font-body);
-          font-size: 17px;
+          font-size: 15px;
           font-weight: 400;
           font-style: italic;
-          color: rgba(26,40,77,0.5);
+          color: rgba(15,47,92,0.5);
           margin-bottom: 28px;
         }
         .acad-prog-rule {
@@ -214,7 +214,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-prog-desc {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           line-height: 1.8;
           color: #5a5a5a;
           margin-bottom: 36px;
@@ -230,14 +230,14 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         .acad-prog-meta-item { display: flex; flex-direction: column; gap: 3px; }
         .acad-prog-meta-val {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--navy);
           letter-spacing: -0.01em;
         }
         .acad-prog-meta-lbl {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 600;
           color: #9a9a9a;
         }
@@ -246,7 +246,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
           align-items: center;
           gap: 10px;
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--navy);
           background: none;
@@ -280,20 +280,20 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
           font-size: 120px;
           font-weight: 800;
           font-style: normal;
-          color: rgba(26,40,77,0.06);
+          color: rgba(15,47,92,0.06);
           line-height: 0.85;
           user-select: none;
         }
         .acad-spec-kicker {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-spec-title {
           font-family: var(--font-display);
-          font-size: clamp(28px, 3.5vw, 44px);
+          font-size: clamp(25px, 3.08vw, 39px);
           font-weight: 800;
           color: var(--navy);
           line-height: 1.05;
@@ -302,7 +302,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-spec-desc {
           font-family: var(--font-body);
-          font-size: 17px;
+          font-size: 15px;
           line-height: 1.8;
           color: #666;
           max-width: 400px;
@@ -342,11 +342,11 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         .acad-spec-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to top, rgba(17,27,54,0.96) 0%, rgba(17,27,54,0.3) 55%, transparent 100%);
+          background: linear-gradient(to top, rgba(11,36,71,0.96) 0%, rgba(11,36,71,0.3) 55%, transparent 100%);
           transition: background 0.4s;
         }
         .acad-spec-card:hover .acad-spec-overlay {
-          background: linear-gradient(to top, rgba(17,27,54,0.98) 0%, rgba(17,27,54,0.65) 65%, rgba(17,27,54,0.2) 100%);
+          background: linear-gradient(to top, rgba(11,36,71,0.98) 0%, rgba(11,36,71,0.65) 65%, rgba(11,36,71,0.2) 100%);
         }
         .acad-spec-bar {
           position: absolute;
@@ -364,7 +364,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-spec-code {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           display: block;
@@ -372,7 +372,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-spec-name {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           font-weight: 700;
           color: #fff;
           line-height: 1.25;
@@ -381,7 +381,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-spec-body {
           font-family: var(--font-body);
-          font-size: 15px;
+          font-size: 14px;
           line-height: 1.65;
           color: rgba(255,255,255,0.65);
           margin-top: 8px;
@@ -428,14 +428,14 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-cta-kicker {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 14px;
         }
         .acad-cta-title {
           font-family: var(--font-display);
-          font-size: clamp(24px, 3vw, 40px);
+          font-size: clamp(21px, 2.64vw, 35px);
           font-weight: 800;
           color: #fff;
           line-height: 1.15;
@@ -444,7 +444,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-cta-body {
           font-family: var(--font-body);
-          font-size: 17px;
+          font-size: 15px;
           line-height: 1.8;
           color: rgba(255,255,255,0.5);
           max-width: 480px;
@@ -457,7 +457,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         }
         .acad-cta-btn-primary {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           background: var(--orange);
           color: #fff;
@@ -472,7 +472,7 @@ import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react
         .acad-cta-btn-primary:hover { background: #e04500; }
         .acad-cta-btn-secondary {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           background: transparent;
           color: rgba(255,255,255,0.5);
