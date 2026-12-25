@@ -15,15 +15,29 @@ const HEAD = /<!--seo-->[\s\S]*?<!--\/seo-->/;
 const ROOT = '<div id="root"></div>';
 if (!HEAD.test(template) || !template.includes(ROOT)) throw new Error("Penanda di index.html tidak ditemukan");
 
+// Beranda: minta banner dan foto pertamanya sejak HTML dibaca, tanpa menunggu JavaScript situs
+const EARLY_BANNERS = `<script>
+      window.gdBanners = fetch("/server/api/banners.php", { credentials: "omit" })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var p = j && j.data && j.data[0] && j.data[0].imagePath;
+          if (p) new Image().src = /^http/.test(p) ? p : "/" + p;
+          return j;
+        })
+        .catch(function () { return null; });
+    </script>
+  </head>`;
+
 for (const { key, path: url } of PRERENDER_PAGES) {
   const body = await render(url);
   if (!body.includes("<h1")) throw new Error(`Halaman ${url} tidak punya <h1>`);
   const html = template
     .replace(HEAD, () => getHeadHtml(key))
     .replace(ROOT, () => `<div id="root" data-page="${key}">${body}</div>`);
+  const page = key === "home" ? html.replace("</head>", () => EARLY_BANNERS) : html;
   const dir = path.join(out, url);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, "index.html"), html);
+  await writeFile(path.join(dir, "index.html"), page);
 }
 await writeFile(path.join(out, "sitemap.xml"), getSitemap());
 // Isi bawaan dan daftar foto situs, dibaca panel admin

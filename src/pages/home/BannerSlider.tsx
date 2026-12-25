@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { imgUrl } from "@/utils/basePath";
 import { useLanguage } from "@/i18n";
-import { fetchBannerSlides, type BannerSlide } from "@/services/bannersApi";
+import { fetchBannerSlides, loadedBannerSlides, type BannerSlide } from "@/services/bannersApi";
 
 interface BannerSliderProps {
   onNavigate?: (page: string) => void;
@@ -12,17 +12,8 @@ interface BannerSliderProps {
 // error, API not yet deployed, etc.). Once the DB is populated
 // and the API is live, these values are never shown in production.
 // Kept as a safety net so the home page never renders empty.
+// Jangan isi dengan pengumuman bertanggal: tidak ikut berubah dari admin.
 const FALLBACK_SLIDES: BannerSlide[] = [
-  {
-    id: -1, displayOrder: 1, isPublished: true,
-    kicker:   { en: "International Undergraduate Program", id: "Program Sarjana Internasional" },
-    title:    { en: "Batch 3: Now Open\nInternational Undergraduate Program (IUP)", id: "Gelombang 3: Telah Dibuka\nProgram Sarjana Internasional (IUP)" },
-    subtitle: { en: "Registration: June 5 – July 1, 2026", id: "Pendaftaran: 5 Juni – 1 Juli 2026" },
-    cta:      { en: "Join IUP Geodesy & Geomatics Engineering", id: "Daftar IUP Teknik Geodesi & Geomatika" },
-    href: "iup", isExternal: false,
-    imagePath: null,
-    fallbackBg: "linear-gradient(135deg, #0b2447 0%, #0f2f5c 55%, #005aab 100%)",
-  },
   {
     id: -2, displayOrder: 2, isPublished: true,
     kicker:   { en: "International Undergraduate Program", id: "Program Sarjana Internasional" },
@@ -196,7 +187,7 @@ function Slide({
 // ── Main component ────────────────────────────────────────────
 export function BannerSlider({ onNavigate }: BannerSliderProps) {
   const { t, lang } = useLanguage();
-  const [slides, setSlides] = useState<BannerSlide[]>(FALLBACK_SLIDES);
+  const [slides, setSlides] = useState<BannerSlide[]>(() => loadedBannerSlides() ?? []);
   const [current, setCurrent] = useState(0);
   const [move, setMove] = useState<{ from: number; dir: "next" | "prev" } | null>(null);
   const touchX = useRef<number | null>(null);
@@ -207,19 +198,22 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
   const DURATION = 10000;
   const TICK = 50;
 
-  // Fetch slides from DB on mount; keep fallback if API unavailable
+  // Menunggu banner dari admin; latar biru kosong sampai datang, supaya banner tidak
+  // berganti sendiri. Banner cadangan hanya kalau server gagal atau tidak menjawab 5 detik.
   useEffect(() => {
     let cancelled = false;
+    const show = (data: BannerSlide[]) => {
+      if (cancelled) return;
+      setSlides(data);
+      setCurrent((c) => (c < data.length ? c : 0));
+    };
+    const useFallback = () => { if (!loadedBannerSlides()?.length) show(FALLBACK_SLIDES); };
+    const timer = setTimeout(useFallback, 5000);
     fetchBannerSlides().then((data) => {
-      if (!cancelled && data && data.length > 0) {
-        setSlides(data);
-        // Tetap di foto yang sedang dibuka; kembali ke awal hanya kalau nomornya sudah tidak ada
-        setCurrent((c) => (c < data.length ? c : 0));
-        setMove(null);
-        setProgress(0);
-      }
+      clearTimeout(timer);
+      if (data?.length) show(data); else useFallback();
     });
-    return () => { cancelled = true; };
+    return () => { cancelled = true; clearTimeout(timer); };
   }, []);
 
   const TOTAL = slides.length;
@@ -232,7 +226,7 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
   const startTimers = useCallback(() => {
     clearTimers();
     setProgress(0);
-    if (paused) return;
+    if (paused || TOTAL < 2) return;
     progressRef.current = setInterval(() => {
       setProgress((p) => Math.min(p + (TICK / DURATION) * 100, 100));
     }, TICK);
