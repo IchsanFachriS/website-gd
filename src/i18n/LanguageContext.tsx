@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, useCallback, type ReactNode } from "react";
+import { createContext, startTransition, useContext, useEffect, useMemo, useState, useCallback, type ReactNode } from "react";
 import en from "./en";
 import { setPath, withSiteContent } from "@/config/siteContent";
 import { cachedContent, fetchContent, type ContentOverrides } from "@/services/contentApi";
@@ -77,16 +77,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    // startTransition: halaman yang masih disiapkan React diselesaikan dulu, tidak digambar ulang dari nol
+    const apply = (v: ContentOverrides) => startTransition(() => setOverrides(v));
     const cached = cachedContent();
-    if (cached) setOverrides(cached);
+    if (cached) apply(cached);
     fetchContent().then((fresh) => {
-      if (active && fresh && JSON.stringify(fresh) !== JSON.stringify(cached)) setOverrides(fresh);
+      if (active && fresh && JSON.stringify(fresh) !== JSON.stringify(cached)) apply(fresh);
     });
     return () => { active = false; };
   }, []);
 
   useEffect(() => {
-    const preload = () => { loadIndonesian().then(setIndonesian).catch(() => {}); };
+    const preload = () => { loadIndonesian().then((d) => startTransition(() => setIndonesian(d))).catch(() => {}); };
     if (document.readyState === "complete") { preload(); return; }
     window.addEventListener("load", preload, { once: true });
     return () => window.removeEventListener("load", preload);
