@@ -1,4 +1,4 @@
-import{u as l,j as e,B as d,P as c}from"./index-gRbl1xfF.js";import"./react-wGySg1uH.js";const o=5,f=6;function m({onNavigate:a}){const{t:s}=l(),r=Array.from({length:o},(i,t)=>s(`studentAffairs.scholarships.items.${t}`)),n=Array.from({length:f},(i,t)=>s(`studentAffairs.career.employers.${t}`));return e.jsxs("div",{children:[e.jsx("style",{children:`
+import{u as l,j as e,B as d,P as c}from"./index-CEej9GtQ.js";import"./react-wGySg1uH.js";const o=5,f=6;function m({onNavigate:a}){const{t:s}=l(),r=Array.from({length:o},(i,t)=>s(`studentAffairs.scholarships.items.${t}`)),n=Array.from({length:f},(i,t)=>s(`studentAffairs.career.employers.${t}`));return e.jsxs("div",{children:[e.jsx("style",{children:`
         .sa-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
