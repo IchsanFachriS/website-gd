@@ -119,14 +119,14 @@ function NavbarLangSwitcher() {
       }}>
       <span style={{
         display: "flex", alignItems: "center",
-        border: "1px solid rgba(26,40,77,0.25)",
+        border: "1px solid rgba(255,255,255,0.4)",
         lineHeight: 0, borderRadius: "1px", overflow: "hidden", flexShrink: 0,
       }}>
         {lang === "id" ? <FlagID /> : <FlagUK />}
       </span>
       <span style={{
         fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700,
-        letterSpacing: "0.08em", color: "var(--navy)", lineHeight: 1,
+        letterSpacing: "0.08em", color: "var(--white)", lineHeight: 1,
       }}>
         {lang.toUpperCase()}
       </span>

@@ -252,7 +252,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
           {/* Subtle left fade to blend with navy */}
           <div style={{
             position: "absolute", inset: 0,
-            background: "linear-gradient(to right, rgba(17,27,54,0.25) 0%, transparent 30%)",
+            background: "linear-gradient(to right, rgba(11,36,71,0.25) 0%, transparent 30%)",
             pointerEvents: "none",
           }} />
         </div>
@@ -403,7 +403,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
         <Reveal>
           <div style={{ position: "relative", height: "clamp(280px, 40vw, 440px)", overflow: "hidden", marginBottom: "2px" }}>
             <img src={APPLICATIONS[0].img} alt={APPLICATIONS[0].title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(17,27,54,0.93) 0%, rgba(17,27,54,0.4) 55%, transparent 100%)" }} />
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(11,36,71,0.93) 0%, rgba(11,36,71,0.4) 55%, transparent 100%)" }} />
             <div className="wiq-app-feat-text">
               <div style={{ fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>01</div>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(20px, 3vw, 34px)", fontWeight: 800, color: "#fff", lineHeight: 1.1, marginBottom: "12px", letterSpacing: "-0.02em" }}>{APPLICATIONS[0].title}</h3>
@@ -427,7 +427,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
                   style={{ width: "100%", height: "100%", objectFit: "cover", transform: hovApp === i ? "scale(1.07)" : "scale(1)", transition: "transform 0.65s cubic-bezier(.16,1,.3,1)" }}
                 />
               </div>
-              <div style={{ position: "absolute", inset: 0, background: hovApp === i ? "linear-gradient(to top, rgba(17,27,54,0.96) 0%, rgba(17,27,54,0.5) 55%, transparent 100%)" : "linear-gradient(to top, rgba(17,27,54,0.85) 0%, rgba(17,27,54,0.2) 60%, transparent 100%)", transition: "background 0.4s" }} />
+              <div style={{ position: "absolute", inset: 0, background: hovApp === i ? "linear-gradient(to top, rgba(11,36,71,0.96) 0%, rgba(11,36,71,0.5) 55%, transparent 100%)" : "linear-gradient(to top, rgba(11,36,71,0.85) 0%, rgba(11,36,71,0.2) 60%, transparent 100%)", transition: "background 0.4s" }} />
               <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "16px 16px 20px" }}>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, letterSpacing: "0.15em", color: "var(--orange)", marginBottom: "5px" }}>{String(i + 2).padStart(2, "0")}</div>
                 <h3 style={{ fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: 700, color: "#fff", lineHeight: 1.3 }}>{app.title}</h3>

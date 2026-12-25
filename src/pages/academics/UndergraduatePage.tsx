@@ -361,7 +361,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
         position: "sticky",
         top: "var(--sticky-top)",
         zIndex: 50,
-        background: "var(--navy)",
+        background: "var(--blue)",
         
       }}>
         <div className="gd-container">
@@ -376,7 +376,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                   fontFamily: "var(--font-body)",
                   fontSize: "16px",
                   fontWeight: 600,
-                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.55)",
+                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.88)",
                   padding: "16px 24px",
                   background: "none",
                   border: "none",

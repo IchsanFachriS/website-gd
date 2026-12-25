@@ -170,7 +170,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(to right, rgba(17,27,54,0.65) 0%, transparent 40%);
+          background: linear-gradient(to right, rgba(11,36,71,0.65) 0%, transparent 40%);
         }
         .res-hero-rule {
           width: 48px; height: 2px;
@@ -247,7 +247,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-groups-section { background: var(--off-white); padding: 0; }
         .res-groups-tabs {
           display: flex;
-          background: var(--navy-dark, #111b36);
+          background: var(--navy-dark, #0b2447);
           border-bottom: 1px solid rgba(255,255,255,0.07);
           overflow-x: auto; scrollbar-width: none;
         }
@@ -293,7 +293,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-group-img:hover img { transform: scale(1.04); }
         .res-group-img-overlay {
           position: absolute; inset: 0;
-          background: linear-gradient(135deg, rgba(17,27,54,0.35) 0%, transparent 60%);
+          background: linear-gradient(135deg, rgba(11,36,71,0.35) 0%, transparent 60%);
         }
         .res-group-abbr-badge {
           position: absolute;
@@ -322,7 +322,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-group-subtitle {
           font-family: var(--font-body);
           font-size: 17px; font-weight: 400;
-          font-style: italic; color: rgba(26,40,77,0.45);
+          font-style: italic; color: rgba(15,47,92,0.45);
           margin-bottom: 24px;
         }
         .res-group-rule {
@@ -379,7 +379,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-labs-section-num {
           font-family: var(--font-display);
           font-size: 120px; font-weight: 800;
-          color: rgba(26,40,77,0.05);
+          color: rgba(15,47,92,0.05);
           line-height: 0.85; user-select: none;
         }
         .res-labs-kicker {

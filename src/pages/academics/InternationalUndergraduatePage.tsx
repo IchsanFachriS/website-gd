@@ -531,14 +531,14 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
       />
 
       {/* ── Sticky sub-nav ── */}
-      <div style={{ position: "sticky", top: "var(--sticky-top)", zIndex: 50, background: "var(--navy)",  }}>
+      <div style={{ position: "sticky", top: "var(--sticky-top)", zIndex: 50, background: "var(--blue)",  }}>
         <div className="gd-container">
           <div className="iup-subnav-inner">
             {SUB_TABS.map((tab) => (
               <button key={tab.id} className="iup-subnav-btn"
                 onClick={() => scrollTo(tab.id)}
                 style={{
-                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.55)",
+                  color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.88)",
                   borderBottom: activeTab === tab.id ? "3px solid var(--orange)" : "3px solid transparent",
                 }}>
                 {tab.label}

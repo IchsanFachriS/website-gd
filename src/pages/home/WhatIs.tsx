@@ -417,7 +417,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
               {tab.isIUPTab && tab.image && (
                 <div style={{
                   position: "absolute", inset: 0, pointerEvents: "none",
-                  background: "linear-gradient(to top, rgba(17,27,54,0.75) 0%, rgba(17,27,54,0.15) 60%, transparent 100%)",
+                  background: "linear-gradient(to top, rgba(11,36,71,0.75) 0%, rgba(11,36,71,0.15) 60%, transparent 100%)",
                 }}>
                   <div style={{
                     position: "absolute", bottom: "20px", left: "20px", right: "20px",

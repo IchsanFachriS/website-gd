@@ -352,19 +352,13 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
       {/* ── Sticky sub-nav ── */}
       <div style={{
         position: "sticky", top: "var(--sticky-top)", zIndex: 50,
-        background: "var(--navy)", 
+        background: "var(--blue)", 
         boxShadow: "0 2px 12px rgba(0,0,0,0.2)",
       }}>
         <div className="gd-container">
           <div style={{ display: "flex", overflowX: "auto" as const, scrollbarWidth: "none" as const }}>
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
-              const accentMap: Record<string, string> = {
-                fitb:   "#4a7c59",
-                dept:   "var(--navy-mid,#1a3a6d)",
-                master: "var(--blue)",
-                doctor: "var(--orange)",
-              };
               return (
                 <button
                   key={tab.id}
@@ -374,9 +368,9 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
                     flexShrink: 0,
                     fontFamily: "var(--font-body)", fontSize: "16px",
                     fontWeight: 600, 
-                    color: isActive ? "#fff" : "rgba(255,255,255,0.5)",
+                    color: isActive ? "#fff" : "rgba(255,255,255,0.88)",
                     padding: "16px 24px", background: "none", border: "none",
-                    borderBottom: isActive ? `3px solid ${accentMap[tab.id]}` : "3px solid transparent",
+                    borderBottom: isActive ? "3px solid var(--orange)" : "3px solid transparent",
                     cursor: "pointer",
                     transition: "color 0.2s, border-color 0.2s",
                     whiteSpace: "nowrap" as const,

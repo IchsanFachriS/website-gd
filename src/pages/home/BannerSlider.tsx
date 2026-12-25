@@ -21,7 +21,7 @@ const FALLBACK_SLIDES: BannerSlide[] = [
     cta:      { en: "Join IUP Geodesy & Geomatics Engineering", id: "Daftar IUP Teknik Geodesi & Geomatika" },
     href: "iup", isExternal: false,
     imagePath: null,
-    fallbackBg: "linear-gradient(135deg, #111b36 0%, #1a284d 55%, #0d3060 100%)",
+    fallbackBg: "linear-gradient(135deg, #0b2447 0%, #0f2f5c 55%, #005aab 100%)",
   },
   {
     id: -2, displayOrder: 2, isPublished: true,
@@ -41,7 +41,7 @@ const FALLBACK_SLIDES: BannerSlide[] = [
     cta:      { en: "Join IUP", id: "Bergabung dengan IUP" },
     href: "https://admission.itb.ac.id/registration/international", isExternal: true,
     imagePath: null,
-    fallbackBg: "linear-gradient(135deg, #111b36 0%, #1a284d 40%, #060e20 100%)",
+    fallbackBg: "linear-gradient(135deg, #0b2447 0%, #0f2f5c 40%, #0b2447 100%)",
   },
   {
     id: -4, displayOrder: 4, isPublished: true,

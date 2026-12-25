@@ -148,7 +148,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(to right, rgba(17,27,54,0.7) 0%, transparent 40%);
+          background: linear-gradient(to right, rgba(11,36,71,0.7) 0%, transparent 40%);
         }
         .acad-hero-rule {
           width: 48px; height: 2px;
@@ -216,7 +216,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-tabs {
           display: flex;
-          background: var(--navy-dark, #111b36);
+          background: var(--navy-dark, #0b2447);
           border-bottom: 1px solid rgba(255,255,255,0.07);
           overflow-x: auto;
           scrollbar-width: none;
@@ -275,7 +275,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-prog-img-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(17,27,54,0.3) 0%, transparent 60%);
+          background: linear-gradient(135deg, rgba(11,36,71,0.3) 0%, transparent 60%);
         }
         .acad-prog-level-badge {
           position: absolute;
@@ -317,7 +317,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           font-size: 17px;
           font-weight: 400;
           font-style: italic;
-          color: rgba(26,40,77,0.5);
+          color: rgba(15,47,92,0.5);
           margin-bottom: 28px;
         }
         .acad-prog-rule {
@@ -393,7 +393,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           font-size: 120px;
           font-weight: 800;
           font-style: normal;
-          color: rgba(26,40,77,0.06);
+          color: rgba(15,47,92,0.06);
           line-height: 0.85;
           user-select: none;
         }
@@ -455,11 +455,11 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-spec-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to top, rgba(17,27,54,0.96) 0%, rgba(17,27,54,0.3) 55%, transparent 100%);
+          background: linear-gradient(to top, rgba(11,36,71,0.96) 0%, rgba(11,36,71,0.3) 55%, transparent 100%);
           transition: background 0.4s;
         }
         .acad-spec-card:hover .acad-spec-overlay {
-          background: linear-gradient(to top, rgba(17,27,54,0.98) 0%, rgba(17,27,54,0.65) 65%, rgba(17,27,54,0.2) 100%);
+          background: linear-gradient(to top, rgba(11,36,71,0.98) 0%, rgba(11,36,71,0.65) 65%, rgba(11,36,71,0.2) 100%);
         }
         .acad-spec-bar {
           position: absolute;

@@ -26,9 +26,9 @@
   inset: 0;
   background: linear-gradient(
     105deg,
-    rgba(26,40,77,0.88) 0%,
-    rgba(26,40,77,0.55) 55%,
-    rgba(26,40,77,0.20) 100%
+    rgba(15,47,92,0.88) 0%,
+    rgba(15,47,92,0.55) 55%,
+    rgba(15,47,92,0.20) 100%
   );
 }
 .gd-banner-content {
@@ -378,7 +378,7 @@
 .gd-news-card-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(26,40,77,0.4);
+  background: rgba(15,47,92,0.4);
   display: flex;
   align-items: center;
   justify-content: center;
