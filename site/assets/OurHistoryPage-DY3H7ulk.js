@@ -1,4 +1,4 @@
-import{u as d,j as i,B as p,P as n}from"./index-Bqpfssnd.js";import"./react-jVyfcstf.js";function u({onNavigate:t}){const{t:s,tr:r}=d(),a=r("profile.ourHistory.timeline",[]),l=["founded","years","alumni","groups"].map(e=>({value:s(`profile.ourHistory.statValues.${e}`),label:s(`profile.ourHistory.stats.${e}`)}));return i.jsxs("div",{children:[i.jsx("style",{dangerouslySetInnerHTML:{__html:`
+import{u as d,j as i,B as p,P as n}from"./index-DYGaqWlG.js";import"./react-jVyfcstf.js";function u({onNavigate:t}){const{t:s,tr:r}=d(),a=r("profile.ourHistory.timeline",[]),l=["founded","years","alumni","groups"].map(e=>({value:s(`profile.ourHistory.statValues.${e}`),label:s(`profile.ourHistory.stats.${e}`)}));return i.jsxs("div",{children:[i.jsx("style",{dangerouslySetInnerHTML:{__html:`
         .history-layout {
           display: grid;
           grid-template-columns: 1fr 1fr;
