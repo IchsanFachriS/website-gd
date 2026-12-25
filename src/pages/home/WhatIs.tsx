@@ -212,9 +212,7 @@ function AlumniSlider() {
               fontFamily: "var(--font-display)",
               color: "rgba(255,255,255,0.8)",
               lineHeight: 1.4,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
+              textWrap: "balance",
             }}>
               {alumni.jabatan}, {alumni.perusahaan}
             </p>

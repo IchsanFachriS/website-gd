@@ -119,10 +119,10 @@ body { font-size: 16px; }
 .gd-tab { font-family: var(--font-body); font-size: 20px; font-weight: 600; color: var(--navy-dark); border: none; border-top: 3px solid transparent; padding: 14px 0 16px; letter-spacing: 0; }
 .gd-tab:hover { color: var(--blue); }
 .gd-tab.active { color: var(--blue); border-top-color: var(--orange); }
-.gd-tabblock-layout { grid-template-columns: 58.5% 41.5%; min-height: 720px; }
+.gd-tabblock-layout { grid-template-columns: 1fr 1fr; min-height: 440px; max-width: 1152px; width: calc(100% - 48px); margin: 0 auto 72px; border-radius: 14px; overflow: hidden; }
 .gd-tabblock-img-col { width: 100%; padding: 0; min-height: 100%; }
-.gd-tabblock-text-col { background: var(--navy-dark); border: none; align-items: flex-start; }
-.gd-tabblock-inner { padding: 88px 80px 72px; max-width: 640px; }
+.gd-tabblock-text-col { background: var(--navy-dark); border: none; align-items: center; }
+.gd-tabblock-inner { padding: 48px 52px; }
 .gd-tabblock-kicker { font-size: 16px; font-weight: 500; color: rgba(255,255,255,0.8); }
 .gd-tabblock-title { font-size: 30px; font-style: italic; color: var(--white); margin-bottom: 14px; }
 .gd-tabblock-body { font-size: 17px; line-height: 1.65; color: var(--white); margin-bottom: 32px; }
@@ -135,31 +135,14 @@ body { font-size: 16px; }
 .gd-section-kicker { font-family: var(--font-body); font-size: 17px; font-weight: 600; color: var(--blue); }
 .gd-section-divider, .gd-tabblock-divider { height: 0; margin: 0 0 20px; }
 
-/* ---- Beranda: postingan Instagram ---- */
-.gd-ig { padding: 88px 0; background: var(--off-white); }
-.gd-ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
-.gd-ig-head .gd-section-title { margin-bottom: 0; }
-.gd-ig-nav { display: flex; gap: 10px; flex-shrink: 0; }
-.gd-ig-nav button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: var(--white); transition: background var(--transition), opacity var(--transition); }
-.gd-ig-nav button:hover:not(:disabled) { background: var(--orange); }
-.gd-ig-nav button:disabled { opacity: 0.3; cursor: default; }
-.gd-ig-nav svg { width: 22px; height: 22px; }
-.gd-ig-track { display: flex; align-items: flex-start; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-bottom: 40px; padding: 0; list-style: none; }
-.gd-ig-track::-webkit-scrollbar { display: none; }
-.gd-ig-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; background: var(--white); border-radius: 12px; overflow: hidden; }
-.gd-ig-frame { position: relative; overflow: hidden; transition: height 0.4s cubic-bezier(0.4,0,0.2,1); }
-.gd-ig-frame iframe { position: relative; display: block; width: 100%; border: 0; }
-.gd-ig-frame.is-clipped::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(to top, var(--white), rgba(255,255,255,0)); pointer-events: none; }
-.gd-ig-loading { position: absolute; inset: 0; background: var(--blue-pale); }
-.gd-ig-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 14px 16px 16px; }
-.gd-ig-actions :is(a, button) { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--blue); padding: 4px 0; }
-.gd-ig-actions :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 1024px) { .gd-ig-card { flex-basis: calc((100% - 24px) / 2); } }
-@media (max-width: 768px) {
-  .gd-ig { padding: 56px 0; }
-  .gd-ig-card { flex-basis: min(100%, 400px); }
-  .gd-ig-nav button { width: 44px; height: 44px; }
-}
+/* ---- Beranda: Instagram ---- */
+.gd-ig { padding: 80px 0; background: var(--off-white); }
+.gd-ig-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 660px); gap: 56px; align-items: center; }
+.gd-ig-intro .gd-section-title { margin-bottom: 28px; }
+.gd-ig-frame { height: 600px; background: var(--white); border-radius: 14px; overflow: hidden; }
+.gd-ig-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 1024px) { .gd-ig-layout { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 768px) { .gd-ig { padding: 56px 0; } .gd-ig-frame { height: 400px; } }
 
 /* ---- Sejarah: daftar buka-tutup ---- */
 .gd-history { padding: 96px 0; }
@@ -346,8 +329,8 @@ body { font-size: 16px; }
   .gd-banner-controls { width: 132px; }
   .gd-tabs-row { gap: 32px; }
   .gd-tabblock-layout, #root :is(.res-group-panel, .acad-prog-panel) { grid-template-columns: 1fr; min-height: 0; }
-  .gd-tabblock-img-col { padding-bottom: 60%; min-height: 0; }
-  .gd-tabblock-inner { padding: 56px 40px; max-width: 760px; }
+  .gd-tabblock-img-col { padding-bottom: 50%; min-height: 0; }
+  .gd-tabblock-inner { padding: 44px 40px; max-width: 760px; }
   #root :is(.res-hero, .acad-hero, .wiq-hero) { min-height: 0; }
   #root :is(.res-group-content, .acad-prog-content) { padding: 56px 40px; }
   #root .wiq-disc-panel { grid-template-columns: 1fr; min-height: 0; }
@@ -372,8 +355,9 @@ body { font-size: 16px; }
   .gd-tabs-row { padding-bottom: 8px; }
   #root .wiq-disc-header { padding: 56px 16px 8px; }
   #root .wiq-inner { padding-inline: 16px; }
-  .gd-tabblock-img-col { padding-bottom: 90%; }
-  .gd-tabblock-inner { padding: 40px 16px 48px; }
+  .gd-tabblock-layout { width: calc(100% - 32px); margin-bottom: 56px; }
+  .gd-tabblock-img-col { padding-bottom: 75%; }
+  .gd-tabblock-inner { padding: 32px 22px 36px; }
   .gd-tabblock-title { font-size: 26px; }
   .gd-tabblock-body { font-size: 16px; }
   .gd-section-title { font-size: 28px; }
