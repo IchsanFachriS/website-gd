@@ -8,7 +8,9 @@ umask 022
 SRC=$(cd "$(dirname "$0")" && pwd)
 DEST=${DEST:-$HOME/public_html}
 MARK="$SRC/.git/last-deployed"
-NEW=$(git -C "$SRC" rev-parse HEAD)
+# git di server lama (< 1.8.5), belum mengenal "git -C".
+cd "$SRC"
+NEW=$(git rev-parse HEAD)
 
 [ "$(cat "$MARK" 2>/dev/null || true)" = "$NEW" ] && exit 0
 [ -f "$SRC/site/index.html" ] && [ -d "$DEST" ] || { echo "site/index.html atau $DEST tidak ada" >&2; exit 1; }
