@@ -1,0 +1,42 @@
+/* ================================================================
+   HALAMAN VISI & MISI: tiap bagian terdiri dari judul lalu tumpukan panel.
+   Semua panel memakai kolom yang sama, jadi judul dan isinya selalu sejajar.
+   ================================================================ */
+.vm-section { padding: 88px 0; background: var(--white); }
+.vm-section--alt { background: var(--off-white); }
+.vm-section .gd-section-title { max-width: 860px; margin-bottom: 36px; }
+
+.vm-panels { display: grid; gap: 16px; }
+.vm-panel { display: grid; grid-template-columns: 260px 1fr; gap: 24px 56px; padding: 48px 52px; border-radius: 14px; background: var(--off-white); }
+.vm-section--alt .vm-panel { background: var(--white); }
+.vm-panel--vision, .vm-section--alt .vm-panel--vision { background: var(--navy-dark); }
+
+.vm-kicker { font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--blue); margin-bottom: 4px; }
+.vm-title { font-size: 24px; font-weight: 700; font-style: italic; line-height: 1.25; color: var(--navy-dark); text-wrap: balance; }
+.vm-panel--vision .vm-kicker { color: rgba(255,255,255,0.8); }
+.vm-panel--vision .vm-title { color: var(--white); }
+
+.vm-statement { font-size: clamp(18px, 1.72vw, 22px); font-weight: 500; line-height: 1.6; color: var(--white); text-wrap: pretty; }
+.vm-text, .vm-intro, .vm-list { font-size: 17px; line-height: 1.65; color: var(--gray-800); text-wrap: pretty; }
+.vm-intro { margin-bottom: 20px; font-weight: 600; color: var(--navy-dark); }
+.vm-list { list-style: none; display: grid; gap: 18px; counter-reset: vm; }
+.vm-list li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; counter-increment: vm; }
+.vm-list li::before { content: counter(vm); font-size: 20px; font-weight: 700; font-style: italic; line-height: 1.4; color: var(--blue); }
+.vm-link { justify-self: start; margin-top: 20px; }
+.vm-section .vm-link:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+@media (max-width: 1024px) {
+  .vm-section { padding: 64px 0; }
+  .vm-panel { grid-template-columns: 200px 1fr; gap: 20px 36px; padding: 36px; }
+}
+@media (max-width: 768px) {
+  .vm-section { padding: 48px 0; }
+  .vm-section .gd-section-title { margin-bottom: 24px; }
+  .vm-panels { gap: 12px; }
+  .vm-panel { grid-template-columns: 1fr; gap: 16px; padding: 28px 22px; }
+  .vm-kicker { font-size: 15px; }
+  .vm-title { font-size: 22px; }
+  .vm-text, .vm-intro, .vm-list { font-size: 16px; }
+  .vm-list li { grid-template-columns: 20px 1fr; gap: 10px; }
+  .vm-list li::before { font-size: 18px; line-height: 1.45; }
+}

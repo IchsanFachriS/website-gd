@@ -1,15 +1,11 @@
-// ============================================================
-// profile/VisionMissionPage.tsx
-// 4 tabs: FITB (paling atas) | Departemen/S1 | Magister S2 | Doktor S3
-// Fully bilingual via useLanguage()
-// ============================================================
-import { useState } from "react";
+// Visi, misi, dan tujuan: FITB, Departemen (S1), Magister (S2), Doktor (S3).
+// Keempat bagian memakai susunan yang sama; gayanya di src/styles/13-visi-misi.css.
+import type { ReactNode } from "react";
 import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
 
-// ── Tab config ────────────────────────────────────────────────
 const TABS = [
   { id: "fitb",   labelKey: "vmt.tabs.fitb"   },
   { id: "dept",   labelKey: "vmt.tabs.dept"   },
@@ -17,313 +13,65 @@ const TABS = [
   { id: "doctor", labelKey: "vmt.tabs.doctor" },
 ];
 
-// ── Shared block components ───────────────────────────────────
-function SectionDivider() {
-  return <div style={{ height: "64px" }} />;
-}
-
-function SectionLabel({ kicker, title, accent = "var(--orange)" }: {
-  kicker: string; title: string; accent?: string;
+/** Satu panel: judul di kiri, isi di kanan. */
+function Panel({ kicker, title, vision, children }: {
+  kicker: string; title: string; vision?: boolean; children: ReactNode;
 }) {
   return (
-    <div style={{ marginBottom: "28px" }}>
-      <p style={{
-        fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700,
-        color: accent, marginBottom: "8px",
-      }}>{kicker}</p>
-      <h2 style={{
-        fontFamily: "var(--font-display)", fontSize: "clamp(19px,2.64vw,28px)",
-        fontWeight: 700, color: "var(--navy)", lineHeight: 1.15,
-        letterSpacing: "-0.01em",
-      }}>{title}</h2>
-    </div>
-  );
-}
-
-function VisiBlock({ text }: { text: string }) {
-  return (
-    <div style={{
-      position: "relative", maxWidth: "860px", 
-      background: "var(--navy)", padding: "44px 52px",
-      overflow: "hidden",
-    }}>
-      {/* quote mark */}
-      <svg viewBox="0 0 36 28" fill="none" style={{
-        width: "36px", height: "28px", color: "var(--orange)",
-        marginBottom: "18px", opacity: 0.5, position: "relative" as const,
-      }}>
-        <path d="M0 28V17.5C0 12.833 1.167 9.042 3.5 6.125 5.833 3.208 9.333 1.167 14 0l1.75 3.5C12.25 4.667 10.792 6.125 9.625 7.875 8.458 9.625 7.875 11.667 7.875 14H14v14H0zm18 0V17.5c0-4.667 1.167-8.458 3.5-11.375 2.333-2.917 5.833-4.958 10.5-6.125L33.75 3.5C30.25 4.667 28.792 6.125 27.625 7.875 26.458 9.625 25.875 11.667 25.875 14H32v14H18z" fill="currentColor" />
-      </svg>
-      <p style={{
-        position: "relative" as const,
-        fontFamily: "var(--font-display)", fontSize: "clamp(14px,1.58vw,15px)",
-        fontWeight: 500, lineHeight: 1.85, color: "rgba(255,255,255,0.9)",
-        fontStyle: "italic",
-      }}>{text}</p>
-    </div>
-  );
-}
-
-function MisiBlock({ items, accent = "var(--blue)" }: { items: string[]; accent?: string }) {
-  return (
-    <div style={{ maxWidth: "860px", display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-      {items.map((item, i) => (
-        <div key={i} style={{ 
-          display: "flex", gap: "16px", alignItems: "flex-start",
-          background: "var(--off-white)", 
-          padding: "18px 22px",
-        }}>
-          <div style={{ borderRadius: "50%",
-            flexShrink: 0, width: "28px", height: "28px",
-            background: accent, color: "#fff",
-            fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            marginTop: "1px",
-          }}>{i + 1}</div>
-          <p style={{
-            fontFamily: "var(--font-body)", fontSize: "16px",
-            lineHeight: 1.8, color: "var(--gray-600)", paddingTop: "3px",
-          }}>{item}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function TujuanBlock({ items, intro }: { items: string[]; intro: string }) {
-  return (
-    <div style={{ maxWidth: "860px" }}>
-      <p style={{
-        fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8,
-        color: "var(--gray-600)", marginBottom: "24px",
-      }}>{intro}</p>
-      <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
-        {items.map((obj, i) => (
-          <div key={i} style={{ overflow: "hidden",
-            display: "flex", gap: "20px", alignItems: "flex-start",
-            background: "#fff", boxShadow: "var(--shadow-sm)",
-            padding: "24px 22px",
-          }}>
-            <div style={{ borderRadius: "50%",
-              flexShrink: 0, width: "40px", height: "40px",
-              background: "var(--orange)", color: "#fff",
-              fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
-              display: "flex", alignItems: "center", justifyContent: "center",
-            }}>{i + 1}</div>
-            <p style={{
-              fontFamily: "var(--font-body)", fontSize: "16px",
-              lineHeight: 1.8, color: "var(--gray-600)", paddingTop: "8px",
-            }}>{obj}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── Tab header strip ──────────────────────────────────────────
-function TabHeader({ icon, title, subtitle, color }: {
-  icon: React.ReactNode; title: string; subtitle: string; color: string;
-}) {
-  return (
-    <div style={{ overflow: "hidden",
-      display: "flex", alignItems: "center", gap: "20px",
-      padding: "28px 32px",
-      background: "var(--off-white)", boxShadow: "var(--shadow-sm)",
-      marginBottom: "52px",
-    }}>
-      <div style={{
-        flexShrink: 0, width: "48px", height: "48px",
-        background: color, color: "#fff",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        borderRadius: "2px",
-      }}>{icon}</div>
+    <div className={vision ? "vm-panel vm-panel--vision" : "vm-panel"}>
       <div>
-        <p style={{
-          fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700,
-          color, marginBottom: "3px",
-        }}>{subtitle}</p>
-        <strong style={{
-          fontFamily: "var(--font-display)", fontSize: "clamp(14px,1.76vw,18px)",
-          fontWeight: 700, color: "var(--navy)",
-        }}>{title}</strong>
+        {kicker !== title && <p className="vm-kicker">{kicker}</p>}
+        <h3 className="vm-title">{title}</h3>
       </div>
+      <div>{children}</div>
     </div>
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// TAB: FITB (PERTAMA / PALING ATAS)
-// ─────────────────────────────────────────────────────────────
-function FitbTab() {
-  const { t } = useLanguage();
-  const visi = t("vmt.fitb.visi");
-  const misi: string[] = [
-    t("vmt.fitb.misi.0"),
-    t("vmt.fitb.misi.1"),
-  ];
+function PointList({ items }: { items: string[] }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
-      <TabHeader
-        color="#4a7c59"
-        icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "24px", height: "24px" }}><path strokeLinecap="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>}
-        title={t("vmt.fitb.headerTitle")}
-        subtitle={t("vmt.fitb.headerSub")}
-      />
+    <ol className="vm-list">
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ol>
+  );
+}
 
-      <SectionLabel kicker={t("vmt.labels.visi")} title={t("vmt.fitb.visiTitle")} accent="#4a7c59" />
-      <VisiBlock text={visi} />
-
-      <SectionDivider />
-
-      <SectionLabel kicker={t("vmt.labels.misi")} title={t("vmt.fitb.misiTitle")} accent="#4a7c59" />
-      <MisiBlock items={misi} accent="#4a7c59" />
-
-      <SectionDivider />
-
-      <div style={{ marginTop: "28px", maxWidth: "860px" }}>
-        <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer" className="gd-ripple" style={{ borderRadius: "999px",
-          display: "inline-flex", alignItems: "center", gap: "8px",
-          background: "#4a7c59", color: "#fff", fontFamily: "var(--font-body)",
-          fontSize: "14px", fontWeight: 700, 
-          padding: "12px 22px",
-          textDecoration: "none", transition: "background 0.2s",
-        }}
-          onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = "#3a6249"}
-          onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.background = "#4a7c59"}
-        >
-          {t("vmt.fitb.link")}
-          <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "13px", height: "13px" }}>
-            <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-          </svg>
-        </a>
+function Section({ id, alt, subtitle, title, children }: {
+  id: string; alt?: boolean; subtitle: string; title: string; children: ReactNode;
+}) {
+  return (
+    <section id={`vmt-section-${id}`} className={alt ? "vm-section vm-section--alt" : "vm-section"}>
+      <div className="gd-container">
+        <p className="gd-section-kicker">{subtitle}</p>
+        <h2 className="gd-section-title">{title}</h2>
+        <div className="vm-panels">{children}</div>
       </div>
-    </div>
+    </section>
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// TAB: Departemen / S1
-// ─────────────────────────────────────────────────────────────
-function DeptTab() {
-  const { t } = useLanguage();
-  const OBJECTIVE_COUNT = 5;
-  const objectives = Array.from({ length: OBJECTIVE_COUNT }, (_, i) =>
-    t(`profile.visionMission.objectives.items.${i}`)
-  );
-  return (
-    <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
-      <TabHeader
-        color="var(--navy)"
-        icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "24px", height: "24px" }}><path strokeLinecap="round" d="M12 14l9-5-9-5-9 5 9 5z" /><path strokeLinecap="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>}
-        title={t("vmt.dept.headerTitle")}
-        subtitle={t("vmt.dept.headerSub")}
-      />
-
-      <SectionLabel kicker={t("vmt.labels.visi")} title={t("profile.visionMission.vision.title")} />
-      <VisiBlock text={t("profile.visionMission.vision.text")} />
-
-      <SectionDivider />
-
-      <SectionLabel kicker={t("vmt.labels.misi")} title={t("profile.visionMission.mission.title")} />
-      <div style={{ 
-        background: "var(--off-white)", padding: "32px 36px",
-        maxWidth: "860px",
-      }}>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)" }}>
-          {t("profile.visionMission.mission.text")}
-        </p>
-      </div>
-
-      <SectionDivider />
-
-      <SectionLabel kicker={t("profile.visionMission.objectives.kicker")} title={t("profile.visionMission.objectives.title")} />
-      <TujuanBlock
-        intro={t("profile.visionMission.objectives.intro")}
-        items={objectives}
-      />
-    </div>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────
-// TAB: Program Magister S2
-// ─────────────────────────────────────────────────────────────
-function MasterTab() {
-  const { t } = useLanguage();
-  const misi: string[] = Array.from({ length: 4 }, (_, i) => t(`vmt.master.misi.${i}`));
-  const tujuan: string[] = Array.from({ length: 2 }, (_, i) => t(`vmt.master.tujuan.${i}`));
-  return (
-    <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
-      <TabHeader
-        color="var(--blue)"
-        icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "24px", height: "24px" }}><circle cx="12" cy="12" r="10" /><path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" /></svg>}
-        title={t("vmt.master.headerTitle")}
-        subtitle={t("vmt.master.headerSub")}
-      />
-
-      <SectionLabel kicker={t("vmt.labels.visi")} title={t("vmt.labels.visiTitle")} accent="var(--blue)" />
-      <VisiBlock text={t("vmt.master.visi")} />
-
-      <SectionDivider />
-
-      <SectionLabel kicker={t("vmt.labels.misi")} title={t("vmt.labels.misiTitle")} accent="var(--blue)" />
-      <MisiBlock items={misi} accent="var(--blue)" />
-
-      <SectionDivider />
-
-      <SectionLabel kicker={t("vmt.labels.tujuan")} title={t("vmt.labels.tujuanTitle")} accent="var(--orange)" />
-      <TujuanBlock intro={t("vmt.master.tujuanIntro")} items={tujuan} />
-    </div>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────
-// TAB: Program Doktor S3
-// ─────────────────────────────────────────────────────────────
-function DoctorTab() {
-  const { t } = useLanguage();
-  const misi: string[] = Array.from({ length: 4 }, (_, i) => t(`vmt.doctor.misi.${i}`));
-  const tujuan: string[] = Array.from({ length: 2 }, (_, i) => t(`vmt.doctor.tujuan.${i}`));
-  return (
-    <div style={{ display: "flex", flexDirection: "column" as const, gap: "0" }}>
-      <TabHeader
-        color="var(--orange)"
-        icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "24px", height: "24px" }}><path strokeLinecap="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>}
-        title={t("vmt.doctor.headerTitle")}
-        subtitle={t("vmt.doctor.headerSub")}
-      />
-
-      <SectionLabel kicker={t("vmt.labels.visi")} title={t("vmt.labels.visiTitle")} accent="var(--orange)" />
-      <VisiBlock text={t("vmt.doctor.visi")} />
-
-      <SectionDivider />
-
-      <SectionLabel kicker={t("vmt.labels.misi")} title={t("vmt.labels.misiTitle")} accent="var(--blue)" />
-      <MisiBlock items={misi} accent="var(--blue)" />
-
-      <SectionDivider />
-
-      <SectionLabel kicker={t("vmt.labels.tujuan")} title={t("vmt.labels.tujuanTitle")} accent="var(--orange)" />
-      <TujuanBlock intro={t("vmt.doctor.tujuanIntro")} items={tujuan} />
-    </div>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────
-// MAIN PAGE COMPONENT
-// ─────────────────────────────────────────────────────────────
 export function VisionMissionPage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
+  const list = (key: string) => tr<string[]>(key, []);
+
+  /** Magister dan Doktor isinya sama persis susunannya. */
+  const graduateSection = (id: "master" | "doctor", alt: boolean) => (
+    <Section id={id} alt={alt} subtitle={t(`vmt.${id}.headerSub`)} title={t(`vmt.${id}.headerTitle`)}>
+      <Panel vision kicker={t("vmt.labels.visi")} title={t("vmt.labels.visiTitle")}>
+        <p className="vm-statement">{t(`vmt.${id}.visi`)}</p>
+      </Panel>
+      <Panel kicker={t("vmt.labels.misi")} title={t("vmt.labels.misiTitle")}>
+        <PointList items={list(`vmt.${id}.misi`)} />
+      </Panel>
+      <Panel kicker={t("vmt.labels.tujuan")} title={t("vmt.labels.tujuanTitle")}>
+        <p className="vm-intro">{t(`vmt.${id}.tujuanIntro`)}</p>
+        <PointList items={list(`vmt.${id}.tujuan`)} />
+      </Panel>
+    </Section>
+  );
 
   return (
     <div>
-      <style dangerouslySetInnerHTML={{ __html: `
-        @media (max-width: 768px) {
-          .vmt-fitb-grid { grid-template-columns: 1fr !important; }
-        }
-      ` }} />
-
       <Breadcrumb
         items={[
           { label: t("nav.profile"), page: "profile" },
@@ -339,29 +87,33 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
 
       <SubNav tabs={TABS.map((tab) => ({ id: tab.id, label: t(tab.labelKey) }))} prefix="vmt-section-" />
 
-      {/* All sections rendered, scroll-targeted */}
-      <section id="vmt-section-fitb" className="gd-page-section">
-        <div className="gd-container"><FitbTab /></div>
-      </section>
+      <Section id="fitb" subtitle={t("vmt.fitb.headerSub")} title={t("vmt.fitb.headerTitle")}>
+        <Panel vision kicker={t("vmt.labels.visi")} title={t("vmt.fitb.visiTitle")}>
+          <p className="vm-statement">{t("vmt.fitb.visi")}</p>
+        </Panel>
+        <Panel kicker={t("vmt.labels.misi")} title={t("vmt.fitb.misiTitle")}>
+          <PointList items={list("vmt.fitb.misi")} />
+        </Panel>
+        <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary vm-link">
+          {t("vmt.fitb.link")}
+        </a>
+      </Section>
 
-      <section id="vmt-section-dept" style={{
-        padding: "72px 0", background: "var(--off-white)",
-      }}>
-        <div className="gd-container"><DeptTab /></div>
-      </section>
+      <Section id="dept" alt subtitle={t("vmt.dept.headerSub")} title={t("vmt.dept.headerTitle")}>
+        <Panel vision kicker={t("vmt.labels.visi")} title={t("profile.visionMission.vision.title")}>
+          <p className="vm-statement">{t("profile.visionMission.vision.text")}</p>
+        </Panel>
+        <Panel kicker={t("vmt.labels.misi")} title={t("profile.visionMission.mission.title")}>
+          <p className="vm-text">{t("profile.visionMission.mission.text")}</p>
+        </Panel>
+        <Panel kicker={t("profile.visionMission.objectives.kicker")} title={t("profile.visionMission.objectives.title")}>
+          <p className="vm-intro">{t("profile.visionMission.objectives.intro")}</p>
+          <PointList items={list("profile.visionMission.objectives.items")} />
+        </Panel>
+      </Section>
 
-      <section id="vmt-section-master" style={{
-        padding: "72px 0", background: "#fff",
-      }}>
-        <div className="gd-container"><MasterTab /></div>
-      </section>
-
-      <section id="vmt-section-doctor" style={{
-        padding: "72px 0", background: "var(--off-white)",
-      }}>
-        <div className="gd-container"><DoctorTab /></div>
-      </section>
-
+      {graduateSection("master", false)}
+      {graduateSection("doctor", true)}
     </div>
   );
 }
