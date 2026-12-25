@@ -15,10 +15,13 @@ NEW=$(git rev-parse HEAD)
 [ "$(cat "$MARK" 2>/dev/null || true)" = "$NEW" ] && exit 0
 [ -f "$SRC/site/index.html" ] && [ -d "$DEST" ] || { echo "site/index.html atau $DEST tidak ada" >&2; exit 1; }
 
+# Aset lebih dulu, supaya HTML tiap halaman tidak pernah menunjuk ke file yang belum tersalin.
+[ -d "$SRC/site/assets" ] && cp -R "$SRC/site/assets" "$DEST/"
+
 # Pola * melewati dotfile, jadi .htaccess server aman.
 for item in "$SRC"/site/*; do
   case "${item##*/}" in
-    index.html|server) continue ;;
+    index.html|server|assets) continue ;;
   esac
   cp -R "$item" "$DEST/"
 done
