@@ -776,7 +776,7 @@ const id = {
         abbr: "Doktoral",
         name: "Doktor Teknik Geodesi dan Geomatika",
         subtitle: "Program Doktor",
-        duration: "3 Tahun",
+        duration: "3–5 Tahun",
         credits: "48 SKS",
         desc: "Program doktoral intensif riset yang menghasilkan ilmuwan yang menyumbangkan pengetahuan orisinal bagi geodesi dan geomatika. Lulusan berkarier di akademisi, lembaga penelitian pemerintah, dan institusi internasional.",
         stat: "4",
@@ -1177,9 +1177,9 @@ const id = {
       curriculum: {
         kicker: "Struktur Kurikulum",
         title: "Mata Kuliah per Semester",
-        body: "Kurikulum terdiri dari 8 semester (144 SKS). Semester 1 merupakan Tahun Pertama Bersama (TPB).",
+        body: "Kurikulum terdiri dari 8 semester (144 SKS). Semester 1 merupakan Tahun Pertama Bersama (TPB) sebanyak 18 SKS.",
         credits: [
-          { label: "Tahun Pertama Bersama", value: "18 SKS" },
+          { label: "Total SKS",             value: "144 SKS" },
           { label: "Mata Kuliah Wajib",      value: "34 SKS" },
           { label: "Mata Kuliah Inti",        value: "83 SKS" },
           { label: "Mata Kuliah Pilihan",     value: "27 SKS" },

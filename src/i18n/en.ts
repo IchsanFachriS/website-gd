@@ -775,7 +775,7 @@ const en = {
         abbr: "Doctoral",
         name: "Doctor of Geodesy and Geomatics Engineering",
         subtitle: "Doctoral Program",
-        duration: "3 Years",
+        duration: "3–5 Years",
         credits: "48 Credits",
         desc: "A research-intensive doctoral program producing scholars who contribute original knowledge to geodesy and geomatics. Graduates pursue careers in academia, government research bodies, and international institutions.",
         stat: "4",
@@ -858,7 +858,7 @@ const en = {
         desc2: "Students may choose one of four specialization packages reflecting the department's research groups, or take general elective courses based on their interests.",
         highlights: [
           { title: "Field Excursion", desc: "Measurements and surveys in real field conditions across various terrains." },
-          { title: "Internship (Kerja Praktik)", desc: "Work experience at government agencies or industry for a minimum of two months." },
+          { title: "Internship (Kerja Praktik)", desc: "Work experience at government agencies or industry for a minimum of two weeks." },
           { title: "Field Camp (Kemah Kerja)", desc: "Multidisciplinary practice integrating all knowledge acquired." },
         ],
         curriculumKicker: "Mandatory Courses",
@@ -1176,9 +1176,9 @@ const en = {
       curriculum: {
         kicker: "Curriculum Structure",
         title: "Course by Semester",
-        body: "The curriculum consists of 8 semesters (144 credits). Semester 1 is the Common First Year (TPB).",
+        body: "The curriculum consists of 8 semesters (144 credits). Semester 1 is the Common First Year (TPB) with 18 credits.",
         credits: [
-          { label: "Common First Year",  value: "18 credits" },
+          { label: "Total Credits",      value: "144 credits" },
           { label: "Compulsory Courses", value: "34 credits" },
           { label: "Core Courses",       value: "83 credits" },
           { label: "Elective Courses",   value: "27 credits" },
