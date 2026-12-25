@@ -210,8 +210,8 @@ export function BannerSlider({ onNavigate }: BannerSliderProps) {
     fetchBannerSlides().then((data) => {
       if (!cancelled && data && data.length > 0) {
         setSlides(data);
-        // Reset to first slide when fresh data arrives
-        setCurrent(0);
+        // Tetap di foto yang sedang dibuka; kembali ke awal hanya kalau nomornya sudah tidak ada
+        setCurrent((c) => (c < data.length ? c : 0));
         setMove(null);
         setProgress(0);
       }

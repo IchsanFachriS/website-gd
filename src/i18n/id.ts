@@ -523,6 +523,17 @@ const id = {
       ],
       researchGroups: "Kelompok Keahlian",
     },
+    instagram: {
+      kicker: "Instagram",
+      title: "Terbaru dari Instagram Kami",
+      post: "Postingan Instagram",
+      more: "Baca caption lengkap",
+      less: "Tutup caption",
+      open: "Buka di Instagram",
+      prev: "Postingan sebelumnya",
+      next: "Postingan berikutnya",
+      cta: "Ikuti di Instagram",
+    },
     history: {
       kicker: "Sejarah Kami",
       title: "75+ Tahun Memajukan Ilmu Geospasial di Indonesia",

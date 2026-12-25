@@ -10,6 +10,7 @@
 | Susunan menu | `src/config/navigation.ts` |
 | Judul dan deskripsi di Google | `src/config/seo.ts` |
 | Data alumni di home | `ALUMNI` di `src/pages/home/WhatIs.tsx` |
+| Postingan Instagram di home | tempel tautan postingan di `src/config/instagram.ts` |
 | Menu dan tautan di footer | `src/components/layout/Footer.tsx` |
 | Tampilan satu halaman | `src/pages/<menu>/` |
 | Warna dan font | `src/styles/01-base.css` |
