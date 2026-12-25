@@ -157,7 +157,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
   "student-achievements": {
     title: "Prestasi Mahasiswa | Teknik Geodesi & Geomatika ITB",
-    description: "Daftar prestasi mahasiswa Teknik Geodesi dan Geomatika ITB dalam lomba dan kompetisi, dari karya tulis dan poster ilmiah hingga jurnalistik.",
+    description: "Prestasi mahasiswa Teknik Geodesi dan Geomatika ITB: juara lomba WebGIS, kartografi, karya tulis ilmiah, dan ajang invensi internasional.",
     path: "/student-affairs/student-achievements",
   },
   "student-activities": {

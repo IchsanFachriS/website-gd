@@ -1,194 +1,95 @@
-// ============================================================
-// student-affairs/AchievementsPage.tsx
-// Public "Student Achievements" page — content is fetched live
-// from the PHP/MySQL backend (server/api/achievements.php) so
-// admin users can publish updates without a code deploy.
-// ============================================================
-import { useEffect, useState } from "react";
+// Prestasi mahasiswa: data dari admin (server/api/achievements.php) tampil lebih dulu,
+// dilengkapi daftar awal di achievementsBaseline.ts. Gayanya di src/styles/16-prestasi.css.
+import { useEffect, useMemo, useState } from "react";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
-import {
-  fetchAchievements,
-  type Achievement,
-} from "@/services/achievementsApi";
+import { fetchAchievements, type Achievement } from "@/services/achievementsApi";
+import { imgUrl } from "@/utils/basePath";
+import { ACHIEVEMENTS_BASELINE, type AchievementItem } from "./achievementsBaseline";
 
-const LEVEL_COLORS: Record<Achievement["level"], string> = {
-  International: "var(--orange)",
-  National: "var(--blue)",
-  Regional: "#16a34a",
-  Institutional: "var(--gray-400, #9ca3af)",
-};
+const PAGE_SIZE = 12;
 
-function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" }) {
-  const { t } = useLanguage();
-  const title = item.title[lang] || item.title.en;
-  const description = item.description[lang] || item.description.en;
-  const accent = LEVEL_COLORS[item.level] ?? "var(--navy)";
+/** Tautan yang sama tetap dianggap sama walau beda http/https, www, atau garis miring di akhir */
+const sourceKey = (url: string | null) =>
+  (url ?? "").trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
 
-  const dateFormatted = new Date(item.achievementDate).toLocaleDateString(
-    lang === "id" ? "id-ID" : "en-US",
-    { day: "numeric", month: "long", year: "numeric" }
-  );
-
-  return (
-    <div
-      style={{ 
-        display: "flex",
-        flexDirection: "column" as const,
-        background: "var(--white, #fff)",
-        boxShadow: "var(--shadow-sm)",
-        overflow: "hidden",
-        height: "100%",
-      }}
-    >
-      {item.imageUrl && (
-        <div style={{ width: "100%", aspectRatio: "16/9", overflow: "hidden", background: "var(--off-white)" }}>
-          <img
-            src={item.imageUrl}
-            alt={title}
-            style={{ width: "100%", height: "100%", objectFit: "cover" as const, display: "block" }}
-            loading="lazy"
-          />
-        </div>
-      )}
-      <div style={{ padding: "20px", display: "flex", flexDirection: "column" as const, gap: "10px", flex: 1 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" as const }}>
-          <span
-            style={{ 
-              fontFamily: "var(--font-body)",
-              fontSize: "14px",
-              fontWeight: 700,
-              color: accent,
-              background: "var(--off-white)",
-              padding: "3px 8px",
-            }}
-          >
-            {item.level}
-          </span>
-          <span
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "14px",
-              fontWeight: 600,
-              color: "var(--gray-600)",
-            }}
-          >
-            {item.category}
-          </span>
-        </div>
-
-        <h3
-          style={{
-            fontFamily: "var(--font-body)",
-            fontSize: "16px",
-            fontWeight: 700,
-            color: "var(--navy)",
-            lineHeight: 1.35,
-            margin: 0,
-          }}
-        >
-          {title}
-        </h3>
-
-        {description && (
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "14px",
-              lineHeight: 1.6,
-              color: "var(--gray-600)",
-              margin: 0,
-              flex: 1,
-            }}
-          >
-            {description}
-          </p>
-        )}
-
-        <div style={{ marginTop: "auto", paddingTop: "10px", }}>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", margin: 0 }}>
-            {item.studentName}
-          </p>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", margin: "2px 0 0" }}>
-            {dateFormatted}
-          </p>
-          {item.sourceUrl && (
-            <a
-              href={item.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: "inline-block",
-                marginTop: "8px",
-                fontFamily: "var(--font-body)",
-                fontSize: "14px",
-                fontWeight: 700,
-                color: accent,
-              }}
-            >
-              {t("studentAffairs.achievements.readSource")} →
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+function mergeAchievements(fromAdmin: Achievement[]): AchievementItem[] {
+  const taken = new Set(fromAdmin.map((a) => sourceKey(a.sourceUrl)).filter(Boolean));
+  const baseline = ACHIEVEMENTS_BASELINE
+    .filter((a) => !taken.has(sourceKey(a.sourceUrl)))
+    .map((a) => ({ ...a, imageUrl: a.imageUrl && imgUrl(a.imageUrl) }));
+  return [...fromAdmin, ...baseline];
 }
 
-function SkeletonCard() {
+function AchievementCard({ item }: { item: AchievementItem }) {
+  const { t, tr, lang } = useLanguage();
+  const title = item.title[lang] || item.title.en;
+  const description = item.description[lang] || item.description.en;
+  const levels = tr<Record<string, string>>("studentAffairs.achievements.levels", {});
+  const categories = tr<Record<string, string>>("studentAffairs.achievements.categories", {});
+  const date = new Date(`${item.achievementDate}T00:00:00Z`).toLocaleDateString(
+    lang === "id" ? "id-ID" : "en-GB",
+    { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
+  );
+
   return (
-    <div style={{ boxShadow: "var(--shadow-sm)", overflow: "hidden" }}>
-      <div style={{ width: "100%", aspectRatio: "16/9", background: "var(--gray-100, #f3f4f6)" }} />
-      <div style={{ padding: "20px", display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-        <div style={{ width: "60%", height: "10px", background: "var(--gray-100, #f3f4f6)" }} />
-        <div style={{ width: "90%", height: "16px", background: "var(--gray-100, #f3f4f6)" }} />
-        <div style={{ width: "100%", height: "40px", background: "var(--gray-100, #f3f4f6)" }} />
+    <li className="ach-card">
+      {item.imageUrl && (
+        <img className="ach-photo" src={item.imageUrl} alt="" width={800} height={450} loading="lazy" decoding="async" />
+      )}
+      <div className="ach-body">
+        <p className="ach-level">
+          {item.level ? levels[item.level] ?? item.level : categories[item.category] ?? item.category}
+        </p>
+        <h2 className="ach-title">{title}</h2>
+        {description && <p className="ach-text">{description}</p>}
+        <p className="ach-names">{item.studentName}</p>
+        <p className="ach-date">{item.datePublished ? `${t("studentAffairs.achievements.published")} ${date}` : date}</p>
+        {item.sourceUrl && (
+          <a
+            className="ach-link"
+            href={item.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t("studentAffairs.achievements.readSource")}: ${title} (${t("studentAffairs.achievements.newTab")})`}
+          >
+            {t("studentAffairs.achievements.readSource")}
+          </a>
+        )}
       </div>
-    </div>
+    </li>
   );
 }
 
 export function AchievementsPage({ onNavigate }: PageProps) {
-  const { t, lang } = useLanguage();
-  const [achievements, setAchievements] = useState<Achievement[] | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const { t, tr } = useLanguage();
+  const [fromAdmin, setFromAdmin] = useState<Achievement[]>([]);
+  const [category, setCategory] = useState<string | null>(null);
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   useEffect(() => {
     let cancelled = false;
     fetchAchievements().then((data) => {
-      if (!cancelled) setAchievements(data);
+      if (!cancelled) setFromAdmin(data);
     });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const categories = achievements
-    ? Array.from(new Set(achievements.map((a) => a.category))).sort()
-    : [];
+  const items = useMemo(() => mergeAchievements(fromAdmin), [fromAdmin]);
+  const categories = useMemo(() => Array.from(new Set(items.map((a) => a.category))).sort(), [items]);
+  const categoryLabels = tr<Record<string, string>>("studentAffairs.achievements.categories", {});
+  const filtered = category ? items.filter((a) => a.category === category) : items;
 
-  const filtered =
-    achievements && activeCategory
-      ? achievements.filter((a) => a.category === activeCategory)
-      : achievements;
+  const pick = (next: string | null) => {
+    setCategory(next);
+    setLimit(PAGE_SIZE);
+  };
 
   return (
     <div>
-      <style dangerouslySetInnerHTML={{ __html: `
-        .ach-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
-        }
-        @media (max-width: 900px) {
-          .ach-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-        }
-        @media (max-width: 600px) {
-          .ach-grid { grid-template-columns: 1fr; }
-        }
-      ` }} />
-
       <Breadcrumb
         items={[
           { label: t("studentAffairs.title"), page: "student-affairs" },
@@ -202,78 +103,39 @@ export function AchievementsPage({ onNavigate }: PageProps) {
         subtitle={t("studentAffairs.achievements.subtitle")}
       />
 
-      <section className="gd-page-section">
+      <section className="ach-section">
         <div className="gd-container">
-
-          {/* Category filter pills (only shown once data has loaded) */}
-          {categories.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap" as const, gap: "8px", marginBottom: "28px" }}>
-              <button
-                onClick={() => setActiveCategory(null)}
-                style={{
-                  fontFamily: "var(--font-body)",
-                  fontSize: "14px",
-                  fontWeight: 700,
-                  padding: "8px 14px",
-                  border: `1.5px solid ${activeCategory === null ? "var(--navy)" : "var(--gray-200)"}`,
-                  background: activeCategory === null ? "var(--navy)" : "var(--white, #fff)",
-                  color: activeCategory === null ? "var(--white, #fff)" : "var(--navy)",
-                  cursor: "pointer",
-                }}
-              >
-                {t("studentAffairs.achievements.filterAll")}
-              </button>
-              {categories.map((cat) => (
+          {categories.length > 1 && (
+            <div className="ach-filter">
+              {[null, ...categories].map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    padding: "8px 14px",
-                    border: `1.5px solid ${activeCategory === cat ? "var(--navy)" : "var(--gray-200)"}`,
-                    background: activeCategory === cat ? "var(--navy)" : "var(--white, #fff)",
-                    color: activeCategory === cat ? "var(--white, #fff)" : "var(--navy)",
-                    cursor: "pointer",
-                  }}
+                  key={cat ?? "all"}
+                  type="button"
+                  className="ach-filter-btn gd-ripple"
+                  aria-pressed={category === cat}
+                  onClick={() => pick(cat)}
                 >
-                  {cat}
+                  {cat ? categoryLabels[cat] ?? cat : t("studentAffairs.achievements.filterAll")}
                 </button>
               ))}
             </div>
           )}
 
-          {/* Loading state */}
-          {achievements === null && (
-            <div className="ach-grid">
-              {Array.from({ length: 6 }, (_, i) => <SkeletonCard key={i} />)}
+          <ul className="ach-grid">
+            {filtered.slice(0, limit).map((item) => (
+              <AchievementCard key={item.id} item={item} />
+            ))}
+          </ul>
+
+          {filtered.length > limit && (
+            <div className="ach-more">
+              <button type="button" className="gd-btn gd-btn--outline" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+                {t("studentAffairs.achievements.showMore")}
+              </button>
             </div>
           )}
 
-          {/* Empty state */}
-          {achievements !== null && achievements.length === 0 && (
-            <p
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "15px",
-                color: "var(--gray-600)",
-                textAlign: "center" as const,
-                padding: "60px 20px",
-              }}
-            >
-              {t("studentAffairs.achievements.empty")}
-            </p>
-          )}
-
-          {/* Data grid */}
-          {filtered && filtered.length > 0 && (
-            <div className="ach-grid">
-              {filtered.map((item) => (
-                <AchievementCard key={item.id} item={item} lang={lang} />
-              ))}
-            </div>
-          )}
+          <p className="photo-credit">{t("studentAffairs.achievements.photoCredit")}</p>
         </div>
       </section>
     </div>

@@ -4,8 +4,9 @@ import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
+import { imgUrl } from "@/utils/basePath";
 
-interface Activity { title: string; place: string; date: string; text: string; url: string }
+interface Activity { title: string; place: string; date: string; text: string; url: string; image: string; alt: string }
 interface Theme { id: string; title: string; summary: string; items: Activity[] }
 
 export function CommunityServicesPage({ onNavigate }: PageProps) {
@@ -35,22 +36,26 @@ export function CommunityServicesPage({ onNavigate }: PageProps) {
             <ul className="cs-grid">
               {theme.items.map((item) => (
                 <li key={item.url} className="cs-card">
-                  <p className="cs-date">{item.date}</p>
-                  <h3 className="cs-title">{item.title}</h3>
-                  <p className="cs-place">{item.place}</p>
-                  <p className="cs-text">{item.text}</p>
-                  <a
-                    className="cs-link"
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${t("research.communityServices.readMore")}: ${item.title} (${t("research.communityServices.newTab")})`}
-                  >
-                    {t("research.communityServices.readMore")}
-                  </a>
+                  <img className="cs-photo" src={imgUrl(item.image)} alt={item.alt} width={960} height={540} loading="lazy" decoding="async" />
+                  <div className="cs-body">
+                    <p className="cs-date">{item.date}</p>
+                    <h3 className="cs-title">{item.title}</h3>
+                    <p className="cs-place">{item.place}</p>
+                    <p className="cs-text">{item.text}</p>
+                    <a
+                      className="cs-link"
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t("research.communityServices.readMore")}: ${item.title} (${t("research.communityServices.newTab")})`}
+                    >
+                      {t("research.communityServices.readMore")}
+                    </a>
+                  </div>
                 </li>
               ))}
             </ul>
+            {i === themes.length - 1 && <p className="photo-credit">{t("research.communityServices.photoCredit")}</p>}
           </div>
         </section>
       ))}

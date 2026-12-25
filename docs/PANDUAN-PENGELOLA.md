@@ -68,6 +68,14 @@ Kalau situs tidak berubah:
 - Dua foto hanya ada di server, tidak di repo ini: `img/kk/dosen-srig/srig-2.png` dan `img/alumni/alumni-10.jpeg`. Jangan dihapus dari server.
 - Kecilkan gambar sebelum ditambahkan, idealnya di bawah 300 KB.
 
+## Prestasi mahasiswa
+
+Halaman Student Achievements menampilkan data dari admin lebih dulu, lalu daftar awal di `src/pages/student-affairs/achievementsBaseline.ts` (fotonya di `public/img/achievements/`).
+
+- Menambah prestasi: isi lewat admin seperti biasa.
+- Mengganti prestasi dari daftar awal: masukkan di admin dengan tautan sumber yang sama, versi admin yang akan tampil.
+- Menghapus prestasi dari daftar awal: hapus barisnya di file tersebut.
+
 ## Yang tidak boleh masuk repo
 
 Repo ini **public**, dan file yang sudah di-push tetap terbaca di riwayat walaupun dihapus.
