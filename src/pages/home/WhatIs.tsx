@@ -178,67 +178,25 @@ function AlumniSlider() {
 // Ikon untuk tiga keunggulan IUP, menurut urutannya
 const IUP_ICONS = [
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-    style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+    aria-hidden="true">
     <circle cx="12" cy="12" r="10" />
     <path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" />
   </svg>,
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-    style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+    aria-hidden="true">
     <path strokeLinecap="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
   </svg>,
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-    style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+    aria-hidden="true">
     <path strokeLinecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
   </svg>,
 ];
 
-// ── Batch 2 registration banner ──────────────────────────────
-function IUPBatchBanner() {
-  const { t } = useLanguage();
-  return (
-    <div style={{ 
-      background: "rgba(255,255,255,0.08)",
-      padding: "14px 18px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      gap: "10px",
-      flexWrap: "wrap" as const,
-    }}>
-      <div>
-        <p style={{
-          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-          color: "var(--orange)", marginBottom: "2px",
-        }}>
-          {t("home.iup.batchLabel")}
-        </p>
-        <p style={{
-          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-          color: "rgba(255,255,255,0.9)", lineHeight: 1.3,
-        }}>
-          {t("home.iup.batchTitle")}
-        </p>
-      </div>
-      <a
-        href={t("site.links.admissionIup")}
-        target="_blank"
-        rel="noreferrer"
-        className="gd-pill gd-pill--orange"
-        style={{
-          display: "inline-flex", alignItems: "center", gap: "6px",
-          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, padding: "6px 12px",
-          flexShrink: 0,
-        }}
-      >
-
-                      {t("home.iup.apply")}
-        <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "18px", height: "18px" }}>
-          <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-        </svg>
-      </a>
-    </div>
-  );
-}
+const ArrowIcon = () => (
+  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+  </svg>
+);
 
 interface Tab { label: string; title: string; body: string; image: string; alt: string }
 interface Partner { abbr: string; name: string; country: string; logo: string }
@@ -377,93 +335,26 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
 
               {/* ── IUP tab content ── */}
               {tab.isIUPTab && (
-                <div style={{ display: "flex", flexDirection: "column" as const, gap: "16px" }}>
-
-                  {/* Stats strip — 4 cells */}
-                  <div style={{ overflow: "hidden",
-                    display: "grid",
-                    gridTemplateColumns: `repeat(${stats.length}, 1fr)`,
-                    gap: "0",
-                    background: "var(--white)",
-                    boxShadow: "var(--shadow-sm)",
-                  }}>
+                <div className="home-iup">
+                  <dl className="home-iup-stats">
                     {stats.map(s => (
-                      <div key={s.label} style={{
-                        background: "var(--white)",
-                        padding: "12px 6px",
-                        textAlign: "center" as const,
-                      }}>
-                        <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 700,
-                          color: "var(--orange)", display: "block", marginBottom: "3px",
-                          letterSpacing: "-0.01em",
-                        }}>{s.value}</span>
-                        <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 600,
-                          color: "var(--gray-600)",
-                        }}>{s.label}</span>
-                      </div>
+                      <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>
                     ))}
+                  </dl>
+                  <ul className="home-iup-points">
+                    {highlights.map((h, i) => <li key={i}>{IUP_ICONS[i % IUP_ICONS.length]}{h.text}</li>)}
+                  </ul>
+                  <div className="home-iup-apply">
+                    <p><strong>{t("home.iup.batchLabel")}</strong>{t("home.iup.batchTitle")}</p>
+                    <div className="home-iup-buttons">
+                      <a className="gd-pill gd-pill--orange" href={t("site.links.admissionIup")} target="_blank" rel="noreferrer">
+                        {t("home.iup.apply")}<ArrowIcon />
+                      </a>
+                      <button className="gd-pill gd-pill--white" onClick={() => onNavigate?.("iup")}>
+                        {t("home.whatIs.exploreIup")}<ArrowIcon />
+                      </button>
+                    </div>
                   </div>
-
-                  {/* Highlights — 3 bullet rows */}
-                  <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
-                    {highlights.map((h, i) => (
-                      <div key={i} style={{ overflow: "hidden",
-                        display: "flex", alignItems: "center", gap: "10px",
-                        background: "var(--white)",
-                        boxShadow: "var(--shadow-sm)",
-                        padding: "9px 12px",
-                      }}>
-                        <span style={{ color: "var(--orange)", flexShrink: 0, display: "flex" }}>{IUP_ICONS[i % IUP_ICONS.length]}</span>
-                        <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "14px",
-                          fontWeight: 600, color: "var(--navy)", lineHeight: 1.4,
-                        }}>{h.text}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Batch 2 banner */}
-                  <IUPBatchBanner />
-
-                  {/* CTA buttons */}
-                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" as const }}>
-                    <button
-                      onClick={() => onNavigate?.("iup")}
-                      className="gd-pill gd-pill--white"
-                      style={{
-                        flex: 1, minWidth: "120px",
-                        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-                        padding: "16px 24px",
-                      }}
-                    >
-                      {t("home.whatIs.exploreIup")}
-                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "12px", height: "12px", flexShrink: 0 }}>
-                        <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                      </svg>
-                    </button>
-                    <a
-                      href={t("site.links.admissionIup")}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="gd-pill gd-pill--orange"
-                      style={{
-                        flex: 1, minWidth: "120px",
-                        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-                        padding: "16px 24px",
-                      }}
-                    >
-
-                      {t("home.iup.apply")}
-                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "12px", height: "12px", flexShrink: 0 }}>
-                        <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                      </svg>
-                    </a>
-                  </div>
-
                 </div>
               )}
 

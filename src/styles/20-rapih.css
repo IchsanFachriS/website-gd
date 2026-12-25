@@ -137,3 +137,21 @@
   #root .res-group-panel { width: calc(100% - 32px); margin-top: 16px; }
   #root .res-group-content { padding: 28px 22px 32px !important; }
 }
+
+/* Panel IUP di beranda */
+.home-iup-stats { display: flex; flex-wrap: wrap; gap: 16px 56px; margin: 0 0 28px; }
+.home-iup-stats > div { display: flex; flex-direction: column-reverse; }
+.home-iup-stats dt { font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .78); }
+.home-iup-stats dd { margin: 0 0 2px; font-size: 24px; font-weight: 700; line-height: 1.2; color: #fff; }
+.home-iup-points { display: grid; gap: 12px; margin: 0 0 32px; padding: 0; list-style: none; }
+.home-iup-points li { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.4; color: #fff; }
+.home-iup-points svg { flex: none; width: 20px; height: 20px; color: var(--orange); }
+.home-iup-apply p { margin: 0 0 16px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, .85); }
+.home-iup-apply strong { display: block; color: #fff; }
+.home-iup-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.home-iup-buttons .gd-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 28px; font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+.home-iup-buttons svg { width: 14px; height: 14px; flex: none; }
+@media (max-width: 480px) {
+  .home-iup-stats { gap: 16px 32px; }
+  .home-iup-buttons .gd-pill { flex: 1 1 100%; }
+}

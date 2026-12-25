@@ -135,7 +135,6 @@ const SITE = {
 const HOME_IUP = {
   stats: [
     { value: "144", label: "Credits" },
-    { value: "100%", label: "English" },
     { value: "ASIIN", label: "Accredited" },
     { value: "4", label: "Partner Univ." },
   ],
