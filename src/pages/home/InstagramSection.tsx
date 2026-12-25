@@ -88,10 +88,7 @@ export function InstagramSection() {
     <section id="instagram" ref={section} className="gd-ig" aria-labelledby="instagram-heading">
       <div className="gd-container">
         <div className="gd-ig-head">
-          <div>
-            <p className="gd-section-kicker">{t("home.instagram.kicker")}</p>
-            <h2 id="instagram-heading" className="gd-section-title">{t("home.instagram.title")}</h2>
-          </div>
+          <h2 id="instagram-heading" className="gd-section-title">{t("home.instagram.title")}</h2>
           <div className="gd-ig-nav">
             <button onClick={() => slide(-1)} disabled={edge.start} aria-label={t("home.instagram.prev")}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>

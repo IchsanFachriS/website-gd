@@ -154,7 +154,7 @@ body { font-size: 16px; }
 
 /* ---- Beranda: postingan Instagram ---- */
 .gd-ig { padding: 88px 0; background: var(--off-white); }
-.gd-ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.gd-ig-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .gd-ig-head .gd-section-title { margin-bottom: 0; }
 .gd-ig-nav { display: flex; gap: 10px; flex-shrink: 0; }
 .gd-ig-nav button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: var(--white); transition: background var(--transition), opacity var(--transition); }

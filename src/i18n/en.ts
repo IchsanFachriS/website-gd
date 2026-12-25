@@ -522,7 +522,6 @@ const en = {
       researchGroups: "Research Groups",
     },
     instagram: {
-      kicker: "@geodesigeomatika.itb",
       title: "Latest from Our Instagram",
       post: "Instagram post",
       more: "Read full caption",

@@ -524,7 +524,6 @@ const id = {
       researchGroups: "Kelompok Keahlian",
     },
     instagram: {
-      kicker: "@geodesigeomatika.itb",
       title: "Terbaru dari Instagram Kami",
       post: "Postingan Instagram",
       more: "Baca caption lengkap",
