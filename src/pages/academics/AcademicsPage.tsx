@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
+import { Breadcrumb } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
+import { imgUrl } from "@/utils/basePath";
 import { useLanguage } from "@/i18n";
 
 function useReveal(threshold = 0.1) {
@@ -84,8 +85,7 @@ const SPECIALIZATIONS_IMG = [
 
 // ── Page ─────────────────────────────────────────────────────
 export function AcademicsPage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
-  const [hovSpec, setHovSpec] = useState<number | null>(null);
+  const { t, lang } = useLanguage();
   const [activeProgram, setActiveProgram] = useState(0);
 
   const PROGRAM_KEYS = ["s1", "s2", "s3"] as const;
@@ -112,7 +112,6 @@ export function AcademicsPage({ onNavigate }: PageProps) {
 
       {/* Injected styles */}
       <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
         .acad-root { --easing: cubic-bezier(.16,1,.3,1); }
 
@@ -627,7 +626,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
 
       <div className="acad-root">
         {/* ── BREADCRUMB ─────────────────────────────────────── */}
-        <Breadcrumb items={[{ label: t("academics.hero.kicker"), page: "academics" }]} onNavigate={onNavigate} />
+        <Breadcrumb items={[{ label: t("nav.academics"), page: "academics" }]} onNavigate={onNavigate} />
 
         {/* ════════════════════════════════════════════════════
             HERO
@@ -646,7 +645,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           </div>
           <div className="acad-hero-right">
             <img
-              src="img/academics/academic-1.jpg"
+              src={imgUrl("img/academics/academic-1.jpg")}
               alt="Geodesy student working with precision instruments"
             />
           </div>
@@ -683,7 +682,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
                 <div className="acad-prog-level-badge">{p.level}</div>
               </div>
               <div className="acad-prog-content">
-                <div className="acad-prog-abbr">{p.abbr} Program, {p.level}</div>
+                <div className="acad-prog-abbr">{lang === "id" ? `Program ${p.abbr}` : `${p.abbr} Program`}, {p.level}</div>
                 <h2 className="acad-prog-title">{p.name}</h2>
                 <div className="acad-prog-subtitle">{p.subtitle}</div>
                 <p className="acad-prog-desc">{p.desc}</p>
@@ -730,11 +729,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
 
           <div className="acad-spec-grid">
             {specializations.map((spec, i) => (
-              <div
-                className="acad-spec-card"
-                onMouseEnter={() => setHovSpec(i)}
-                onMouseLeave={() => setHovSpec(null)}
-              >
+              <div key={i} className="acad-spec-card">
                 <img className="acad-spec-img" src={spec.img} alt={spec.title} />
                 <div className="acad-spec-overlay" />
                 <div className="acad-spec-text">

@@ -1,216 +1,25 @@
 // ============================================================
 // academics/MasterPage.tsx
-// Program Magister (S2) — track selector + static 4-semester grid
+// Program Magister (S2): pilih jalur minat, lalu tabel per semester
 // ============================================================
 import { useState } from "react";
 import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
+import { BackToAcademics, CourseTable, ProgramAdmission, ProgramStats, RequirementList } from "@/components/shared/ProgramParts";
+import type { Course } from "@/components/shared/ProgramParts";
 import { useLanguage } from "@/i18n";
 
-// ── Types ────────────────────────────────────────────────────
-interface Course {
-  code: string;
-  name: string;
-  credits: number;
-  notes?: number[];
-}
-interface SemesterData {
-  sem: number;
-  courses: Course[];
-}
 interface Track {
   id: string;
   label: string;
-  color: string;
-  semesters: SemesterData[];
-}
-interface CatalogItem {
-  code: string;
-  name: string;
-  category: string;
-  credits: number;
+  semesters: { sem: number; courses: Course[] }[];
 }
 
-// ── Small calendar icon used in semester header bars ──────────
-function CalendarIcon({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" style={{ width: "14px", height: "14px", flexShrink: 0 }}>
-      <rect x="3" y="4" width="18" height="18" rx="2" />
-      <path strokeLinecap="round" d="M16 2v4M8 2v4M3 10h18" />
-    </svg>
-  );
-}
-
-// ── A single always-visible semester table (no accordion) ─────
-function SemesterBlock({ sem, courses, accentColor }: { sem: number; courses: Course[]; accentColor: string }) {
-  const { t } = useLanguage();
-  const total = courses.reduce((s, c) => s + c.credits, 0);
-  return (
-    <div style={{ boxShadow: "var(--shadow-sm)", overflow: "hidden", background: "var(--white, #fff)" }}>
-      {/* Header bar */}
-      <div style={{
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-        gap: "10px", padding: "10px 16px",
-        background: "var(--off-white)", borderBottom: `2px solid ${accentColor}`,
-      }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <CalendarIcon color={accentColor} />
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", letterSpacing: "0.02em" }}>
-            {t("academics.tableLabels.semester")} {sem}
-          </span>
-        </div>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: accentColor }}>
-          {total} {t("academics.tableLabels.credits")}
-        </span>
-      </div>
-
-      {/* Table */}
-      <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
-        <thead>
-          <tr style={{  }}>
-            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
-              {t("academics.tableLabels.code")}
-            </th>
-            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", padding: "8px 14px" }}>
-              {t("academics.tableLabels.course")}
-            </th>
-            <th style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
-              {t("academics.tableLabels.credits")}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {courses.map((c, i) => (
-            <tr key={`${c.code}-${i}`} style={{  background: i % 2 === 0 ? "transparent" : "rgba(0,0,0,0.015)" }}>
-              <td style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: accentColor, padding: "9px 14px", whiteSpace: "nowrap" as const }}>
-                {c.code}
-              </td>
-              <td style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
-                {c.name}
-                {c.notes && c.notes.length > 0 && (
-                  <sup style={{ color: accentColor, fontWeight: 700, marginLeft: "2px", fontSize: "14px" }}>
-                    {c.notes.map((n) => `[${n}]`).join("")}
-                  </sup>
-                )}
-              </td>
-              <td style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
-                {c.credits}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-// ── Track selector (pill buttons) ──────────────────────────────
-function TrackSelector({
-  tracks,
-  active,
-  onSelect,
-}: {
-  tracks: Track[];
-  active: string;
-  onSelect: (id: string) => void;
-}) {
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap" as const, gap: "8px", marginBottom: "28px" }}>
-      {tracks.map((tk) => {
-        const isActive = tk.id === active;
-        return (
-          <button
-            key={tk.id}
-            onClick={() => onSelect(tk.id)}
-            style={{
-              display: "flex", alignItems: "center", gap: "8px",
-              fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700,
-              padding: "10px 18px", borderRadius: "999px",
-              border: `1.5px solid ${isActive ? tk.color : "var(--gray-200)"}`,
-              background: isActive ? tk.color : "var(--white, #fff)",
-              color: isActive ? "var(--white, #fff)" : "var(--navy)",
-              cursor: "pointer",
-              transition: "background 0.15s, border-color 0.15s, color 0.15s",
-            }}
-          >
-            {tk.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-// ── Footnote legend ─────────────────────────────────────────────
-function FootnoteLegend({ footnotes }: { footnotes: string[] }) {
-  const { t } = useLanguage();
-  return (
-    <div style={{ overflow: "hidden", marginTop: "20px", padding: "16px 18px", background: "var(--off-white)", boxShadow: "var(--shadow-sm)" }}>
-      <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", marginBottom: "10px" }}>
-        {t("academics.master.footnoteLegendTitle")}
-      </p>
-      <div style={{ display: "flex", flexDirection: "column" as const, gap: "5px" }}>
-        {footnotes.map((note, i) => (
-          <p key={i} style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", lineHeight: 1.5 }}>
-            <span style={{ fontWeight: 700, color: "var(--navy)" }}>[{i + 1}]</span> {note}
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ── Flat course catalog table ───────────────────────────────────
-function CatalogTable({ items }: { items: CatalogItem[] }) {
-  const { t } = useLanguage();
-  return (
-    <div style={{ overflow: "hidden", boxShadow: "var(--shadow-sm)", overflowX: "auto" as const }}>
-      <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "560px" }}>
-        <thead>
-          <tr style={{ background: "var(--navy)" }}>
-            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
-              {t("academics.tableLabels.code")}
-            </th>
-            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)", padding: "10px 14px" }}>
-              {t("academics.tableLabels.course")}
-            </th>
-            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
-              {t("academics.master.categoryHeader")}
-            </th>
-            <th style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
-              {t("academics.tableLabels.credits")}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((c, i) => (
-            <tr key={c.code} style={{  background: i % 2 === 0 ? "var(--white)" : "var(--off-white)" }}>
-              <td style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--orange)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
-                {c.code}
-              </td>
-              <td style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
-                {c.name}
-              </td>
-              <td style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
-                {c.category}
-              </td>
-              <td style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
-                {c.credits}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-// ── Main component ────────────────────────────────────────────
 export function MasterPage({ onNavigate }: PageProps) {
   const { t, tr } = useLanguage();
   const TRACKS = tr<Track[]>("academics.master.concentrations", []);
-  const CATALOG = tr<CatalogItem[]>("academics.master.catalog", []);
+  const CATALOG = tr<Course[]>("academics.master.catalog", []);
   const FOOTNOTES = tr<string[]>("academics.master.footnotes", []);
   const OVERVIEW_STATS = tr<{ label: string; value: string }[]>("academics.master.overview.stats", []);
   const ADMISSION_REQS = tr<{ label: string; value: string }[]>("academics.master.admission.reqs", []);
@@ -225,20 +34,7 @@ export function MasterPage({ onNavigate }: PageProps) {
   ];
 
   return (
-    <div style={{ fontFamily: "var(--font-body)" }}>
-      <style dangerouslySetInnerHTML={{ __html: `
-        .s2-sem-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 18px;
-        }
-        @media (max-width: 800px) {
-          .s2-sem-grid { grid-template-columns: 1fr; }
-          .s2-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          .s2-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
-        }
-      ` }} />
-
+    <div className="prog">
       <Breadcrumb
         items={[
           { label: t("academics.master.kicker"), page: "academics" },
@@ -254,157 +50,94 @@ export function MasterPage({ onNavigate }: PageProps) {
 
       <SubNav tabs={SUB_TABS} prefix="s2-" />
 
-      {/* ════════════════════════════════════════════
-          OVERVIEW
-      ════════════════════════════════════════════ */}
+      {/* ── Ringkasan ── */}
       <section id="s2-overview" className="gd-page-section">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.master.overview.kicker")}</p>
           <h2 className="gd-section-title">{t("academics.master.overview.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="s2-stats-grid" style={{ overflow: "hidden",
-            display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
-            gap: "0",
-            background: "var(--white)",
-            boxShadow: "var(--shadow-sm)",
-            marginBottom: "32px",
-          }}>
-            {OVERVIEW_STATS.map((item) => (
-              <div key={item.label} style={{ background: "var(--white)", padding: "20px 12px", textAlign: "center" as const }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 1.76vw, 16px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
-                  {item.value}
-                </span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--gray-600)" }}>
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
-            {t("academics.master.overview.body")}
-          </p>
+          <ProgramStats items={OVERVIEW_STATS} />
+          <p className="prog-text">{t("academics.master.overview.body")}</p>
         </div>
       </section>
 
-      {/* ── Curriculum (track selector + 4-semester grid) ── */}
+      {/* ── Kurikulum per jalur minat ── */}
       <section id="s2-curriculum" className="gd-page-section-alt">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.master.curriculumKicker")}</p>
           <h2 className="gd-section-title">{t("academics.master.curriculumTitle")}</h2>
-          <div className="gd-section-divider" />
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "15px",
-              color: "var(--gray-600)",
-              lineHeight: 1.75,
-              marginBottom: "24px",
-              maxWidth: "760px",
-            }}
-          >
-            {t("academics.master.curriculumDesc")}
-          </p>
+          <p className="prog-text">{t("academics.master.curriculumDesc")}</p>
 
-          <TrackSelector tracks={TRACKS} active={activeTrack} onSelect={setActiveTrack} />
+          <div className="prog-tracks">
+            {TRACKS.map((tk) => (
+              <button
+                key={tk.id}
+                aria-pressed={tk.id === track?.id}
+                onClick={() => setActiveTrack(tk.id)}
+              >
+                {tk.label}
+              </button>
+            ))}
+          </div>
 
           {track && (
             <>
-              <h3 style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: track.color, marginBottom: "16px" }}>
-                {track.label}
-              </h3>
-
-              <div className="s2-sem-grid" style={{ marginBottom: "18px" }}>
-                {track.semesters.slice(0, 2).map((s) => (
-                  <SemesterBlock key={s.sem} sem={s.sem} courses={s.courses} accentColor={track.color} />
+              <h3 className="prog-subhead prog-subhead--track">{track.label}</h3>
+              <div className="prog-sems">
+                {track.semesters.map(({ sem, courses }) => (
+                  <div key={sem} className="prog-sem">
+                    <div className="prog-sem-head">
+                      <h4>{t("academics.tableLabels.semester")} {sem}</h4>
+                      <span>{courses.reduce((s, c) => s + c.credits, 0)} {t("academics.tableLabels.credits")}</span>
+                    </div>
+                    <CourseTable courses={courses} />
+                  </div>
                 ))}
+                {/* Mengisi ruang di samping semester terakhir */}
+                <div className="prog-footnotes">
+                  <h4>{t("academics.master.footnoteLegendTitle")}</h4>
+                  <ol>
+                    {FOOTNOTES.map((note, i) => (
+                      <li key={note}><span>[{i + 1}]</span> {note}</li>
+                    ))}
+                  </ol>
+                </div>
               </div>
-              <div className="s2-sem-grid">
-                {track.semesters.slice(2, 4).map((s) => (
-                  <SemesterBlock key={s.sem} sem={s.sem} courses={s.courses} accentColor={track.color} />
-                ))}
-              </div>
-
-              <FootnoteLegend footnotes={FOOTNOTES} />
             </>
           )}
         </div>
       </section>
 
-      {/* ── Elective Catalog ── */}
+      {/* ── Katalog mata kuliah ── */}
       <section className="gd-page-section">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.master.catalogKicker")}</p>
           <h2 className="gd-section-title">{t("academics.master.catalogTitle")}</h2>
-          <div className="gd-section-divider" />
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "15px",
-              color: "var(--gray-600)",
-              lineHeight: 1.75,
-              marginBottom: "24px",
-              maxWidth: "760px",
-            }}
-          >
-            {t("academics.master.catalogDesc")}
-          </p>
-          <CatalogTable items={CATALOG} />
+          <p className="prog-text prog-text--gap">{t("academics.master.catalogDesc")}</p>
+          <CourseTable courses={CATALOG} dark />
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          ADMISSION
-      ════════════════════════════════════════════ */}
+      {/* ── Pendaftaran ── */}
       <section id="s2-admission" className="gd-page-section-alt">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.master.admission.kicker")}</p>
           <h2 className="gd-section-title">{t("academics.master.admission.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="s2-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
-            <div>
-              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
-                {t("academics.master.admission.body")}
-              </p>
-              <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-                {ADMISSION_REQS.map((item) => (
-                  <div key={item.label} style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "12px 16px" }}>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
-                    <p style={{ fontSize: "14px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.value}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "relative", zIndex: 1 }}>
-                  <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.master.admission.portalKicker")}</div>
-                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.master.admission.portalTitle")}</h3>
-                  <p style={{ fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
-                    {t("academics.master.admission.portalBody")}
-                  </p>
-                  <a href="https://admission.itb.ac.id/id/program/pascasarjana" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
-                    {t("academics.master.admission.portalBtn")}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProgramAdmission
+            body={t("academics.master.admission.body")}
+            portal={{
+              kicker: t("academics.master.admission.portalKicker"),
+              title: t("academics.master.admission.portalTitle"),
+              body: t("academics.master.admission.portalBody"),
+              button: t("academics.master.admission.portalBtn"),
+              href: "https://admission.itb.ac.id/id/program/pascasarjana",
+            }}
+          >
+            <RequirementList items={ADMISSION_REQS} />
+          </ProgramAdmission>
         </div>
       </section>
 
-      {/* Back */}
-      <div className="gd-page-section" style={{ paddingTop: "32px", paddingBottom: "40px" }}>
-        <div className="gd-container">
-          <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
-            {t("academics.tableLabels.backToAcademics")}
-          </button>
-        </div>
-      </div>
+      <BackToAcademics onNavigate={onNavigate} alt />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Breadcrumb } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
+import { imgUrl } from "@/utils/basePath";
 import { useLanguage } from "@/i18n";
 
 // ── Scroll-triggered fade-up ──────────────────────────────
@@ -53,7 +54,7 @@ function Reveal({
 
 // ── Visual-only data (images, colors) — text comes from translations ──
 const STATS_KEYS = ["established", "alumni", "groups", "accred"] as const;
-const STATS_VALUES = ["1950", "3,000+", "4", "ASIIN"];
+const STATS_VALUES = ["1950", "3000+", "4", "ASIIN"];
 
 const PILLARS_VISUAL = [
   { num: "01", img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90", accent: "#FD5308" },
@@ -61,23 +62,22 @@ const PILLARS_VISUAL = [
 ];
 
 const APPLICATIONS_VISUAL = [
-  { img: "img/what-is/what-is-6.jpg" },
+  { img: imgUrl("img/what-is/what-is-6.jpg") },
   { img: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=85" },
-  { img: "img/what-is/what-is-5.jpg" },
-  { img: "img/what-is/what-is-3.jpg" },
-  { img: "img/what-is/what-is-7.jpg" },
-  { img: "img/banner/banner-5.jpg" },
+  { img: imgUrl("img/what-is/what-is-5.jpg") },
+  { img: imgUrl("img/what-is/what-is-3.JPG") },
+  { img: imgUrl("img/what-is/what-is-7.jpg") },
+  { img: imgUrl("img/banner/banner-5.jpg") },
 ];
 
 // ── Page ──────────────────────────────────────────────────
 export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
-  const [hovTech, setHovTech] = useState<number | null>(null);
+  const { t, lang } = useLanguage();
   const [hovApp, setHovApp]   = useState<number | null>(null);
   const [pillActive, setPillActive] = useState(0);
 
   const STATS = STATS_KEYS.map((key, i) => ({
-    value: STATS_VALUES[i],
+    value: key === "alumni" ? (lang === "id" ? "3.000+" : "3,000+") : STATS_VALUES[i],
     label: t(`profile.whatIsGeodesy.stats.${key}`),
   }));
 
@@ -198,7 +198,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             marginBottom: "36px",
             opacity: 0, animation: "wiq-fadein 0.7s ease 0.1s forwards",
           }}>
-            Profile
+            {t("nav.profile")}
           </div>
 
           {/* Title */}
@@ -337,12 +337,12 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
           <Reveal>
             <div className="wiq-disc-header-grid">
               <div>
-                <p style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, color: "var(--blue)", marginBottom: "10px" }}>{t("profile.whatIsGeodesy.disciplines.kicker")}</p>
+                <p style={{ fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: 600, color: "var(--blue)", marginBottom: "10px" }}>{t("profile.whatIsGeodesy.disciplines.kicker")}</p>
                 <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(23px, 3.08vw, 42px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0 }}>
                   {t("profile.whatIsGeodesy.disciplines.title")}<br />{t("profile.whatIsGeodesy.disciplines.titleLine2")}
                 </h2>
               </div>
-              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", paddingLeft: "24px" }}>
+              <p style={{ fontSize: "18px", lineHeight: 1.65, color: "var(--gray-800)", paddingLeft: "24px" }}>
                 {t("profile.whatIsGeodesy.disciplines.desc")}
               </p>
             </div>
@@ -373,7 +373,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
               <div style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("profile.whatIsGeodesy.disciplines.discipline")} {p.num}</div>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(21px, 2.64vw, 35px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.1, marginBottom: "6px", letterSpacing: "-0.02em" }}>{p.title}</h2>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 400, fontStyle: "italic", color: "var(--gray-600)", marginBottom: "24px" }}>{p.sub}</h3>
-              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "#444" }}>{p.body}</p>
+              <p style={{ fontSize: "17px", lineHeight: 1.65, color: "#444" }}>{p.body}</p>
             </div>
           </div>
         ))}
@@ -388,10 +388,10 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             <Reveal>
               <div className="wiq-app-header">
                 <div>
-                  <p style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, color: "var(--blue)", marginBottom: "10px" }}>{t("profile.whatIsGeodesy.applications.kicker")}</p>
+                  <p style={{ fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: 600, color: "var(--blue)", marginBottom: "10px" }}>{t("profile.whatIsGeodesy.applications.kicker")}</p>
                   <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(21px, 2.64vw, 37px)", fontWeight: 800, color: "var(--navy)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: 0 }}>{t("profile.whatIsGeodesy.applications.title")}</h2>
                 </div>
-                <p style={{ fontSize: "15px", color: "var(--gray-600)", maxWidth: "360px", lineHeight: 1.7 }}>
+                <p style={{ fontSize: "17px", color: "var(--gray-800)", maxWidth: "440px", lineHeight: 1.6 }}>
                   {t("profile.whatIsGeodesy.applications.desc")}
                 </p>
               </div>
@@ -401,9 +401,9 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
 
         {/* Featured full-width */}
         <Reveal>
-          <div style={{ position: "relative", height: "clamp(280px, 40vw, 440px)", overflow: "hidden", marginBottom: "2px" }}>
+          <div style={{ position: "relative", height: "clamp(280px, 40vw, 440px)", overflow: "hidden", borderRadius: "14px" }} className="wiq-app-feat">
             <img src={APPLICATIONS[0].img} alt={APPLICATIONS[0].title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(11,36,71,0.93) 0%, rgba(11,36,71,0.4) 55%, transparent 100%)" }} />
+            <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(11,36,71,0.96) 0%, rgba(11,36,71,0.86) 45%, rgba(11,36,71,0.3) 100%)" }} className="wiq-app-shade" />
             <div className="wiq-app-feat-text">
               <div style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>01</div>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(18px, 2.64vw, 30px)", fontWeight: 800, color: "#fff", lineHeight: 1.1, marginBottom: "12px", letterSpacing: "-0.02em" }}>{APPLICATIONS[0].title}</h3>
@@ -417,6 +417,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
           {APPLICATIONS.slice(1).map((app, i) => (
             <div
               key={app.title}
+              className="wiq-app-tile"
               style={{ position: "relative", overflow: "hidden", cursor: "default" }}
               onMouseEnter={() => setHovApp(i)}
               onMouseLeave={() => setHovApp(null)}
@@ -462,11 +463,11 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
       {/* ════════════════════════════════════════════════
           CTA
       ════════════════════════════════════════════════ */}
-      <section style={{ position: "relative", overflow: "hidden", background: "var(--navy)" }} className="wiq-section-pad">
+      <section style={{ position: "relative", overflow: "hidden", background: "var(--navy)" }} className="wiq-cta">
         <div className="wiq-inner">
           <div className="wiq-cta-grid">
             <Reveal dir="left">
-              <p style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "14px" }}>{t("profile.whatIsGeodesy.cta.kicker")}</p>
+              <p style={{ fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: 600, color: "#ff9a6b", marginBottom: "14px" }}>{t("profile.whatIsGeodesy.cta.kicker")}</p>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(19px, 2.64vw, 33px)", fontWeight: 800, color: "#fff", lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: "14px" }}>
                 {t("profile.whatIsGeodesy.cta.title")}<br />{t("profile.whatIsGeodesy.cta.titleItalic")}
               </h2>
@@ -476,10 +477,10 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             </Reveal>
             <Reveal dir="right">
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", minWidth: "180px" }}>
-                <button onClick={() => onNavigate("academics")} className="gd-pill gd-pill--orange" style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, padding: "16px 38px" }}>
+                <button onClick={() => onNavigate("academics")} className="gd-btn gd-btn--banner">
                   {t("profile.whatIsGeodesy.cta.exploreBtn")}
                 </button>
-                <button onClick={() => onNavigate("our-history")} className="gd-pill gd-pill--ghost" style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, padding: "16px 38px" }}>
+                <button onClick={() => onNavigate("our-history")} className="gd-btn wiq-btn-ghost">
                   {t("profile.whatIsGeodesy.cta.historyBtn")}
                 </button>
               </div>

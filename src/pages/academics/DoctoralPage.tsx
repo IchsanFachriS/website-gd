@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { SubNav } from "@/components/shared/SubNav";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
+import { BackToAcademics, ProgramAdmission, ProgramStats, RequirementList, SemesterAccordion } from "@/components/shared/ProgramParts";
 import { useLanguage } from "@/i18n";
 
 interface Course {
@@ -20,221 +20,13 @@ function groupBySemester(courses: Course[]): [number, Course[]][] {
   return Array.from(map.entries()).sort(([a], [b]) => a - b);
 }
 
-function Chevron({ open, color }: { open: boolean; color: string }) {
+/** Semester pertama selalu terbuka; sisanya mengikuti `openAll`. */
+function SemesterList({ courses, openAll }: { courses: Course[]; openAll?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="currentColor"
-      style={{
-        width: "15px",
-        height: "15px",
-        flexShrink: 0,
-        color,
-        transform: open ? "rotate(180deg)" : "rotate(0deg)",
-        transition: "transform 0.2s",
-      }}
-    >
-      <path
-        fillRule="evenodd"
-        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-}
-
-function CourseRows({ courses }: { courses: Course[] }) {
-  const { t } = useLanguage();
-  return (
-    <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
-      <thead>
-        <tr style={{  }}>
-          {([t("academics.tableLabels.code"), t("academics.tableLabels.course"), t("academics.tableLabels.credits")] as const).map((h, hi) => (
-            <th
-              key={hi}
-              style={{
-                textAlign: hi === 1 ? "left" : ("center" as const),
-                fontFamily: "var(--font-body)",
-                fontSize: "14px",
-                fontWeight: 700,
-                color: "var(--gray-600)",
-                padding: "8px 16px",
-                whiteSpace: "nowrap" as const,
-              }}
-            >
-              {h}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {courses.map((c, i) => (
-          <tr
-            key={`${c.code}-${i}`}
-            style={{
-              
-              background: i % 2 === 0 ? "transparent" : "rgba(0,0,0,0.015)",
-            }}
-          >
-            <td
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "14px",
-                fontWeight: 600,
-                color: "var(--gray-600)",
-                padding: "11px 16px",
-                whiteSpace: "nowrap" as const,
-              }}
-            >
-              {c.code}
-            </td>
-            <td
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "15px",
-                color: "var(--navy)",
-                padding: "11px 16px",
-                lineHeight: 1.5,
-              }}
-            >
-              {c.name}
-            </td>
-            <td
-              style={{
-                textAlign: "center" as const,
-                fontFamily: "var(--font-body)",
-                fontSize: "14px",
-                fontWeight: 700,
-                color: "var(--navy)",
-                padding: "11px 16px",
-              }}
-            >
-              {c.credits}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-      <tfoot>
-        <tr style={{ borderTop: "2px solid var(--gray-200)" }}>
-          <td
-            colSpan={2}
-            style={{
-              padding: "9px 16px",
-              fontFamily: "var(--font-body)",
-              fontSize: "14px",
-              color: "var(--gray-600)",
-            }}
-          >
-            {t("academics.tableLabels.total")}
-          </td>
-          <td
-            style={{
-              textAlign: "center" as const,
-              fontFamily: "var(--font-body)",
-              fontSize: "14px",
-              fontWeight: 700,
-              color: "var(--navy)",
-              padding: "9px 16px",
-            }}
-          >
-            {courses.reduce((s, c) => s + c.credits, 0)}
-          </td>
-        </tr>
-      </tfoot>
-    </table>
-  );
-}
-
-function SemesterAccordion({
-  courses,
-  accentColor,
-  defaultOpen,
-}: {
-  courses: Course[];
-  accentColor: string;
-  defaultOpen?: boolean;
-}) {
-  const { t } = useLanguage();
-  const grouped = groupBySemester(courses);
-  const [openSems, setOpenSems] = useState<Set<number>>(
-    () => new Set(defaultOpen ? grouped.map(([s]) => s) : [grouped[0]?.[0]])
-  );
-
-  const toggle = (sem: number) =>
-    setOpenSems((prev) => {
-      const next = new Set(prev);
-      next.has(sem) ? next.delete(sem) : next.add(sem);
-      return next;
-    });
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
-      {grouped.map(([sem, list]) => {
-        const isOpen = openSems.has(sem);
-        const totalCredits = list.reduce((s, c) => s + c.credits, 0);
-        return (
-          <div
-            key={sem}
-            style={{ 
-              boxShadow: "var(--shadow-sm)",
-              overflow: "hidden",
-              background: "var(--white, #fff)",
-            }}
-          >
-            <button
-              onClick={() => toggle(sem)}
-              style={{
-                width: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "13px 16px",
-                background: isOpen ? "var(--off-white)" : "transparent",
-                border: "none",
-                cursor: "pointer",
-                textAlign: "left" as const,
-                gap: "12px",
-                transition: "background 0.15s",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    color: isOpen ? accentColor : "var(--navy)",
-                    letterSpacing: "0.02em",
-                  }}
-                >
-                  {t("academics.tableLabels.semester")} {sem}
-                </span>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "14px",
-                    fontWeight: 700,
-                    color: isOpen ? accentColor : "var(--gray-400)",
-                    background: "var(--gray-100, #f3f4f6)",
-                    padding: "2px 9px",
-                    borderRadius: "2px",
-                  }}
-                >
-                  {totalCredits} {t("academics.tableLabels.credits")}
-                </span>
-                <Chevron open={isOpen} color={isOpen ? accentColor : "var(--gray-400)"} />
-              </div>
-            </button>
-            {isOpen && (
-              <div style={{ }}>
-                <CourseRows courses={list} />
-              </div>
-            )}
-          </div>
-        );
-      })}
+    <div className="prog-acc-list">
+      {groupBySemester(courses).map(([sem, list], i) => (
+        <SemesterAccordion key={sem} semester={sem} courses={list} total defaultOpen={openAll || i === 0} />
+      ))}
     </div>
   );
 }
@@ -253,14 +45,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
   ];
 
   return (
-    <div style={{ fontFamily: "var(--font-body)" }}>
-      <style dangerouslySetInnerHTML={{ __html: `
-        @media (max-width: 800px) {
-          .s3-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          .s3-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
-        }
-      ` }} />
-
+    <div className="prog">
       <Breadcrumb
         items={[
           { label: t("academics.doctoral.kicker"), page: "academics" },
@@ -276,62 +61,23 @@ export function DoctoralPage({ onNavigate }: PageProps) {
 
       <SubNav tabs={SUB_TABS} prefix="s3-" />
 
-      {/* ════════════════════════════════════════════
-          OVERVIEW
-      ════════════════════════════════════════════ */}
+      {/* ── Ringkasan ── */}
       <section id="s3-overview" className="gd-page-section">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.doctoral.overview.kicker")}</p>
           <h2 className="gd-section-title">{t("academics.doctoral.overview.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="s3-stats-grid" style={{ overflow: "hidden",
-            display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
-            gap: "0",
-            background: "var(--white)",
-            boxShadow: "var(--shadow-sm)",
-            marginBottom: "32px",
-          }}>
-            {OVERVIEW_STATS.map((item) => (
-              <div key={item.label} style={{ background: "var(--white)", padding: "20px 12px", textAlign: "center" as const }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 1.76vw, 16px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
-                  {item.value}
-                </span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--gray-600)" }}>
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
-            {t("academics.doctoral.overview.body")}
-          </p>
+          <ProgramStats items={OVERVIEW_STATS} />
+          <p className="prog-text">{t("academics.doctoral.overview.body")}</p>
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          CURRICULUM
-      ════════════════════════════════════════════ */}
+      {/* ── Kurikulum ── */}
       <section id="s3-curriculum" className="gd-page-section-alt">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
           <h2 className="gd-section-title">{t("academics.doctoral.mandatoryTitle")}</h2>
-          <div className="gd-section-divider" />
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "15px",
-              color: "var(--gray-600)",
-              lineHeight: 1.75,
-              marginBottom: "28px",
-              maxWidth: "680px",
-            }}
-          >
-            {t("academics.doctoral.mandatoryDesc")}
-          </p>
-          <SemesterAccordion courses={MK_WAJIB} accentColor="var(--navy)" defaultOpen />
+          <p className="prog-text">{t("academics.doctoral.mandatoryDesc")}</p>
+          <SemesterList courses={MK_WAJIB} openAll />
         </div>
       </section>
 
@@ -339,73 +85,32 @@ export function DoctoralPage({ onNavigate }: PageProps) {
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.tableLabels.curriculumKicker")}</p>
           <h2 className="gd-section-title">{t("academics.doctoral.electivesTitle")}</h2>
-          <div className="gd-section-divider" />
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              fontSize: "15px",
-              color: "var(--gray-600)",
-              lineHeight: 1.75,
-              marginBottom: "28px",
-              maxWidth: "680px",
-            }}
-          >
-            {t("academics.doctoral.electivesDesc")}
-          </p>
-          <SemesterAccordion courses={MK_PILIHAN} accentColor="var(--orange)" />
+          <p className="prog-text">{t("academics.doctoral.electivesDesc")}</p>
+          <SemesterList courses={MK_PILIHAN} />
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          ADMISSION
-      ════════════════════════════════════════════ */}
+      {/* ── Pendaftaran ── */}
       <section id="s3-admission" className="gd-page-section-alt">
         <div className="gd-container">
           <p className="gd-section-kicker">{t("academics.doctoral.admission.kicker")}</p>
           <h2 className="gd-section-title">{t("academics.doctoral.admission.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="s3-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
-            <div>
-              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
-                {t("academics.doctoral.admission.body")}
-              </p>
-              <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-                {ADMISSION_REQS.map((item) => (
-                  <div key={item.label} style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "12px 16px" }}>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
-                    <p style={{ fontSize: "14px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.value}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "relative", zIndex: 1 }}>
-                  <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.doctoral.admission.portalKicker")}</div>
-                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.doctoral.admission.portalTitle")}</h3>
-                  <p style={{ fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
-                    {t("academics.doctoral.admission.portalBody")}
-                  </p>
-                  <a href="https://usm.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
-                    {t("academics.doctoral.admission.portalBtn")}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ProgramAdmission
+            body={t("academics.doctoral.admission.body")}
+            portal={{
+              kicker: t("academics.doctoral.admission.portalKicker"),
+              title: t("academics.doctoral.admission.portalTitle"),
+              body: t("academics.doctoral.admission.portalBody"),
+              button: t("academics.doctoral.admission.portalBtn"),
+              href: "https://usm.itb.ac.id",
+            }}
+          >
+            <RequirementList items={ADMISSION_REQS} />
+          </ProgramAdmission>
         </div>
       </section>
 
-      {/* Back */}
-      <div className="gd-page-section" style={{ paddingTop: "32px", paddingBottom: "40px" }}>
-        <div className="gd-container">
-          <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
-            {t("academics.tableLabels.backToAcademics")}
-          </button>
-        </div>
-      </div>
+      <BackToAcademics onNavigate={onNavigate} alt />
     </div>
   );
 }

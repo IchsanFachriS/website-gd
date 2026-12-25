@@ -5,7 +5,7 @@ import { useLanguage } from "@/i18n";
 const TIMELINE_COUNT = 6;
 
 export function OurHistoryPage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const timeline = Array.from({ length: TIMELINE_COUNT }, (_, i) => ({
     year: t(`profile.ourHistory.timeline.${i}.year`),
@@ -15,7 +15,7 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
   const stats = [
     { value: "1950",    label: t("profile.ourHistory.stats.founded") },
     { value: "75+",     label: t("profile.ourHistory.stats.years") },
-    { value: "3,000+",  label: t("profile.ourHistory.stats.alumni") },
+    { value: lang === "id" ? "3.000+" : "3,000+", label: t("profile.ourHistory.stats.alumni") },
     { value: "4",       label: t("profile.ourHistory.stats.groups") },
   ];
 
@@ -42,7 +42,8 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
           .history-stats-grid { gap: 14px; }
         }
         .history-timeline { position: relative; }
-        .history-timeline-item { background: var(--off-white); padding: 8px 24px; margin-bottom: 8px; }
+        .history-timeline-item { background: var(--off-white); border-radius: 14px; padding: 20px 28px; }
+        .history-timeline { display: grid; gap: 12px; }
       ` }} />
 
       <Breadcrumb
@@ -66,17 +67,17 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
               <p className="gd-section-kicker">{t("profile.ourHistory.about.kicker")}</p>
               <h2 className="gd-section-title">{t("profile.ourHistory.about.title")}</h2>
               <div className="gd-section-divider" />
-              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
+              <p className="page-text">
                 {t("profile.ourHistory.about.body1")}
               </p>
-              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "32px" }}>
+              <p className="page-text">
                 {t("profile.ourHistory.about.body2")}
               </p>
               <div className="history-stats-grid">
                 {stats.map((s) => (
                   <div key={s.label}>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(21px, 3.52vw, 30px)", fontWeight: 700, color: "var(--blue)", display: "block", lineHeight: 1 }}>{s.value}</span>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "14px", color: "var(--gray-600)", marginTop: "4px", display: "block" }}>{s.label}</span>
+                    <span className="history-stat-value">{s.value}</span>
+                    <span className="history-stat-label">{s.label}</span>
                   </div>
                 ))}
               </div>
@@ -86,10 +87,8 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
             <div className="history-timeline">
               {timeline.map((item, i) => (
                 <div key={i} className="history-timeline-item">
-                  <div style={{ paddingTop: "14px", paddingBottom: "14px",  }}>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(14px, 2.64vw, 16px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.year}</span>
-                    <p style={{ fontSize: "15px", lineHeight: 1.65, color: "var(--gray-600)" }}>{item.event}</p>
-                  </div>
+                    <span className="history-year">{item.year}</span>
+                    <p className="history-event">{item.event}</p>
                 </div>
               ))}
             </div>

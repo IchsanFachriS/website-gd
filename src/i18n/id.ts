@@ -8,7 +8,7 @@ const UNDERGRAD_MANDATORY_COURSES_ID = [
   { code: "WI1103", name: "Pengantar Prinsip Keberlanjutan", credits: 2, semester: 1 },
   { code: "WI1111", name: "Laboratorium Fisika Dasar", credits: 1, semester: 1 },
   { code: "WI1112", name: "Laboratorium Kimia Dasar", credits: 1, semester: 1 },
-  { code: "GD1201", name: "Aljabar Linier Terapan", credits: 3, semester: 2 },
+  { code: "GD1201", name: "Aljabar Linear Terapan", credits: 3, semester: 2 },
   { code: "GD1202", name: "Mekanika dan Gaya Berat", credits: 3, semester: 2 },
   { code: "WI2001", name: "Pengenalan Rekayasa dan Desain", credits: 3, semester: 2 },
   { code: "WI2002", name: "Literasi Data dan Inteligensi Artifisial", credits: 2, semester: 2 },
@@ -17,7 +17,7 @@ const UNDERGRAD_MANDATORY_COURSES_ID = [
   { code: "WF1211", name: "Sistem Bumi", credits: 3, semester: 2 },
   { code: "GD2101", name: "Statistika dan Probabilistik", credits: 3, semester: 3 },
   { code: "GD2103", name: "Fisika Gelombang", credits: 3, semester: 3 },
-  { code: "WI2003", name: "Olah Raga", credits: 1, semester: 3 },
+  { code: "WI2003", name: "Olahraga", credits: 1, semester: 3 },
   { code: "GD2102", name: "Penentuan Posisi", credits: 3, semester: 3 },
   { code: "GD2104", name: "Geodesi Geometrik", credits: 3, semester: 3 },
   { code: "GD2105", name: "Hukum Perundangan Geospasial", credits: 3, semester: 3 },
@@ -61,7 +61,7 @@ const UNDERGRAD_PACKAGES_ID = [
   },
   {
     id: "stig", abbr: "STIG", name: "Sains dan Teknologi Informasi Geografis (12 SKS)", accent: "var(--orange)",
-    description: "Spesialisasi ini difokuskan untuk kompetensi dalam pengembangan ekstraksi data dan pemodelan geospasial berbasiskan penginderaan jauh dan sistem informasi geografis untuk analisis lingkungan (environmental).",
+    description: "Spesialisasi ini difokuskan untuk kompetensi dalam pengembangan ekstraksi data dan pemodelan geospasial berbasis penginderaan jauh dan sistem informasi geografis untuk analisis lingkungan (environmental).",
     courses: [
       { code: "GD4118", name: "Analisis Kuantitatif Spasial", credits: 3 },
       { code: "GD4119", name: "Penginderaan Jauh Lingkungan", credits: 3 },
@@ -71,7 +71,7 @@ const UNDERGRAD_PACKAGES_ID = [
   },
   {
     id: "srig", abbr: "SRIG", name: "Sains, Rekayasa dan Inovasi Geodesi (9 SKS)", accent: "var(--navy)",
-    description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi bumi dan geodinamik, dan penentuan posisi serta implikasinya dengan mempelajari pengukuran dan perepresentasian bentuk dan ukuran bumi yang berubah dengan waktu.",
+    description: "Spesialisasi ini berfokus pada sistem kerangka referensi, medan gaya berat, rotasi Bumi dan geodinamika, dan penentuan posisi serta implikasinya dengan mempelajari pengukuran dan representasi bentuk dan ukuran Bumi yang berubah dengan waktu.",
     courses: [
       { code: "GD4105", name: "Geodesi Fisik Lanjut", credits: 3 },
       { code: "GD4106", name: "Geokinematik", credits: 3 },
@@ -269,7 +269,7 @@ const MASTER_CATALOG_ID = [
   { code: "GD5106", name: "Penetapan Batas Laut", category: "Kuliah", credits: 3 },
   { code: "GD5107", name: "Filsafat Ilmu", category: "Kuliah", credits: 3 },
   { code: "GD5108", name: "Statistik Spasial", category: "Kuliah", credits: 3 },
-  { code: "GD5109", name: "Survei untuk BIM (Building Information Modelling)", category: "Kuliah", credits: 3 },
+  { code: "GD5109", name: "Survei untuk BIM (Building Information Modeling)", category: "Kuliah", credits: 3 },
   { code: "GD5110", name: "Metodologi Pemetaan", category: "Kuliah", credits: 4 },
   { code: "GD5111", name: "Kolokium", category: "Kuliah", credits: 8 },
   { code: "GD5201", name: "Analisis Informasi Geospasial", category: "Kuliah", credits: 4 },
@@ -305,7 +305,7 @@ const MASTER_CATALOG_ID = [
   { code: "GD6105", name: "Komunikasi Geospasial", category: "Kuliah", credits: 3 },
   { code: "GD6106", name: "Geoinformasi dan Geomarketing", category: "Kuliah", credits: 3 },
   { code: "GD6107", name: "Pengembangan Prototipe/Teknologi Inovatif", category: "Kuliah", credits: 3 },
-  { code: "GD6108", name: "Geodesi Gempabumi", category: "Kuliah", credits: 3 },
+  { code: "GD6108", name: "Geodesi Gempa Bumi", category: "Kuliah", credits: 3 },
   { code: "GD6109", name: "Pemodelan dan Manajemen Kadaster Tiga Dimensi", category: "Kuliah", credits: 3 },
   { code: "GD6110", name: "Infrastruktur Kadaster Modern", category: "Kuliah", credits: 3 },
   { code: "GD6111", name: "Hidrografi Rekayasa", category: "Kuliah", credits: 3 },
@@ -338,8 +338,8 @@ const MASTER_FOOTNOTES_ID = [
 // nama mata kuliah berikut mengikuti penamaan pada program S1 reguler.
 const IUP_SEMESTERS_ID = [
   { sem: 1, courses: ["Matematika I", "Fisika Dasar I", "Kimia Dasar I", "Pancasila", "Berpikir Komputasional", "Pengantar Prinsip Keberlanjutan", "Laboratorium Fisika Dasar", "Laboratorium Kimia Dasar"] },
-  { sem: 2, courses: ["Aljabar Linier Terapan", "Mekanika dan Gaya Berat", "Pengenalan Rekayasa dan Desain", "Literasi Data dan Inteligensi Artifisial", "Bahasa Inggris", "Bahasa Indonesia", "Sistem Bumi"] },
-  { sem: 3, courses: ["Statistika dan Probabilistik", "Fisika Gelombang", "Olah Raga", "Penentuan Posisi", "Geodesi Geometrik", "Hukum Perundangan Geospasial", "Ekspedisi Geospasial"] },
+  { sem: 2, courses: ["Aljabar Linear Terapan", "Mekanika dan Gaya Berat", "Pengenalan Rekayasa dan Desain", "Literasi Data dan Inteligensi Artifisial", "Bahasa Inggris", "Bahasa Indonesia", "Sistem Bumi"] },
+  { sem: 3, courses: ["Statistika dan Probabilistik", "Fisika Gelombang", "Olahraga", "Penentuan Posisi", "Geodesi Geometrik", "Hukum Perundangan Geospasial", "Ekspedisi Geospasial"] },
   { sem: 4, courses: ["Estimasi dan Aproksimasi", "Komputasi Geodetik", "Dasar-dasar Geodesi Fisik", "Sistem Referensi Geometrik", "Pemetaan Terestris", "Geodesi Satelit"] },
   { sem: 5, courses: ["Basis Data Spasial", "Kartografi", "Hidrografi", "Fotogrametri", "Survei GNSS"] },
   { sem: 6, courses: ["Kewarganegaraan", "Agama", "Survei Konstruksi", "Penginderaan Jauh", "Pemetaan Tematik", "Kemah Kerja"] },
@@ -352,8 +352,8 @@ const IUP_PARTNERS_ID = [
     abbr: "TUM", name: "Technische Universität München", country: "Jerman", program: "Geodesi dan Geoinformasi",
     desc: "Menduduki peringkat ke-22 dalam QS World University Rankings 2026, dengan keunggulan khusus di bidang Teknik (peringkat ke-19 dunia) dan Ilmu Pengetahuan Alam.",
     tuition: "€350", living: "€950–1.000 / bulan",
-    sample: ["Satelit Altimetri dan Oseanografi Fisik", "Pengelolaan Lahan dan Air Terpadu", "Hidrogeodesi: Pemantauan Perairan Permukaan dari Luar Angkasa", "GIS Lanjutan untuk Teknik Lingkungan", "Kewirausahaan"],
-    social: ["Bahasa Inggris banyak digunakan; pengetahuan dasar bahasa Jerman berguna untuk kehidupan sehari-hari", "München sangat internasional: Bahasa Inggris dapat digunakan di sebagian besar wilayah perkotaan", "Ketepatan waktu (Pünktlichkeit) merupakan nilai budaya yang penting", "Perjalanan akhir pekan yang mudah ke Austria, Swiss, dan Italia Utara"],
+    sample: ["Altimetri Satelit dan Oseanografi Fisik", "Pengelolaan Lahan dan Air Terpadu", "Hidrogeodesi: Pemantauan Perairan Permukaan dari Luar Angkasa", "GIS Lanjutan untuk Teknik Lingkungan", "Kewirausahaan"],
+    social: ["Bahasa Inggris banyak digunakan; pengetahuan dasar bahasa Jerman berguna untuk kehidupan sehari-hari", "Munich sangat internasional: Bahasa Inggris dapat digunakan di sebagian besar wilayah perkotaan", "Ketepatan waktu (Pünktlichkeit) merupakan nilai budaya yang penting", "Perjalanan akhir pekan yang mudah ke Austria, Swiss, dan Italia Utara"],
     cost: "Makanan di kantin ~€4–5; warung Döner halal tersedia luas; pasar Asia mudah dijangkau",
   },
   {
@@ -375,10 +375,10 @@ const IUP_PARTNERS_ID = [
   {
     abbr: "UTM", name: "Universiti Teknologi Malaysia", country: "Malaysia", program: "Geoinformasi",
     desc: "Peringkat ke-153 dunia dan ke-25 di Asia (QS 2026). Menawarkan pembelajaran praktis yang kuat dan biaya hidup yang terjangkau.",
-    tuition: "RM5.500", living: "Rp 5.000.000–10.000.000 / bulan",
+    tuition: "RM5.500", living: "Rp5.000.000–10.000.000 / bulan",
     sample: ["Survei Industri", "Pemindaian Laser Darat (TLS)", "Pengolahan dan Analisis Pasang Surut", "Fotogrametri Digital", "Penentuan Posisi Satelit II"],
     social: ["Bahasa Melayu mirip dengan bahasa Indonesia; komunikasi berjalan lancar", "Dosen dan teman sekelas menunjukkan ketertarikan terhadap mahasiswa Indonesia", "Sistem pra-universitas membuat banyak mahasiswa lokal berusia lebih tua"],
-    cost: "Makan di kantin: RM 4,5 (~Rp 18.000); Restoran: RM 8–15",
+    cost: "Makan di kantin: RM4,5 (~Rp18.000); Restoran: RM8–15",
   },
 ];
 
@@ -415,7 +415,8 @@ const id = {
 
   // ── COMMON ─────────────────────────────────────────────────
   common: {
-    backToResearch: "← Kembali ke Riset",
+    backToResearch: "Kembali ke Riset",
+    home: "Beranda",
     contactUs: "Hubungi Kami",
     scrollToTop: "Kembali ke atas ↑",
     skipToMain: "Lewati ke konten utama",
@@ -458,7 +459,7 @@ const id = {
       collaboration: "Kolaborasi",
       studentOrgs: "Organisasi Mahasiswa",
       scholarships: "Beasiswa",
-      career: "Karir & Alumni",
+      career: "Karier & Alumni",
       facilities: "Fasilitas Mahasiswa",
     },
   },
@@ -493,6 +494,7 @@ const id = {
       },
     ],
     whatIs: {
+      exploreIup: "Jelajahi IUP",
       sectionKicker: "Apa itu Geodesi & Geomatika?",
       tabs: [
         {
@@ -503,12 +505,12 @@ const id = {
         {
           label: "Geomatika",
           title: "Apa itu Teknik Geomatika?",
-          body: "Teknik Geomatika adalah disiplin ilmu modern yang mencakup pengumpulan, pengelolaan, analisis, dan visualisasi data yang mereferensikan ruang. Ini mengintegrasikan survei tradisional dengan teknologi modern termasuk penginderaan jauh, sistem informasi geografis (SIG), fotogrametri, dan navigasi satelit.",
+          body: "Teknik Geomatika adalah disiplin ilmu modern yang mencakup pengumpulan, pengelolaan, analisis, dan visualisasi data yang bereferensi ruang. Disiplin ini mengintegrasikan survei tradisional dengan teknologi modern termasuk penginderaan jauh, sistem informasi geografis (SIG), fotogrametri, dan navigasi satelit.",
         },
         {
-          label: "Jalur Karir",
+          label: "Jalur Karier",
           title: "Ke Mana Lulusan Kami Pergi?",
-          body: "Lulusan Teknik Geodesi & Geomatika adalah salah satu insinyur paling serbaguna di Indonesia. Mereka bekerja di instansi pemerintah seperti BIG, BPN, dan LAPAN; di perusahaan minyak & gas; di perusahaan teknologi yang membangun aplikasi geospasial; serta di institusi akademik dan penelitian di seluruh dunia.",
+          body: "Lulusan Teknik Geodesi & Geomatika termasuk insinyur paling serbaguna di Indonesia. Mereka bekerja di instansi pemerintah seperti BIG, BPN, dan LAPAN; di perusahaan minyak & gas; di perusahaan teknologi yang membangun aplikasi geospasial; serta di institusi akademik dan penelitian di seluruh dunia.",
         },
         {
           label: "Spesialisasi",
@@ -551,7 +553,7 @@ const id = {
         { year: "2007", event: "Program dipindahkan ke Fakultas Ilmu dan Teknologi Kebumian (FITB) yang baru didirikan, berdasarkan Keputusan Rektor No. 257/SK/K01/OT/2007." },
         { year: "2010an", event: "Meraih akreditasi internasional (ASIIN) dan akreditasi nasional Unggul (BAN-PT)." },
         { year: "2022", event: "Lebih dari 2.875 alumni telah lulus, berkontribusi pada pemerintahan, industri, dan akademisi di seluruh dunia." },
-        { year: "Sekarang", event: "Terus menjadi program terkemuka di Indonesia, mengintegrasikan observasi bumi, teknologi geospasial, dan GIS dengan kemitraan industri dan pemerintah yang kuat." },
+        { year: "Sekarang", event: "Terus menjadi program terkemuka di Indonesia, mengintegrasikan observasi Bumi, teknologi geospasial, dan GIS dengan kemitraan industri dan pemerintah yang kuat." },
       ],
     },
   },
@@ -578,7 +580,7 @@ const id = {
         geodesy: {
           title: "Geodesi",
           sub: "Bentuk Bumi",
-          body: "Geodesi adalah disiplin ilmu yang mengukur dan menggambarkan bentuk Bumi, orientasinya di ruang angkasa, medan gravitasi, serta variasi-variasi temporalnya. Ilmu ini menjadi landasan bagi navigasi global, pemetaan, survei tanah, dan pengamatan Bumi. Bidang ini mengintegrasikan fisika, matematika, dan teknik untuk menetapkan sistem referensi spasial yang akurat, yang sangat penting bagi ilmu pengetahuan dan infrastruktur di seluruh dunia.",
+          body: "Geodesi adalah disiplin ilmu yang mengukur dan menggambarkan bentuk Bumi, orientasinya di ruang angkasa, medan gravitasi, serta variasi temporalnya. Ilmu ini menjadi landasan bagi navigasi global, pemetaan, survei tanah, dan pengamatan Bumi. Bidang ini mengintegrasikan fisika, matematika, dan teknik untuk menetapkan sistem referensi spasial yang akurat, yang sangat penting bagi ilmu pengetahuan dan infrastruktur di seluruh dunia.",
         },
         geomatics: {
           title: "Geomatika",
@@ -631,7 +633,7 @@ const id = {
         { year: "2007", event: "Program dipindahkan ke Fakultas Ilmu dan Teknologi Kebumian (FITB) yang baru didirikan, berdasarkan Keputusan Rektor No. 257/SK/K01/OT/2007." },
         { year: "2010an", event: "Meraih akreditasi internasional (ASIIN) dan akreditasi nasional Unggul (BAN-PT)." },
         { year: "2022", event: "Lebih dari 2.875 alumni telah lulus, berkontribusi pada pemerintahan, industri, dan akademisi di seluruh dunia." },
-        { year: "Sekarang", event: "Terus menjadi program terkemuka di Indonesia, mengintegrasikan observasi bumi, teknologi geospasial, dan GIS dengan kemitraan industri dan pemerintah yang kuat." },
+        { year: "Sekarang", event: "Terus menjadi program terkemuka di Indonesia, mengintegrasikan observasi Bumi, teknologi geospasial, dan GIS dengan kemitraan industri dan pemerintah yang kuat." },
       ],
     },
 
@@ -741,9 +743,9 @@ const id = {
   academics: {
     hero: {
       kicker: "Fakultas Ilmu dan Teknologi Kebumian, FITB ITB",
-      title: "Program Studi",
-      titleItalic: "Akademik",
-      titleLine3: "Studi",
+      title: "Program",
+      titleItalic: "Studi",
+      titleLine3: "Akademik",
       body: "Pendidikan geodesi dan geomatika kelas dunia di tingkat sarjana, magister, dan doktoral. Terakreditasi internasional, berbasis riset, terhubung dengan industri.",
     },
     programs: {
@@ -776,7 +778,7 @@ const id = {
         subtitle: "Program Doktor",
         duration: "3 Tahun",
         credits: "48 SKS",
-        desc: "Program doktoral intensif riset yang menghasilkan sarjana yang berkontribusi pengetahuan orisinal pada geodesi dan geomatika. Lulusan berkarir di akademisi, lembaga penelitian pemerintah, dan institusi internasional.",
+        desc: "Program doktoral intensif riset yang menghasilkan ilmuwan yang menyumbangkan pengetahuan orisinal bagi geodesi dan geomatika. Lulusan berkarier di akademisi, lembaga penelitian pemerintah, dan institusi internasional.",
         stat: "4",
         statLabel: "Kelompok Keahlian",
       },
@@ -858,7 +860,7 @@ const id = {
         highlights: [
           { title: "Ekskursi Lapangan", desc: "Pengukuran dan survei di berbagai medan nyata di lapangan." },
           { title: "Magang (Kerja Praktik)", desc: "Pengalaman kerja di industri atau instansi pemerintah selama minimum dua minggu." },
-          { title: "Kemah Kerja", desc: "Praktik terpadu multi-disiplin mengintegrasikan semua ilmu yang telah dipelajari." },
+          { title: "Kemah Kerja", desc: "Praktik terpadu multidisiplin yang mengintegrasikan semua ilmu yang telah dipelajari." },
         ],
         curriculumKicker: "Mata Kuliah Wajib",
         curriculumTitle: "Kurikulum Wajib",
@@ -894,7 +896,7 @@ const id = {
     master: {
       kicker: "Akademik",
       title: "Program Magister (S2)",
-      subtitle: "Geodesi dan Geomatika, Jenjang S2, 4 Jalur Minat",
+      subtitle: "Teknik Geodesi dan Geomatika, Jenjang S2, 4 Jalur Minat",
       overview: {
         kicker: "Gambaran Program",
         title: "Program Magister Teknik Geodesi dan Geomatika",
@@ -938,7 +940,7 @@ const id = {
     doctoral: {
       kicker: "Akademik",
       title: "Program Doktoral (S3)",
-      subtitle: "Geodesi dan Geomatika, Jenjang S3",
+      subtitle: "Teknik Geodesi dan Geomatika, Jenjang S3",
       overview: {
         kicker: "Gambaran Program",
         title: "Program Doktor Teknik Geodesi dan Geomatika",
@@ -979,7 +981,7 @@ const id = {
       title: "Program Profesi",
       subtitle: "Program Profesi Insinyur, 24 SKS",
       programTitle: "Program Profesi Insinyur",
-      body: "Program Profesi Insinyur ITB terdiri dari enam mata kuliah dengan total 24 SKS. Separuh dari SKS tersebut berasal dari Praktek Keinsinyuran.",
+      body: "Program Profesi Insinyur ITB terdiri dari enam mata kuliah dengan total 24 SKS. Separuh dari SKS tersebut berasal dari Praktik Keinsinyuran.",
       stats: [
         { label: "Total SKS", value: "24" },
         { label: "Mata Kuliah", value: "6" },
@@ -989,7 +991,7 @@ const id = {
         { code: "PI5001", name: "Kode Etik dan Etika Profesi", credits: 2 },
         { code: "PI5002", name: "Profesionalisme Keinsinyuran", credits: 2 },
         { code: "PI5003", name: "Keamanan, Kesehatan, Keselamatan Kerja dan Lingkungan (K3L)", credits: 2 },
-        { code: "PI5004", name: "Praktek Keinsinyuran", credits: 12 },
+        { code: "PI5004", name: "Praktik Keinsinyuran", credits: 12 },
         { code: "PI5005", name: "Studi Kasus (Panduan, Perancangan dan Pengelolaan)", credits: 4 },
         { code: "PI5006", name: "Seminar, Workshop, Diskusi", credits: 2 },
       ],
@@ -1057,17 +1059,17 @@ const id = {
           { step: "Langkah 5", label: "Pengumuman Hasil Seleksi" },
           { step: "Langkah 6", label: "Pendaftaran Ulang" },
         ],
-        batchKicker: "Jadwal IUP Angkatan 3",
-        batchLabel: "Angkatan",
+        batchKicker: "Jadwal IUP Gelombang 3",
+        batchLabel: "Gelombang",
         activityHeader: "Kegiatan",
         dateHeader: "Tanggal",
         schedule: [
           { activity: "Pendaftaran Seleksi",              date: "5 Juni – 1 Juli 2026" },
-          { activity: "Simulasi AQ & ELQ ITB",            date: "Akan diinformasikan kemudian" },
-          { activity: "Ujian ELQ ITB",                    date: "6 Juli 2026" },
+          { activity: "Simulasi ITB-AQ & ITB-ELQ",            date: "Akan diinformasikan kemudian" },
+          { activity: "Tes ITB-ELQ",                    date: "6 Juli 2026" },
           { activity: "Tes Menggambar untuk Arsitektur",  date: "7 Juli 2026" },
-          { activity: "Ujian Gambar untuk Seni dan Desain", date: "7 Juli 2026" },
-          { activity: "Ujian AQ ITB",                     date: "8 Juli 2026" },
+          { activity: "Tes Menggambar untuk Seni dan Desain", date: "7 Juli 2026" },
+          { activity: "Tes ITB-AQ",                     date: "8 Juli 2026" },
           { activity: "Pengumuman Hasil Seleksi",         date: "16 Juli 2026" },
           { activity: "Pendaftaran Ulang",                date: "17 – 24 Juli 2026" },
         ],
@@ -1079,7 +1081,7 @@ const id = {
         title: "Biaya Pendidikan & Kontribusi Pengembangan Institusi",
         headers: ["Program Studi", "Konsentrasi", "Biaya Pendidikan (UKT)", "IPI / IPI-2"],
         rows: [
-          ["Teknik Geodesi dan Geomatika", "Geoinformatika", "Rp30.000.000,-", "Rp50.000.000,-"],
+          ["Teknik Geodesi dan Geomatika", "Geoinformatika", "Rp30.000.000", "Rp50.000.000"],
         ],
         note: "* UKT adalah biaya kuliah per semester. IPI adalah kontribusi pengembangan institusi yang dibayarkan sekali pada saat pendaftaran.",
       },
@@ -1094,10 +1096,10 @@ const id = {
           { label: "Kemampuan Bahasa Inggris", value: "IELTS 5.5 atau TOEFL iBT 61 (minimal)" },
           { label: "Ujian Seleksi",        value: "Lulus Ujian Kualifikasi Akademik ITB (Bahasa Inggris & Ilmu Pengetahuan)" },
           { label: "Wawancara",            value: "Dilakukan dalam bahasa Inggris" },
-          { label: "Pelamar Internasional", value: "Verifikasi dokumen tambahan oleh Kantor Internasional ITB" },
+          { label: "Pelamar Internasional", value: "Verifikasi dokumen tambahan oleh Kantor Urusan Internasional ITB" },
         ],
         ctaKicker: "Daftar Sekarang",
-        ctaTitle: "Program Studi Geodesi & Geomatika IUP, ITB",
+        ctaTitle: "IUP Geodesi & Geomatika, ITB",
         ctaBody: "Temukan informasi lengkap mengenai jadwal penerimaan, dokumen yang diperlukan, biaya kuliah, dan pendaftaran di situs web resmi Penerimaan Mahasiswa Baru ITB dan FITB.",
         ctaBtn: "Daftar IUP",
         downloadsKicker: "Unduhan",
@@ -1182,7 +1184,7 @@ const id = {
           { label: "Mata Kuliah Inti",        value: "83 SKS" },
           { label: "Mata Kuliah Pilihan",     value: "27 SKS" },
         ],
-        note: "Kurikulum IUP menggunakan bahasa Inggris, terjemahannya sama seperti program S1 reguler.",
+        note: "Perkuliahan IUP menggunakan bahasa Inggris; nama mata kuliahnya sama dengan program S1 reguler.",
         coursesLabel: "mata kuliah",
         semesters: IUP_SEMESTERS_ID,
       },
@@ -1192,13 +1194,13 @@ const id = {
   // ── RESEARCH ───────────────────────────────────────────────
   research: {
     hero: {
-      kicker: "Fakultas Ilmu Bumi & Teknologi, FITB ITB",
+      kicker: "Fakultas Ilmu dan Teknologi Kebumian, FITB ITB",
       title: "Penelitian &",
       titleItalic: "Inovasi dalam",
       titleLine3: "Ilmu Geospasial",
-      body: "Meningkatkan pengetahuan geospasial Indonesia melalui empat kelompok penelitian kelas dunia, lima laboratorium mutakhir, dan penemuan interdisipliner selama puluhan tahun.",
+      body: "Meningkatkan pengetahuan geospasial Indonesia melalui empat kelompok keahlian kelas dunia, lima laboratorium mutakhir, dan penemuan interdisipliner selama puluhan tahun.",
       stats: {
-        groups: "Kelompok Penelitian",
+        groups: "Kelompok Keahlian",
         labs: "Laboratorium",
         researchers: "Peneliti Aktif",
         publications: "Publikasi",
@@ -1223,7 +1225,7 @@ const id = {
       lab: "Lab",
       items: [
         { name: "Laboratorium Geodesi",                          focus: "Pengukuran geodesi dasar, realisasi datum, pemrosesan GNSS" },
-        { name: "Laboratorium Survei & Kadaster",                focus: "Alat-alat survei tanah, pemetaan kadaster, survei hukum batas wilayah" },
+        { name: "Laboratorium Survei & Kadaster",                focus: "Alat-alat survei tanah, pemetaan kadaster, survei batas hukum" },
         { name: "Laboratorium Penginderaan Jauh & GIS",          focus: "Pemrosesan citra satelit, analisis GIS, basis data spasial" },
         { name: "Laboratorium Survei dan Hidrografi Teknik",     focus: "Peralatan batimetri, alat pengukur pasang surut, instrumen pemetaan pesisir" },
         { name: "Laboratorium Geodesi Komputasional",            focus: "Komputasi berkinerja tinggi, pengembangan algoritma geodesi, pemrosesan data" },
@@ -1233,7 +1235,7 @@ const id = {
       kicker: "Berkolaborasi dengan Kami",
       title: "Bermitra dalam",
       titleItalic: "Penelitian Geospasial",
-      body: "Kami secara aktif berkolaborasi dengan lembaga pemerintah, sektor swasta, dan lembaga internasional. Jelajahi peluang penelitian bersama, kemitraan data, dan studi yang dipesan khusus bersama kelompok penelitian kami.",
+      body: "Kami secara aktif berkolaborasi dengan lembaga pemerintah, sektor swasta, dan lembaga internasional. Jelajahi peluang penelitian bersama, kemitraan data, dan studi yang dipesan khusus bersama kelompok keahlian kami.",
       btn1: "Semua Kelompok Keahlian",
       btn2: "Hubungi Kami",
     },
@@ -1249,13 +1251,13 @@ const id = {
       groups: {
         srig: {
           fullName: "Kelompok Keahlian Sains Rekayasa dan Inovasi Geodesi",
-          intro: "Kelompok Keahlian (KK) Geodesi adalah disiplin ilmu mengenai pengukuran di permukaan bumi dari pesawat dan pesawat ruang angkasa untuk mempelajari tentang bentuk dan ukuran Bumi, planet dan satelit, serta perubahannya. KK ini juga mempelajari tentang penentuan posisi dan kecepatan titik atau objek di permukaan bumi secara akurat atau yang mengorbit bumi dan planet dalam sistem referensi tertentu serta menerapkan pengetahuan tersebut ke berbagai aplikasi ilmiah dan teknik menggunakan matematika, fisika, astronomi, dan ilmu komputer. Menurut definisi terbaru mengenai Geodesi yang diberikan oleh IAG, bidang studi utama dalam Geodesi dibagi menjadi 3 bagian yaitu penentuan posisi, penentuan medan gravitasi, dan variasi temporal posisi dan medan gravitasi, dimana Bumi bersama dengan benda langit lainnya sebagai domain spasial. Setiap bidang kajian memiliki spektrum yang sangat luas, mulai dari teoritis hingga praktis, dari bumi hingga benda-benda angkasa lainnya, termasuk kekuatan darat, laut, udara, dan antariksa. Ilmu geodesi identik dengan penentuan posisi yang dapat diekspresikan baik secara kualitatif maupun kuantitatif dalam bentuk 1D, 2D, 3D, dan 4D.",
-          focus: ["Sistem Refrerensi", "Medan Gayaberat Bumi", "Rotasi Bumi & Geokinematik", "Penentuan Posisi dan Aplikasinya", "Pemantauan Bencana secara Spasial dan Waktu", "Sains Data Geodesi"],
+          intro: "Kelompok Keahlian (KK) Geodesi menekuni disiplin ilmu mengenai pengukuran di permukaan Bumi, dari pesawat, dan dari pesawat ruang angkasa untuk mempelajari bentuk dan ukuran Bumi, planet dan satelit, serta perubahannya. KK ini juga mempelajari penentuan posisi dan kecepatan titik atau objek di permukaan Bumi secara akurat atau yang mengorbit Bumi dan planet dalam sistem referensi tertentu serta menerapkan pengetahuan tersebut ke berbagai aplikasi ilmiah dan teknik menggunakan matematika, fisika, astronomi, dan ilmu komputer. Menurut definisi terbaru mengenai Geodesi yang diberikan oleh IAG, bidang studi utama dalam Geodesi dibagi menjadi 3 bagian yaitu penentuan posisi, penentuan medan gravitasi, dan variasi temporal posisi dan medan gravitasi, dengan Bumi bersama benda langit lainnya sebagai domain spasial. Setiap bidang kajian memiliki spektrum yang sangat luas, mulai dari teoritis hingga praktis, dari Bumi hingga benda-benda angkasa lainnya, mencakup darat, laut, udara, dan antariksa. Ilmu geodesi identik dengan penentuan posisi yang dapat diekspresikan baik secara kualitatif maupun kuantitatif dalam bentuk 1D, 2D, 3D, dan 4D.",
+          focus: ["Sistem Referensi", "Medan Gayaberat Bumi", "Rotasi Bumi & Geokinematik", "Penentuan Posisi dan Aplikasinya", "Pemantauan Bencana secara Spasial dan Temporal", "Sains Data Geodesi"],
         },
         stig: {
-          fullName: "Kelompok Keahlian Sains dan Teknologi Informasi Geospasial",
-          intro: "Kelompok Keilmuan Sains dan Teknologi Informasi Geografis secara aktif menyelenggarakan kegiatan akademik setiap tahunnya. Kegiatan yang dilakukan antara lain adalah workshop dan seminar tentang teknologi geospasial terkini, Unmanned Aerial Vehicle (UAV) dan Mobile Mapping System (MMS). Beberapa kuliah umum juga diadakan, melibatkan berbagai akademisi dan praktisi. KK ini juga bekerja sama dengan sektor swasta, pemerintah, dan lembaga pendidikan tinggi.",
-          focus: ["Infrastruktur Data Spasial", "Pengembangan Algoritma dan Pemodelan Perubahan Tata Guna Lahan (Land Use) dan Tutupan Lahan (Land Cover)", "Close Range & Small Format Aerial Photogrammetry (SFAP)", "Map Automation", "Pengembangan Basis Data Perubahan Iklim (Geospatial Climate Change Database Development)", "Ketahanan Pangan, Kemiskinan dan Kebencanaan Berbasis Geo-Spasial"],
+          fullName: "Kelompok Keahlian Sains dan Teknologi Informasi Geografis",
+          intro: "Kelompok Keahlian Sains dan Teknologi Informasi Geografis secara aktif menyelenggarakan kegiatan akademik setiap tahunnya. Kegiatan yang dilakukan antara lain adalah workshop dan seminar tentang teknologi geospasial terkini, Unmanned Aerial Vehicle (UAV) dan Mobile Mapping System (MMS). Beberapa kuliah umum juga diadakan, melibatkan berbagai akademisi dan praktisi. KK ini juga bekerja sama dengan sektor swasta, pemerintah, dan lembaga pendidikan tinggi.",
+          focus: ["Infrastruktur Data Spasial", "Pengembangan Algoritma dan Pemodelan Perubahan Tata Guna Lahan (Land Use) dan Tutupan Lahan (Land Cover)", "Close Range & Small Format Aerial Photogrammetry (SFAP)", "Map Automation", "Pengembangan Basis Data Perubahan Iklim (Geospatial Climate Change Database Development)", "Ketahanan Pangan, Kemiskinan dan Kebencanaan Berbasis Geospasial"],
         },
         hidro: {
           fullName: "Kelompok Keahlian Hidrografi",
@@ -1264,13 +1266,13 @@ const id = {
         },
         siska: {
           fullName: "Kelompok Keahlian Sistem Spasial dan Kadaster",
-          intro: "Sebelumnya, Kelompok Keilmuan (KK) Sistem Spasial dan Kadaster adalah bagian dari Fakultas Teknik Sipil dan Lingkungan. Pada 2007, KK ini berpindah ke Fakultas Ilmu dan Teknologi Kebumian. Penelitian KK ini berfokus pada kadaster. Kadaster adalah suatu sistem informasi pertanahan berbasis persil yang memberikan informasi terkini mengenai pertanahan, seperti hak atas tanah serta batasan dan tanggung jawab pemilikan serta pengelolaan tanah.",
-          focus: ["Riset Kebencanaan", "Riset Surveying", "Riset Infrastruktur Kadaster 3D", "Riset Kadaster"],
+          intro: "Sebelumnya, Kelompok Keahlian (KK) Sistem Spasial dan Kadaster adalah bagian dari Fakultas Teknik Sipil dan Lingkungan. Pada 2007, KK ini berpindah ke Fakultas Ilmu dan Teknologi Kebumian. Penelitian KK ini berfokus pada kadaster. Kadaster adalah suatu sistem informasi pertanahan berbasis persil yang memberikan informasi terkini mengenai pertanahan, seperti hak atas tanah serta batasan dan tanggung jawab pemilikan serta pengelolaan tanah.",
+          focus: ["Riset Kebencanaan", "Riset Survei", "Riset Infrastruktur Kadaster 3D", "Riset Kadaster"],
         },
       },
     },
     laboratories: {
-      kicker: "Penelitian",
+      kicker: "Riset",
       title: "Laboratorium",
       subtitle: "Empat laboratorium untuk geodesi, survei, hidrografi, dan informasi geospasial.",
       headLabel: "Kepala laboratorium",
@@ -1370,7 +1372,7 @@ const id = {
       },
     },
     communityServices: {
-      kicker: "Penelitian",
+      kicker: "Riset",
       title: "Pengabdian Masyarakat",
       subtitle: "Kegiatan dosen dan mahasiswa Teknik Geodesi dan Geomatika ITB bersama masyarakat di berbagai daerah.",
       photoCredit: "Foto: ITB dan tim kegiatan.",
@@ -1530,14 +1532,14 @@ const id = {
   studentAffairs: {
     kicker: "Kemahasiswaan",
     title: "Kehidupan & Dukungan Mahasiswa",
-    subtitle: "Memberdayakan mahasiswa melampaui ruang kelas melalui organisasi, beasiswa, dan pengembangan karir.",
+    subtitle: "Memberdayakan mahasiswa melampaui ruang kelas melalui organisasi, beasiswa, dan pengembangan karier.",
     scholarships: {
       kicker: "Bantuan Keuangan",
       title: "Beasiswa",
       body: "ITB dan Departemen Teknik Geodesi & Geomatika menawarkan berbagai program beasiswa untuk mahasiswa dalam dan luar negeri berdasarkan prestasi akademik dan kebutuhan finansial.",
       items: [
         "Beasiswa KIP Kuliah (Kartu Indonesia Pintar)",
-        "Beasiswa Endowmen ITB",
+        "Beasiswa Dana Lestari ITB",
         "Beasiswa BRI untuk Mahasiswa Teknik",
         "Beasiswa Kemitraan Industri (BIG, BPN, Pertamina)",
         "Beasiswa Pemerintah LPDP (S2/S3)",
@@ -1681,14 +1683,14 @@ const id = {
       },
     },
     career: {
-      kicker: "Pengembangan Karir",
-      title: "Karir & Alumni",
+      kicker: "Pengembangan Karier",
+      title: "Karier & Alumni",
       body: "Dengan lebih dari 3.000 alumni di seluruh dunia, lulusan kami bekerja di instansi pemerintah, perusahaan swasta, dan institusi akademik di seluruh Indonesia dan internasional.",
       employers: [
         "Badan Informasi Geospasial (BIG)",
         "Badan Pertanahan Nasional (BPN)",
         "LAPAN / BRIN Badan Antariksa",
-        "Pertamina & Industri Minyak & Gas",
+        "Pertamina serta Industri Minyak & Gas",
         "Esri Indonesia & Perusahaan GIS",
         "Institusi Penelitian Internasional",
       ],
@@ -1739,7 +1741,7 @@ const id = {
       successTitle: "Pesan Terkirim!",
       successBody: "Terima kasih, pesan Anda telah dikirim ke info@gd.fitb.itb.ac.id. Kami akan segera menghubungi Anda kembali.",
       sendAnother: "Kirim Pesan Lain",
-      errorFallback: "Gagal mengirim pesan. Silakan coba lagi atau hubungi kami melalui email langsung.",
+      errorFallback: "Gagal mengirim pesan. Silakan coba lagi atau hubungi kami langsung melalui email.",
       noSubject: "(Tanpa Subjek)",
     },
     validation: {

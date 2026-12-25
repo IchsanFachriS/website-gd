@@ -1,0 +1,159 @@
+/* ================================================================
+   HALAMAN PROGRAM S1, S2, S3 (.prog-*): tampilan sama dengan halaman Profesi dan IUP.
+   Kartu 14px tanpa bayangan; putih di latar abu, abu di latar putih.
+   ================================================================ */
+.prog .gd-page-section, .prog .gd-page-section-alt { padding: 88px 0; }
+.prog :is(ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+.prog .prog-text { max-width: 760px; margin-top: 14px; font-size: 18px; line-height: 1.65; color: var(--gray-800); text-wrap: pretty; }
+.prog .prog-text--gap { margin-bottom: 28px; }
+.prog-next { margin-top: 72px; }
+.prog-subhead { margin: 44px 0 18px; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--navy-dark); }
+.prog-subhead + .prog-text { margin-top: -8px; }
+
+/* Ringkasan angka */
+.prog-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-radius: 14px; background: var(--off-white); }
+.prog .prog-stats { margin: 32px 0; padding: 28px 24px; }
+.prog-stats--5 { grid-template-columns: repeat(5, 1fr); }
+.prog-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; text-align: center; }
+.prog-stats dd { font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--navy-dark); }
+.prog-stats dt { font-size: 16px; font-weight: 500; color: var(--gray-800); }
+
+.prog-two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; align-items: start; }
+.prog-two .prog-text:first-child { margin-top: 0; }
+.prog-highlights { display: grid; gap: 24px; }
+.prog-highlights h3 { font-size: 19px; font-weight: 700; line-height: 1.35; color: var(--navy-dark); }
+.prog .prog-highlights p { margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
+
+/* Semester dan paket yang bisa dibuka */
+.prog-acc-list { display: grid; gap: 12px; margin-top: 28px; }
+.prog-acc { overflow: hidden; min-width: 0; border-radius: 14px; background: var(--off-white); }
+.gd-page-section-alt :is(.prog-acc, .prog-sem, .prog-footnotes, .prog-reqs) { background: var(--white); }
+.prog-acc > button { display: flex; width: 100%; border: 0; background: none; text-align: left; font-family: inherit; color: inherit; cursor: pointer; transition: background var(--transition); }
+.prog-acc > button:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; border-radius: 14px; }
+@media (hover: hover) { .prog-acc > button:hover { background: rgba(0,90,171,0.06); } }
+.prog-chevron { flex-shrink: 0; width: 14px; height: 10px; color: var(--navy-dark); transition: transform var(--transition); }
+[aria-expanded="true"] > .prog-chevron { transform: rotate(180deg); }
+.prog-acc-head { align-items: center; gap: 18px; padding: 16px 28px; }
+.prog-num { flex-shrink: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--navy-dark); color: var(--white); font-size: 17px; font-weight: 700; }
+.prog-acc-name { flex: 1; display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; color: var(--navy-dark); }
+.prog-tag { padding: 3px 10px; border-radius: 999px; background: var(--blue); color: var(--white); font-size: 14px; font-weight: 600; }
+.prog-acc-credits { font-size: 16px; font-weight: 500; color: var(--gray-800); white-space: nowrap; }
+
+.prog-pkgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Kartu di sebelahnya tidak ikut memanjang saat satu dibuka */
+.prog-pkgs:has([aria-expanded="true"]) { align-items: start; }
+.prog-pkg-head { height: 100%; align-items: flex-start; gap: 20px; padding: 28px 30px; }
+.prog-pkg-head[aria-expanded="true"] { height: auto; }
+.prog-pkg-head .prog-chevron { margin-top: 36px; }
+.prog-pkg-text { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.prog-pkg-kicker { font-size: 16px; font-weight: 600; color: var(--blue); }
+.prog-pkg-name { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--navy-dark); text-wrap: balance; }
+.prog-pkg-desc { margin-top: 6px; font-size: 17px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
+
+/* Tabel mata kuliah: lebar kolom tetap supaya antar-semester sejajar */
+.prog-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 17px; line-height: 1.45; color: var(--gray-800); }
+.prog-table :is(th, td) { padding: 12px 28px; text-align: left; vertical-align: baseline; overflow-wrap: break-word; }
+.prog-table thead th { padding-block: 10px; font-size: 16px; font-weight: 600; color: var(--navy-dark); background: rgba(11,36,71,0.06); }
+.prog-table tr > :first-child { width: 132px; padding-right: 0; }
+.prog-table tbody td:first-child { font-weight: 600; color: var(--blue); white-space: nowrap; }
+.prog-table tr > :last-child { width: 118px; padding-left: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.prog-table tbody td:last-child { font-weight: 600; color: var(--navy-dark); }
+.prog-table tbody tr:nth-child(even) { background: rgba(11,36,71,0.03); }
+.prog-table tfoot :is(th, td) { width: auto; font-weight: 700; color: var(--navy-dark); background: rgba(11,36,71,0.06); }
+.prog-table .prog-table-cat { width: 33%; }
+.prog-table sup { margin-left: 3px; font-size: 13px; font-weight: 600; color: var(--blue); line-height: 0; }
+.prog-cat-small { display: none; }
+.prog-table--dark { overflow: hidden; border-radius: 14px; background: var(--off-white); }
+.gd-page-section-alt .prog-table--dark { background: var(--white); }
+.prog-table--dark thead th { padding-block: 14px; background: var(--navy-dark); color: var(--white); }
+
+/* S2: jalur minat, tabel per semester, catatan kaki */
+.prog-tracks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.prog-tracks button { padding: 12px 22px; border: 0; border-radius: 999px; background: var(--white); color: var(--navy-dark); font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; transition: background var(--transition), color var(--transition); }
+.prog-tracks button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+.prog-tracks button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+@media (hover: hover) { .prog-tracks button[aria-pressed="false"]:hover { background: #dbe8f5; } }
+.prog-subhead--track { margin-top: 32px; }
+.prog-sems { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.prog-sem { overflow: hidden; border-radius: 14px; background: var(--off-white); }
+.prog-sem-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 24px; background: var(--navy-dark); color: var(--white); }
+.prog-sem-head h4 { font-size: 18px; font-weight: 700; color: inherit; }
+.prog-sem-head span { font-size: 16px; font-weight: 500; }
+.prog-sem .prog-table { font-size: 16px; }
+.prog-sem .prog-table :is(th, td) { padding: 11px 24px; }
+.prog-sem .prog-table tr > :first-child { width: 112px; padding-right: 0; }
+.prog-sem .prog-table tr > :last-child { width: 88px; padding-left: 0; }
+.prog-footnotes { padding: 24px; border-radius: 14px; background: var(--off-white); }
+.prog-footnotes h4 { font-size: 18px; font-weight: 700; color: var(--navy-dark); }
+.prog-footnotes ol { display: grid; gap: 10px; }
+.prog .prog-footnotes ol { margin-top: 12px; }
+.prog-footnotes li { display: flex; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--gray-800); }
+.prog-footnotes li span { flex-shrink: 0; font-weight: 600; color: var(--blue); }
+
+/* Pendaftaran */
+.prog-admission { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px 40px; align-items: start; }
+.prog-reqs { border-radius: 14px; background: var(--off-white); }
+.prog .prog-reqs { margin-top: 28px; padding: 14px 32px; }
+.prog-reqs > div { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; font-size: 17px; line-height: 1.5; }
+.prog-reqs dt { font-weight: 700; color: var(--navy-dark); }
+.prog-reqs dd { color: var(--gray-800); text-wrap: pretty; }
+.prog-routes { display: grid; gap: 12px; }
+.prog .prog-routes { margin-top: 28px; }
+.prog-routes li { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: baseline; padding: 22px 28px; border-radius: 14px; background: var(--off-white); }
+.prog-route-abbr { font-size: 18px; font-weight: 700; color: var(--blue); }
+.prog-routes h3 { font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--navy-dark); }
+.prog .prog-routes p { margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
+.prog-side { display: grid; gap: 16px; margin-top: 14px; }
+.prog-portal { padding: 36px 40px 40px; border-radius: 14px; background: var(--navy-dark); }
+.prog .prog-portal-kicker { font-size: 16px; font-weight: 600; line-height: 1.4; color: #ff9a6b; }
+.prog-portal h3 { margin-top: 6px; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--white); text-wrap: balance; }
+.prog .prog-portal p:not(.prog-portal-kicker) { margin: 12px 0 24px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.88); text-wrap: pretty; }
+.prog-portal .gd-btn { justify-content: center; text-align: center; }
+.gd-page-section-alt .prog-portal .gd-btn--primary:hover, .prog-portal .gd-btn--primary:hover { background: var(--white); border-color: var(--white); color: var(--navy-dark); }
+.prog-note { padding: 28px 40px; border-radius: 14px; background: var(--off-white); }
+.prog-note h3 { font-size: 18px; font-weight: 700; color: var(--navy-dark); }
+.prog .prog-note p { margin-top: 6px; font-size: 17px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
+
+.prog-back { padding: 0 0 72px; background: var(--white); }
+.prog-back--alt { background: var(--off-white); }
+
+@media (max-width: 1024px) {
+  .prog .gd-page-section, .prog .gd-page-section-alt { padding: 64px 0; }
+  .prog-stats--5 { grid-template-columns: repeat(3, 1fr); }
+  .prog-admission, .prog-sems, .prog-two { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .prog .gd-page-section, .prog .gd-page-section-alt { padding: 48px 0; }
+  .prog .prog-text { font-size: 17px; }
+  .prog-next { margin-top: 52px; }
+  .prog-subhead { margin: 36px 0 14px; font-size: 20px; }
+  .prog-stats, .prog-stats--5 { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .prog .prog-stats { margin: 24px 0; padding: 24px 16px; }
+  .prog-stats--5 > :last-child { grid-column: 1 / -1; }
+  .prog-stats dd { font-size: 19px; }
+  .prog-pkgs { grid-template-columns: 1fr; gap: 14px; }
+  .prog-pkg-head { gap: 14px; padding: 22px; }
+  .prog-pkg-name { font-size: 19px; }
+  .prog-pkg-desc { font-size: 16px; }
+  .prog-acc-head { gap: 12px; padding: 14px 16px; }
+  .prog-acc-name { gap: 8px; font-size: 17px; }
+  .prog-tag { padding: 2px 8px; }
+  .prog-table, .prog-sem .prog-table { font-size: 16px; }
+  .prog-table :is(th, td), .prog-sem .prog-table :is(th, td) { padding: 11px 16px; }
+  .prog-table tr > :first-child, .prog-sem .prog-table tr > :first-child { width: 92px; padding-right: 0; }
+  .prog-table tr > :last-child, .prog-sem .prog-table tr > :last-child { width: 72px; padding-left: 0; }
+  /* Di HP kategori pindah ke bawah nama supaya tabel tidak perlu digeser */
+  .prog-table .prog-table-cat { display: none; }
+  .prog-cat-small { display: block; font-size: 15px; color: var(--gray-600); }
+  .prog-tracks { gap: 8px; margin-top: 22px; }
+  .prog-tracks button { padding: 11px 18px; font-size: 16px; border-radius: 22px; }
+  .prog-sem-head { padding: 13px 16px; }
+  .prog-footnotes { padding: 20px 16px; }
+  .prog .prog-reqs { padding: 10px 22px; }
+  .prog-reqs > div { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
+  .prog-routes li { grid-template-columns: 1fr; gap: 2px; padding: 20px 22px; }
+  .prog-portal { padding: 28px 24px; }
+  .prog-portal .gd-btn { width: 100%; }
+  .prog-note { padding: 22px 24px; }
+  .prog-back { padding-bottom: 48px; }
+}

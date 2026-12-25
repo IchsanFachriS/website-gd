@@ -1,5 +1,6 @@
 import { imgUrl } from "@/utils/basePath";
 import { currentPath } from "@/utils/currentPath";
+import { useLanguage } from "@/i18n";
 import { PageLink } from "./PageLink";
 
 /** Foto di belakang judul halaman, menurut bagian terakhir alamatnya. */
@@ -52,6 +53,7 @@ export function Breadcrumb({
   items: { label: string; page: string }[];
   onNavigate: (page: string) => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="gd-crumbbar">
       <div className="gd-container">
@@ -60,7 +62,7 @@ export function Breadcrumb({
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4m6-6l-6 6 6 6" />
             </svg>
-            <span className="gd-line">Home</span>
+            <span className="gd-line">{t("common.home")}</span>
           </PageLink>
           {items.map((item, i) => (
             <span key={item.label} className="gd-breadcrumb-item">

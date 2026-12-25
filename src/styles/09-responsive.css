@@ -273,7 +273,7 @@ img, video, canvas, svg { max-width: 100%; }
   .acad-spec-grid   { grid-template-columns: 1fr !important; }
   .acad-spec-card:nth-child(n) { height: 230px !important; }
   .acad-spec-title  { font-size: 26px !important; }
-  .acad-spec-desc   { max-width: 100% !important; border-left: 2px solid var(--orange) !important; padding-left: 14px !important; }
+  .acad-spec-desc   { max-width: 100% !important; }
 }
  
 /* Admission CTA */
@@ -339,23 +339,13 @@ img, video, canvas, svg { max-width: 100%; }
  
 @media (max-width: 640px) {
   .rg-accordion-trigger { padding: 14px 14px !important; gap: 10px !important; }
-  .rg-accordion-abbr    { font-size: 10px !important; letter-spacing: 0.1em !important; }
-  .rg-accordion-title   { font-size: 13px !important; }
   .rg-accordion-content { padding: 22px 14px 32px !important; gap: 28px !important; }
-  .rg-group-heading     { font-size: 16px !important; }
-  .rg-group-intro       { font-size: 13px !important; }
   .rg-focus-list        { grid-template-columns: 1fr !important; gap: 6px !important; }
-  .rg-focus-item        { font-size: 12px !important; padding: 8px 12px !important; }
-  .rg-lecturers-grid    { grid-template-columns: repeat(3, 1fr) !important; gap: 16px 10px !important; }
-  .rg-lecturer-photo    { width: 72px !important; height: 72px !important; }
-  .rg-lecturer-name     { font-size: 10px !important; }
 }
  
 @media (max-width: 480px) {
   .rg-accordion-num   { display: none !important; }
   .rg-accordion-count { display: none !important; }
-  .rg-lecturers-grid  { grid-template-columns: repeat(2, 1fr) !important; gap: 16px 8px !important; }
-  .rg-lecturer-photo  { width: 68px !important; height: 68px !important; }
 }
  
 /* ============================================================

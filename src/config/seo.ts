@@ -31,7 +31,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   "what-is-geodesy": {
     title: "Apa itu Geodesi & Geomatika? | Teknik Geodesi ITB",
     description:
-      "Pelajari tentang ilmu Geodesi dan Geomatika — dua disiplin ilmu yang mengukur, memodelkan, dan memahami bentuk bumi, sistem navigasi, dan data geospasial.",
+      "Pelajari tentang ilmu Geodesi dan Geomatika — dua disiplin ilmu yang mengukur, memodelkan, dan memahami bentuk Bumi, sistem navigasi, dan data geospasial.",
     keywords:
       "apa itu geodesi, geomatika, ilmu ukur tanah, GIS, remote sensing, GNSS, pemetaan, survei",
     path: "/what-is-geodesy",
@@ -122,7 +122,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
   "professional": {
     title: "Program Profesi Insinyur | Teknik Geodesi & Geomatika ITB",
-    description: "Program Profesi Insinyur ITB: enam mata kuliah dengan total 24 SKS, dari etika profesi dan K3L sampai praktek keinsinyuran.",
+    description: "Program Profesi Insinyur ITB: enam mata kuliah dengan total 24 SKS, dari etika profesi dan K3L sampai praktik keinsinyuran.",
     path: "/academics/professional",
   },
   "community-services": {

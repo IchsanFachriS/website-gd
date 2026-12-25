@@ -69,7 +69,7 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
         marginTop: "24px",
         position: "relative",
         overflow: "hidden",
-        boxShadow: "var(--shadow-sm)",
+        borderRadius: "14px",
         background: "var(--gray-100)",
       }}
     >
@@ -79,9 +79,8 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "10px 14px",
-          background: "var(--navy)",
-          
+          padding: "12px 20px",
+          background: "var(--navy-dark)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -99,9 +98,9 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
           <span
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "14px",
-              fontWeight: 700,
-              color: "rgba(255,255,255,0.85)",
+              fontSize: "16px",
+              fontWeight: 600,
+              color: "var(--white)",
             }}
           >
             {mapLabel}
@@ -339,7 +338,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                         border: "1px solid rgba(239,68,68,0.25)",
                         padding: "12px 16px",
                         marginBottom: "20px",
-                        borderRadius: "0 2px 2px 0",
+                        borderRadius: "10px",
                       }}
                     >
                       <svg

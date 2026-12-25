@@ -32,7 +32,7 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
         }
       ` }} />
 
-      <Breadcrumb items={[{ label: t("studentAffairs.title"), page: "student-affairs" }]} onNavigate={onNavigate} />
+      <Breadcrumb items={[{ label: t("nav.studentAffairs"), page: "student-affairs" }]} onNavigate={onNavigate} />
       <PageHero
         kicker={t("studentAffairs.kicker")}
         title={t("studentAffairs.title")}
@@ -46,27 +46,23 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
               <p className="gd-section-kicker">{t("studentAffairs.scholarships.kicker")}</p>
               <h2 className="gd-section-title">{t("studentAffairs.scholarships.title")}</h2>
               <div className="gd-section-divider" />
-              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
+              <p className="page-text">
                 {t("studentAffairs.scholarships.body")}
               </p>
-              {scholarships.map((s, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "8px" }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: "14px", color: "var(--gray-600)" }}>{s}</span>
-                </div>
-              ))}
+              <ul className="sa-list">
+                {scholarships.map((s) => <li key={s}>{s}</li>)}
+              </ul>
             </div>
             <div>
               <p className="gd-section-kicker">{t("studentAffairs.career.kicker")}</p>
               <h2 className="gd-section-title">{t("studentAffairs.career.title")}</h2>
               <div className="gd-section-divider" />
-              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
+              <p className="page-text">
                 {t("studentAffairs.career.body")}
               </p>
-              {employers.map((s, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "8px" }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: "14px", color: "var(--gray-600)" }}>{s}</span>
-                </div>
-              ))}
+              <ul className="sa-list">
+                {employers.map((s) => <li key={s}>{s}</li>)}
+              </ul>
             </div>
           </div>
         </div>
@@ -74,22 +70,12 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
 
       <section className="gd-page-section">
         <div className="gd-container">
-          <div
-            style={{ 
-              display: "flex",
-              flexWrap: "wrap" as const,
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "20px",
-              background: "var(--navy)",
-              padding: "32px 36px",
-            }}
-          >
+          <div className="sa-banner">
             <div>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "8px" }}>
+              <p className="sa-banner-kicker">
                 {t("studentAffairs.achievements.kicker")}
               </p>
-              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, color: "var(--white)", margin: 0 }}>
+              <h2>
                 {t("studentAffairs.achievements.title")}
               </h2>
             </div>
@@ -97,7 +83,7 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
               onClick={() => onNavigate("student-achievements")}
               className="gd-btn gd-btn--primary"
             >
-              {t("studentAffairs.achievements.title")} →
+              {t("studentAffairs.achievements.title")}
             </button>
           </div>
         </div>

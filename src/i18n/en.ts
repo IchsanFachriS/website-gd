@@ -269,7 +269,7 @@ const MASTER_CATALOG_EN = [
   { code: "GD5106", name: "Maritime Boundary Delineation", category: "Course", credits: 3 },
   { code: "GD5107", name: "Philosophy of Science", category: "Course", credits: 3 },
   { code: "GD5108", name: "Spatial Statistics", category: "Course", credits: 3 },
-  { code: "GD5109", name: "Surveying for BIM (Building Information Modelling)", category: "Course", credits: 3 },
+  { code: "GD5109", name: "Surveying for BIM (Building Information Modeling)", category: "Course", credits: 3 },
   { code: "GD5110", name: "Mapping Methodology", category: "Course", credits: 4 },
   { code: "GD5111", name: "Colloquium", category: "Course", credits: 8 },
   { code: "GD5201", name: "Geospatial Information Analysis", category: "Course", credits: 4 },
@@ -306,7 +306,7 @@ const MASTER_CATALOG_EN = [
   { code: "GD6106", name: "Geoinformatics and Geomarketing", category: "Course", credits: 3 },
   { code: "GD6107", name: "Development of Innovative Prototypes/Technologies", category: "Course", credits: 3 },
   { code: "GD6108", name: "Earthquake Geodesy", category: "Course", credits: 3 },
-  { code: "GD6109", name: "Modelling and Management of Three-Dimensional Cadastre", category: "Course", credits: 3 },
+  { code: "GD6109", name: "Modeling and Management of Three-Dimensional Cadastre", category: "Course", credits: 3 },
   { code: "GD6110", name: "Modern Cadastre Infrastructure", category: "Course", credits: 3 },
   { code: "GD6111", name: "Engineering Hydrography", category: "Course", credits: 3 },
   { code: "GD6112", name: "Cadastral Governance and Land Governance", category: "Course", credits: 3 },
@@ -328,9 +328,9 @@ const MASTER_CATALOG_EN = [
 
 const MASTER_FOOTNOTES_EN = [
   "Research-based Master's only (MBR)",
-  "Coursework-based Master's with Project Final Project only (MBP)",
-  "Coursework-based Master's with Research Final Project only (MBT)",
-  "Coursework-based Master's with Case Study Final Project only (MBSK)",
+  "Coursework-based Master's with a project-based final project only (MBP)",
+  "Coursework-based Master's with a research-based final project only (MBT)",
+  "Coursework-based Master's with a case-study final project only (MBSK)",
 ];
 
 // ── International Undergraduate Program (IUP) curriculum — English ──
@@ -373,10 +373,10 @@ const IUP_PARTNERS_EN = [
   {
     abbr: "UTM", name: "Universiti Teknologi Malaysia", country: "Malaysia", program: "Geoinformation",
     desc: "Ranked #153 globally and #25 in Asia (QS 2026). Offers strong hands-on learning and affordable cost of living.",
-    tuition: "RM5,500", living: "Rp 5,000,000–10,000,000 / month",
+    tuition: "RM5,500", living: "Rp5,000,000–10,000,000 / month",
     sample: ["Industrial Survey", "Terrestrial Laser Scanning (TLS)", "Tidal Processing and Analysis", "Digital Photogrammetry", "Satellite Positioning II"],
     social: ["Malay is close to Indonesian; communication is seamless", "Lecturers and peers show curiosity toward Indonesian students", "The pre-university system means many local students are older"],
-    cost: "Canteen meals: RM 4.5 (~Rp 18,000); Restaurants: RM 8–15",
+    cost: "Canteen meals: RM4.5 (~Rp18,000); Restaurants: RM8–15",
   },
 ];
 
@@ -389,7 +389,7 @@ const en = {
     visionMission: "Vision & Mission",
     academics: "Academics",
     undergraduateS1: "Undergraduate Program (S1)",
-    masterS2: "Master Program (S2)",
+    masterS2: "Master's Program (S2)",
     doctoralS3: "Doctoral Program (S3)",
     professional: "Professional Program",
     iup: "International Undergraduate Program",
@@ -413,7 +413,8 @@ const en = {
 
   // ── COMMON ─────────────────────────────────────────────────
   common: {
-    backToResearch: "← Back to Research",
+    backToResearch: "Back to Research",
+    home: "Home",
     contactUs: "Contact Us",
     scrollToTop: "Back to top ↑",
     skipToMain: "Skip to main content",
@@ -491,6 +492,7 @@ const en = {
       },
     ],
     whatIs: {
+      exploreIup: "Explore IUP",
       sectionKicker: "What is Geodesy & Geomatics?",
       tabs: [
         {
@@ -547,7 +549,7 @@ const en = {
         { year: "1950", event: "Geodesy education program established as Teknik Geodesi at Institut Teknologi Bandung (ITB), initially part of the Civil Engineering Department. Primary focus on training human resources for cadastral work and land administration." },
         { year: "2003", event: "Program name changed to Teknik Geodesi dan Geomatika to reflect the modern expansion into geospatial sciences and technologies." },
         { year: "2007", event: "Program transferred to the newly established Faculty of Earth Sciences and Technology (FITB), based on Rector's Decree No. 257/SK/K01/OT/2007." },
-        { year: "2010s", event: "Achieved international accreditation (ASIIN) and national excellent accreditation (BAN-PT)." },
+        { year: "2010s", event: "Achieved international accreditation (ASIIN) and an Unggul (Excellent) national accreditation (BAN-PT)." },
         { year: "2022", event: "Over 2,875 alumni graduated, contributing to government, industry, and academia worldwide." },
         { year: "Present", event: "Continues as a leading program in Indonesia, integrating earth observation, geospatial technology, and GIS with strong industry and government partnerships." },
       ],
@@ -627,7 +629,7 @@ const en = {
         { year: "1950", event: "Geodesy education program established as Teknik Geodesi at Institut Teknologi Bandung (ITB), initially part of the Civil Engineering Department. Primary focus on training human resources for cadastral work and land administration." },
         { year: "2003", event: "Program name changed to Teknik Geodesi dan Geomatika to reflect the modern expansion into geospatial sciences and technologies." },
         { year: "2007", event: "Program transferred to the newly established Faculty of Earth Sciences and Technology (FITB), based on Rector's Decree No. 257/SK/K01/OT/2007." },
-        { year: "2010s", event: "Achieved international accreditation (ASIIN) and national excellent accreditation (BAN-PT)." },
+        { year: "2010s", event: "Achieved international accreditation (ASIIN) and an Unggul (Excellent) national accreditation (BAN-PT)." },
         { year: "2022", event: "Over 2,875 alumni graduated, contributing to government, industry, and academia worldwide." },
         { year: "Present", event: "Continues as a leading program in Indonesia, integrating earth observation, geospatial technology, and GIS with strong industry and government partnerships." },
       ],
@@ -665,7 +667,7 @@ const en = {
   // ── tambahkan objek ini ke dalam const en = { ... } di src/i18n/en.ts ──
 // letakkan setelah blok "profile: { ... }," atau di akhir sebelum penutup }
   vmt: {
-    pageSubtitle: "Vision, Mission & Objectives Undergraduate and Postgraduate Programs",
+    pageSubtitle: "Vision, Mission & Objectives of the Undergraduate and Postgraduate Programs",
     tabs: {
       fitb:   "FITB",
       dept:   "Department (S1)",
@@ -674,11 +676,11 @@ const en = {
     },
     labels: {
       visi:       "Vision",
-      visiTitle:  "Program Study Vision",
+      visiTitle:  "Study Program Vision",
       misi:       "Mission",
-      misiTitle:  "Program Study Mission",
+      misiTitle:  "Study Program Mission",
       tujuan:     "Program Objectives",
-      tujuanTitle:"Program Study Objectives",
+      tujuanTitle:"Study Program Objectives",
       tentang:    "About",
     },
     // ── FITB ──────────────────────────────────────────────────
@@ -704,12 +706,12 @@ const en = {
     master: {
       headerTitle: "Master's Study Program in Geodesy and Geomatics Engineering (S2)",
       headerSub:   "Program Studi Magister, FITB ITB",
-      visi: "To become a leading master's education center with national and international reputation in geospatial engineering, producing graduates with synthesis capabilities, innovative, and ethical, able to develop non-routine and complex solutions across disciplines to address national and global challenges.",
+      visi: "To become a leading master's education center with national and international reputation in geospatial engineering, producing innovative and ethical graduates with synthesis capabilities, able to develop non-routine and complex solutions across disciplines to address national and global challenges.",
       misi: [
         "Providing quality master's education based on geospatial engineering, with emphasis on mastery of scientific synthesis, method development, and innovation for solving non-routine and complex problems.",
         "Developing interdisciplinary and applied research-oriented learning processes to produce geospatial engineering solutions relevant to national and global challenges.",
         "Strengthening the capacity for analysis, design, and evaluation of integrated geospatial solutions, considering technical, social, economic, cultural, environmental, and business aspects.",
-        "Producing adaptive, independent, and nationally-internationally competitive graduates, ready to serve as advanced professionals, innovators, and young researchers in geodesy and geomatics.",
+        "Producing adaptive, independent, and nationally and internationally competitive graduates, ready to serve as advanced professionals, innovators, and young researchers in geodesy and geomatics.",
       ],
       tujuanIntro: "The Master's Study Program in Geodesy and Geomatics Engineering aims to produce graduates who:",
       tujuan: [
@@ -721,12 +723,12 @@ const en = {
     doctor: {
       headerTitle: "Doctoral Study Program in Geodesy and Geomatics Engineering (S3)",
       headerSub:   "Program Studi Doktor, FITB ITB",
-      visi: "To become a leading study program in developing impactful scientific foundations in geospatial engineering, producing graduates who are competitive, high-quality, have initiative, and contribute to the needs of the nation and state.",
+      visi: "To become a leading study program in developing impactful scientific foundations in geospatial engineering, producing graduates who are competitive and high-quality, have initiative, and contribute to the needs of the nation and state.",
       misi: [
         "Providing quality higher education in geospatial engineering based on the latest developments in science and technology.",
         "Developing innovative and applicable research with international reputation that makes a real impact on the advancement of science and problem solving at national and global levels.",
         "Building cooperation networks with government agencies, industry, and educational institutions domestically and internationally to strengthen graduate competence and study program competitiveness.",
-        "Promoting a proactive, integrity-driven, and collaborative academic culture to produce graduates with high initiative, ethical, and contributing to the nation and state.",
+        "Promoting a proactive, integrity-driven, and collaborative academic culture to produce ethical graduates with high initiative who contribute to the nation and state.",
       ],
       tujuanIntro: "The Doctoral Study Program in Geodesy and Geomatics Engineering aims to produce graduates who:",
       tujuan: [
@@ -852,12 +854,12 @@ const en = {
           mandatoryVal: "117 Credits",
           electiveVal: "27 Credits",
         },
-        desc1: "The undergraduate program is a 8-semester (4-year) academic education leading to a Bachelor of Engineering (S.T.) degree. The program consists of 144 credits, of which 18 credits are in the Common Preparatory Program (TPB) in the first year.",
+        desc1: "The undergraduate program is an 8-semester (4-year) academic education leading to a Bachelor of Engineering (S.T.) degree. The program consists of 144 credits, of which 18 credits are in the Common Preparatory Program (TPB) in the first year.",
         desc2: "Students may choose one of four specialization packages reflecting the department's research groups, or take general elective courses based on their interests.",
         highlights: [
           { title: "Field Excursion", desc: "Measurements and surveys in real field conditions across various terrains." },
           { title: "Internship (Kerja Praktik)", desc: "Work experience at government agencies or industry for a minimum of two months." },
-          { title: "Field Camp (Kemah Kerja)", desc: "Integrated multi-disciplinary practice integrating all knowledge acquired." },
+          { title: "Field Camp (Kemah Kerja)", desc: "Multidisciplinary practice integrating all knowledge acquired." },
         ],
         curriculumKicker: "Mandatory Courses",
         curriculumTitle: "Mandatory Curriculum",
@@ -892,18 +894,18 @@ const en = {
     },
     master: {
       kicker: "Academics",
-      title: "Master Program (S2)",
+      title: "Master's Program (S2)",
       subtitle: "Geodesy and Geomatics Engineering, S2 Level, 4 Tracks",
       overview: {
         kicker: "Program Overview",
-        title: "Master Program in Geodesy and Geomatics Engineering",
+        title: "Master's Program in Geodesy and Geomatics Engineering",
         stats: [
           { label: "Degree", value: "M.T. / M.Sc." },
           { label: "Duration", value: "4 Semesters" },
           { label: "Tracks", value: "4" },
           { label: "Study Pathways", value: "4" },
         ],
-        body: "The Master Program offers four tracks aligned with the department's research groups, and four study pathways (research-based or coursework-based with a choice of research, project, or case-study final projects), allowing students to tailor their studies to their career goals.",
+        body: "The Master's Program offers four tracks aligned with the department's research groups, and four study pathways (research-based or coursework-based with a choice of research, project, or case-study final projects), allowing students to tailor their studies to their career goals.",
       },
       curriculumKicker: "Curriculum",
       curriculumTitle: "Mandatory Courses by Track",
@@ -920,7 +922,7 @@ const en = {
       admission: {
         kicker: "Admissions",
         title: "Admission Requirements",
-        body: "Admission to the Master Program is managed through ITB's graduate admission process (Master's and Doctoral Selection). Students choose a track upon enrollment and a study pathway in consultation with their academic advisor.",
+        body: "Admission to the Master's Program is managed through ITB's graduate admission process (Master's and Doctoral Selection). Students choose a track upon enrollment and a study pathway in consultation with their academic advisor.",
         reqs: [
           { label: "Education", value: "Bachelor's degree (S1) from an accredited institution in a relevant field" },
           { label: "Academic Record", value: "Minimum GPA as set by ITB's graduate admission requirements" },
@@ -929,7 +931,7 @@ const en = {
           { label: "Language & Aptitude", value: "Academic Potential Test (TPA) and English proficiency score as required by ITB" },
         ],
         portalKicker: "Application Portal",
-        portalTitle: "Apply to the Master Program in Geodesy and Geomatics, ITB",
+        portalTitle: "Apply to the Master's Program in Geodesy and Geomatics, ITB",
         portalBody: "Complete information on schedules, requirements, and registration for ITB's graduate admission (Master's and Doctoral) is available on the official ITB admission portal.",
         portalBtn: "ITB Graduate Admission Portal",
       },
@@ -978,7 +980,7 @@ const en = {
       title: "Professional Program",
       subtitle: "Engineers Professional Program, 24 Credits",
       programTitle: "Engineers Professional Program",
-      body: "ITB's Engineers Professional Program consists of six courses totalling 24 credits. Half of those credits come from Engineering Practices.",
+      body: "ITB's Engineers Professional Program consists of six courses totaling 24 credits. Half of those credits come from Engineering Practices.",
       stats: [
         { label: "Total Credits", value: "24" },
         { label: "Courses", value: "6" },
@@ -1062,13 +1064,13 @@ const en = {
         dateHeader: "Date",
         schedule: [
           { activity: "Selection Registration",             date: "June 5 – July 1, 2026" },
-          { activity: "ITB AQ & ELQ Simulation",            date: "Will be informed later" },
-          { activity: "ITB ELQ Test",                       date: "Jul 6, 2026" },
-          { activity: "Drawing Test for Architecture",      date: "Jul 7, 2026" },
-          { activity: "Drawing Test for Art and Design",    date: "Jul 7, 2026" },
-          { activity: "ITB AQ Test",                        date: "Jul 8, 2026" },
+          { activity: "ITB-AQ & ITB-ELQ Simulation",            date: "Will be informed later" },
+          { activity: "ITB-ELQ Test",                       date: "July 6, 2026" },
+          { activity: "Drawing Test for Architecture",      date: "July 7, 2026" },
+          { activity: "Drawing Test for Art and Design",    date: "July 7, 2026" },
+          { activity: "ITB-AQ Test",                        date: "July 8, 2026" },
           { activity: "Announcement of Selection Results",  date: "July 16, 2026" },
-          { activity: "Re-registration",                    date: "July 17 – 24, 2026" },
+          { activity: "Re-Registration",                    date: "July 17 – 24, 2026" },
         ],
         note: "* Schedule subject to change. Check the official ITB Admission website for the latest updates.",
       },
@@ -1130,7 +1132,7 @@ const en = {
             "ITB students together during their exchange in Germany",
           ],
           TUHH: [
-            "International students on a trip to Lübeck organised by TUHH",
+            "International students on a trip to Lübeck organized by TUHH",
             "The main building of TUHH in Hamburg",
             "Hamburg City Hall",
             "The Holstentor gate in Lübeck",
@@ -1181,7 +1183,7 @@ const en = {
           { label: "Core Courses",       value: "83 credits" },
           { label: "Elective Courses",   value: "27 credits" },
         ],
-        note: "The IUP curriculum is delivered in English; the course names below are translated identically to the regular S1 program.",
+        note: "The IUP curriculum is delivered in English; the course names below match those of the regular S1 program.",
         coursesLabel: "courses",
         semesters: IUP_SEMESTERS_EN,
       },
@@ -1248,7 +1250,7 @@ const en = {
       groups: {
         srig: {
           fullName: "Geodesy Engineering Science and Innovation Research Group",
-          intro: "The Geodesy Research Group is a scientific discipline concerned with measurements on the Earth's surface, from aircraft, and from spacecraft, to study the shape and size of the Earth, planets, and satellites, as well as their changes over time. This group also studies the precise determination of the position and velocity of points or objects on the Earth's surface, or in orbit around the Earth and other planets, within a defined reference system, and applies this knowledge to a wide range of scientific and engineering applications using mathematics, physics, astronomy, and computer science. According to IAG's latest definition of geodesy, the discipline's main fields of study are divided into three parts: positioning, determination of the gravity field, and the temporal variation of position and the gravity field, with the Earth and other celestial bodies as the spatial domain. Each field of study spans an extremely broad spectrum, from theoretical to practical, from the Earth to other celestial bodies, encompassing land, sea, air, and space-based forces. The science of geodesy is closely tied to positioning, which can be expressed qualitatively or quantitatively in 1D, 2D, 3D, and 4D form.",
+          intro: "The Geodesy Research Group works in a scientific discipline concerned with measurements on the Earth's surface, from aircraft, and from spacecraft, to study the shape and size of the Earth, planets, and satellites, as well as their changes over time. This group also studies the precise determination of the position and velocity of points or objects on the Earth's surface, or in orbit around the Earth and other planets, within a defined reference system, and applies this knowledge to a wide range of scientific and engineering applications using mathematics, physics, astronomy, and computer science. According to IAG's latest definition of geodesy, the discipline's main fields of study are divided into three parts: positioning, determination of the gravity field, and the temporal variation of position and the gravity field, with the Earth and other celestial bodies as the spatial domain. Each field of study spans an extremely broad spectrum, from theoretical to practical, from the Earth to other celestial bodies, encompassing land, sea, air, and space. The science of geodesy is closely tied to positioning, which can be expressed qualitatively or quantitatively in 1D, 2D, 3D, and 4D form.",
           focus: ["Reference Systems", "Earth's Gravity Field", "Earth Rotation & Geokinematics", "Positioning and Its Applications", "Spatial and Temporal Disaster Monitoring", "Geodesy Data Science"],
         },
         stig: {
@@ -1687,7 +1689,7 @@ const en = {
         "National Geospatial Information Agency (BIG)",
         "National Land Agency (BPN)",
         "LAPAN / BRIN Space Agency",
-        "Pertamina & Oil & Gas Industry",
+        "Pertamina and the Oil & Gas Industry",
         "Esri Indonesia & GIS Companies",
         "International Research Institutions",
       ],

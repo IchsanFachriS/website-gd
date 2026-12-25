@@ -1,0 +1,114 @@
+/* ================================================================
+   PERAPIAN HALAMAN LAIN: sudut 14px, tanpa bayangan, dan ukuran teks yang sama
+   dengan halaman Profesi, IUP, dan S1/S2/S3.
+   ================================================================ */
+.page-text { margin-bottom: 16px; font-size: 18px; line-height: 1.65; color: var(--gray-800); text-wrap: pretty; }
+.gd-page-section p.page-text, .gd-page-section-alt p.page-text { font-size: 18px; }
+
+/* ---- Sejarah ---- */
+.history-year { display: block; font-size: 20px; font-weight: 700; font-style: italic; line-height: 1.3; color: var(--blue); }
+.gd-page-section p.history-event { margin-top: 4px; font-size: 17px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
+.history-stat-value { display: block; font-size: 30px; font-weight: 700; font-style: italic; line-height: 1.1; color: var(--navy-dark); }
+.history-stat-label { display: block; margin-top: 4px; font-size: 16px; color: var(--gray-800); }
+.gd-timeline-item { border-radius: 14px; overflow: hidden; }
+
+/* ---- Kemahasiswaan ---- */
+.sa-list { display: grid; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.sa-list li { padding: 16px 24px; border-radius: 14px; background: var(--white); font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--navy-dark); }
+.sa-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 36px 40px; border-radius: 14px; background: var(--navy-dark); }
+.sa-banner h2 { margin-top: 4px; font-size: 24px; font-weight: 700; font-style: italic; line-height: 1.3; color: var(--white); }
+.gd-page-section p.sa-banner-kicker { font-size: 16px; font-weight: 600; line-height: 1.4; color: #ff9a6b; }
+.gd-page-section .sa-banner .gd-btn--primary:hover { background: var(--white); border-color: var(--white); color: var(--navy-dark); }
+
+/* ---- Riset ---- */
+#root .res-labs-grid { gap: 16px; }
+#root .res-lab-card { border-radius: 14px; padding: 28px 24px; gap: 8px; }
+#root .res-lab-num { font-size: 16px; font-weight: 600; }
+#root .res-lab-name { line-height: 1.35; color: var(--navy-dark); }
+#root .res-lab-focus { margin-top: 4px; font-size: 16px; color: var(--gray-800); text-wrap: pretty; }
+#root :is(.res-labs-desc, .acad-spec-desc) { color: var(--gray-800); }
+
+/* Isi ajakan sejajar dengan tepi halaman */
+#root :is(.res-cta-inner, .acad-cta-inner) { max-width: 1200px; padding: 0 24px; }
+@media (min-width: 1400px) { #root :is(.res-cta-inner, .acad-cta-inner) { max-width: 1320px; } }
+
+/* ---- Tab program dan kelompok keahlian: nama panjang turun ke baris kedua, tidak terpotong ---- */
+@media (min-width: 1025px) {
+  #root :is(.res-groups-tab, .acad-prog-tab) { flex: 0 1 auto; min-width: 0; }
+  #root :is(.res-groups-tab-name, .acad-prog-tab-name) { text-wrap: balance; line-height: 1.35; }
+}
+
+/* ---- Akademik dan Apa itu Geodesi: petak foto ---- */
+.acad-spec-card, .wiq-app-tile { border-radius: 14px; }
+#root .acad-spec-card { border: 0; }
+.wiq-app-feat { width: calc(100% - 48px); max-width: 1152px; margin: 0 auto 12px; }
+.wiq-cta { padding: 88px 0; }
+.wiq-btn-ghost { justify-content: center; border: 2px solid var(--white); color: var(--white); background: none; }
+.wiq-btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+.wiq-cta .gd-btn { justify-content: center; text-align: center; }
+
+/* ---- Kelompok keahlian ---- */
+.rg-accordion { overflow: hidden; border-radius: 14px; }
+.rg-accordion--open { box-shadow: none; }
+.rg-accordion--open .rg-accordion-trigger, .rg-accordion--open .rg-accordion-trigger:hover { background: var(--navy-dark); }
+.rg-accordion-num { font-size: 16px; color: var(--gray-600); }
+.rg-accordion--open .rg-accordion-num { color: rgba(255,255,255,0.8); }
+.rg-accordion-abbr { font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--blue); }
+.rg-accordion--open .rg-accordion-abbr { color: #ff9a6b; }
+.rg-accordion-title { font-size: 19px; color: var(--navy-dark); }
+.rg-accordion-chevron { width: 14px; height: 10px; color: var(--navy-dark); }
+.rg-accordion--open .rg-accordion-chevron { color: var(--white); }
+.rg-accordion-content { border-top: 0; }
+.rg-group-heading { font-size: 22px; color: var(--navy-dark); }
+.gd-page-section p.rg-group-intro { font-size: 17px; line-height: 1.65; color: var(--gray-800); text-wrap: pretty; }
+.rg-focus-item { padding: 14px 20px; border-left: 0; border-radius: 10px; background: var(--white); font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--navy-dark); }
+.rg-focus-bullet { display: none; }
+.rg-lecturers-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 28px 20px; }
+.gd-page-section p.rg-lecturer-name { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--navy-dark); text-wrap: balance; }
+
+/* ---- Kontak ---- */
+.gd-contact-form-wrap { border: 0; border-radius: 14px; box-shadow: none; }
+.gd-form-group :is(input, textarea) { border-radius: 10px; }
+
+@media (max-width: 1100px) { #root .res-labs-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) {
+  .page-text, .gd-page-section p.page-text, .gd-page-section-alt p.page-text { font-size: 17px; }
+  .history-timeline .history-timeline-item { padding: 18px 22px; }
+  .sa-list li { padding: 14px 20px; }
+  .sa-banner { padding: 28px 24px; }
+  .sa-banner .gd-btn { width: 100%; justify-content: center; }
+  #root :is(.res-cta-inner, .acad-cta-inner) { padding: 0 16px; }
+  .wiq-app-feat { width: calc(100% - 32px); }
+  .wiq-cta { padding: 56px 0; }
+  .rg-accordion-title { font-size: 17px; }
+  .rg-accordion-num { display: none; }
+  .rg-lecturers-grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+}
+@media (max-width: 640px) { #root .res-labs-grid { grid-template-columns: 1fr; } }
+.gd-contact-row { font-size: 17px; color: var(--gray-800); }
+/* Kotak pesan mengisi tinggi panel di samping peta */
+@media (min-width: 1025px) {
+  .gd-contact-form-wrap { display: flex; flex-direction: column; }
+  .gd-contact-form-wrap .gd-form-group:last-of-type { flex: 1; }
+  .gd-contact-form-wrap .gd-form-group:last-of-type textarea { flex: 1; }
+}
+#root .wiq-app-header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 0; }
+#root .wiq-app-header p { max-width: 720px !important; }
+.wiq-app-feat-text p { max-width: 420px; }
+.rg-lecturer-photo { width: 96px; height: 96px; }
+@media (max-width: 768px) {
+  #root .wiq-section-pad { padding: 56px 0 !important; }
+  #root .wiq-inner { padding: 0 16px !important; }
+  #root .wiq-app-shade { background: rgba(11,36,71,0.86) !important; }
+}
+@media (max-width: 640px) {
+  #root .wiq-disc-header { padding: 48px 16px 24px !important; }
+  #root .wiq-disc-text { padding: 32px 16px !important; }
+}
+@media (max-width: 768px) { #root .wiq-inner > .wiq-section-pad { padding: 0 0 32px !important; } }
+/* Lima petak di tablet: dua di atas, tiga di bawah, jadi tidak ada ruang kosong */
+@media (min-width: 641px) and (max-width: 1024px) {
+  #root .wiq-app-grid { grid-template-columns: repeat(6, 1fr) !important; }
+  #root .wiq-app-tile { grid-column: span 2; }
+  #root .wiq-app-tile:nth-child(-n+2) { grid-column: span 3; }
+}

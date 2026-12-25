@@ -111,8 +111,7 @@ const LAB_NUMS = ["I", "II", "III", "IV", "V"];
 
 // ── Page ──────────────────────────────────────────────────────
 export function ResearchPage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
-  const [hovLab, setHovLab] = useState<number | null>(null);
+  const { t, lang } = useLanguage();
   const [activeGroup, setActiveGroup] = useState(0);
 
   const RESEARCH_GROUPS = RESEARCH_GROUPS_BASE.map((g) => ({
@@ -585,7 +584,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
                 onClick={() => setActiveGroup(i)}
               >
                 <span className="res-groups-tab-abbr">{g.abbr}</span>
-                <span className="res-groups-tab-name">{g.shortName}</span>
+                <span className="res-groups-tab-name">{lang === "id" ? g.name : g.shortName}</span>
               </button>
             ))}
           </div>
@@ -605,7 +604,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
               <div className="res-group-content">
                 <div className="res-group-kicker">{t("research.groups.tabKicker")} {g.abbr}</div>
                 <h2 className="res-group-title">{g.name}</h2>
-                <div className="res-group-subtitle">{g.shortName}</div>
+                {lang === "en" && <div className="res-group-subtitle">{g.shortName}</div>}
                 <p className="res-group-desc">{g.focus}</p>
                 <div className="res-group-meta">
                   <div className="res-group-meta-item">
@@ -661,13 +660,8 @@ export function ResearchPage({ onNavigate }: PageProps) {
             </div>
 
             <div className="res-labs-grid">
-              {LABS.map((lab, i) => (
-                <div
-                  key={lab.num}
-                  className="res-lab-card"
-                  onMouseEnter={() => setHovLab(i)}
-                  onMouseLeave={() => setHovLab(null)}
-                >
+              {LABS.map((lab) => (
+                <div key={lab.num} className="res-lab-card">
                   <span className="res-lab-num">{t("research.labs.lab")} {lab.num}</span>
                   <div className="res-lab-name">{lab.name}</div>
                   <p className="res-lab-focus">{lab.focus}</p>
