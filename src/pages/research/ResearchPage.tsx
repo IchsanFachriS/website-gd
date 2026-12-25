@@ -181,13 +181,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
         @keyframes res-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .res-hero-kicker {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           color: var(--orange); margin-bottom: 16px;
           opacity: 0; animation: res-fade-up 0.7s ease 0.2s both;
         }
         .res-hero-title {
           font-family: var(--font-display);
-          font-size: clamp(40px, 5.5vw, 72px);
+          font-size: clamp(35px, 4.84vw, 63px);
           font-weight: 800; color: #fff;
           line-height: 1.0; letter-spacing: -0.03em;
           margin-bottom: 28px;
@@ -200,7 +200,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-hero-body {
           font-family: var(--font-body);
-          font-size: 18px; line-height: 1.8;
+          font-size: 16px; line-height: 1.8;
           color: rgba(255,255,255,0.58); max-width: 420px;
           opacity: 0; animation: res-fade-up 0.8s ease 0.5s both;
         }
@@ -221,12 +221,12 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-hero-stat:last-child { border-right: none; }
         .res-hero-stat-val {
           font-family: var(--font-display);
-          font-size: 22px; font-weight: 700;
+          font-size: 19px; font-weight: 700;
           color: var(--orange); line-height: 1;
         }
         .res-hero-stat-lbl {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 600;
+          font-size: 14px; font-weight: 600;
           color: rgba(255,255,255,0.32); margin-top: 5px;
         }
         @keyframes res-fade-up {
@@ -264,13 +264,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-groups-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .res-groups-tab-abbr {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           color: rgba(255,255,255,0.35); margin-bottom: 4px; text-align: left;
         }
         .res-groups-tab.active .res-groups-tab-abbr { color: var(--orange); }
         .res-groups-tab-name {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6); text-align: left;
         }
@@ -299,7 +299,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           position: absolute;
           top: 28px; left: 28px;
           font-family: var(--font-display);
-          font-size: 72px; font-weight: 800;
+          font-size: 63px; font-weight: 800;
           color: rgba(255,255,255,0.1);
           line-height: 1; pointer-events: none; user-select: none;
         }
@@ -310,18 +310,18 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-group-kicker {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-group-title {
           font-family: var(--font-display);
-          font-size: clamp(20px, 2.5vw, 30px);
+          font-size: clamp(18px, 2.2vw, 26px);
           font-weight: 700; color: var(--navy);
           line-height: 1.2; margin-bottom: 4px;
         }
         .res-group-subtitle {
           font-family: var(--font-body);
-          font-size: 17px; font-weight: 400;
+          font-size: 15px; font-weight: 400;
           font-style: italic; color: rgba(15,47,92,0.45);
           margin-bottom: 24px;
         }
@@ -331,7 +331,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-group-desc {
           font-family: var(--font-body);
-          font-size: 18px; line-height: 1.8;
+          font-size: 16px; line-height: 1.8;
           color: #5a5a5a; margin-bottom: 32px;
         }
         .res-group-meta {
@@ -343,18 +343,18 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-group-meta-item { display: flex; flex-direction: column; gap: 3px; }
         .res-group-meta-val {
           font-family: var(--font-display);
-          font-size: 20px; font-weight: 700;
+          font-size: 18px; font-weight: 700;
           color: var(--navy); letter-spacing: -0.01em;
         }
         .res-group-meta-lbl {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 600;
+          font-size: 14px; font-weight: 600;
           color: #9a9a9a;
         }
         .res-group-cta {
           display: inline-flex; align-items: center; gap: 10px;
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           color: var(--navy); background: none;
           border: 2px solid var(--navy);
           padding: 12px 24px; cursor: pointer;
@@ -384,18 +384,18 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-labs-kicker {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-labs-title {
           font-family: var(--font-display);
-          font-size: clamp(28px, 3.5vw, 44px);
+          font-size: clamp(25px, 3.08vw, 39px);
           font-weight: 800; color: var(--navy);
           line-height: 1.05; letter-spacing: -0.01em;
         }
         .res-labs-desc {
           font-family: var(--font-body);
-          font-size: 17px; line-height: 1.8;
+          font-size: 15px; line-height: 1.8;
           color: #666; max-width: 400px;
           padding-left: 20px;
         }
@@ -421,17 +421,17 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-lab-num {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           color: var(--orange);
         }
         .res-lab-name {
           font-family: var(--font-body);
-          font-size: 17px; font-weight: 700;
+          font-size: 15px; font-weight: 700;
           color: var(--navy); line-height: 1.35;
         }
         .res-lab-focus {
           font-family: var(--font-body);
-          font-size: 15px; line-height: 1.65;
+          font-size: 14px; line-height: 1.65;
           color: #888;
           flex: 1;
         }
@@ -470,19 +470,19 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-cta-kicker {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           color: var(--orange); margin-bottom: 14px;
         }
         .res-cta-title {
           font-family: var(--font-display);
-          font-size: clamp(24px, 3vw, 40px);
+          font-size: clamp(21px, 2.64vw, 35px);
           font-weight: 800; color: #fff;
           line-height: 1.15; letter-spacing: -0.01em;
           margin-bottom: 16px;
         }
         .res-cta-body {
           font-family: var(--font-body);
-          font-size: 17px; line-height: 1.8;
+          font-size: 15px; line-height: 1.8;
           color: rgba(255,255,255,0.5); max-width: 480px;
         }
         .res-cta-btns {
@@ -491,7 +491,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-cta-btn-primary {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           background: var(--orange); color: #fff;
           border: none; padding: 16px 28px;
           cursor: pointer; transition: background 0.2s;
@@ -500,7 +500,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-cta-btn-primary:hover { background: #e04500; }
         .res-cta-btn-secondary {
           font-family: var(--font-body);
-          font-size: 16px; font-weight: 700;
+          font-size: 14px; font-weight: 700;
           background: transparent; color: rgba(255,255,255,0.5);
           border: 1px solid rgba(255,255,255,0.2);
           padding: 16px 28px; cursor: pointer;

@@ -46,12 +46,12 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
               <p className="gd-section-kicker">{t("studentAffairs.scholarships.kicker")}</p>
               <h2 className="gd-section-title">{t("studentAffairs.scholarships.title")}</h2>
               <div className="gd-section-divider" />
-              <p style={{ fontSize: "18px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
                 {t("studentAffairs.scholarships.body")}
               </p>
               {scholarships.map((s, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "8px" }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: "16px", color: "var(--gray-600)" }}>{s}</span>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: "14px", color: "var(--gray-600)" }}>{s}</span>
                 </div>
               ))}
             </div>
@@ -59,12 +59,12 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
               <p className="gd-section-kicker">{t("studentAffairs.career.kicker")}</p>
               <h2 className="gd-section-title">{t("studentAffairs.career.title")}</h2>
               <div className="gd-section-divider" />
-              <p style={{ fontSize: "18px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
                 {t("studentAffairs.career.body")}
               </p>
               {employers.map((s, i) => (
                 <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginBottom: "8px" }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: "16px", color: "var(--gray-600)" }}>{s}</span>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: "14px", color: "var(--gray-600)" }}>{s}</span>
                 </div>
               ))}
             </div>
@@ -86,10 +86,10 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
             }}
           >
             <div>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "8px" }}>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "8px" }}>
                 {t("studentAffairs.achievements.kicker")}
               </p>
-              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--white)", margin: 0 }}>
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, color: "var(--white)", margin: 0 }}>
                 {t("studentAffairs.achievements.title")}
               </h2>
             </div>

@@ -54,7 +54,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
               style={{
                 textAlign: hi === 1 ? "left" : ("center" as const),
                 fontFamily: "var(--font-body)",
-                fontSize: "16px",
+                fontSize: "14px",
                 fontWeight: 700,
                 color: "var(--gray-600)",
                 padding: "8px 16px",
@@ -78,7 +78,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
             <td
               style={{
                 fontFamily: "var(--font-body)",
-                fontSize: "15px",
+                fontSize: "14px",
                 fontWeight: 600,
                 color: "var(--gray-600)",
                 padding: "11px 16px",
@@ -90,7 +90,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
             <td
               style={{
                 fontFamily: "var(--font-body)",
-                fontSize: "17px",
+                fontSize: "15px",
                 color: "var(--navy)",
                 padding: "11px 16px",
                 lineHeight: 1.5,
@@ -102,7 +102,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
               style={{
                 textAlign: "center" as const,
                 fontFamily: "var(--font-body)",
-                fontSize: "16px",
+                fontSize: "14px",
                 fontWeight: 700,
                 color: "var(--navy)",
                 padding: "11px 16px",
@@ -120,7 +120,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
             style={{
               padding: "9px 16px",
               fontFamily: "var(--font-body)",
-              fontSize: "15px",
+              fontSize: "14px",
               color: "var(--gray-600)",
             }}
           >
@@ -130,7 +130,7 @@ function CourseRows({ courses }: { courses: Course[] }) {
             style={{
               textAlign: "center" as const,
               fontFamily: "var(--font-body)",
-              fontSize: "16px",
+              fontSize: "14px",
               fontWeight: 700,
               color: "var(--navy)",
               padding: "9px 16px",
@@ -200,7 +200,7 @@ function SemesterAccordion({
                 <span
                   style={{
                     fontFamily: "var(--font-body)",
-                    fontSize: "16px",
+                    fontSize: "14px",
                     fontWeight: 700,
                     color: isOpen ? accentColor : "var(--navy)",
                     letterSpacing: "0.02em",
@@ -213,7 +213,7 @@ function SemesterAccordion({
                 <span
                   style={{
                     fontFamily: "var(--font-body)",
-                    fontSize: "15px",
+                    fontSize: "14px",
                     fontWeight: 700,
                     color: isOpen ? accentColor : "var(--gray-400)",
                     background: "var(--gray-100, #f3f4f6)",
@@ -265,7 +265,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
     <div style={{ fontFamily: "var(--font-body)" }}>
       <style>{`
         @media (max-width: 480px) {
-          .s3-subnav-btn { padding: 13px 12px !important; font-size: 15px !important; }
+          .s3-subnav-btn { padding: 13px 12px !important; font-size: 14px !important; }
         }
         @media (max-width: 800px) {
           .s3-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
@@ -304,7 +304,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
                 style={{
                   flexShrink: 0,
                   fontFamily: "var(--font-body)",
-                  fontSize: "16px",
+                  fontSize: "14px",
                   fontWeight: 600,
                   color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.88)",
                   padding: "16px 24px",
@@ -342,17 +342,17 @@ export function DoctoralPage({ onNavigate }: PageProps) {
           }}>
             {OVERVIEW_STATS.map((item) => (
               <div key={item.label} style={{ background: "var(--white)", padding: "20px 12px", textAlign: "center" as const }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 2vw, 18px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 1.76vw, 16px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
                   {item.value}
                 </span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 600, color: "var(--gray-600)" }}>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--gray-600)" }}>
                   {item.label}
                 </span>
               </div>
             ))}
           </div>
 
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "18px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
             {t("academics.doctoral.overview.body")}
           </p>
         </div>
@@ -369,7 +369,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
           <p
             style={{
               fontFamily: "var(--font-body)",
-              fontSize: "17px",
+              fontSize: "15px",
               color: "var(--gray-600)",
               lineHeight: 1.75,
               marginBottom: "28px",
@@ -390,7 +390,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
           <p
             style={{
               fontFamily: "var(--font-body)",
-              fontSize: "17px",
+              fontSize: "15px",
               color: "var(--gray-600)",
               lineHeight: 1.75,
               marginBottom: "28px",
@@ -414,14 +414,14 @@ export function DoctoralPage({ onNavigate }: PageProps) {
 
           <div className="s3-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
             <div>
-              <p style={{ fontSize: "18px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
                 {t("academics.doctoral.admission.body")}
               </p>
               <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
                 {ADMISSION_REQS.map((item) => (
                   <div key={item.label} style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "12px 16px" }}>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
-                    <p style={{ fontSize: "16px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.value}</p>
+                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
+                    <p style={{ fontSize: "14px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.value}</p>
                   </div>
                 ))}
               </div>
@@ -430,9 +430,9 @@ export function DoctoralPage({ onNavigate }: PageProps) {
             <div>
               <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "relative", zIndex: 1 }}>
-                  <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.doctoral.admission.portalKicker")}</div>
-                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.doctoral.admission.portalTitle")}</h3>
-                  <p style={{ fontSize: "17px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
+                  <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.doctoral.admission.portalKicker")}</div>
+                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.doctoral.admission.portalTitle")}</h3>
+                  <p style={{ fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
                     {t("academics.doctoral.admission.portalBody")}
                   </p>
                   <a href="https://usm.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>

@@ -45,7 +45,7 @@ function SemesterRow({
           background: isTpb ? "var(--navy)" : "var(--blue)",
           color: "var(--white)",
           fontFamily: "var(--font-body)",
-          fontSize: "16px",
+          fontSize: "14px",
           fontWeight: 700,
           display: "flex",
           alignItems: "center",
@@ -56,7 +56,7 @@ function SemesterRow({
         <div style={{ flex: 1, textAlign: "left", display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
           <span style={{
             fontFamily: "var(--font-body)",
-            fontSize: "17px",
+            fontSize: "15px",
             fontWeight: 700,
             color: "var(--navy)",
             whiteSpace: "nowrap",
@@ -66,7 +66,7 @@ function SemesterRow({
           {isTpb && (
             <span style={{ 
               fontFamily: "var(--font-body)",
-              fontSize: "16px",
+              fontSize: "14px",
               fontWeight: 700,
               background: "var(--navy)",
               color: "var(--white)",
@@ -79,7 +79,7 @@ function SemesterRow({
         </div>
         <span style={{
           fontFamily: "var(--font-body)",
-          fontSize: "15px",
+          fontSize: "14px",
           fontWeight: 700,
           color: "var(--blue)",
           marginRight: "8px",
@@ -113,9 +113,9 @@ function SemesterRow({
             
             minWidth: "280px",
           }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.code")}</span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.course")}</span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--gray-600)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.code")}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.course")}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
           </div>
           {courses.map((c, i) => (
             <div
@@ -133,7 +133,7 @@ function SemesterRow({
             >
               <span style={{
                 fontFamily: "var(--font-body)",
-                fontSize: "15px",
+                fontSize: "14px",
                 fontWeight: 700,
                 letterSpacing: "0.06em",
                 color: "var(--orange)",
@@ -142,7 +142,7 @@ function SemesterRow({
               </span>
               <span style={{
                 fontFamily: "var(--font-body)",
-                fontSize: "16px",
+                fontSize: "14px",
                 color: "var(--navy)",
                 fontWeight: 500,
               }}>
@@ -150,7 +150,7 @@ function SemesterRow({
               </span>
               <span style={{
                 fontFamily: "var(--font-body)",
-                fontSize: "16px",
+                fontSize: "14px",
                 fontWeight: 600,
                 color: "var(--gray-600)",
                 textAlign: "right" as const,
@@ -210,7 +210,7 @@ function SpecializationCard({ pkg }: { pkg: PackageItem }) {
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
             fontFamily: "var(--font-body)",
-            fontSize: "16px",
+            fontSize: "14px",
             fontWeight: 700,
             color: pkg.accent,
             marginBottom: "10px",
@@ -219,7 +219,7 @@ function SpecializationCard({ pkg }: { pkg: PackageItem }) {
           </div>
           <div style={{
             fontFamily: "var(--font-body)",
-            fontSize: "17px",
+            fontSize: "15px",
             fontWeight: 700,
             color: "var(--navy)",
             lineHeight: 1.25,
@@ -229,7 +229,7 @@ function SpecializationCard({ pkg }: { pkg: PackageItem }) {
           </div>
           <p style={{
             fontFamily: "var(--font-body)",
-            fontSize: "15px",
+            fontSize: "14px",
             lineHeight: 1.6,
             color: "var(--gray-600)",
             margin: 0,
@@ -264,9 +264,9 @@ function SpecializationCard({ pkg }: { pkg: PackageItem }) {
             background: "var(--off-white)",
             minWidth: "280px",
           }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.code")}</span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.course")}</span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--gray-600)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.code")}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)" }}>{t("academics.tableLabels.course")}</span>
+            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
           </div>
           {pkg.courses.map((c, i) => (
             <div
@@ -281,9 +281,9 @@ function SpecializationCard({ pkg }: { pkg: PackageItem }) {
                 minWidth: "280px",
               }}
             >
-              <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, letterSpacing: "0.06em", color: pkg.accent }}>{c.code}</span>
-              <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
-              <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 600, color: "var(--gray-600)", textAlign: "right" as const }}>{c.credits}</span>
+              <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, letterSpacing: "0.06em", color: pkg.accent }}>{c.code}</span>
+              <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
+              <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--gray-600)", textAlign: "right" as const }}>{c.credits}</span>
             </div>
           ))}
         </div>
@@ -334,7 +334,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
         }
         @media (max-width: 480px) {
           .s1-stats-5col { grid-template-columns: 1fr 1fr !important; }
-          .s1-subnav-btn { padding: 13px 12px !important; font-size: 15px !important; }
+          .s1-subnav-btn { padding: 13px 12px !important; font-size: 14px !important; }
         }
         @media (max-width: 640px) {
           .s1-gen-electives-header { grid-template-columns: 60px 1fr 44px !important; }
@@ -374,7 +374,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                 style={{
                   flexShrink: 0,
                   fontFamily: "var(--font-body)",
-                  fontSize: "16px",
+                  fontSize: "14px",
                   fontWeight: 600,
                   color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.88)",
                   padding: "16px 24px",
@@ -425,7 +425,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
               }}>
                 <span style={{
                   fontFamily: "var(--font-body)",
-                  fontSize: "clamp(14px, 2vw, 18px)",
+                  fontSize: "clamp(14px, 1.76vw, 16px)",
                   fontWeight: 700,
                   color: "var(--blue)",
                   display: "block",
@@ -436,7 +436,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                 </span>
                 <span style={{
                   fontFamily: "var(--font-body)",
-                  fontSize: "16px",
+                  fontSize: "14px",
                   fontWeight: 600,
                   color: "var(--gray-600)",
                 }}>
@@ -449,10 +449,10 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           {/* Two-column description */}
           <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
             <div>
-              <p style={{ fontSize: "18px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
                 {t("academics.undergraduate.overview.desc1")}
               </p>
-              <p style={{ fontSize: "18px", lineHeight: 1.8, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>
                 {t("academics.undergraduate.overview.desc2")}
               </p>
             </div>
@@ -470,10 +470,10 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                   }}
                 >
                   <div>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>
+                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>
                       {item.title}
                     </strong>
-                    <p style={{ fontSize: "16px", lineHeight: 1.65, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.desc}</p>
+                    <p style={{ fontSize: "14px", lineHeight: 1.65, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -507,7 +507,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           <div className="gd-section-divider" />
           <p style={{
             fontFamily: "var(--font-body)",
-            fontSize: "18px",
+            fontSize: "16px",
             lineHeight: 1.8,
             color: "var(--gray-600)",
             marginBottom: "32px",
@@ -519,7 +519,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           {/* ── Specialization packages ── */}
           <div style={{ marginBottom: "16px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-              <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--navy)" }}>
+              <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)" }}>
                 {t("academics.undergraduate.overview.choosable")}
               </div>
             </div>
@@ -533,11 +533,11 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
           {/* ── General electives ── */}
           <div style={{ marginTop: "32px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-              <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--navy)" }}>
+              <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)" }}>
                 {t("academics.undergraduate.overview.generalElectives")}
               </div>
             </div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.65, color: "var(--gray-600)", marginBottom: "12px" }}>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", lineHeight: 1.65, color: "var(--gray-600)", marginBottom: "12px" }}>
               {t("academics.undergraduate.overview.generalDesc")}
             </p>
             <div style={{ overflow: "hidden", boxShadow: "var(--shadow-sm)", overflowX: "auto" as const }}>
@@ -548,9 +548,9 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                 background: "var(--navy)",
                 minWidth: "280px",
               }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.tableLabels.code")}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.tableLabels.course")}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "rgba(255,255,255,0.8)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.tableLabels.code")}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.tableLabels.course")}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)", textAlign: "right" as const }}>{t("academics.tableLabels.credits")}</span>
               </div>
               {generalElectives.map((c, i) => (
                 <div
@@ -566,9 +566,9 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                     minWidth: "280px",
                   }}
                 >
-                  <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, letterSpacing: "0.06em", color: "var(--orange)" }}>{c.code}</span>
-                  <span style={{ fontFamily: "var(--font-body)", fontSize: "17px", fontWeight: 500, color: "var(--navy)" }}>{c.name}</span>
-                  <span style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 600, color: "var(--gray-600)", textAlign: "right" as const }}>{c.credits}</span>
+                  <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, letterSpacing: "0.06em", color: "var(--orange)" }}>{c.code}</span>
+                  <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 500, color: "var(--navy)" }}>{c.name}</span>
+                  <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--gray-600)", textAlign: "right" as const }}>{c.credits}</span>
                 </div>
               ))}
             </div>
@@ -587,16 +587,16 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
 
           <div className="s1-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
             <div>
-              <p style={{ fontSize: "18px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", fontFamily: "var(--font-body)" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "28px", fontFamily: "var(--font-body)" }}>
                 {t("academics.undergraduate.admission.bodyPre")} <strong>Institut Teknologi Bandung</strong> {t("academics.undergraduate.admission.bodyPost")}
               </p>
               <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
                 {(tr<{ jalur: string; full: string; desc: string; color: string }[]>("academics.undergraduate.admission.routes", [])).map((item) => (
                   <div key={item.jalur} style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "14px 16px", display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                    <div style={{ flexShrink: 0, background: item.color, color: "var(--white)", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, borderRadius: "999px", padding: "4px 10px", whiteSpace: "nowrap" as const }}>{item.jalur}</div>
+                    <div style={{ flexShrink: 0, background: item.color, color: "var(--white)", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, borderRadius: "999px", padding: "4px 10px", whiteSpace: "nowrap" as const }}>{item.jalur}</div>
                     <div>
-                      <strong style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.full}</strong>
-                      <p style={{ fontSize: "16px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.desc}</p>
+                      <strong style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.full}</strong>
+                      <p style={{ fontSize: "14px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -606,9 +606,9 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
             <div>
               <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "relative", zIndex: 1 }}>
-                  <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.undergraduate.admission.portalKicker")}</div>
-                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.undergraduate.admission.portalTitle")}</h3>
-                  <p style={{ fontSize: "17px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
+                  <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.undergraduate.admission.portalKicker")}</div>
+                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.undergraduate.admission.portalTitle")}</h3>
+                  <p style={{ fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
                     {t("academics.undergraduate.admission.portalBody")}
                   </p>
                   <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>
@@ -617,8 +617,8 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
                 </div>
               </div>
               <div style={{ overflow: "hidden", marginTop: "14px", background: "var(--off-white)", boxShadow: "var(--shadow-sm)", padding: "16px 18px" }}>
-                <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--blue)", marginBottom: "6px" }}>{t("academics.undergraduate.admission.accredKicker")}</div>
-                <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.65, color: "var(--gray-600)" }}>
+                <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--blue)", marginBottom: "6px" }}>{t("academics.undergraduate.admission.accredKicker")}</div>
+                <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", lineHeight: 1.65, color: "var(--gray-600)" }}>
                   {t("academics.undergraduate.admission.accredBodyPre")} <strong>Unggul</strong> {t("academics.undergraduate.admission.accredBodyMid")} <strong>ASIIN</strong> {t("academics.undergraduate.admission.accredBodyPost")}
                 </p>
               </div>

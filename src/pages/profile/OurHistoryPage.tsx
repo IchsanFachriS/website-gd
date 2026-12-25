@@ -66,17 +66,17 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
               <p className="gd-section-kicker">{t("profile.ourHistory.about.kicker")}</p>
               <h2 className="gd-section-title">{t("profile.ourHistory.about.title")}</h2>
               <div className="gd-section-divider" />
-              <p style={{ fontSize: "18px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "16px" }}>
                 {t("profile.ourHistory.about.body1")}
               </p>
-              <p style={{ fontSize: "18px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "32px" }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.75, color: "var(--gray-600)", marginBottom: "32px" }}>
                 {t("profile.ourHistory.about.body2")}
               </p>
               <div className="history-stats-grid">
                 {stats.map((s) => (
                   <div key={s.label}>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, color: "var(--blue)", display: "block", lineHeight: 1 }}>{s.value}</span>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "16px", color: "var(--gray-600)", marginTop: "4px", display: "block" }}>{s.label}</span>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(21px, 3.52vw, 30px)", fontWeight: 700, color: "var(--blue)", display: "block", lineHeight: 1 }}>{s.value}</span>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "14px", color: "var(--gray-600)", marginTop: "4px", display: "block" }}>{s.label}</span>
                   </div>
                 ))}
               </div>
@@ -87,8 +87,8 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
               {timeline.map((item, i) => (
                 <div key={i} className="history-timeline-item">
                   <div style={{ paddingTop: "14px", paddingBottom: "14px",  }}>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(16px, 3vw, 18px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.year}</span>
-                    <p style={{ fontSize: "17px", lineHeight: 1.65, color: "var(--gray-600)" }}>{item.event}</p>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(14px, 2.64vw, 16px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.year}</span>
+                    <p style={{ fontSize: "15px", lineHeight: 1.65, color: "var(--gray-600)" }}>{item.event}</p>
                   </div>
                 </div>
               ))}

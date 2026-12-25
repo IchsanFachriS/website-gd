@@ -159,7 +159,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         @keyframes acad-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .acad-hero-kicker {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 16px;
@@ -168,7 +168,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-hero-title {
           font-family: var(--font-display);
-          font-size: clamp(40px, 5.5vw, 72px);
+          font-size: clamp(35px, 4.84vw, 63px);
           font-weight: 800;
           color: #fff;
           line-height: 1.0;
@@ -184,7 +184,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-hero-body {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           line-height: 1.8;
           color: rgba(255,255,255,0.6);
           max-width: 420px;
@@ -238,7 +238,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-prog-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .acad-prog-tab-level {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: rgba(255,255,255,0.35);
           margin-bottom: 4px;
@@ -247,7 +247,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-prog-tab.active .acad-prog-tab-level { color: var(--orange); }
         .acad-prog-tab-name {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6);
@@ -299,14 +299,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-abbr {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-prog-title {
           font-family: var(--font-display);
-          font-size: clamp(24px, 3vw, 36px);
+          font-size: clamp(21px, 2.64vw, 32px);
           font-weight: 700;
           color: var(--navy);
           line-height: 1.15;
@@ -314,7 +314,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-subtitle {
           font-family: var(--font-body);
-          font-size: 17px;
+          font-size: 15px;
           font-weight: 400;
           font-style: italic;
           color: rgba(15,47,92,0.5);
@@ -327,7 +327,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-desc {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           line-height: 1.8;
           color: #5a5a5a;
           margin-bottom: 36px;
@@ -343,14 +343,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-prog-meta-item { display: flex; flex-direction: column; gap: 3px; }
         .acad-prog-meta-val {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--navy);
           letter-spacing: -0.01em;
         }
         .acad-prog-meta-lbl {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 600;
           color: #9a9a9a;
         }
@@ -359,7 +359,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           align-items: center;
           gap: 10px;
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--navy);
           background: none;
@@ -399,14 +399,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-kicker {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-spec-title {
           font-family: var(--font-display);
-          font-size: clamp(28px, 3.5vw, 44px);
+          font-size: clamp(25px, 3.08vw, 39px);
           font-weight: 800;
           color: var(--navy);
           line-height: 1.05;
@@ -415,7 +415,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-desc {
           font-family: var(--font-body);
-          font-size: 17px;
+          font-size: 15px;
           line-height: 1.8;
           color: #666;
           max-width: 400px;
@@ -477,7 +477,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-code {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           display: block;
@@ -485,7 +485,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-name {
           font-family: var(--font-body);
-          font-size: 18px;
+          font-size: 16px;
           font-weight: 700;
           color: #fff;
           line-height: 1.25;
@@ -494,7 +494,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-spec-body {
           font-family: var(--font-body);
-          font-size: 15px;
+          font-size: 14px;
           line-height: 1.65;
           color: rgba(255,255,255,0.65);
           margin-top: 8px;
@@ -541,14 +541,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-cta-kicker {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           color: var(--orange);
           margin-bottom: 14px;
         }
         .acad-cta-title {
           font-family: var(--font-display);
-          font-size: clamp(24px, 3vw, 40px);
+          font-size: clamp(21px, 2.64vw, 35px);
           font-weight: 800;
           color: #fff;
           line-height: 1.15;
@@ -557,7 +557,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-cta-body {
           font-family: var(--font-body);
-          font-size: 17px;
+          font-size: 15px;
           line-height: 1.8;
           color: rgba(255,255,255,0.5);
           max-width: 480px;
@@ -570,7 +570,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-cta-btn-primary {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           background: var(--orange);
           color: #fff;
@@ -585,7 +585,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-cta-btn-primary:hover { background: #e04500; }
         .acad-cta-btn-secondary {
           font-family: var(--font-body);
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 700;
           background: transparent;
           color: rgba(255,255,255,0.5);

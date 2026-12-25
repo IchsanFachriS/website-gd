@@ -132,14 +132,14 @@ function AlumniSlider() {
 
         /* Font ukuran asli (mobile & tablet) */
         .alumni-angkatan { font-size: 14px; }
-        .alumni-name     { font-size: 17px; }
-        .alumni-jabatan  { font-size: 15px; }
+        .alumni-name     { font-size: 15px; }
+        .alumni-jabatan  { font-size: 14px; }
 
         /* Font diperbesar hanya di desktop (≥ 1025px) */
         @media (min-width: 1025px) {
-          .alumni-angkatan { font-size: 16px; }
-          .alumni-name     { font-size: 18px; }
-          .alumni-jabatan  { font-size: 17px; }
+          .alumni-angkatan { font-size: 14px; }
+          .alumni-name     { font-size: 16px; }
+          .alumni-jabatan  { font-size: 15px; }
         }
 
         /* Gradient overlay */
@@ -177,7 +177,7 @@ function AlumniSlider() {
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
             <span style={{
-              fontFamily: "var(--font-display)", fontSize: "48px", fontWeight: 700,
+              fontFamily: "var(--font-display)", fontSize: "42px", fontWeight: 700,
               color: "rgba(253,83,8,0.4)", letterSpacing: "0.04em",
             }}>
               {initials || "GD"}
@@ -312,13 +312,13 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
     }}>
       <div>
         <p style={{
-          fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
+          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
           color: "var(--orange)", marginBottom: "2px",
         }}>
           Batch 2: Now Open
         </p>
         <p style={{
-          fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 700,
+          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
           color: "rgba(255,255,255,0.9)", lineHeight: 1.3,
         }}>
           Registration: Apr 13 – May 15, 2026
@@ -330,7 +330,7 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
         rel="noreferrer"
         style={{ borderRadius: "999px",
           display: "inline-flex", alignItems: "center", gap: "6px",
-          fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
+          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
           color: "var(--navy-dark)", background: "var(--orange)",
           border: "none", padding: "8px 14px", textDecoration: "none",
           flexShrink: 0, cursor: "pointer",
@@ -433,7 +433,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                           gap: "1px",
                         }}>
                           <span style={{
-                            fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 800,
+                            fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 800,
                             color: "#fff", letterSpacing: "0.04em",
                           }}>{p.abbr}</span>
                           <span style={{
@@ -444,7 +444,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       ))}
                     </div>
                     <p style={{
-                      fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 600,
+                      fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 600,
                       color: "rgba(255,255,255,0.7)", letterSpacing: "0.06em",
                     }}>
                       Partner universities for exchange
@@ -471,7 +471,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                     alignItems: "center",
                     gap: "8px",
                     fontFamily: "var(--font-display)",
-                    fontSize: "16px",
+                    fontSize: "14px",
                     fontWeight: 700,
                     color: "var(--navy-dark)",
                     background: "var(--orange)",
@@ -536,12 +536,12 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                         textAlign: "center" as const,
                       }}>
                         <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "17px", fontWeight: 700,
+                          fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 700,
                           color: "var(--orange)", display: "block", marginBottom: "3px",
                           letterSpacing: "-0.01em",
                         }}>{s.value}</span>
                         <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "15px", fontWeight: 600,
+                          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 600,
                           color: "var(--gray-600)",
                         }}>{s.label}</span>
                       </div>
@@ -559,7 +559,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       }}>
                         <span style={{ color: "var(--orange)", flexShrink: 0, display: "flex" }}>{h.icon}</span>
                         <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "15px",
+                          fontFamily: "var(--font-display)", fontSize: "14px",
                           fontWeight: 600, color: "var(--navy)", lineHeight: 1.4,
                         }}>{h.text}</span>
                       </div>
@@ -576,7 +576,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       style={{ borderRadius: "999px",
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
+                        fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
                         color: "var(--navy)", background: "var(--white)",
                         border: "2px solid var(--white)",
                         padding: "16px 24px", cursor: "pointer",
@@ -605,7 +605,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       style={{ borderRadius: "999px",
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "16px", fontWeight: 700,
+                        fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
                         color: "var(--navy-dark)", background: "var(--orange)",
                         border: "2px solid var(--orange)",
                         padding: "16px 24px", textDecoration: "none",

@@ -33,7 +33,7 @@ function FieldError({ message }: { message: string }) {
         display: "flex",
         alignItems: "center",
         gap: "5px",
-        fontSize: "15px",
+        fontSize: "14px",
         color: "#dc2626",
         marginTop: "4px",
         fontFamily: "var(--font-display)",
@@ -99,7 +99,7 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
           <span
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "16px",
+              fontSize: "14px",
               fontWeight: 700,
               color: "rgba(255,255,255,0.85)",
             }}
@@ -296,7 +296,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                   <h3
                     style={{
                       fontFamily: "var(--font-display)",
-                      fontSize: "22px",
+                      fontSize: "19px",
                       fontWeight: 700,
                       color: "var(--navy)",
                     }}
@@ -306,7 +306,7 @@ export function ContactPage({ onNavigate }: PageProps) {
 
                   <p
                     style={{
-                      fontSize: "18px",
+                      fontSize: "16px",
                       lineHeight: 1.7,
                       color: "var(--gray-600)",
                       maxWidth: "360px",
@@ -353,7 +353,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                           clipRule="evenodd"
                         />
                       </svg>
-                      <p style={{ fontSize: "17px", color: "#dc2626", lineHeight: 1.5 }}>
+                      <p style={{ fontSize: "15px", color: "#dc2626", lineHeight: 1.5 }}>
                         {errorMsg}
                       </p>
                     </div>

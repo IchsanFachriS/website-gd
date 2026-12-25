@@ -1,6 +1,6 @@
 /* ================================================================
    GD ITB Frontend — Oxford-Inspired Institutional Design System
-   Font: Barlow Semi Condensed (judul dan isi)
+   Font: Inter (judul dan isi)
    Palette: Dark Navy (#0f2f5c) + Blue (#005aab) + Orange (#fd5308)
    ================================================================ */
 
@@ -26,8 +26,8 @@
   --gray-800:  #2a2a2a;
   --text:      #1a1a1a;
 
-  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
-  --font-body:    'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
 
   --radius:    16px;
   --transition: 220ms cubic-bezier(0.4,0,0.2,1);
