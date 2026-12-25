@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { resolvePageFromPathname } from "@/config/routes";
+import { installClickEffect } from "@/utils/clickEffect";
 
 // Kalau file halaman gagal diunduh (koneksi putus), muat ulang sekali saja.
 window.addEventListener("vite:preloadError", () => {
@@ -12,6 +13,8 @@ window.addEventListener("vite:preloadError", () => {
     window.location.reload();
   } catch { /* sessionStorage diblokir: biarkan */ }
 });
+
+installClickEffect();
 
 const root = document.getElementById("root")!;
 const app = <StrictMode><App /></StrictMode>;

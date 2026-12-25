@@ -42,10 +42,10 @@ function PostCard({ url, load, index }: { url: string; load: boolean; index: num
       <div className="gd-ig-actions">
         {long && (
           <button onClick={() => setOpen(!open)} aria-expanded={open}>
-            {t(open ? "home.instagram.less" : "home.instagram.more")}
+            <span className="gd-line">{t(open ? "home.instagram.less" : "home.instagram.more")}</span>
           </button>
         )}
-        <a href={url} target="_blank" rel="noreferrer">{t("home.instagram.open")}</a>
+        <a href={url} target="_blank" rel="noreferrer"><span className="gd-line">{t("home.instagram.open")}</span></a>
       </div>
     </li>
   );

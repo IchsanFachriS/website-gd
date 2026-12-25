@@ -300,6 +300,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
               <button
                 key={tab.id}
                 className="s3-subnav-btn"
+                aria-current={activeTab === tab.id || undefined}
                 onClick={() => scrollTo(tab.id)}
                 style={{
                   flexShrink: 0,

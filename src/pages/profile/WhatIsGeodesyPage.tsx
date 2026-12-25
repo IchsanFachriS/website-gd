@@ -342,7 +342,7 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
                   {t("profile.whatIsGeodesy.disciplines.title")}<br />{t("profile.whatIsGeodesy.disciplines.titleLine2")}
                 </h2>
               </div>
-              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", paddingLeft: "24px", }}>
+              <p style={{ fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", paddingLeft: "24px" }}>
                 {t("profile.whatIsGeodesy.disciplines.desc")}
               </p>
             </div>
@@ -476,10 +476,10 @@ export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
             </Reveal>
             <Reveal dir="right">
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", minWidth: "180px" }}>
-                <button onClick={() => onNavigate("academics")} style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, borderRadius: "999px", background: "var(--orange)", color: "var(--navy-dark)", border: "none", padding: "18px 40px", cursor: "pointer", transition: "background 0.2s" }} onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "#e04800"; }} onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--orange)"; }}>
+                <button onClick={() => onNavigate("academics")} className="gd-pill gd-pill--orange" style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, padding: "16px 38px" }}>
                   {t("profile.whatIsGeodesy.cta.exploreBtn")}
                 </button>
-                <button onClick={() => onNavigate("our-history")} style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, borderRadius: "999px", background: "transparent", color: "var(--white)", border: "2px solid var(--white)", padding: "16px 38px", cursor: "pointer", transition: "color 0.2s, border-color 0.2s" }} onMouseEnter={e => { const b = e.currentTarget as HTMLButtonElement; b.style.color = "var(--orange)"; b.style.borderColor = "var(--orange)"; }} onMouseLeave={e => { const b = e.currentTarget as HTMLButtonElement; b.style.color = "var(--white)"; b.style.borderColor = "var(--white)"; }}>
+                <button onClick={() => onNavigate("our-history")} className="gd-pill gd-pill--ghost" style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, padding: "16px 38px" }}>
                   {t("profile.whatIsGeodesy.cta.historyBtn")}
                 </button>
               </div>

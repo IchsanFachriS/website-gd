@@ -60,7 +60,7 @@ export function Breadcrumb({
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4m6-6l-6 6 6 6" />
             </svg>
-            Home
+            <span className="gd-line">Home</span>
           </PageLink>
           {items.map((item, i) => (
             <span key={item.label} className="gd-breadcrumb-item">

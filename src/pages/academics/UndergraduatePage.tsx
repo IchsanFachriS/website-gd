@@ -370,6 +370,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
               <button
                 key={tab.id}
                 className="s1-subnav-btn"
+                aria-current={activeTab === tab.id || undefined}
                 onClick={() => scrollTo(tab.id)}
                 style={{
                   flexShrink: 0,

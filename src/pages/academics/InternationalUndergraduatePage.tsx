@@ -535,7 +535,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         <div className="gd-container">
           <div className="iup-subnav-inner">
             {SUB_TABS.map((tab) => (
-              <button key={tab.id} className="iup-subnav-btn"
+              <button key={tab.id} className="iup-subnav-btn" aria-current={activeTab === tab.id || undefined}
                 onClick={() => scrollTo(tab.id)}
                 style={{
                   color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.88)",
@@ -585,29 +585,21 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
               </p>
             </div>
             <button
-              className="iup-cta-banner-btn"
+              className="gd-pill gd-pill--orange iup-cta-banner-btn"
               onClick={() => {
                 window.open("https://admission.itb.ac.id/registration/international", "_blank", "noreferrer");
               }}
 
-              style={{ borderRadius: "999px",
+              style={{
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "10px",
-                background: "var(--orange)",
-                color: "var(--white)",
                 fontFamily: "var(--font-body)",
                 fontSize: "16px",
                 fontWeight: 700,
-                
-                padding: "18px 36px",
-                border: "none",
-                cursor: "pointer",
+                padding: "16px 34px",
                 flexShrink: 0,
-                transition: "background 0.2s",
               }}
-              onMouseEnter={e => (e.currentTarget as HTMLButtonElement).style.background = "#e04500"}
-              onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = "var(--orange)"}
             >
               {t("academics.iup.overview.batchBanner.btn")}
               <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "16px", height: "16px" }}>
@@ -725,7 +717,8 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                   </p>
                   <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
                     <a href="https://admission.itb.ac.id/registration/international" target="_blank" rel="noreferrer"
-                      style={{ borderRadius: "999px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "var(--orange)", color: "#fff", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, padding: "16px 18px", textDecoration: "none" }}>
+                      className="gd-pill gd-pill--orange"
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, padding: "14px 16px" }}>
                       {t("academics.iup.admission.ctaBtn")}
                       <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0, marginLeft: "8px" }}><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
                     </a>
@@ -742,7 +735,8 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                     { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf", label: t("academics.iup.admission.downloads.1.label") },
                   ].map((dl) => (
                     <a key={dl.label} href={dl.href} target="_blank" rel="noreferrer"
-                      style={{ borderRadius: "999px", display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--navy)", background: "var(--off-white)", boxShadow: "var(--shadow-sm)", padding: "8px 12px", textDecoration: "none" }}>
+                      className="gd-pill gd-pill--soft"
+                      style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, boxShadow: "var(--shadow-sm)", padding: "6px 10px" }}>
                       <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
                       {dl.label}
                     </a>
@@ -836,7 +830,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
             {(tr<{ label: string; value: string }[]>("academics.iup.curriculum.credits", [])).map((item) => (
               <div key={item.label} style={{ background: "var(--white)", padding: "14px 10px", textAlign: "center" as const }}>
                 <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 2.2vw, 14px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.value}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", }}>{item.label}</span>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)" }}>{item.label}</span>
               </div>
             ))}
           </div>

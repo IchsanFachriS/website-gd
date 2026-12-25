@@ -1,0 +1,86 @@
+/* ================================================================
+   INTERAKSI: garis bergerak saat hover, efek klik, dan keterbacaan tombol.
+   Gelombang dan gerak kliknya dijalankan src/utils/clickEffect.ts.
+   ================================================================ */
+
+/* ---- Garis di bawah tulisan: masuk dari kiri, keluar ke kanan ---- */
+.gd-line, .gd-nav-label {
+  background: linear-gradient(var(--orange), var(--orange)) right bottom / 0 2px no-repeat;
+  transition: background-size 0.32s cubic-bezier(0.4,0,0.2,1);
+}
+/* Margin negatif supaya ruang garisnya tidak menggeser tata letak */
+.gd-line { padding-bottom: 3px; margin-bottom: -3px; }
+.gd-nav-label { background-size: 0 3px; }
+.gd-nav-item.active .gd-nav-label { background-position: left bottom; background-size: 100% 3px; }
+:is(a, button):is(:focus-visible, :active) > :is(.gd-line, .gd-nav-label) { background-position: left bottom; background-size: 100% 3px; }
+@media (hover: hover) {
+  :is(a, button):hover > .gd-line { background-position: left bottom; background-size: 100% 2px; }
+  :is(a, button):hover > .gd-nav-label { background-position: left bottom; background-size: 100% 3px; }
+  :is(a, button):active > .gd-line { background-size: 100% 3px; }
+}
+
+/* ---- Garis pada tab dan sub-menu ---- */
+:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"]) { position: relative; }
+:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"])::before {
+  content: ""; position: absolute; inset: -3px 0 auto; height: 3px; background: var(--orange);
+  scale: 0 1; transform-origin: right; transition: scale 0.32s cubic-bezier(0.4,0,0.2,1);
+}
+[class$="-subnav-btn"]::before { inset: auto 0 -3px; }
+#root :is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab).active { border-top-color: transparent; }
+#root [class$="-subnav-btn"] { border-bottom-color: transparent !important; }
+:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab).active::before,
+[class$="-subnav-btn"][aria-current]::before,
+:is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"]):is(:focus-visible, :active)::before { scale: 1; transform-origin: left; }
+@media (hover: hover) {
+  :is(.gd-tab, .res-groups-tab, .acad-prog-tab, .wiq-disc-tab, [class$="-subnav-btn"]):hover::before { scale: 1; transform-origin: left; }
+  .wiq-disc-tab:hover, #root :is(.res-groups-tab, .acad-prog-tab):hover :is(.res-groups-tab-name, .acad-prog-tab-name) { color: var(--blue); }
+  #root [class$="-subnav-btn"]:hover { color: var(--white) !important; background: var(--blue-dark) !important; }
+}
+
+/* ---- Efek klik ---- */
+:is(a, button) { -webkit-tap-highlight-color: transparent; }
+:is(a, button):active:not(:disabled) { scale: 0.95; }
+/* Tombol yang menampilkan gelombang dari titik klik */
+:where(.gd-btn, .gd-pill, .res-group-cta, .acad-prog-cta, .res-cta-btn-primary, .res-cta-btn-secondary, .acad-cta-btn-primary, .acad-cta-btn-secondary,
+  .gd-topbar-admission-link, .gd-mobile-admission, .gd-dropdown li a, .gd-ig-nav button, .gd-burger, .gd-mobile-close,
+  .gd-timeline-trigger, .rg-accordion-trigger, [class$="-subnav-btn"], .gd-ripple) { position: relative; }
+:is(.gd-btn, .gd-pill, .res-group-cta, .acad-prog-cta, .res-cta-btn-primary, .res-cta-btn-secondary, .acad-cta-btn-primary, .acad-cta-btn-secondary,
+  .gd-topbar-admission-link, .gd-mobile-admission, .gd-dropdown li a, .gd-ig-nav button, .gd-burger, .gd-mobile-close,
+  .gd-timeline-trigger, .rg-accordion-trigger, [class$="-subnav-btn"], .gd-banner-prev, .gd-banner-next, .gd-banner-pause, .gd-ripple)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none;
+}
+:is(.gd-btn, .gd-pill)::after { inset: -2px; }
+/* Baris lebar cukup sedikit bergerak */
+:is(.gd-timeline-trigger, .rg-accordion-trigger, .gd-banner-prev, .gd-banner-next):active:not(:disabled) { scale: 0.985; }
+
+/* ---- Warna tombol: tulisan navy di atas oranye, kontras tetap tinggi saat hover ---- */
+.gd-pill { border-radius: 999px; border: 2px solid; cursor: pointer; text-decoration: none; transition: background var(--transition), border-color var(--transition), color var(--transition); }
+.gd-pill--orange { background: var(--orange); border-color: var(--orange); color: var(--navy-dark); }
+.gd-pill--white { background: var(--white); border-color: var(--white); color: var(--navy); }
+.gd-pill--ghost { background: transparent; border-color: var(--white); color: var(--white); }
+.gd-pill--soft { background: var(--off-white); border-color: transparent; color: var(--navy); }
+.gd-topbar-nav .gd-topbar-admission a { color: var(--navy-dark) !important; }
+@media (hover: hover) {
+  .gd-pill--orange:hover, .gd-pill--ghost:hover { background: var(--white); border-color: var(--white); color: var(--navy-dark); }
+  .gd-pill--white:hover { background: var(--orange); border-color: var(--orange); color: var(--navy-dark); }
+  .gd-pill--soft:hover { background: var(--navy); color: var(--white); }
+  .gd-mobile-aux .gd-mobile-admission:hover { background: var(--white); }
+  .gd-ig-nav button:hover:not(:disabled) { background: var(--orange); color: var(--navy-dark); }
+  .gd-topbar-nav a:hover { color: var(--white); }
+}
+
+/* ---- Tautan teks: garis menggantikan garis bawah bawaan ---- */
+.gd-breadcrumb :is(a, button):hover, .gd-ig-actions :is(a, button):hover,
+.gd-footer-col :is(a, button):hover, .gd-footer-contact-info a:hover,
+.gd-mobile-menu :is(.gd-mobile-link, .gd-mobile-sub li :is(a, button), .gd-mobile-aux a:not(.gd-mobile-admission), .gd-mobile-aux :is(a, button)):hover { text-decoration: none; }
+.gd-dropdown li a:hover, .gd-dropdown li :is(a, button):hover, .gd-dropdown li :is(a, button):focus-visible { padding-left: 16px; padding-right: 24px; }
+.gd-quicklinks-item a:hover, .gd-quicklinks-item button:hover, .gd-scroll-top:hover { color: var(--white); }
+.gd-quicklinks-item button svg { transition: translate var(--transition); }
+.gd-quicklinks-item button:hover svg { translate: 6px 0; }
+.gd-contact-row a:hover { color: var(--blue); }
+
+/* ---- Huruf dan warna yang tadinya sulit dibaca ---- */
+.gd-lang-code { font-size: 14px !important; color: var(--white) !important; }
+.rg-accordion-num { font-size: 14px; color: var(--gray-600); }
+.rg-accordion--open .rg-accordion-num { color: rgba(255,255,255,0.8); }
+.gd-mobile-sub li :is(a, button), .gd-mobile-aux a, .gd-mobile-aux :is(a, button) { color: var(--white); }

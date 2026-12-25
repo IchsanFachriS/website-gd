@@ -96,7 +96,7 @@ function LangSwitcher() {
       }}>
         {lang === "id" ? <FlagID /> : <FlagUK />}
       </span>
-      <span style={{
+      <span className="gd-line gd-lang-code" style={{
         fontFamily: "var(--font-display)", fontSize: "12.5px", fontWeight: 700,
         letterSpacing: "0.08em", color: "var(--white)", lineHeight: 1,
       }}>
@@ -125,7 +125,7 @@ function NavbarLangSwitcher() {
       }}>
         {lang === "id" ? <FlagID /> : <FlagUK />}
       </span>
-      <span style={{
+      <span className="gd-line gd-lang-code" style={{
         fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700,
         letterSpacing: "0.08em", color: "var(--white)", lineHeight: 1,
       }}>
@@ -154,7 +154,7 @@ function MobileLangSwitcher() {
       }}>
         {lang === "id" ? <FlagID /> : <FlagUK />}
       </span>
-      <span style={{
+      <span className="gd-line gd-lang-code" style={{
         fontFamily: "var(--font-display)", fontSize: "12px",
         fontWeight: 700, letterSpacing: "0.1em", color: "rgba(255,255,255,0.65)",
       }}>{lang.toUpperCase()}</span>
@@ -172,10 +172,10 @@ export function Topbar() {
             <li>
               <LangSwitcher />
             </li>
-            <li><a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.itbWebsite")}</a></li>
-            <li><a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer">FITB</a></li>
-            <li><a href={pageUrl("student-affairs")}>{t("nav.mahasiswa")}</a></li>
-            <li><a href="https://digilib.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.library")}</a></li>
+            <li><a href="https://www.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.itbWebsite")}</span></a></li>
+            <li><a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">FITB</span></a></li>
+            <li><a href={pageUrl("student-affairs")}><span className="gd-line">{t("nav.mahasiswa")}</span></a></li>
+            <li><a href="https://digilib.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.library")}</span></a></li>
             <li className="gd-topbar-admission">
               <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-topbar-admission-link">
                 {t("nav.admission")}
@@ -362,7 +362,7 @@ export function Navbar({ onNavigate }: HeaderProps) {
               {NAV_ITEMS.map((item) => (
                 <div key={item.path || item.label} className="gd-mobile-item">
                   <PageLink page={item.path ?? "home"} className="gd-mobile-link" onGo={() => handleNavClick(item)}>
-                    {item.label}
+                    <span className="gd-line">{item.label}</span>
                   </PageLink>
                   {item.children && (
                     <ul className="gd-mobile-sub">
@@ -378,8 +378,8 @@ export function Navbar({ onNavigate }: HeaderProps) {
             </nav>
 
             <div className="gd-mobile-aux">
-              <a href="https://www.itb.ac.id" target="_blank" rel="noreferrer">{t("nav.itbWebsite")}</a>
-              <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer">FITB</a>
+              <a href="https://www.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.itbWebsite")}</span></a>
+              <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">FITB</span></a>
               <PageLink page="student-affairs" onGo={() => { window.history.pushState(null, "", pageUrl("student-affairs")); onNavigate("student-affairs"); setMobileOpen(false); }}>
                 {t("nav.mahasiswa")}
               </PageLink>

@@ -17,6 +17,7 @@
 | Tampilan satu halaman | `src/pages/<menu>/` |
 | Warna dan font | `src/styles/01-base.css` |
 | Tampilan akhir (menu, slider, tombol, foto judul, kaki halaman) | `src/styles/11-tampilan-akhir.css` |
+| Garis saat hover, efek klik, warna tombol | `src/styles/12-interaksi.css` |
 | Akun pengirim form kontak | `src/config/emailjs.ts` |
 
 Di `en.ts` dan `id.ts`, ubah hanya teks di dalam tanda kutip. Nama kunci di sebelah kiri harus sama di kedua file.

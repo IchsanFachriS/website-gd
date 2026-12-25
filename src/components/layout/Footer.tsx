@@ -117,9 +117,9 @@ export function Footer({ onNavigate }: FooterProps) {
               ))}
             </address>
             <div className="gd-footer-contact-info">
-              <a href="tel:+62222530701">(022)-2530701</a>
-              <a href="tel:+62222530702">(022)-2530702</a>
-              <a href="mailto:geodesigeomatikaitb@gmail.com">geodesigeomatikaitb@gmail.com</a>
+              <a href="tel:+62222530701"><span className="gd-line">(022)-2530701</span></a>
+              <a href="tel:+62222530702"><span className="gd-line">(022)-2530702</span></a>
+              <a href="mailto:geodesigeomatikaitb@gmail.com"><span className="gd-line">geodesigeomatikaitb@gmail.com</span></a>
             </div>
             <div className="gd-footer-social">
               <a href="https://www.instagram.com/geodesigeomatika.itb/" target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -161,7 +161,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <button className="gd-scroll-top"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label={t("common.scrollToTop")}>
-            {t("common.scrollToTop")}
+            <span className="gd-line">{t("common.scrollToTop")}</span>
           </button>
         </div>
       </div>

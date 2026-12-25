@@ -222,7 +222,7 @@ function AlumniSlider() {
 
         {/* Prev / Next */}
         {(["prev", "next"] as const).map(dir => (
-          <button key={dir}
+          <button key={dir} className="gd-ripple"
             onClick={() => { stopAuto(); dir === "prev" ? prev() : next(); }}
             aria-label={dir === "prev" ? "Sebelumnya" : "Berikutnya"}
             style={{
@@ -327,16 +327,12 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
         href="https://admission.itb.ac.id/registration/international"
         target="_blank"
         rel="noreferrer"
-        style={{ borderRadius: "999px",
+        className="gd-pill gd-pill--orange"
+        style={{
           display: "inline-flex", alignItems: "center", gap: "6px",
-          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-          color: "var(--navy-dark)", background: "var(--orange)",
-          border: "none", padding: "8px 14px", textDecoration: "none",
-          flexShrink: 0, cursor: "pointer",
-          transition: "background 0.2s",
+          fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700, padding: "6px 12px",
+          flexShrink: 0,
         }}
-        onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange-dark)"}
-        onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange)"}
       >
         Apply Now
         <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "18px", height: "18px" }}>
@@ -466,32 +462,16 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
               {tab.showIUP && (
                 <button
                   onClick={() => onNavigate?.("iup")}
-                  style={{ borderRadius: "999px",
+                  className="gd-pill gd-pill--orange"
+                  style={{
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "8px",
                     fontFamily: "var(--font-display)",
                     fontSize: "14px",
                     fontWeight: 700,
-                    color: "var(--navy-dark)",
-                    background: "var(--orange)",
-                    border: "2px solid var(--orange)",
                     padding: "16px 36px", textTransform: "uppercase", letterSpacing: "0.06em",
-                    cursor: "pointer",
-                    transition: "background 0.2s, border-color 0.2s, transform 0.2s",
                     marginBottom: tab.links ? "12px" : "0",
-                  }}
-                  onMouseEnter={e => {
-                    const el = e.currentTarget as HTMLButtonElement;
-                    el.style.background = "var(--orange-dark)";
-                    el.style.borderColor = "var(--orange-dark)";
-                    el.style.transform = "translateY(-1px)";
-                  }}
-                  onMouseLeave={e => {
-                    const el = e.currentTarget as HTMLButtonElement;
-                    el.style.background = "var(--orange)";
-                    el.style.borderColor = "var(--orange)";
-                    el.style.transform = "translateY(0)";
                   }}
                 >
                   Explore IUP
@@ -573,24 +553,12 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" as const }}>
                     <button
                       onClick={() => onNavigate?.("iup")}
-                      style={{ borderRadius: "999px",
+                      className="gd-pill gd-pill--white"
+                      style={{
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
                         fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-                        color: "var(--navy)", background: "var(--white)",
-                        border: "2px solid var(--white)",
-                        padding: "16px 24px", cursor: "pointer",
-                        transition: "background 0.2s, border-color 0.2s",
-                      }}
-                      onMouseEnter={e => {
-                        const el = e.currentTarget as HTMLButtonElement;
-                        el.style.background = "var(--blue-pale)";
-                        el.style.borderColor = "var(--blue-pale)";
-                      }}
-                      onMouseLeave={e => {
-                        const el = e.currentTarget as HTMLButtonElement;
-                        el.style.background = "var(--white)";
-                        el.style.borderColor = "var(--white)";
+                        padding: "16px 24px",
                       }}
                     >
                       Explore IUP
@@ -602,17 +570,13 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       href="https://admission.itb.ac.id/registration/international"
                       target="_blank"
                       rel="noreferrer"
-                      style={{ borderRadius: "999px",
+                      className="gd-pill gd-pill--orange"
+                      style={{
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
                         fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
-                        color: "var(--navy-dark)", background: "var(--orange)",
-                        border: "2px solid var(--orange)",
-                        padding: "16px 24px", textDecoration: "none",
-                        transition: "background 0.2s",
+                        padding: "16px 24px",
                       }}
-                      onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange-dark)"}
-                      onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.background = "var(--orange)"}
                     >
                       Apply Now
                       <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "12px", height: "12px", flexShrink: 0 }}>

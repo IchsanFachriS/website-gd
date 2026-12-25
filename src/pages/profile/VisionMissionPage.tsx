@@ -181,7 +181,7 @@ function FitbTab() {
       <SectionDivider />
 
       <div style={{ marginTop: "28px", maxWidth: "860px" }}>
-        <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer" style={{ borderRadius: "999px",
+        <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer" className="gd-ripple" style={{ borderRadius: "999px",
           display: "inline-flex", alignItems: "center", gap: "8px",
           background: "#4a7c59", color: "#fff", fontFamily: "var(--font-body)",
           fontSize: "14px", fontWeight: 700, 
@@ -363,6 +363,7 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
                 <button
                   key={tab.id}
                   className="vmt-subnav-btn"
+                  aria-current={isActive || undefined}
                   onClick={() => scrollTo(tab.id)}
                   style={{
                     flexShrink: 0,
