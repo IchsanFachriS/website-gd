@@ -1,4 +1,4 @@
-import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react-wGySg1uH.js";function x(i=.1){const e=d.useRef(null),[o,n]=d.useState(!1);return d.useEffect(()=>{const c=e.current;if(!c)return;const r=new IntersectionObserver(([l])=>{l.isIntersecting&&(n(!0),r.disconnect())},{threshold:i});return r.observe(c),()=>r.disconnect()},[]),{ref:e,on:o}}function p({children:i,delay:e=0,dir:o="up",style:n={}}){const{ref:c,on:r}=x(),l=o==="left"?"translateX(-40px)":o==="right"?"translateX(40px)":o==="none"?"none":"translateY(36px)";return a.jsx("div",{ref:c,style:{opacity:r?1:0,transform:r?"translate(0,0)":l,transition:`opacity 0.8s ease ${e}ms, transform 0.9s cubic-bezier(.16,1,.3,1) ${e}ms`,...n},children:i})}const b=[{level:"S1",image:"https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1400&q=90",accent:"var(--orange)",page:"undergraduate-program-s1"},{level:"S2",image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=90",accent:"var(--blue)",page:"graduate-program-s2"},{level:"S3",image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",accent:"var(--navy)",page:"doctoral-program-s3"}],u=["https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900&q=85","https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=900&q=85","https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85","https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85","https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85","https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=85"];function j({onNavigate:i}){const{t:e}=h(),[o,n]=d.useState(null),[c,r]=d.useState(0),g=["s1","s2","s3"].map((t,s)=>({...b[s],abbr:e(`academics.programs.${t}.abbr`),name:e(`academics.programs.${t}.name`),subtitle:e(`academics.programs.${t}.subtitle`),duration:e(`academics.programs.${t}.duration`),credits:e(`academics.programs.${t}.credits`),desc:e(`academics.programs.${t}.desc`),stat:e(`academics.programs.${t}.stat`),statLabel:e(`academics.programs.${t}.statLabel`)})),m=u.map((t,s)=>({img:t,title:e(`academics.specializations.items.${s}.title`),body:e(`academics.specializations.items.${s}.body`)}));return a.jsxs("main",{id:"main-content",style:{fontFamily:"'Inter', sans-serif",background:"#fff"},children:[a.jsx("style",{children:`
+import{u as h,j as a,B as f}from"./index-CRaAcbxK.js";import{r as d}from"./react-wGySg1uH.js";function x(r=.1){const e=d.useRef(null),[s,n]=d.useState(!1);return d.useEffect(()=>{const c=e.current;if(!c)return;const i=new IntersectionObserver(([l])=>{l.isIntersecting&&(n(!0),i.disconnect())},{threshold:r});return i.observe(c),()=>i.disconnect()},[]),{ref:e,on:s}}function p({children:r,delay:e=0,dir:s="up",style:n={}}){const{ref:c,on:i}=x(),l=s==="left"?"translateX(-40px)":s==="right"?"translateX(40px)":s==="none"?"none":"translateY(36px)";return a.jsx("div",{ref:c,style:{opacity:i?1:0,transform:i?"translate(0,0)":l,transition:`opacity 0.8s ease ${e}ms, transform 0.9s cubic-bezier(.16,1,.3,1) ${e}ms`,...n},children:r})}const b=[{level:"S1",image:"https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1400&q=90",accent:"var(--orange)",page:"undergraduate-program-s1"},{level:"S2",image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=90",accent:"var(--blue)",page:"graduate-program-s2"},{level:"S3",image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",accent:"var(--navy)",page:"doctoral-program-s3"}],v=["https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900&q=85","https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=900&q=85","https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85","https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85","https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85","https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=85"];function j({onNavigate:r}){const{t:e}=h(),[s,n]=d.useState(null),[c,i]=d.useState(0),g=["s1","s2","s3"].map((t,o)=>({...b[o],abbr:e(`academics.programs.${t}.abbr`),name:e(`academics.programs.${t}.name`),subtitle:e(`academics.programs.${t}.subtitle`),duration:e(`academics.programs.${t}.duration`),credits:e(`academics.programs.${t}.credits`),desc:e(`academics.programs.${t}.desc`),stat:e(`academics.programs.${t}.stat`),statLabel:e(`academics.programs.${t}.statLabel`)})),m=v.map((t,o)=>({img:t,title:e(`academics.specializations.items.${o}.title`),body:e(`academics.specializations.items.${o}.body`)}));return a.jsxs("main",{id:"main-content",style:{fontFamily:"var(--font-body)",background:"#fff"},children:[a.jsx("style",{children:`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
         .acad-root { --easing: cubic-bezier(.16,1,.3,1); }
@@ -45,18 +45,16 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
         }
         @keyframes acad-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .acad-hero-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 16px;
           opacity: 0;
           animation: acad-fade-up 0.7s ease 0.2s both;
         }
         .acad-hero-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(40px, 5.5vw, 72px);
           font-weight: 800;
           color: #fff;
@@ -72,8 +70,8 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           font-weight: 300;
         }
         .acad-hero-body {
-          font-family: 'Inter', sans-serif;
-          font-size: 15px;
+          font-family: var(--font-body);
+          font-size: 18px;
           line-height: 1.8;
           color: rgba(255,255,255,0.6);
           max-width: 420px;
@@ -100,7 +98,7 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
 
         /* ── PROGRAM SELECTOR ── */
         .acad-prog-section {
-          background: #f8f6f2;
+          background: var(--off-white);
           padding: 0;
         }
         .acad-prog-tabs {
@@ -126,19 +124,17 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
         .acad-prog-tab.active { border-bottom-color: var(--orange); background: rgba(255,255,255,0.04); }
         .acad-prog-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .acad-prog-tab-level {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
           color: rgba(255,255,255,0.35);
           margin-bottom: 4px;
           text-align: left;
         }
         .acad-prog-tab.active .acad-prog-tab-level { color: var(--orange); }
         .acad-prog-tab-name {
-          font-family: 'Inter', sans-serif;
-          font-size: 13px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6);
@@ -172,7 +168,7 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           position: absolute;
           top: 28px;
           left: 28px;
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 80px;
           font-weight: 800;
           font-style: normal;
@@ -187,19 +183,16 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           display: flex;
           flex-direction: column;
           justify-content: center;
-          border-left: 4px solid var(--orange);
         }
         .acad-prog-abbr {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-prog-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(24px, 3vw, 36px);
           font-weight: 700;
           color: var(--navy);
@@ -207,8 +200,8 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           margin-bottom: 6px;
         }
         .acad-prog-subtitle {
-          font-family: 'Inter', sans-serif;
-          font-size: 14px;
+          font-family: var(--font-body);
+          font-size: 17px;
           font-weight: 400;
           font-style: italic;
           color: rgba(26,40,77,0.5);
@@ -220,8 +213,8 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           margin-bottom: 24px;
         }
         .acad-prog-desc {
-          font-family: 'Inter', sans-serif;
-          font-size: 15px;
+          font-family: var(--font-body);
+          font-size: 18px;
           line-height: 1.8;
           color: #5a5a5a;
           margin-bottom: 36px;
@@ -236,29 +229,25 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
         }
         .acad-prog-meta-item { display: flex; flex-direction: column; gap: 3px; }
         .acad-prog-meta-val {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 18px;
           font-weight: 700;
           color: var(--navy);
           letter-spacing: -0.01em;
         }
         .acad-prog-meta-lbl {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 600;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
           color: #9a9a9a;
         }
         .acad-prog-cta {
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          font-family: 'Inter', sans-serif;
-          font-size: 13px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
           color: var(--navy);
           background: none;
           border: 2px solid var(--navy);
@@ -272,7 +261,7 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
 
         /* ── SPECIALIZATIONS ── */
         .acad-spec-section {
-          background: #f8f6f2;
+          background: var(--off-white);
           padding: 96px 0 0;
         }
         .acad-spec-header {
@@ -287,7 +276,7 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           align-items: end;
         }
         .acad-spec-section-num {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 120px;
           font-weight: 800;
           font-style: normal;
@@ -296,16 +285,14 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           user-select: none;
         }
         .acad-spec-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-spec-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(28px, 3.5vw, 44px);
           font-weight: 800;
           color: var(--navy);
@@ -314,13 +301,12 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           margin-bottom: 0;
         }
         .acad-spec-desc {
-          font-family: 'Inter', sans-serif;
-          font-size: 14px;
+          font-family: var(--font-body);
+          font-size: 17px;
           line-height: 1.8;
           color: #666;
           max-width: 400px;
           padding-left: 20px;
-          border-left: 2px solid var(--orange);
         }
         /* masonry-ish: 3-col unequal grid */
         .acad-spec-grid {
@@ -377,18 +363,16 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           padding: 20px 24px 28px;
         }
         .acad-spec-code {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
           color: var(--orange);
           display: block;
           margin-bottom: 6px;
         }
         .acad-spec-name {
-          font-family: 'Inter', sans-serif;
-          font-size: 16px;
+          font-family: var(--font-body);
+          font-size: 18px;
           font-weight: 700;
           color: #fff;
           line-height: 1.25;
@@ -396,8 +380,8 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           display: block;
         }
         .acad-spec-body {
-          font-family: 'Inter', sans-serif;
-          font-size: 12px;
+          font-family: var(--font-body);
+          font-size: 15px;
           line-height: 1.65;
           color: rgba(255,255,255,0.65);
           margin-top: 8px;
@@ -443,16 +427,14 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           align-items: center;
         }
         .acad-cta-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 14px;
         }
         .acad-cta-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(24px, 3vw, 40px);
           font-weight: 800;
           color: #fff;
@@ -461,8 +443,8 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           margin-bottom: 16px;
         }
         .acad-cta-body {
-          font-family: 'Inter', sans-serif;
-          font-size: 14px;
+          font-family: var(--font-body);
+          font-size: 17px;
           line-height: 1.8;
           color: rgba(255,255,255,0.5);
           max-width: 480px;
@@ -474,11 +456,9 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           min-width: 200px;
         }
         .acad-cta-btn-primary {
-          font-family: 'Inter', sans-serif;
-          font-size: 13px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
           background: var(--orange);
           color: #fff;
           border: none;
@@ -491,11 +471,9 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
         }
         .acad-cta-btn-primary:hover { background: #e04500; }
         .acad-cta-btn-secondary {
-          font-family: 'Inter', sans-serif;
-          font-size: 13px;
+          font-family: var(--font-body);
+          font-size: 16px;
           font-weight: 700;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
           background: transparent;
           color: rgba(255,255,255,0.5);
           border: 1px solid rgba(255,255,255,0.2);
@@ -513,7 +491,7 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           .acad-hero-left { padding: 64px 40px; }
           .acad-prog-panel { grid-template-columns: 1fr; }
           .acad-prog-img { height: 320px; }
-          .acad-prog-content { padding: 48px 40px; border-left: none; border-top: 4px solid var(--orange); }
+          .acad-prog-content { padding: 48px 40px; border-left: none; border-top: none; }
           .acad-accred-grid { grid-template-columns: repeat(3, 1fr); }
           .acad-spec-header { padding: 0 40px 48px; }
           .acad-spec-header-grid { grid-template-columns: 1fr; gap: 20px; }
@@ -532,4 +510,4 @@ import{u as h,j as a,B as f}from"./index-BYlLdQtU.js";import{r as d}from"./react
           .acad-spec-card:nth-child(n) { height: 260px; }
           .acad-cta-inner { padding: 0 24px; }
         }
-      `}),a.jsxs("div",{className:"acad-root",children:[a.jsx(f,{items:[{label:e("academics.hero.kicker"),page:"academics"}],onNavigate:i}),a.jsxs("section",{className:"acad-hero",children:[a.jsxs("div",{className:"acad-hero-left",children:[a.jsx("div",{className:"acad-hero-rule"}),a.jsx("div",{className:"acad-hero-kicker",children:e("academics.hero.kicker")}),a.jsxs("h1",{className:"acad-hero-title",children:[e("academics.hero.title"),a.jsx("br",{}),a.jsx("em",{children:e("academics.hero.titleItalic")}),a.jsx("br",{}),e("academics.hero.titleLine3")]}),a.jsx("p",{className:"acad-hero-body",children:e("academics.hero.body")})]}),a.jsx("div",{className:"acad-hero-right",children:a.jsx("img",{src:"img/academics/academic-1.jpg",alt:"Geodesy student working with precision instruments"})})]}),a.jsxs("section",{className:"acad-prog-section",children:[a.jsx("div",{className:"acad-prog-tabs",children:g.map((t,s)=>a.jsxs("button",{className:`acad-prog-tab${c===s?" active":""}`,onClick:()=>r(s),children:[a.jsxs("span",{className:"acad-prog-tab-level",children:[t.level," — ",t.abbr]}),a.jsx("span",{className:"acad-prog-tab-name",children:t.name})]},t.level))}),g.map((t,s)=>a.jsxs("div",{className:"acad-prog-panel",style:{display:c===s?"grid":"none"},children:[a.jsxs("div",{className:"acad-prog-img",children:[a.jsx("img",{src:t.image,alt:t.name}),a.jsx("div",{className:"acad-prog-img-overlay"}),a.jsx("div",{className:"acad-prog-level-badge",children:t.level})]}),a.jsxs("div",{className:"acad-prog-content",children:[a.jsxs("div",{className:"acad-prog-abbr",children:[t.abbr," Program — ",t.level]}),a.jsx("h2",{className:"acad-prog-title",children:t.name}),a.jsx("div",{className:"acad-prog-subtitle",children:t.subtitle}),a.jsx("div",{className:"acad-prog-rule"}),a.jsx("p",{className:"acad-prog-desc",children:t.desc}),a.jsxs("div",{className:"acad-prog-meta",children:[a.jsxs("div",{className:"acad-prog-meta-item",children:[a.jsx("span",{className:"acad-prog-meta-val",children:t.duration}),a.jsx("span",{className:"acad-prog-meta-lbl",children:e("academics.programs.duration")})]}),a.jsxs("div",{className:"acad-prog-meta-item",children:[a.jsx("span",{className:"acad-prog-meta-val",children:t.credits}),a.jsx("span",{className:"acad-prog-meta-lbl",children:e("academics.programs.credits")})]})]}),a.jsxs("button",{className:"acad-prog-cta",onClick:()=>i(t.page),children:[e("academics.programs.details"),a.jsx("svg",{viewBox:"0 0 20 20",fill:"currentColor",children:a.jsx("path",{fillRule:"evenodd",d:"M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z",clipRule:"evenodd"})})]})]})]},t.level))]}),a.jsxs("section",{className:"acad-spec-section",children:[a.jsx("div",{className:"acad-spec-header",children:a.jsx(p,{children:a.jsxs("div",{className:"acad-spec-header-grid",children:[a.jsx("div",{className:"acad-spec-section-num",children:"02"}),a.jsxs("div",{children:[a.jsx("p",{className:"acad-spec-kicker",children:e("academics.specializations.kicker")}),a.jsxs("h2",{className:"acad-spec-title",children:[e("academics.specializations.title"),a.jsx("br",{}),e("academics.specializations.titleLine2")]})]}),a.jsx("div",{})," ",a.jsx("p",{className:"acad-spec-desc",children:e("academics.specializations.desc")})]})})}),a.jsx("div",{className:"acad-spec-grid",children:m.map((t,s)=>a.jsxs("div",{className:"acad-spec-card",onMouseEnter:()=>n(s),onMouseLeave:()=>n(null),children:[a.jsx("img",{className:"acad-spec-img",src:t.img,alt:t.title}),a.jsx("div",{className:"acad-spec-overlay"}),a.jsx("div",{className:"acad-spec-bar"}),a.jsxs("div",{className:"acad-spec-text",children:[a.jsx("span",{className:"acad-spec-name",children:t.title}),a.jsx("p",{className:"acad-spec-body",children:t.body})]})]}))})]}),a.jsxs("section",{className:"acad-cta-section",children:[a.jsx("img",{className:"acad-cta-bg",src:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600&q=80",alt:"","aria-hidden":"true"}),a.jsx("div",{className:"acad-cta-accent"}),a.jsxs("div",{className:"acad-cta-inner",children:[a.jsxs(p,{dir:"left",children:[a.jsx("p",{className:"acad-cta-kicker",children:e("academics.admission.kicker")}),a.jsxs("h2",{className:"acad-cta-title",children:[e("academics.admission.title"),a.jsx("br",{}),a.jsx("em",{style:{fontStyle:"italic",fontWeight:300,color:"rgba(255,255,255,0.5)"},children:e("academics.admission.titleItalic")})]}),a.jsx("p",{className:"acad-cta-body",children:e("academics.admission.body")})]}),a.jsx(p,{dir:"right",children:a.jsxs("div",{className:"acad-cta-btns",children:[a.jsx("a",{href:"https://admission.itb.ac.id",target:"_blank",rel:"noreferrer",className:"acad-cta-btn-primary",children:e("academics.admission.applyBtn")}),a.jsx("button",{className:"acad-cta-btn-secondary",onClick:()=>i("contact-us"),children:e("academics.admission.contactBtn")})]})})]})]})]})]})}export{j as AcademicsPage};
+      `}),a.jsxs("div",{className:"acad-root",children:[a.jsx(f,{items:[{label:e("academics.hero.kicker"),page:"academics"}],onNavigate:r}),a.jsxs("section",{className:"acad-hero",children:[a.jsxs("div",{className:"acad-hero-left",children:[a.jsx("div",{className:"acad-hero-kicker",children:e("academics.hero.kicker")}),a.jsxs("h1",{className:"acad-hero-title",children:[e("academics.hero.title"),a.jsx("br",{}),a.jsx("em",{children:e("academics.hero.titleItalic")}),a.jsx("br",{}),e("academics.hero.titleLine3")]}),a.jsx("p",{className:"acad-hero-body",children:e("academics.hero.body")})]}),a.jsx("div",{className:"acad-hero-right",children:a.jsx("img",{src:"img/academics/academic-1.jpg",alt:"Geodesy student working with precision instruments"})})]}),a.jsxs("section",{className:"acad-prog-section",children:[a.jsx("div",{className:"acad-prog-tabs",children:g.map((t,o)=>a.jsxs("button",{className:`acad-prog-tab${c===o?" active":""}`,onClick:()=>i(o),children:[a.jsxs("span",{className:"acad-prog-tab-level",children:[t.level," ",t.abbr]}),a.jsx("span",{className:"acad-prog-tab-name",children:t.name})]},t.level))}),g.map((t,o)=>a.jsxs("div",{className:"acad-prog-panel",style:{display:c===o?"grid":"none"},children:[a.jsxs("div",{className:"acad-prog-img",children:[a.jsx("img",{src:t.image,alt:t.name}),a.jsx("div",{className:"acad-prog-img-overlay"}),a.jsx("div",{className:"acad-prog-level-badge",children:t.level})]}),a.jsxs("div",{className:"acad-prog-content",children:[a.jsxs("div",{className:"acad-prog-abbr",children:[t.abbr," Program, ",t.level]}),a.jsx("h2",{className:"acad-prog-title",children:t.name}),a.jsx("div",{className:"acad-prog-subtitle",children:t.subtitle}),a.jsx("p",{className:"acad-prog-desc",children:t.desc}),a.jsxs("div",{className:"acad-prog-meta",children:[a.jsxs("div",{className:"acad-prog-meta-item",children:[a.jsx("span",{className:"acad-prog-meta-val",children:t.duration}),a.jsx("span",{className:"acad-prog-meta-lbl",children:e("academics.programs.duration")})]}),a.jsxs("div",{className:"acad-prog-meta-item",children:[a.jsx("span",{className:"acad-prog-meta-val",children:t.credits}),a.jsx("span",{className:"acad-prog-meta-lbl",children:e("academics.programs.credits")})]})]}),a.jsxs("button",{className:"acad-prog-cta",onClick:()=>r(t.page),children:[e("academics.programs.details"),a.jsx("svg",{viewBox:"0 0 20 20",fill:"currentColor",children:a.jsx("path",{fillRule:"evenodd",d:"M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z",clipRule:"evenodd"})})]})]})]},t.level))]}),a.jsxs("section",{className:"acad-spec-section",children:[a.jsx("div",{className:"acad-spec-header",children:a.jsx(p,{children:a.jsxs("div",{className:"acad-spec-header-grid",children:[a.jsx("div",{className:"acad-spec-section-num",children:"02"}),a.jsxs("div",{children:[a.jsx("p",{className:"acad-spec-kicker",children:e("academics.specializations.kicker")}),a.jsxs("h2",{className:"acad-spec-title",children:[e("academics.specializations.title"),a.jsx("br",{}),e("academics.specializations.titleLine2")]})]}),a.jsx("div",{})," ",a.jsx("p",{className:"acad-spec-desc",children:e("academics.specializations.desc")})]})})}),a.jsx("div",{className:"acad-spec-grid",children:m.map((t,o)=>a.jsxs("div",{className:"acad-spec-card",onMouseEnter:()=>n(o),onMouseLeave:()=>n(null),children:[a.jsx("img",{className:"acad-spec-img",src:t.img,alt:t.title}),a.jsx("div",{className:"acad-spec-overlay"}),a.jsxs("div",{className:"acad-spec-text",children:[a.jsx("span",{className:"acad-spec-name",children:t.title}),a.jsx("p",{className:"acad-spec-body",children:t.body})]})]}))})]}),a.jsxs("section",{className:"acad-cta-section",children:[a.jsx("img",{className:"acad-cta-bg",src:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600&q=80",alt:"","aria-hidden":"true"}),a.jsxs("div",{className:"acad-cta-inner",children:[a.jsxs(p,{dir:"left",children:[a.jsx("p",{className:"acad-cta-kicker",children:e("academics.admission.kicker")}),a.jsxs("h2",{className:"acad-cta-title",children:[e("academics.admission.title"),a.jsx("br",{}),a.jsx("em",{style:{fontStyle:"italic",fontWeight:300,color:"rgba(255,255,255,0.8)"},children:e("academics.admission.titleItalic")})]}),a.jsx("p",{className:"acad-cta-body",children:e("academics.admission.body")})]}),a.jsx(p,{dir:"right",children:a.jsxs("div",{className:"acad-cta-btns",children:[a.jsx("a",{href:"https://admission.itb.ac.id",target:"_blank",rel:"noreferrer",className:"acad-cta-btn-primary",children:e("academics.admission.applyBtn")}),a.jsx("button",{className:"acad-cta-btn-secondary",onClick:()=>r("contact-us"),children:e("academics.admission.contactBtn")})]})})]})]})]})]})}export{j as AcademicsPage};

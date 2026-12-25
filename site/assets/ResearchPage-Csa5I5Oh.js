@@ -1,6 +1,4 @@
-import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"./react-wGySg1uH.js";function v(t=.1){const s=p.useRef(null),[n,l]=p.useState(!1);return p.useEffect(()=>{const i=s.current;if(!i)return;const o=new IntersectionObserver(([c])=>{c.isIntersecting&&(l(!0),o.disconnect())},{threshold:t});return o.observe(i),()=>o.disconnect()},[]),{ref:s,on:n}}function g({children:t,delay:s=0,dir:n="up",style:l={}}){const{ref:i,on:o}=v(),c=n==="left"?"translateX(-40px)":n==="right"?"translateX(40px)":n==="none"?"none":"translateY(36px)";return e.jsx("div",{ref:i,style:{opacity:o?1:0,transform:o?"translate(0,0)":c,transition:`opacity 0.8s ease ${s}ms, transform 0.9s cubic-bezier(.16,1,.3,1) ${s}ms`,...l},children:t})}const y=[{id:"srig",abbr:"SRIG",name:"Sains Rekayasa dan Inovasi Geodesi",shortName:"Geodesy Science & Innovation",image:d("img/kk/srig.png"),accent:"var(--navy)",stat:"12",anchor:"srig"},{id:"stig",abbr:"STIG",name:"Sains dan Teknologi Informasi Geografis",shortName:"Geographic Information Science & Technology",image:d("img/kk/stig.png"),accent:"var(--blue)",stat:"8",anchor:"stig"},{id:"hidro",abbr:"HIDRO",name:"Hidrografi",shortName:"Hydrography",image:d("img/kk/hidro.png"),accent:"#0e7490",stat:"9",anchor:"hidro"},{id:"siska",abbr:"SISKA",name:"Sistem Spasial dan Kadaster",shortName:"Spatial Systems & Cadastre",image:d("img/kk/siska.png"),accent:"#4a7c59",stat:"9",anchor:"siska"}],j=["4","5","40+","200+"],k=["groups","labs","researchers","publications"],w=["I","II","III","IV","V"];function S({onNavigate:t}){const{t:s}=b(),[n,l]=p.useState(null),[i,o]=p.useState(0),c=y.map(r=>({...r,focus:s(`research.groups.descriptions.${r.id}`),statLabel:s("research.groups.lecturers")})),m=k.map((r,a)=>({value:j[a],label:s(`research.hero.stats.${r}`)})),f=w.map((r,a)=>({num:r,name:s(`research.labs.items.${a}.name`),focus:s(`research.labs.items.${a}.focus`)}));return e.jsxs("main",{id:"main-content",style:{fontFamily:"'Inter', sans-serif",background:"#fff"},children:[e.jsx("style",{children:`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
+import{u as x,j as e,B as u,i as p}from"./index-CRaAcbxK.js";import{r as d}from"./react-wGySg1uH.js";function v(t=.1){const a=d.useRef(null),[n,l]=d.useState(!1);return d.useEffect(()=>{const i=a.current;if(!i)return;const o=new IntersectionObserver(([c])=>{c.isIntersecting&&(l(!0),o.disconnect())},{threshold:t});return o.observe(i),()=>o.disconnect()},[]),{ref:a,on:n}}function g({children:t,delay:a=0,dir:n="up",style:l={}}){const{ref:i,on:o}=v(),c=n==="left"?"translateX(-40px)":n==="right"?"translateX(40px)":n==="none"?"none":"translateY(36px)";return e.jsx("div",{ref:i,style:{opacity:o?1:0,transform:o?"translate(0,0)":c,transition:`opacity 0.8s ease ${a}ms, transform 0.9s cubic-bezier(.16,1,.3,1) ${a}ms`,...l},children:t})}const y=[{id:"srig",abbr:"SRIG",name:"Sains Rekayasa dan Inovasi Geodesi",shortName:"Geodesy Science & Innovation",image:p("img/kk/srig.png"),accent:"var(--navy)",stat:"12",anchor:"srig"},{id:"stig",abbr:"STIG",name:"Sains dan Teknologi Informasi Geografis",shortName:"Geographic Information Science & Technology",image:p("img/kk/stig.png"),accent:"var(--blue)",stat:"8",anchor:"stig"},{id:"hidro",abbr:"HIDRO",name:"Hidrografi",shortName:"Hydrography",image:p("img/kk/hidro.png"),accent:"#0e7490",stat:"9",anchor:"hidro"},{id:"siska",abbr:"SISKA",name:"Sistem Spasial dan Kadaster",shortName:"Spatial Systems & Cadastre",image:p("img/kk/siska.png"),accent:"#4a7c59",stat:"9",anchor:"siska"}],k=["4","5","40+","200+"],j=["groups","labs","researchers","publications"],w=["I","II","III","IV","V"];function z({onNavigate:t}){const{t:a}=x(),[n,l]=d.useState(null),[i,o]=d.useState(0),c=y.map(r=>({...r,focus:a(`research.groups.descriptions.${r.id}`),statLabel:a("research.groups.lecturers")})),h=j.map((r,s)=>({value:k[s],label:a(`research.hero.stats.${r}`)})),f=w.map((r,s)=>({num:r,name:a(`research.labs.items.${s}.name`),focus:a(`research.labs.items.${s}.focus`)}));return e.jsxs("main",{id:"main-content",style:{fontFamily:"var(--font-body)",background:"#fff"},children:[e.jsx("style",{children:`
         .res-root { --easing: cubic-bezier(.16,1,.3,1); }
 
         /* ── HERO ── */
@@ -45,14 +43,13 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         }
         @keyframes res-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .res-hero-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.22em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 16px;
           opacity: 0; animation: res-fade-up 0.7s ease 0.2s both;
         }
         .res-hero-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(40px, 5.5vw, 72px);
           font-weight: 800; color: #fff;
           line-height: 1.0; letter-spacing: -0.03em;
@@ -65,8 +62,8 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           font-weight: 300;
         }
         .res-hero-body {
-          font-family: 'Inter', sans-serif;
-          font-size: 15px; line-height: 1.8;
+          font-family: var(--font-body);
+          font-size: 18px; line-height: 1.8;
           color: rgba(255,255,255,0.58); max-width: 420px;
           opacity: 0; animation: res-fade-up 0.8s ease 0.5s both;
         }
@@ -86,14 +83,13 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         }
         .res-hero-stat:last-child { border-right: none; }
         .res-hero-stat-val {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 22px; font-weight: 700;
           color: var(--orange); line-height: 1;
         }
         .res-hero-stat-lbl {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px; font-weight: 600;
-          letter-spacing: 0.12em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 600;
           color: rgba(255,255,255,0.32); margin-top: 5px;
         }
         @keyframes res-fade-up {
@@ -111,7 +107,7 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         }
 
         /* ── RESEARCH GROUPS SELECTOR ── */
-        .res-groups-section { background: #f8f6f2; padding: 0; }
+        .res-groups-section { background: var(--off-white); padding: 0; }
         .res-groups-tabs {
           display: flex;
           background: var(--navy-dark, #111b36);
@@ -130,15 +126,14 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         .res-groups-tab.active { border-bottom-color: var(--orange); background: rgba(255,255,255,0.04); }
         .res-groups-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .res-groups-tab-abbr {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.18em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           color: rgba(255,255,255,0.35); margin-bottom: 4px; text-align: left;
         }
         .res-groups-tab.active .res-groups-tab-abbr { color: var(--orange); }
         .res-groups-tab-name {
-          font-family: 'Inter', sans-serif;
-          font-size: 13px; font-weight: 700;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6); text-align: left;
         }
@@ -166,7 +161,7 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         .res-group-abbr-badge {
           position: absolute;
           top: 28px; left: 28px;
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 72px; font-weight: 800;
           color: rgba(255,255,255,0.1);
           line-height: 1; pointer-events: none; user-select: none;
@@ -175,23 +170,21 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           background: #fff; padding: 64px 60px;
           display: flex; flex-direction: column;
           justify-content: center;
-          border-left: 4px solid var(--orange);
         }
         .res-group-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.2em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-group-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(20px, 2.5vw, 30px);
           font-weight: 700; color: var(--navy);
           line-height: 1.2; margin-bottom: 4px;
         }
         .res-group-subtitle {
-          font-family: 'Inter', sans-serif;
-          font-size: 14px; font-weight: 400;
+          font-family: var(--font-body);
+          font-size: 17px; font-weight: 400;
           font-style: italic; color: rgba(26,40,77,0.45);
           margin-bottom: 24px;
         }
@@ -200,8 +193,8 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           background: var(--orange); margin-bottom: 22px;
         }
         .res-group-desc {
-          font-family: 'Inter', sans-serif;
-          font-size: 15px; line-height: 1.8;
+          font-family: var(--font-body);
+          font-size: 18px; line-height: 1.8;
           color: #5a5a5a; margin-bottom: 32px;
         }
         .res-group-meta {
@@ -212,21 +205,19 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         }
         .res-group-meta-item { display: flex; flex-direction: column; gap: 3px; }
         .res-group-meta-val {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 20px; font-weight: 700;
           color: var(--navy); letter-spacing: -0.01em;
         }
         .res-group-meta-lbl {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px; font-weight: 600;
-          letter-spacing: 0.12em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 600;
           color: #9a9a9a;
         }
         .res-group-cta {
           display: inline-flex; align-items: center; gap: 10px;
-          font-family: 'Inter', sans-serif;
-          font-size: 13px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           color: var(--navy); background: none;
           border: 2px solid var(--navy);
           padding: 12px 24px; cursor: pointer;
@@ -249,36 +240,34 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           gap: 60px; align-items: end;
         }
         .res-labs-section-num {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 120px; font-weight: 800;
           color: rgba(26,40,77,0.05);
           line-height: 0.85; user-select: none;
         }
         .res-labs-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.2em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-labs-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(28px, 3.5vw, 44px);
           font-weight: 800; color: var(--navy);
           line-height: 1.05; letter-spacing: -0.01em;
         }
         .res-labs-desc {
-          font-family: 'Inter', sans-serif;
-          font-size: 14px; line-height: 1.8;
+          font-family: var(--font-body);
+          font-size: 17px; line-height: 1.8;
           color: #666; max-width: 400px;
           padding-left: 20px;
-          border-left: 2px solid var(--orange);
         }
         .res-labs-grid {
           display: grid;
           grid-template-columns: repeat(5, 1fr);
           gap: 2px;
           background: var(--gray-200);
-          border: 1px solid var(--gray-200);
+          box-shadow: var(--shadow-sm);
           max-width: 1200px;
         }
         .res-lab-card {
@@ -291,22 +280,21 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         }
         .res-lab-card:hover {
           border-top-color: var(--orange);
-          background: #f8f6f2;
+          background: var(--off-white);
         }
         .res-lab-num {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           color: var(--orange);
         }
         .res-lab-name {
-          font-family: 'Inter', sans-serif;
-          font-size: 14px; font-weight: 700;
+          font-family: var(--font-body);
+          font-size: 17px; font-weight: 700;
           color: var(--navy); line-height: 1.35;
         }
         .res-lab-focus {
-          font-family: 'Inter', sans-serif;
-          font-size: 12px; line-height: 1.65;
+          font-family: var(--font-body);
+          font-size: 15px; line-height: 1.65;
           color: #888;
           flex: 1;
         }
@@ -344,21 +332,20 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           gap: 80px; align-items: center;
         }
         .res-cta-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.2em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           color: var(--orange); margin-bottom: 14px;
         }
         .res-cta-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(24px, 3vw, 40px);
           font-weight: 800; color: #fff;
           line-height: 1.15; letter-spacing: -0.01em;
           margin-bottom: 16px;
         }
         .res-cta-body {
-          font-family: 'Inter', sans-serif;
-          font-size: 14px; line-height: 1.8;
+          font-family: var(--font-body);
+          font-size: 17px; line-height: 1.8;
           color: rgba(255,255,255,0.5); max-width: 480px;
         }
         .res-cta-btns {
@@ -366,9 +353,8 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           gap: 12px; min-width: 200px;
         }
         .res-cta-btn-primary {
-          font-family: 'Inter', sans-serif;
-          font-size: 13px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           background: var(--orange); color: #fff;
           border: none; padding: 16px 28px;
           cursor: pointer; transition: background 0.2s;
@@ -376,9 +362,8 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
         }
         .res-cta-btn-primary:hover { background: #e04500; }
         .res-cta-btn-secondary {
-          font-family: 'Inter', sans-serif;
-          font-size: 13px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 16px; font-weight: 700;
           background: transparent; color: rgba(255,255,255,0.5);
           border: 1px solid rgba(255,255,255,0.2);
           padding: 16px 28px; cursor: pointer;
@@ -396,7 +381,7 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           .res-hero-left { padding: 64px 40px; }
           .res-group-panel { grid-template-columns: 1fr; }
           .res-group-img { height: 320px; }
-          .res-group-content { padding: 48px 40px; border-left: none; border-top: 4px solid var(--orange); }
+          .res-group-content { padding: 48px 40px; border-left: none; border-top: none; }
           .res-labs-header-grid { grid-template-columns: 1fr; gap: 20px; }
           .res-labs-section-num { display: none; }
           .res-cta-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 40px; }
@@ -412,4 +397,4 @@ import{u as b,j as e,B as u,i as d}from"./index-BYlLdQtU.js";import{r as p}from"
           .res-labs-grid { grid-template-columns: 1fr; }
           .res-cta-inner { padding: 0 24px; }
         }
-      `}),e.jsxs("div",{className:"res-root",children:[e.jsx(u,{items:[{label:s("nav.research"),page:"research"}],onNavigate:t}),e.jsxs("section",{className:"res-hero",children:[e.jsxs("div",{className:"res-hero-left",children:[e.jsx("div",{className:"res-hero-rule"}),e.jsx("div",{className:"res-hero-kicker",children:s("research.hero.kicker")}),e.jsxs("h1",{className:"res-hero-title",children:[s("research.hero.title"),e.jsx("br",{}),e.jsx("em",{children:s("research.hero.titleItalic")}),e.jsx("br",{}),s("research.hero.titleLine3")]}),e.jsx("p",{className:"res-hero-body",children:s("research.hero.body")}),e.jsx("div",{className:"res-hero-stats",children:m.map((r,a)=>e.jsxs("div",{className:"res-hero-stat",style:a===m.length-1?{borderRight:"none",marginRight:0}:{},children:[e.jsx("div",{className:"res-hero-stat-val",children:r.value}),e.jsx("div",{className:"res-hero-stat-lbl",children:r.label})]},r.label))})]}),e.jsx("div",{className:"res-hero-right",children:e.jsx("img",{src:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",alt:"Earth from orbit — geospatial research"})})]}),e.jsxs("section",{className:"res-groups-section",children:[e.jsx("div",{className:"res-groups-tabs",children:c.map((r,a)=>e.jsxs("button",{className:`res-groups-tab${i===a?" active":""}`,onClick:()=>o(a),children:[e.jsx("span",{className:"res-groups-tab-abbr",children:r.abbr}),e.jsx("span",{className:"res-groups-tab-name",children:r.shortName})]},r.id))}),c.map((r,a)=>e.jsxs("div",{className:"res-group-panel",style:{display:i===a?"grid":"none"},children:[e.jsxs("div",{className:"res-group-img",children:[e.jsx("img",{src:r.image,alt:r.name}),e.jsx("div",{className:"res-group-img-overlay"}),e.jsx("div",{className:"res-group-abbr-badge",children:r.abbr})]}),e.jsxs("div",{className:"res-group-content",children:[e.jsxs("div",{className:"res-group-kicker",children:[s("research.groups.tabKicker")," — ",r.abbr]}),e.jsx("h2",{className:"res-group-title",children:r.name}),e.jsx("div",{className:"res-group-subtitle",children:r.shortName}),e.jsx("div",{className:"res-group-rule"}),e.jsx("p",{className:"res-group-desc",children:r.focus}),e.jsx("div",{className:"res-group-meta",children:e.jsxs("div",{className:"res-group-meta-item",children:[e.jsx("span",{className:"res-group-meta-val",children:r.stat}),e.jsx("span",{className:"res-group-meta-lbl",children:r.statLabel})]})}),e.jsxs("button",{className:"res-group-cta",onClick:()=>{t("research-groups"),setTimeout(()=>{const h=document.getElementById(`rg-${r.anchor}`);if(h){const x=h.getBoundingClientRect().top+window.scrollY-140;window.scrollTo({top:x,behavior:"smooth"})}},120)},children:[s("research.groups.viewGroup"),e.jsx("svg",{viewBox:"0 0 20 20",fill:"currentColor",children:e.jsx("path",{fillRule:"evenodd",d:"M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z",clipRule:"evenodd"})})]})]})]},r.id))]}),e.jsx("section",{className:"res-labs-section",children:e.jsxs("div",{className:"gd-container",children:[e.jsx("div",{className:"res-labs-header",children:e.jsx(g,{children:e.jsxs("div",{className:"res-labs-header-grid",children:[e.jsx("div",{className:"res-labs-section-num",children:"02"}),e.jsxs("div",{children:[e.jsx("p",{className:"res-labs-kicker",children:s("research.labs.kicker")}),e.jsxs("h2",{className:"res-labs-title",children:[s("research.labs.title"),e.jsx("br",{}),s("research.labs.titleLine2")]})]}),e.jsx("div",{}),e.jsx("p",{className:"res-labs-desc",children:s("research.labs.desc")})]})})}),e.jsx("div",{className:"res-labs-grid",children:f.map((r,a)=>e.jsxs("div",{className:"res-lab-card",onMouseEnter:()=>l(a),onMouseLeave:()=>l(null),children:[e.jsxs("span",{className:"res-lab-num",children:[s("research.labs.lab")," ",r.num]}),e.jsx("div",{className:"res-lab-name",children:r.name}),e.jsx("p",{className:"res-lab-focus",children:r.focus}),e.jsx("div",{className:"res-lab-divider"})]},r.num))})]})}),e.jsxs("section",{className:"res-cta-section",children:[e.jsx("img",{className:"res-cta-bg",src:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80",alt:"","aria-hidden":"true"}),e.jsx("div",{className:"res-cta-accent"}),e.jsxs("div",{className:"res-cta-inner",children:[e.jsxs(g,{dir:"left",children:[e.jsx("p",{className:"res-cta-kicker",children:s("research.cta.kicker")}),e.jsxs("h2",{className:"res-cta-title",children:[s("research.cta.title"),e.jsx("br",{}),e.jsx("em",{style:{fontStyle:"italic",fontWeight:300,color:"rgba(255,255,255,0.5)"},children:s("research.cta.titleItalic")})]}),e.jsx("p",{className:"res-cta-body",children:s("research.cta.body")})]}),e.jsx(g,{dir:"right",children:e.jsxs("div",{className:"res-cta-btns",children:[e.jsx("button",{className:"res-cta-btn-primary",onClick:()=>t("research-groups"),children:s("research.cta.btn1")}),e.jsx("button",{className:"res-cta-btn-secondary",onClick:()=>t("contact-us"),children:s("research.cta.btn2")})]})})]})]})]})]})}export{S as ResearchPage};
+      `}),e.jsxs("div",{className:"res-root",children:[e.jsx(u,{items:[{label:a("nav.research"),page:"research"}],onNavigate:t}),e.jsxs("section",{className:"res-hero",children:[e.jsxs("div",{className:"res-hero-left",children:[e.jsx("div",{className:"res-hero-kicker",children:a("research.hero.kicker")}),e.jsxs("h1",{className:"res-hero-title",children:[a("research.hero.title"),e.jsx("br",{}),e.jsx("em",{children:a("research.hero.titleItalic")}),e.jsx("br",{}),a("research.hero.titleLine3")]}),e.jsx("p",{className:"res-hero-body",children:a("research.hero.body")}),e.jsx("div",{className:"res-hero-stats",children:h.map((r,s)=>e.jsxs("div",{className:"res-hero-stat",style:s===h.length-1?{borderRight:"none",marginRight:0}:{},children:[e.jsx("div",{className:"res-hero-stat-val",children:r.value}),e.jsx("div",{className:"res-hero-stat-lbl",children:r.label})]},r.label))})]}),e.jsx("div",{className:"res-hero-right",children:e.jsx("img",{src:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",alt:"Earth from orbit, geospatial research"})})]}),e.jsxs("section",{className:"res-groups-section",children:[e.jsx("div",{className:"res-groups-tabs",children:c.map((r,s)=>e.jsxs("button",{className:`res-groups-tab${i===s?" active":""}`,onClick:()=>o(s),children:[e.jsx("span",{className:"res-groups-tab-abbr",children:r.abbr}),e.jsx("span",{className:"res-groups-tab-name",children:r.shortName})]},r.id))}),c.map((r,s)=>e.jsxs("div",{className:"res-group-panel",style:{display:i===s?"grid":"none"},children:[e.jsxs("div",{className:"res-group-img",children:[e.jsx("img",{src:r.image,alt:r.name}),e.jsx("div",{className:"res-group-img-overlay"}),e.jsx("div",{className:"res-group-abbr-badge",children:r.abbr})]}),e.jsxs("div",{className:"res-group-content",children:[e.jsxs("div",{className:"res-group-kicker",children:[a("research.groups.tabKicker")," ",r.abbr]}),e.jsx("h2",{className:"res-group-title",children:r.name}),e.jsx("div",{className:"res-group-subtitle",children:r.shortName}),e.jsx("p",{className:"res-group-desc",children:r.focus}),e.jsx("div",{className:"res-group-meta",children:e.jsxs("div",{className:"res-group-meta-item",children:[e.jsx("span",{className:"res-group-meta-val",children:r.stat}),e.jsx("span",{className:"res-group-meta-lbl",children:r.statLabel})]})}),e.jsxs("button",{className:"res-group-cta",onClick:()=>{t("research-groups"),setTimeout(()=>{const m=document.getElementById(`rg-${r.anchor}`);if(m){const b=m.getBoundingClientRect().top+window.scrollY-(window.innerWidth>1024?80:140);window.scrollTo({top:b,behavior:"smooth"})}},120)},children:[a("research.groups.viewGroup"),e.jsx("svg",{viewBox:"0 0 20 20",fill:"currentColor",children:e.jsx("path",{fillRule:"evenodd",d:"M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z",clipRule:"evenodd"})})]})]})]},r.id))]}),e.jsx("section",{className:"res-labs-section",children:e.jsxs("div",{className:"gd-container",children:[e.jsx("div",{className:"res-labs-header",children:e.jsx(g,{children:e.jsxs("div",{className:"res-labs-header-grid",children:[e.jsx("div",{className:"res-labs-section-num",children:"02"}),e.jsxs("div",{children:[e.jsx("p",{className:"res-labs-kicker",children:a("research.labs.kicker")}),e.jsxs("h2",{className:"res-labs-title",children:[a("research.labs.title"),e.jsx("br",{}),a("research.labs.titleLine2")]})]}),e.jsx("div",{}),e.jsx("p",{className:"res-labs-desc",children:a("research.labs.desc")})]})})}),e.jsx("div",{className:"res-labs-grid",children:f.map((r,s)=>e.jsxs("div",{className:"res-lab-card",onMouseEnter:()=>l(s),onMouseLeave:()=>l(null),children:[e.jsxs("span",{className:"res-lab-num",children:[a("research.labs.lab")," ",r.num]}),e.jsx("div",{className:"res-lab-name",children:r.name}),e.jsx("p",{className:"res-lab-focus",children:r.focus})]},r.num))})]})}),e.jsxs("section",{className:"res-cta-section",children:[e.jsx("img",{className:"res-cta-bg",src:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80",alt:"","aria-hidden":"true"}),e.jsxs("div",{className:"res-cta-inner",children:[e.jsxs(g,{dir:"left",children:[e.jsx("p",{className:"res-cta-kicker",children:a("research.cta.kicker")}),e.jsxs("h2",{className:"res-cta-title",children:[a("research.cta.title"),e.jsx("br",{}),e.jsx("em",{style:{fontStyle:"italic",fontWeight:300,color:"rgba(255,255,255,0.8)"},children:a("research.cta.titleItalic")})]}),e.jsx("p",{className:"res-cta-body",children:a("research.cta.body")})]}),e.jsx(g,{dir:"right",children:e.jsxs("div",{className:"res-cta-btns",children:[e.jsx("button",{className:"res-cta-btn-primary",onClick:()=>t("research-groups"),children:a("research.cta.btn1")}),e.jsx("button",{className:"res-cta-btn-secondary",onClick:()=>t("contact-us"),children:a("research.cta.btn2")})]})})]})]})]})]})}export{z as ResearchPage};
