@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { imgUrl } from "../../utils/basePath";
-import { useLanguage } from "../../i18n";
+import { imgUrl } from "@/utils/basePath";
+import { useLanguage } from "@/i18n";
 
 interface FooterProps {
   onNavigate?: (page: string) => void;

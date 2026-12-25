@@ -1,83 +1,49 @@
-# GD ITB Website — Teknik Geodesi & Geomatika FITB ITB
+# Website Teknik Geodesi & Geomatika ITB
 
-Oxford-inspired institutional website untuk Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.
+Kode website [gd.fitb.itb.ac.id](https://gd.fitb.itb.ac.id), dibuat dengan React, TypeScript, dan Vite.
 
-## Struktur Proyek
+**Pengelola baru? Mulai dari [docs/PANDUAN-PENGELOLA.md](docs/PANDUAN-PENGELOLA.md).**
 
-```
-gd-itb-website/
-├── index.html                  # HTML entry point
-├── vite.config.ts              # Vite + dev proxy config
-├── tsconfig.json               # TypeScript config
-├── package.json
-│
-└── src/
-    ├── main.tsx                # React root render
-    ├── App.tsx                 # Root component + page router
-    │
-    ├── components/
-    │   ├── layout/
-    │   │   ├── Header.tsx      # Topbar + Navbar (fixed)
-    │   │   ├── Footer.tsx      # Footer dengan nav & social links
-    │   │   └── index.ts        # Barrel exports
-    │   │
-    │   ├── sections/           # Home page sections
-    │   │   ├── BannerSlider.tsx  # Hero slideshow
-    │   │   ├── WhatIs.tsx        # Tab block — "What is Geodesy?"
-    │   │   ├── History.tsx       # Timeline + stats
-    │   │   ├── News.tsx          # Instagram / news grid
-    │   │   └── index.ts          # Barrel exports
-    │   │
-    │   └── pages/              # Interior page components
-    │       ├── Pages.tsx         # AcademicsPage, ResearchPage, dll.
-    │       └── index.ts          # Barrel exports
-    │
-    ├── hooks/
-    │   └── useWordPress.ts     # Data fetching hooks (WP REST API)
-    │
-    ├── styles/
-    │   └── main.css            # Design system — satu-satunya stylesheet
-    │
-    ├── types/
-    │   ├── index.ts            # App types (NavItem, SlideItem, dll.)
-    │   └── wordpress.ts        # WordPress REST API types
-    │
-    └── utils/
-        ├── api.ts              # API client — gd.fitb.itb.ac.id/wp-json
-        └── data.ts             # Static data (nav, slides, timeline, dll.)
-```
+## Menjalankan di laptop
 
-## Development
+Butuh Node.js 20.
 
 ```bash
-npm install
-npm run dev       # http://localhost:3000
-npm run build     # Production build ke /dist
-npm run preview   # Preview production build
+npm ci           # pasang dependensi (sekali saja, atau setelah package.json berubah)
+npm run dev      # buka alamat yang muncul di terminal
+npm run build    # cek tipe dan build ke dist/
 ```
 
-## Konfigurasi
+Data dari backend (banner, prestasi, kelompok keahlian) tidak tersedia di laptop. Banner dan kelompok keahlian memakai isi cadangan dari kode, sedangkan daftar prestasi kosong.
 
-Dev server di-proxy ke `https://gd.fitb.itb.ac.id` sehingga panggilan ke `/wp-json/...` langsung diteruskan ke WordPress tanpa CORS.
+## Struktur folder
 
-## Stack
+```
+public/img/            Gambar. JANGAN pindah atau ganti nama: database juga merujuk ke sini
+scripts/               Skrip deploy yang dijalankan server
+docs/                  Panduan pengelola
+src/
+├── main.tsx           Titik masuk
+├── App.tsx            Kerangka: header, isi halaman, footer
+├── PageRouter.tsx     Kunci halaman -> komponen halaman
+├── config/
+│   ├── navigation.ts  Susunan menu utama
+│   ├── routes.ts      Kunci halaman -> alamat URL
+│   ├── seo.ts         Judul dan deskripsi untuk Google
+│   └── emailjs.ts     Akun pengirim form kontak
+├── i18n/              SEMUA TEKS: en.ts (Inggris) dan id.ts (Indonesia)
+├── pages/             Satu folder per menu: home, profile, academics, research, student-affairs, contact
+├── components/
+│   ├── layout/        Header dan footer
+│   └── shared/        Dipakai banyak halaman (breadcrumb, judul halaman, "coming soon")
+├── services/          Pengambil data dari backend PHP
+├── styles/            CSS. main.css mengatur urutan file, dan urutannya penting
+├── types/             Tipe TypeScript
+└── utils/             Fungsi bantu
+```
 
-- **React 18** + **TypeScript**
-- **Vite 5** (bundler)
-- **CSS custom properties** — tidak ada framework CSS eksternal
-- **WordPress REST API** — endpoint utama untuk konten dinamis
-- **The Events Calendar (Tribe)** — untuk agenda/events
-- **Contact Form 7** — untuk form kontak
+`@/` di baris impor berarti folder `src/`.
 
-## File yang Dihapus (refactor)
+## Deploy
 
-File-file berikut telah dihapus karena duplikat atau tidak terpakai:
-
-| File lama | Alasan dihapus |
-|-----------|----------------|
-| `src/styles.css` | Duplikat, digabung ke `src/styles/main.css` |
-| `src/styles/globals.css` | File Tailwind dari iterasi lama, tidak terpakai |
-| `src/components/layout/NavbarFooter.tsx` | Duplikat dari `Header.tsx` + `Footer.tsx` |
-| `src/components/sections/Sections.tsx` | Iterasi lama dengan Tailwind, tidak terpakai |
-| `src/components/sections/Placeholders.tsx` | Digabung ke `pages/Pages.tsx` |
-| `src/components/ui/Components.tsx` | Hanya dipakai `Sections.tsx` yang sudah dihapus |
+Push ke `main` otomatis tayang di situs dalam sekitar 5-10 menit. Penjelasannya ada di panduan pengelola.

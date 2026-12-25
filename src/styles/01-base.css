@@ -1,0 +1,64 @@
+/* ================================================================
+   GD ITB Frontend — Oxford-Inspired Institutional Design System
+   Fonts: Plus Jakarta Sans (display) + Inter (body)
+   Palette: Dark Navy (#1a284d) + Blue (#005aab) + Orange (#fd5308)
+   ================================================================ */
+
+
+/* ---- Custom Properties ---- */
+:root {
+  --navy:      #1a284d;
+  --navy-dark: #111b36;
+  --navy-mid:  #223060;
+  --blue:      #005aab;
+  --blue-dark: #004a8f;
+  --blue-light:#1a6cbd;
+  --blue-pale: #e8f1fb;
+  --orange:    #fd5308;
+  --orange-dark:#e04500;
+  --orange-pale:#fff3ee;
+  --white:     #ffffff;
+  --off-white: #F8F6F2;
+  --gray-100:  #f4f4f4;
+  --gray-200:  #e8e8e8;
+  --gray-400:  #9a9a9a;
+  --gray-600:  #5a5a5a;
+  --gray-800:  #2a2a2a;
+  --text:      #1a1a1a;
+
+  --font-display: 'Inter', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  --radius:    2px;
+  --transition: 220ms cubic-bezier(0.4,0,0.2,1);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.16);
+
+  /* Header heights */
+  --topbar-h: 44px;
+  --navbar-h: 72px;
+  --header-h: calc(var(--topbar-h) + var(--navbar-h));
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+ul { list-style: none; }
+address { font-style: normal; }
+
+/* ---- Accessibility ---- */
+.gd-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* ---- Layout ---- */
+.gd-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }

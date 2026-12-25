@@ -1,0 +1,717 @@
+/* ── Global overflow prevention ─────────────────────────────── */
+html, body { overflow-x: hidden; }
+img, video, canvas, svg { max-width: 100%; }
+ 
+/* ── Utility: responsive-hidden ─────────────────────────────── */
+@media (max-width: 640px) { .hide-mobile { display: none !important; } }
+@media (min-width: 641px) { .show-mobile-only { display: none !important; } }
+ 
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+@media (max-width: 640px)  { .gd-container { padding: 0 16px; } }
+@media (max-width: 360px)  { .gd-container { padding: 0 12px; } }
+@media (min-width: 1400px) { .gd-container { max-width: 1320px; } }
+ 
+/* ============================================================
+   TOPBAR + NAVBAR
+   ============================================================ */
+ 
+/* Topbar items — hide extras on very small screens */
+@media (max-width: 900px) {
+  .gd-topbar-nav ul li:not(:last-child):not(:first-child):not(.gd-topbar-admission) {
+    display: none;
+  }
+}
+ 
+@media (max-width: 1024px) {
+  .gd-header-inner { padding: 0 16px; }
+  .gd-logo-dept    { font-size: 11px; letter-spacing: 0.02em; }
+}
+ 
+@media (max-width: 640px) {
+  .gd-logo-dept { font-size: 10px; line-height: 1.3; }
+  .gd-logo-mark { width: 36px; height: 36px; }
+  .gd-logo      { gap: 8px; }
+}
+ 
+@media (max-width: 420px) {
+  /* Hide second line of logo text */
+  .gd-logo-text .gd-logo-dept:last-child { display: none; }
+}
+ 
+@media (max-width: 360px) {
+  .gd-logo-text { display: none; }
+  .gd-logo-mark { width: 32px; height: 32px; }
+}
+ 
+/* Mobile menu panel */
+@media (max-width: 480px) {
+  .gd-mobile-menu  { width: 100%; }
+  .gd-mobile-inner { padding: 68px 16px 36px; }
+  .gd-mobile-link  { font-size: 14px; padding: 12px 0; }
+  .gd-mobile-sub li button { font-size: 12px; }
+}
+ 
+/* ============================================================
+   PAGE HERO (interior pages)
+   ============================================================ */
+@media (max-width: 768px) {
+  .gd-page-hero { padding: 48px 0 36px; }
+  .gd-page-hero-title { font-size: clamp(22px, 6vw, 38px); }
+  .gd-page-hero-sub   { font-size: 14px; margin-top: 8px; }
+}
+ 
+@media (max-width: 480px) {
+  .gd-page-hero { padding: 36px 0 28px; }
+  .gd-page-hero-title { font-size: 22px; }
+}
+ 
+/* Breadcrumb */
+@media (max-width: 640px) {
+  .gd-breadcrumb { font-size: 10px; flex-wrap: wrap; gap: 4px; }
+}
+ 
+/* ============================================================
+   SECTION TYPOGRAPHY + SPACING
+   ============================================================ */
+@media (max-width: 768px) {
+  .gd-section-title { font-size: clamp(20px, 5vw, 32px); }
+}
+ 
+@media (max-width: 480px) {
+  .gd-section-title { font-size: 20px; }
+  .gd-section-kicker { font-size: 11px; }
+}
+ 
+@media (max-width: 768px) {
+  .gd-page-section,
+  .gd-page-section-alt,
+  .gd-page-section-navy,
+  .gd-page-section-blue { padding: 52px 0; }
+}
+ 
+@media (max-width: 480px) {
+  .gd-page-section,
+  .gd-page-section-alt,
+  .gd-page-section-navy,
+  .gd-page-section-blue { padding: 40px 0; }
+}
+ 
+/* ============================================================
+   BANNER SLIDER
+   ============================================================ */
+@media (max-width: 640px) {
+  .gd-banner        { min-height: 420px; max-height: 540px; }
+  .gd-banner-title  { font-size: clamp(22px, 6vw, 32px); margin-bottom: 10px; }
+  .gd-banner-subtitle { font-size: 13px; margin-bottom: 18px;
+    overflow: hidden; display: -webkit-box;
+    -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+  .gd-banner-content { padding-bottom: 86px; }
+  .gd-banner-controls { padding: 0 16px; }
+  .gd-banner-prev span, .gd-banner-next span { display: none; }
+  .gd-banner-prev, .gd-banner-next { padding: 6px 8px; }
+}
+ 
+@media (max-width: 480px) {
+  .gd-banner       { min-height: 360px; max-height: 480px; }
+  .gd-banner-title { font-size: 20px; }
+  .gd-banner-dot   { width: 18px; }
+  .gd-banner-dot.active { width: 26px; }
+}
+ 
+@media (max-width: 360px) {
+  .gd-banner-title { font-size: 18px; }
+}
+ 
+/* ============================================================
+   WHAT IS SECTION (TAB BLOCK)
+   ============================================================ */
+@media (max-width: 1024px) {
+  .gd-tabblock-layout { grid-template-columns: 1fr; }
+  .gd-tabblock-imgwrap { min-height: 300px; }
+}
+ 
+@media (max-width: 640px) {
+  .gd-tabblock-inner  { padding: 28px 16px; }
+  .gd-tabblock-title  { font-size: 20px; }
+  .gd-tabblock-body   { font-size: 14px; }
+  .gd-tabblock-imgwrap { min-height: 240px; }
+  .gd-tab { font-size: 11px; padding: 13px 12px; letter-spacing: 0.04em; }
+}
+ 
+@media (max-width: 420px) {
+  .gd-tab { font-size: 10px; padding: 11px 10px; }
+  .gd-tabblock-imgwrap { min-height: 200px; }
+}
+ 
+/* ============================================================
+   HISTORY SECTION
+   ============================================================ */
+@media (max-width: 1024px) {
+  .gd-history-layout { grid-template-columns: 1fr; gap: 48px; }
+}
+ 
+@media (max-width: 640px) {
+  .gd-history { padding: 48px 0; }
+  .gd-stat-value { font-size: 26px; }
+  .gd-history-stats { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; padding-top: 24px; }
+  .gd-timeline-item { padding-left: 40px; }
+  .gd-timeline-year { font-size: 17px; min-width: 54px; }
+  .gd-timeline-dot  { left: -29px; }
+}
+ 
+@media (max-width: 480px) {
+  .gd-stat-value { font-size: 22px; }
+  .gd-stat-label { font-size: 10px; }
+  .gd-timeline-year { font-size: 15px; min-width: 48px; }
+}
+ 
+/* ============================================================
+   NEWS GRID
+   ============================================================ */
+@media (max-width: 1024px) { .gd-news-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px)  { .gd-news-grid { grid-template-columns: 1fr; } }
+ 
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .gd-contact-layout { grid-template-columns: 1fr; gap: 36px; }
+}
+ 
+@media (max-width: 640px) {
+  .gd-contact { padding: 48px 0; }
+  .gd-contact-form-wrap { padding: 24px 20px; }
+  .gd-form-title { font-size: 20px; }
+  .gd-form-row { grid-template-columns: 1fr; }
+}
+ 
+/* ============================================================
+   FOOTER
+   ============================================================ */
+@media (max-width: 1100px) {
+  .gd-footer-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+  }
+  .gd-footer-brand { grid-column: 1 / -1; }
+  .gd-footer-cta   { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+}
+ 
+@media (max-width: 768px) {
+  .gd-footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+ 
+@media (max-width: 480px) {
+  .gd-footer { padding: 40px 0 0; }
+  .gd-footer-grid { grid-template-columns: 1fr; gap: 20px; padding-bottom: 28px; }
+  .gd-footer-cta { flex-direction: column; align-items: flex-start; }
+  .gd-footer-base { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .gd-footer-logo-dept { font-size: 12px; }
+}
+ 
+/* ============================================================
+   BUTTONS — small screens
+   ============================================================ */
+@media (max-width: 360px) {
+  .gd-btn { font-size: 11px; padding: 10px 16px; letter-spacing: 0.06em; }
+}
+ 
+/* ============================================================
+   ACADEMICS PAGE — AcademicsPage.tsx (uses <style> tag)
+   Class overrides supplementing injected styles
+   ============================================================ */
+ 
+/* Force hero single-col on tablet/mobile */
+@media (max-width: 1024px) {
+  .acad-hero { display: flex !important; flex-direction: column !important; min-height: auto !important; }
+  .acad-hero-right { display: none !important; }
+  .acad-hero-left { padding: 60px 40px 56px !important; }
+}
+ 
+@media (max-width: 640px) {
+  .acad-hero-left  { padding: 44px 20px 44px !important; }
+  .acad-hero-title { font-size: clamp(28px, 8vw, 44px) !important; }
+  .acad-hero-body  { font-size: 14px !important; }
+  .acad-hero-rule  { margin-bottom: 20px !important; }
+}
+ 
+/* Program panel */
+@media (max-width: 1024px) {
+  .acad-prog-panel  { display: flex !important; flex-direction: column !important; min-height: auto !important; }
+  .acad-prog-img    { height: 300px !important; order: 0 !important; }
+  .acad-prog-content { order: 1 !important; padding: 44px 36px !important; border-left: none !important; border-top: 4px solid var(--orange) !important; }
+}
+ 
+@media (max-width: 640px) {
+  .acad-prog-content { padding: 32px 20px !important; }
+  .acad-prog-title   { font-size: 22px !important; }
+  .acad-prog-meta    { gap: 20px !important; flex-wrap: wrap; }
+  .acad-prog-tabs    { gap: 0; }
+  .acad-prog-tab     { padding: 14px 14px 12px !important; }
+  .acad-prog-tab-level { font-size: 9px !important; }
+  .acad-prog-tab-name  { font-size: 11px !important; max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+ 
+@media (max-width: 480px) {
+  .acad-prog-img { height: 220px !important; }
+}
+ 
+/* Specializations */
+@media (max-width: 1024px) {
+  .acad-spec-header       { padding: 0 40px 44px !important; }
+  .acad-spec-header-grid  { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .acad-spec-section-num  { display: none !important; }
+  .acad-spec-grid         { grid-template-columns: 1fr 1fr !important; }
+  .acad-spec-card:nth-child(n) { height: 280px !important; }
+}
+ 
+@media (max-width: 640px) {
+  .acad-spec-header { padding: 0 20px 32px !important; }
+  .acad-spec-grid   { grid-template-columns: 1fr !important; }
+  .acad-spec-card:nth-child(n) { height: 230px !important; }
+  .acad-spec-title  { font-size: 26px !important; }
+  .acad-spec-desc   { max-width: 100% !important; border-left: 2px solid var(--orange) !important; padding-left: 14px !important; }
+}
+ 
+/* Admission CTA */
+@media (max-width: 1024px) {
+  .acad-cta-inner { grid-template-columns: 1fr !important; gap: 32px !important; padding: 0 40px !important; }
+}
+ 
+@media (max-width: 640px) {
+  .acad-cta-inner  { padding: 0 20px !important; }
+  .acad-cta-title  { font-size: 26px !important; }
+  .acad-cta-btns   { min-width: unset !important; width: 100% !important; }
+  .acad-cta-btn-primary, .acad-cta-btn-secondary { width: 100% !important; }
+}
+ 
+/* ============================================================
+   RESEARCH PAGE — ResearchPage.tsx
+   ============================================================ */
+ 
+@media (max-width: 1024px) {
+  .res-hero { display: flex !important; flex-direction: column !important; min-height: auto !important; }
+  .res-hero-right { display: none !important; }
+  .res-hero-left  { padding: 60px 40px !important; min-height: auto !important; }
+  .res-hero-stats { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
+  .res-hero-stat  { border-right: none !important; margin-right: 0 !important; }
+  .res-group-panel { display: flex !important; flex-direction: column !important; min-height: auto !important; }
+  .res-group-img   { height: 280px !important; }
+  .res-group-content { padding: 44px 36px !important; border-left: none !important; border-top: 4px solid var(--orange) !important; }
+  .res-cta-inner { grid-template-columns: 1fr !important; gap: 32px !important; padding: 0 40px !important; }
+}
+ 
+@media (max-width: 768px) {
+  .res-labs-grid          { grid-template-columns: 1fr 1fr !important; }
+  .res-labs-header-grid   { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .res-labs-section-num   { display: none !important; }
+  .res-labs-section       { padding: 64px 0 !important; }
+}
+ 
+@media (max-width: 640px) {
+  .res-hero-left   { padding: 44px 20px !important; }
+  .res-hero-title  { font-size: clamp(26px, 8vw, 40px) !important; }
+  .res-hero-body   { font-size: 14px !important; }
+  .res-group-content { padding: 32px 20px !important; }
+  .res-group-title { font-size: 20px !important; }
+  .res-groups-tab  { padding: 14px 14px 12px !important; }
+  .res-groups-tab-abbr { font-size: 9px !important; }
+  .res-groups-tab-name { font-size: 11px !important; max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .res-cta-inner   { padding: 0 20px !important; }
+  .res-cta-title   { font-size: 26px !important; }
+  .res-cta-btns    { min-width: unset !important; width: 100% !important; }
+  .res-cta-btn-primary, .res-cta-btn-secondary { width: 100% !important; }
+  .res-labs-grid   { grid-template-columns: 1fr !important; }
+  .res-labs-title  { font-size: 28px !important; }
+}
+ 
+@media (max-width: 480px) {
+  .res-hero-stats  { grid-template-columns: 1fr 1fr !important; }
+  .res-group-img   { height: 220px !important; }
+}
+ 
+/* ============================================================
+   RESEARCH GROUPS PAGE — ResearchGroupsPage.tsx
+   ============================================================ */
+ 
+@media (max-width: 640px) {
+  .rg-accordion-trigger { padding: 14px 14px !important; gap: 10px !important; }
+  .rg-accordion-abbr    { font-size: 10px !important; letter-spacing: 0.1em !important; }
+  .rg-accordion-title   { font-size: 13px !important; }
+  .rg-accordion-content { padding: 22px 14px 32px !important; gap: 28px !important; }
+  .rg-group-heading     { font-size: 16px !important; }
+  .rg-group-intro       { font-size: 13px !important; }
+  .rg-focus-list        { grid-template-columns: 1fr !important; gap: 6px !important; }
+  .rg-focus-item        { font-size: 12px !important; padding: 8px 12px !important; }
+  .rg-lecturers-grid    { grid-template-columns: repeat(3, 1fr) !important; gap: 16px 10px !important; }
+  .rg-lecturer-photo    { width: 72px !important; height: 72px !important; }
+  .rg-lecturer-name     { font-size: 10px !important; }
+}
+ 
+@media (max-width: 480px) {
+  .rg-accordion-num   { display: none !important; }
+  .rg-accordion-count { display: none !important; }
+  .rg-lecturers-grid  { grid-template-columns: repeat(2, 1fr) !important; gap: 16px 8px !important; }
+  .rg-lecturer-photo  { width: 68px !important; height: 68px !important; }
+}
+ 
+/* ============================================================
+   WHAT IS GEODESY PAGE — WhatIsGeodesyPage.tsx
+   ============================================================ */
+ 
+/* Hero */
+@media (max-width: 1024px) {
+  .wiq-hero { display: flex !important; flex-direction: column !important; min-height: auto !important; }
+  .wiq-hero-photo { height: 340px !important; order: -1 !important; }
+  .wiq-hero-text  { padding: 52px 40px 48px !important; }
+}
+ 
+@media (max-width: 640px) {
+  .wiq-hero-photo { height: 240px !important; }
+  .wiq-hero-text  { padding: 40px 20px 40px !important; }
+  .wiq-stats      { flex-wrap: wrap !important; gap: 12px 0 !important; padding-top: 20px !important; margin-top: 24px !important; }
+  .wiq-stat-item  { flex: 0 0 50% !important; border-right: none !important; margin-right: 0 !important; padding-right: 0 !important; padding-bottom: 12px !important; }
+}
+ 
+@media (max-width: 480px) {
+  .wiq-hero-photo { height: 200px !important; }
+}
+ 
+/* Discipline tabs + panels */
+@media (max-width: 1024px) {
+  .wiq-disc-header      { padding: 52px 40px 40px !important; }
+  .wiq-disc-header-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .wiq-disc-tabnav      { padding: 0 40px !important; }
+  .wiq-disc-panel       { display: flex !important; flex-direction: column !important; }
+  .wiq-disc-img         { min-height: 280px !important; order: 0 !important; }
+  .wiq-disc-text        { order: 1 !important; padding: 44px 40px !important; }
+}
+ 
+@media (max-width: 640px) {
+  .wiq-disc-header  { padding: 36px 20px 28px !important; }
+  .wiq-disc-tabnav  { padding: 0 20px !important; }
+  .wiq-disc-text    { padding: 32px 20px !important; }
+  .wiq-disc-img     { min-height: 220px !important; }
+  .wiq-section-pad  { padding: 48px 20px !important; }
+  .wiq-inner        { padding: 0 20px !important; }
+}
+ 
+@media (max-width: 480px) {
+  .wiq-disc-img { min-height: 180px !important; }
+}
+ 
+/* Applications */
+@media (max-width: 1024px) {
+  .wiq-app-feat-text { width: 65% !important; padding: 0 40px !important; }
+  .wiq-app-grid      { grid-template-columns: repeat(3, 1fr) !important; }
+  .wiq-inner         { padding: 0 40px !important; }
+}
+ 
+@media (max-width: 768px) {
+  .wiq-app-feat-text { width: 85% !important; padding: 0 28px !important; }
+  .wiq-app-grid      { grid-template-columns: 1fr 1fr !important; }
+}
+ 
+@media (max-width: 640px) {
+  .wiq-inner         { padding: 0 20px !important; }
+  .wiq-app-feat-text { width: 100% !important; padding: 20px 20px 24px !important; }
+  .wiq-app-grid      { grid-template-columns: 1fr 1fr !important; }
+  .wiq-app-header    { flex-direction: column !important; gap: 12px !important; }
+}
+ 
+@media (max-width: 480px) {
+  .wiq-app-grid { grid-template-columns: 1fr !important; }
+}
+ 
+/* CTA */
+@media (max-width: 1024px) {
+  .wiq-cta-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+ 
+@media (max-width: 640px) {
+  .wiq-quote-pad { padding: 40px 20px !important; }
+}
+ 
+/* ============================================================
+   IUP PAGE — InternationalUndergraduatePage.tsx
+   ============================================================ */
+ 
+/* Sticky subnav */
+@media (max-width: 640px) {
+  /* Force sub-nav buttons smaller */
+  div[style*="position: sticky"][style*="zIndex: 50"] button {
+    padding: 14px 12px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.04em !important;
+  }
+}
+ 
+/* Overview stats 4-col → 2-col */
+@media (max-width: 640px) {
+  .iup-stats-strip {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+ 
+/* Two-col sections → single col at 900px */
+@media (max-width: 900px) {
+  .iup-two-col {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+}
+ 
+/* Partner logo 4-col → 2-col */
+@media (max-width: 640px) {
+  .iup-partner-logos {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+ 
+/* Partner card detail panel 3-col → 1-col */
+@media (max-width: 768px) {
+  .iup-partner-detail {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+ 
+/* Curriculum credit bar 4-col → 2-col */
+@media (max-width: 640px) {
+  .iup-credit-bar {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+ 
+/* Tuition table horizontal scroll */
+@media (max-width: 640px) {
+  .iup-tuition-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+ 
+/* Admission req label min-width */
+@media (max-width: 480px) {
+  .iup-req-label {
+    min-width: 80px !important;
+    font-size: 10px !important;
+    padding: 10px 10px !important;
+  }
+}
+ 
+/* Timeline 2-col → 1-col */
+@media (max-width: 900px) {
+  .iup-timeline-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+}
+ 
+/* Batch schedule table — wrap date on small screens */
+@media (max-width: 480px) {
+  .iup-schedule-row {
+    grid-template-columns: 1fr !important;
+    gap: 2px !important;
+    padding: 10px 14px !important;
+  }
+  .iup-schedule-date {
+    text-align: left !important;
+    font-size: 11px !important;
+    color: var(--orange) !important;
+  }
+}
+ 
+/* ============================================================
+   UNDERGRADUATE PAGE — UndergraduatePage.tsx
+   Add class names via wrapper divs for CSS targeting
+   ============================================================ */
+ 
+/* Stats strip 5-col → 3-col → 2-col */
+.s1-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--gray-200);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 52px;
+}
+ 
+@media (max-width: 768px) { .s1-stats-strip { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 480px) { .s1-stats-strip { grid-template-columns: repeat(2, 1fr); } }
+ 
+/* Overview two-col */
+.s1-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+ 
+@media (max-width: 900px) { .s1-overview-grid { grid-template-columns: 1fr; gap: 32px; } }
+ 
+/* Spec packages 2-col */
+.s1-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--gray-200);
+}
+ 
+@media (max-width: 768px) { .s1-spec-grid { grid-template-columns: 1fr; } }
+ 
+/* Admission two-col */
+.s1-admission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+ 
+@media (max-width: 900px) { .s1-admission-grid { grid-template-columns: 1fr; gap: 32px; } }
+ 
+/* Sub-nav */
+@media (max-width: 480px) {
+  .s1-subnav button {
+    padding: 14px 14px !important;
+    font-size: 11px !important;
+  }
+}
+ 
+/* ============================================================
+   MASTER PAGE — MasterPage.tsx
+   ============================================================ */
+ 
+@media (max-width: 640px) {
+  /* Concentration accordion header */
+  button[style*="padding: 18px 20px"] {
+    padding: 14px 14px !important;
+    gap: 10px !important;
+  }
+  /* Concentration dot size */
+  div[style*="width: \"10px\""][style*="height: \"10px\""] {
+    width: 8px !important;
+    height: 8px !important;
+  }
+  /* Semester accordion */
+  button[style*="padding: 13px 16px"] {
+    padding: 11px 12px !important;
+    font-size: 12px !important;
+  }
+}
+ 
+/* ============================================================
+   DOCTORAL PAGE — DoctoralPage.tsx
+   ============================================================ */
+ 
+@media (max-width: 640px) {
+  /* Semester accordion buttons */
+  button[style*="padding: 13px 16px"] {
+    padding: 10px 12px !important;
+  }
+}
+ 
+/* ============================================================
+   OUR HISTORY PAGE — OurHistoryPage.tsx
+   ============================================================ */
+ 
+/* Two-col layout → single col */
+.history-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+ 
+@media (max-width: 900px) { .history-two-col { grid-template-columns: 1fr; gap: 40px; } }
+ 
+/* Stats 2x2 */
+.history-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--gray-200);
+}
+ 
+@media (max-width: 480px) { .history-stats-grid { gap: 14px; } }
+ 
+/* ============================================================
+   VISION MISSION PAGE — VisionMissionPage.tsx
+   ============================================================ */
+ 
+@media (max-width: 768px) {
+  /* Vision blockquote box */
+  div[style*="padding: 48px"][style*="borderLeft: \"6px solid var(--orange)\""] {
+    padding: 28px 24px !important;
+  }
+  div[style*="padding: 40px"][style*="borderLeft: \"6px solid var(--blue)\""] {
+    padding: 24px 20px !important;
+  }
+}
+ 
+@media (max-width: 640px) {
+  /* Vision text */
+  p[style*="fontStyle: \"italic\""] {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+  /* Objective numbered items */
+  div[style*="gap: 16px"][style*="padding: 24px"] {
+    padding: 16px !important;
+  }
+  div[style*="width: 40px"][style*="height: 40px"][style*="background: var(--orange)"] {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 15px !important;
+    flex-shrink: 0 !important;
+  }
+  p[style*="paddingTop: \"8px\""] {
+    font-size: 14px !important;
+    padding-top: 4px !important;
+  }
+}
+ 
+/* ============================================================
+   STUDENT AFFAIRS PAGE — StudentAffairsPage.tsx
+   ============================================================ */
+ 
+/* Two-col grid → single col */
+.student-affairs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+ 
+@media (max-width: 900px) { .student-affairs-grid { grid-template-columns: 1fr; gap: 36px; } }
+ 
+/* ============================================================
+   COMING SOON / GENERIC PAGE
+   ============================================================ */
+@media (max-width: 640px) {
+  .gd-coming-soon       { padding: 60px 0; }
+  .gd-coming-soon-title { font-size: 22px; }
+  .gd-coming-soon-body  { font-size: 14px; }
+}
+ 
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  .gd-header-fixed, .gd-footer, .gd-banner-controls { display: none !important; }
+  .gd-page-offset { padding-top: 0 !important; }
+}
+ 
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

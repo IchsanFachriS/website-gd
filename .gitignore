@@ -1,4 +1,29 @@
+# Dependensi dan hasil build
 node_modules/
-.vite/
 dist/
+.vite/
+*.tsbuildinfo
+
+# Konfigurasi lokal dan rahasia: jangan pernah masuk repo (repo ini public)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backend PHP dan admin hidup di server, berisi password database
+/server/
+config.php
+
+# Backup, database, dan log
+*.zip
+*.tar.gz
+*.sql
+*.bak
+*.log
+
+# File sistem dan editor
+.DS_Store
+.idea/
+.vscode/
+.claude/

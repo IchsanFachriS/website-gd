@@ -1,0 +1,111 @@
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.gd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+  cursor: pointer;
+  text-align: center;
+}
+.gd-btn--primary {
+  background: var(--orange);
+  color: var(--white);
+  border-color: var(--orange);
+}
+.gd-btn--primary:hover {
+  background: var(--orange-dark);
+  border-color: var(--orange-dark);
+  transform: translateY(-1px);
+}
+.gd-btn--outline {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+.gd-btn--outline:hover { background: var(--navy); color: var(--white); }
+.gd-btn--banner {
+  background: var(--white);
+  color: var(--navy);
+  border-color: var(--white);
+}
+.gd-btn--banner:hover { background: var(--orange); border-color: var(--orange); color: var(--white); }
+.gd-btn--full { width: 100%; justify-content: center; }
+
+/* ============================================================
+   PAGE HERO — for interior pages
+   ============================================================ */
+.gd-page-hero {
+  background: var(--navy);
+  padding: 60px 0 48px;
+  position: relative;
+  overflow: hidden;
+}
+.gd-page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(0,90,171,0.4) 0%, transparent 70%);
+}
+.gd-page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.gd-page-hero .gd-container { position: relative; z-index: 1; }
+.gd-page-hero-kicker {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.gd-page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.gd-page-hero-sub {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 10px;
+  max-width: 600px;
+}
+
+/* Breadcrumb */
+.gd-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.gd-breadcrumb button {
+  color: rgba(255,255,255,0.45);
+  transition: color var(--transition);
+  cursor: pointer;
+}
+.gd-breadcrumb button:hover { color: var(--orange); }
+.gd-breadcrumb span { color: rgba(255,255,255,0.25); }
