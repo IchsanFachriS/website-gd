@@ -1,0 +1,29 @@
+#!/bin/sh
+# Dijalankan oleh Cron Jobs cPanel dari branch "deploy".
+# Menyalin site/ ke public_html, hanya jika ada commit baru.
+# Tidak pernah menghapus file di server, dan tidak menyentuh .htaccess atau server/.
+set -eu
+umask 022
+
+SRC=$(cd "$(dirname "$0")" && pwd)
+DEST=${DEST:-$HOME/public_html}
+MARK="$SRC/.git/last-deployed"
+NEW=$(git -C "$SRC" rev-parse HEAD)
+
+[ "$(cat "$MARK" 2>/dev/null || true)" = "$NEW" ] && exit 0
+[ -f "$SRC/site/index.html" ] && [ -d "$DEST" ] || { echo "site/index.html atau $DEST tidak ada" >&2; exit 1; }
+
+# Pola * melewati dotfile, jadi .htaccess server aman.
+for item in "$SRC"/site/*; do
+  case "${item##*/}" in
+    index.html|server) continue ;;
+  esac
+  cp -R "$item" "$DEST/"
+done
+
+# index.html terakhir, supaya tidak pernah menunjuk ke asset yang belum tersalin.
+cp "$SRC/site/index.html" "$DEST/index.html.new"
+mv -f "$DEST/index.html.new" "$DEST/index.html"
+
+echo "$NEW" > "$MARK"
+echo "Deploy $NEW selesai"

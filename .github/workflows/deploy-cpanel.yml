@@ -1,19 +1,24 @@
-name: Deploy to cPanel
+name: Build for cPanel
+
+# FTP cPanel ITB tidak bisa dihubungi dari GitHub, jadi arahnya dibalik:
+# workflow ini menyimpan hasil build di branch "deploy", lalu Cron Jobs cPanel
+# mengambilnya dan menjalankan cpanel-deploy.sh.
 
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: deploy-cpanel
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,26 +30,27 @@ jobs:
 
       - run: npm ci
 
-      # base "/" dari .env.production; backend /server/api satu origin,
-      # jadi VITE_API_BASE_URL tidak perlu diisi.
       - name: Build (tsc + vite)
         run: npm run build
 
-      # Hanya meng-upload file yang berubah (state di server: .ftp-deploy-sync-state.json)
-      # dan hanya menghapus file yang sebelumnya di-upload oleh workflow ini.
-      - name: Upload dist/ ke cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          # .htaccess di server sudah berfungsi (bisa memuat handler PHP cPanel); jangan ditimpa
-          exclude: |
-            **/.htaccess
-            **/.git*
-            **/.git*/**
-            server/**
-            wp-*/**
+      # Riwayat branch dipertahankan supaya server hanya mengunduh yang berubah.
+      - name: Simpan hasil build ke branch deploy
+        run: |
+          out="$RUNNER_TEMP/deploy"
+          if git fetch --depth 1 origin deploy; then
+            git worktree add --detach "$out" FETCH_HEAD
+          else
+            git worktree add --detach "$out"
+            git -C "$out" checkout --orphan deploy
+          fi
+          git -C "$out" rm -rfq --ignore-unmatch .
+          mkdir -p "$out/site"
+          cp -R dist/. "$out/site/"
+          cp scripts/cpanel-deploy.sh "$out/"
+          cd "$out"
+          git add -A
+          git diff --cached --quiet && { echo "Tidak ada perubahan"; exit 0; }
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "deploy: $GITHUB_SHA"
+          git push origin HEAD:refs/heads/deploy
