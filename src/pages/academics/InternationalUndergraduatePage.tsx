@@ -1,485 +1,192 @@
 import { useState } from "react";
 import { SubNav } from "@/components/shared/SubNav";
+import { PhotoCarousel } from "@/components/shared/PhotoCarousel";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { imgUrl } from "@/utils/basePath";
 import { useLanguage } from "@/i18n";
 
-// ── Curriculum data types ──────────────────────────────────────
-interface Course { name: string; }
-interface Semester { sem: number; courses: Course[]; }
+const APPLY_URL = "https://admission.itb.ac.id/registration/international";
 
-// ── Partner universities — visual-only data (logo/accent); text from translations ──
-const PARTNERS_VISUAL = [
-  { abbr: "TUM",  logo: "img/partner/tum-germany.svg",   accent: "var(--navy)" },
-  { abbr: "TUHH", logo: "img/partner/tuhh-germany.png",  accent: "var(--blue)" },
-  { abbr: "HCU",  logo: "img/partner/hcu-germany.svg",   accent: "#0e7490" },
-  { abbr: "UTM",  logo: "img/partner/utm-malaysia.png",  accent: "#4a7c59" },
+// ── Universitas mitra: logo dan foto saja; teksnya dari terjemahan ──
+// Foto: laporan mahasiswa pertukaran (TUM, TUHH, UTM) dan dokumentasi Pramuka Field Work 2025 (HCU).
+interface PartnerVisual {
+  logo: string;
+  photo: { width: number; height: number; maxWidth: number };
+  files: string[];
+}
+const PARTNERS_VISUAL: Record<string, PartnerVisual> = {
+  TUM: {
+    logo: "img/partner/tum-germany.svg",
+    photo: { width: 780, height: 1040, maxWidth: 350 },
+    files: ["lecture-hall", "campus-sign", "arcisstrasse", "munich", "students-lake"],
+  },
+  TUHH: {
+    logo: "img/partner/tuhh-germany.png",
+    photo: { width: 1120, height: 840, maxWidth: 580 },
+    files: ["luebeck-group", "main-building", "hamburg-city-hall", "holstentor"],
+  },
+  HCU: {
+    logo: "img/partner/hcu-germany.svg",
+    photo: { width: 1200, height: 800, maxWidth: 640 },
+    files: ["group", "drone-takeoff", "ground-station", "survey-computers", "drone-check", "boat-team"],
+  },
+  UTM: {
+    logo: "img/partner/utm-malaysia.png",
+    photo: { width: 1400, height: 700, maxWidth: 720 },
+    files: ["photogrammetry-lab", "industrial-survey", "melaka", "negeri-sembilan-museum"],
+  },
+};
+
+const HIGHLIGHT_ICONS = [
+  "M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z",
+  "M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129",
+  "M9 12l2 2 4-4M12 2a10 10 0 100 20 10 10 0 000-20z",
+  "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
 ];
 
-// ── Highlights — visual-only data (color/icon); text from translations ──
-const HIGHLIGHTS_VISUAL = [
-  {
-    color: "var(--orange)",
-    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><circle cx="12" cy="12" r="10" /><path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" /></svg>),
-  },
-  {
-    color: "var(--blue)",
-    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><path strokeLinecap="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>),
-  },
-  {
-    color: "#4a7c59",
-    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><path strokeLinecap="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>),
-  },
-  {
-    color: "var(--orange)",
-    icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: "20px", height: "20px" }}><path strokeLinecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>),
-  },
-];
+interface Fact { label: string; value: string; }
+interface Semester { sem: number; courses: string[]; }
+interface Partner {
+  abbr: string; name: string; country: string; program: string; desc: string;
+  tuition: string; living: string; sample: string[]; social: string[]; cost: string;
+}
 
-// ── Semester accordion ────────────────────────────────────────
+function Chevron() {
+  return (
+    <svg className="iup-chevron" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+      <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ArrowRight() {
+  return (
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+    </svg>
+  );
+}
+
+function SectionHead({ kicker, title }: { kicker: string; title: string }) {
+  return (
+    <>
+      <p className="gd-section-kicker">{kicker}</p>
+      <h2 className="gd-section-title">{title}</h2>
+      <div className="gd-section-divider" />
+    </>
+  );
+}
+
+function Facts({ items }: { items: Fact[] }) {
+  return (
+    <dl className="iup-facts">
+      {items.map((item) => (
+        <div key={item.label}>
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function SemesterRow({ semester }: { semester: Semester }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(semester.sem === 1);
-  const isTpb = semester.sem <= 1;
-
   return (
-    <div style={{ overflow: "hidden",
-      boxShadow: "var(--shadow-sm)",
-      marginBottom: "10px",
-      background: "var(--white)",
-    }}>
-      <button
-        onClick={() => setOpen(!open)}
-        style={{
-          display: "flex", width: "100%", alignItems: "center",
-          padding: "14px 16px",
-          background: open ? "var(--off-white)" : "var(--white)",
-          cursor: "pointer", gap: "12px", border: "none",
-          transition: "background 0.2s",
-        }}
-      >
-        <div style={{ borderRadius: "50%",
-          flexShrink: 0, width: "32px", height: "32px",
-          background: isTpb ? "var(--navy)" : "var(--orange)",
-          color: "var(--white)", fontFamily: "var(--font-body)",
-          fontSize: "14px", fontWeight: 700,
-          display: "flex", alignItems: "center", justifyContent: "center",
-        }}>
-          {semester.sem}
-        </div>
-        <div style={{ flex: 1, textAlign: "left" as const, display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--navy)", whiteSpace: "nowrap" as const }}>
-            {t("academics.tableLabels.semester")} {semester.sem}
-          </span>
-          {isTpb && (
-            <span style={{ 
-              fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700,
-              background: "var(--navy)", color: "var(--white)",
-              padding: "2px 6px", flexShrink: 0,
-            }}>{t("academics.tableLabels.tpb")}</span>
-          )}
-        </div>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: isTpb ? "var(--navy)" : "var(--orange)", marginRight: "8px", flexShrink: 0 }}>
-          {semester.courses.length} {t("academics.iup.curriculum.coursesLabel")}
+    <div className="iup-acc">
+      <button type="button" className="iup-sem-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="iup-num">{semester.sem}</span>
+        <span className="iup-sem-name">
+          {t("academics.tableLabels.semester")} {semester.sem}
+          {semester.sem === 1 && <span className="iup-tag">{t("academics.tableLabels.tpb")}</span>}
         </span>
-        <svg viewBox="0 0 12 8" fill="none" style={{
-          width: "11px", height: "8px", color: "var(--gray-600)",
-          transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s", flexShrink: 0,
-        }}>
-          <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+        <span className="iup-sem-count">{semester.courses.length} {t("academics.iup.curriculum.coursesLabel")}</span>
+        <Chevron />
       </button>
       {open && (
-        <div style={{ }}>
-          {semester.courses.map((c, i) => (
-            <div key={i} style={{
-              display: "flex", alignItems: "center", padding: "10px 16px 10px 60px",
-              
-              background: i % 2 === 0 ? "var(--white)" : "var(--off-white)", gap: "10px",
-            }}>
-              <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", fontWeight: 500 }}>{c.name}</span>
-            </div>
-          ))}
-        </div>
+        <ul className="iup-courses">
+          {semester.courses.map((name) => <li key={name}>{name}</li>)}
+        </ul>
       )}
     </div>
   );
 }
 
-// ── Partner Logo ──────────────────────────────────────────────
-interface PartnerItem {
-  abbr: string; name: string; country: string; program: string; desc: string;
-  tuition: string; living: string; sample: string[]; social: string[]; cost: string;
-  logo: string; accent: string;
-}
-
-function PartnerLogo({ partner }: { partner: PartnerItem }) {
-  const [imgError, setImgError] = useState(false);
-  return (
-    <div style={{
-      width: "72px", height: "48px",
-      display: "flex", alignItems: "center", justifyContent: "center",
-      background: "var(--white)", boxShadow: "var(--shadow-sm)",
-      borderRadius: "2px", overflow: "hidden", flexShrink: 0,
-    }}>
-      {!imgError ? (
-        <img src={imgUrl(partner.logo)} alt={`${partner.abbr} logo`}
-          onError={() => setImgError(true)}
-          style={{ maxWidth: "60px", maxHeight: "38px", objectFit: "contain" }} />
-      ) : (
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 800, color: partner.accent, letterSpacing: "0.04em", textAlign: "center" as const, lineHeight: 1.2, padding: "4px" }}>{partner.abbr}</span>
-      )}
-    </div>
-  );
-}
-
-// ── Partner card ──────────────────────────────────────────────
-function PartnerCard({ partner }: { partner: PartnerItem }) {
-  const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div style={{ overflow: "hidden", boxShadow: "var(--shadow-sm)", background: "var(--white)" }}>
-      <button
-        onClick={() => setOpen(!open)}
-        style={{ display: "flex", width: "100%", alignItems: "flex-start", padding: "20px", background: "none", border: "none", cursor: "pointer", gap: "14px", textAlign: "left" as const }}
-      >
-        <PartnerLogo partner={partner} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: partner.accent, marginBottom: "3px" }}>
-            {partner.country}, {partner.program}
-          </div>
-          <div style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--navy)", lineHeight: 1.3, marginBottom: "6px" }}>
-            {partner.name}
-          </div>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{partner.desc}</p>
-        </div>
-        <div style={{ flexShrink: 0, display: "flex", flexDirection: "column" as const, gap: "4px", alignItems: "flex-end", minWidth: "70px" }}>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", whiteSpace: "nowrap" as const }}>
-            {t("academics.iup.partners.tuitionLabel")} <span style={{ color: partner.accent }}>{partner.tuition}</span>
-          </span>
-          <svg viewBox="0 0 12 8" fill="none" style={{ width: "11px", height: "8px", color: "var(--gray-600)", transform: open ? "rotate(180deg)" : "none", transition: "transform 0.2s", marginTop: "4px" }}>
-            <path d="M1 1l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
-      </button>
-
-      {open && (
-        <div className="partner-detail-grid" style={{ 
-          
-          padding: "20px", background: "var(--off-white)",
-          display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "20px",
-        }}>
-          <div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.sampleCourses")}</p>
-            {partner.sample.map((s, i) => (
-              <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", lineHeight: 1.5 }}>{s}</span>
-              </div>
-            ))}
-          </div>
-          <div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.lifeKicker")}</p>
-            {partner.social.map((s, i) => (
-              <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "8px" }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", lineHeight: 1.5 }}>{s}</span>
-              </div>
-            ))}
-          </div>
-          <div>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: partner.accent, marginBottom: "12px" }}>{t("academics.iup.partners.costKicker")}</p>
-            <div style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "12px 14px", marginBottom: "10px" }}>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", fontWeight: 700, marginBottom: "4px" }}>{t("academics.iup.partners.estimated")} {partner.living}</p>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", lineHeight: 1.5 }}>{partner.cost}</p>
-            </div>
-            <div style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "12px 14px" }}>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--gray-600)", marginBottom: "4px" }}>{t("academics.iup.partners.exchangeTiming")}</p>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--navy)", fontWeight: 600 }}>{t("academics.iup.partners.semester78")}</p>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ── Admission Timeline ────────────────────────────────────────
-function AdmissionTimeline() {
+function PartnerCard({ partner }: { partner: Partner }) {
   const { t, tr } = useLanguage();
-  const ADMISSION_STEPS = tr<{ step: string; label: string }[]>("academics.iup.timeline.steps", []);
-  const BATCH_SCHEDULE = tr<{ activity: string; date: string }[]>("academics.iup.timeline.schedule", []);
+  const [open, setOpen] = useState(false);
+  const visual = PARTNERS_VISUAL[partner.abbr];
+  const captions = tr<string[]>(`academics.iup.partners.photoCaptions.${partner.abbr}`, []);
+  const photos = visual.files.map((file, i) => ({
+    src: `img/iup/${partner.abbr.toLowerCase()}/${file}.jpg`,
+    caption: captions[i] ?? partner.name,
+  }));
+
   return (
-    <div className="iup-timeline-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
-      {/* Left: steps */}
-      <div>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "24px" }}>
-          {t("academics.iup.timeline.selectionKicker")}
-        </p>
-        <div style={{ position: "relative" }}>
-          {ADMISSION_STEPS.map((item, i) => (
-            <div key={i} style={{ display: "flex", alignItems: "flex-start", position: "relative" }}>
-              <div style={{ flexShrink: 0, width: "78px", fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--blue)", letterSpacing: "0.06em", paddingTop: "14px", paddingBottom: "14px", lineHeight: 1.2 }}>
-                {item.step}
-              </div>
-              <div style={{ flex: 1, paddingLeft: "14px", paddingTop: "12px", paddingBottom: "12px",  }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--navy)", fontWeight: 500, lineHeight: 1.5 }}>{item.label}</span>
-              </div>
+    <div className="iup-acc">
+      <button type="button" className="iup-partner-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="iup-partner-logo"><img src={imgUrl(visual.logo)} alt={`${partner.abbr} logo`} /></span>
+        <span className="iup-partner-info">
+          <span className="iup-partner-program">{partner.country}, {partner.program}</span>
+          <span className="iup-partner-name">{partner.name}</span>
+          <span className="iup-partner-desc">{partner.desc}</span>
+        </span>
+        <span className="iup-partner-tuition">{t("academics.iup.partners.tuitionLabel")} <strong>{partner.tuition}</strong></span>
+        <Chevron />
+      </button>
+
+      {open && (
+        <div className="iup-partner-body">
+          <PhotoCarousel
+            photos={photos}
+            {...visual.photo}
+            label={`${t("academics.iup.partners.photosLabel")} ${partner.name}`}
+            prevLabel={t("academics.iup.partners.prevPhoto")}
+            nextLabel={t("academics.iup.partners.nextPhoto")}
+          />
+          <div className="iup-partner-cols">
+            <div>
+              <h4>{t("academics.iup.partners.sampleCourses")}</h4>
+              <ul>{partner.sample.map((s) => <li key={s}>{s}</li>)}</ul>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Right: batch schedule */}
-      <div>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "16px" }}>
-          {t("academics.iup.timeline.batchKicker")}
-        </p>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "var(--navy)", padding: "6px 14px", marginBottom: "16px" }}>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.iup.timeline.batchLabel")}</span>
-          <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 800, color: "var(--white)" }}>3, 2026</span>
-        </div>
-        <div style={{ boxShadow: "var(--shadow-sm)", overflow: "hidden" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", background: "var(--navy)", padding: "10px 14px" }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)" }}>{t("academics.iup.timeline.activityHeader")}</span>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.8)", textAlign: "right" as const }}>{t("academics.iup.timeline.dateHeader")}</span>
+            <div>
+              <h4>{t("academics.iup.partners.lifeKicker")}</h4>
+              <ul>{partner.social.map((s) => <li key={s}>{s}</li>)}</ul>
+            </div>
+            <div>
+              <h4>{t("academics.iup.partners.costKicker")}</h4>
+              <ul>
+                <li><strong>{t("academics.iup.partners.estimated")} {partner.living}</strong></li>
+                <li>{partner.cost}</li>
+              </ul>
+              <h4>{t("academics.iup.partners.exchangeTiming")}</h4>
+              <ul><li>{t("academics.iup.partners.semester78")}</li></ul>
+            </div>
           </div>
-          {BATCH_SCHEDULE.map((row, i) => {
-            const isLast = i === BATCH_SCHEDULE.length - 1;
-            const isSecondLast = i === BATCH_SCHEDULE.length - 2;
-            const isHighlighted = isLast || isSecondLast;
-            return (
-              <div key={i} style={{
-                display: "grid", gridTemplateColumns: "1fr auto",
-                padding: "10px 14px",
-                background: isHighlighted ? "rgba(253,83,8,0.04)" : i % 2 === 0 ? "var(--white)" : "var(--off-white)",
-                
-                gap: "10px", alignItems: "center",
-              }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: isHighlighted ? "var(--navy)" : "var(--gray-600)", fontWeight: isHighlighted ? 600 : 400, lineHeight: 1.4 }}>{row.activity}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: isHighlighted ? "var(--orange)" : "var(--navy)", whiteSpace: "nowrap" as const, textAlign: "right" as const }}>{row.date}</span>
-              </div>
-            );
-          })}
         </div>
-        <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", fontStyle: "italic" as const, marginTop: "10px", lineHeight: 1.6 }}>
-          {t("academics.iup.timeline.note")}
-        </p>
-      </div>
+      )}
     </div>
   );
 }
 
-// ── Partner logo strip inline component ──────────────────────
-function PartnerLogoItem({ p }: { p: PartnerItem }) {
-  const [logoError, setLogoError] = useState(false);
-  return (
-    <div style={{ background: "var(--white)", display: "flex", flexDirection: "column" as const, alignItems: "center", justifyContent: "center", gap: "10px", padding: "18px 12px" }}>
-      <div style={{ width: "72px", height: "48px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {!logoError ? (
-          <img src={imgUrl(p.logo)} alt={`${p.abbr} logo`} onError={() => setLogoError(true)} style={{ maxWidth: "72px", maxHeight: "48px", objectFit: "contain" }} />
-        ) : (
-          <div style={{ width: "72px", height: "48px", background: "var(--off-white)", border: "1px dashed var(--gray-200)", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "2px" }}>
-            <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 800, color: p.accent, letterSpacing: "0.04em" }}>{p.abbr}</span>
-          </div>
-        )}
-      </div>
-      <div style={{ textAlign: "center" as const }}>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: p.accent, display: "block", letterSpacing: "0.08em" }}>{p.abbr}</span>
-        <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", display: "block", marginTop: "2px" }}>{p.country}</span>
-      </div>
-    </div>
-  );
-}
-
-// ── Main Page ─────────────────────────────────────────────────
 export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
   const { t, tr } = useLanguage();
 
-  const SUB_TABS = [
-    { id: "overview",   label: t("academics.iup.subNav.overview") },
-    { id: "timeline",   label: t("academics.iup.subNav.timeline") },
-    { id: "tuition",    label: t("academics.iup.subNav.tuition") },
-    { id: "admission",  label: t("academics.iup.subNav.admission") },
-    { id: "partners",   label: t("academics.iup.subNav.partners") },
-    { id: "learning",   label: t("academics.iup.subNav.learning") },
-    { id: "curriculum", label: t("academics.iup.subNav.curriculum") },
+  const SUB_TABS = ["overview", "timeline", "tuition", "admission", "partners", "learning", "curriculum"]
+    .map((id) => ({ id, label: t(`academics.iup.subNav.${id}`) }));
+
+  const tuitionHeaders = tr<string[]>("academics.iup.tuition.headers", []);
+  const partners = tr<Partner[]>("academics.iup.partners.list", []);
+  const downloads = tr<{ label: string }[]>("academics.iup.admission.downloads", []);
+  const DOWNLOAD_URLS = [
+    "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/Geodesy-Handbook.pdf",
+    "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf",
   ];
 
-  const HIGHLIGHTS = HIGHLIGHTS_VISUAL.map((v, i) => ({
-    ...v,
-    title: t(`academics.iup.overview.highlights.${i}.title`),
-    desc: t(`academics.iup.overview.highlights.${i}.desc`),
-  }));
-
-  const rawSemesters = tr<{ sem: number; courses: string[] }[]>("academics.iup.curriculum.semesters", []);
-  const SEMESTERS: Semester[] = rawSemesters.map((s) => ({ sem: s.sem, courses: s.courses.map((name) => ({ name })) }));
-
-  const rawPartners = tr<{ abbr: string; name: string; country: string; program: string; desc: string; tuition: string; living: string; sample: string[]; social: string[]; cost: string }[]>("academics.iup.partners.list", []);
-  const PARTNERS: PartnerItem[] = rawPartners.map((p, i) => ({ ...p, ...PARTNERS_VISUAL[i] }));
-
-  const ADMISSION_REQS = tr<{ label: string; value: string }[]>("academics.iup.admission.reqs", []);
-  const FIELD_COURSES = tr<{ title: string; items: string[] }[]>("academics.iup.learning.fieldCourses", []);
-
   return (
-    <div style={{ fontFamily: "var(--font-body)" }}>
-
-      {/* ── All responsive overrides via <style> ── */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        /* Two-col → single col at 900px */
-        .iup-two-col {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 60px;
-          align-items: start;
-        }
-        @media (max-width: 900px) {
-          .iup-two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
-        }
-
-        /* Stat strip 4-col → 2-col */
-        .iup-stat-strip {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0;
-          background: var(--white);
-          box-shadow: var(--shadow-sm);
-          margin-bottom: 48px;
-        }
-        @media (max-width: 640px) {
-          .iup-stat-strip { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        /* Partner logo strip 4-col → 2-col */
-        .iup-partner-logo-strip {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0;
-          background: var(--white);
-          box-shadow: var(--shadow-sm);
-          margin-bottom: 28px;
-        }
-        @media (max-width: 640px) {
-          .iup-partner-logo-strip { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        /* Partner detail 3-col → 1-col */
-        .partner-detail-grid {
-          display: grid !important;
-          grid-template-columns: 1fr 1fr 1fr !important;
-          gap: 20px !important;
-        }
-        @media (max-width: 768px) {
-          .partner-detail-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
-        }
-
-        /* Admission timeline 2-col → single col */
-        .iup-timeline-grid {
-          display: grid !important;
-          grid-template-columns: 1fr 1fr !important;
-          gap: 56px !important;
-          align-items: start;
-        }
-        @media (max-width: 900px) {
-          .iup-timeline-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-        }
-
-        /* Curriculum credit strip 4-col → 2-col */
-        .iup-credit-strip {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0;
-          background: var(--white);
-          box-shadow: var(--shadow-sm);
-          margin-bottom: 28px;
-        }
-        @media (max-width: 640px) {
-          .iup-credit-strip { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        /* Admission req rows */
-        .iup-req-row {
-          display: flex;
-          gap: 0;
-          background: var(--white);
-          box-shadow: var(--shadow-sm);
-          overflow: hidden;
-        }
-        .iup-req-label {
-          flex-shrink: 0;
-          background: var(--navy);
-          color: var(--white);
-          font-family: var(--font-body);
-          font-size: 14px;
-          font-weight: 700;
-          padding: 14px 14px;
-          display: flex;
-          align-items: center;
-          min-width: 110px;
-          justify-content: center;
-          text-align: center;
-          line-height: 1.4;
-        }
-        .iup-req-value {
-          padding: 14px 16px;
-          display: flex;
-          align-items: center;
-          font-family: var(--font-body);
-          font-size: 15px;
-          color: var(--navy);
-          font-weight: 500;
-          line-height: 1.5;
-        }
-        @media (max-width: 480px) {
-          .iup-req-label { min-width: 88px; font-size: 14px; padding: 10px 10px; }
-          .iup-req-value { font-size: 14px; padding: 12px 12px; }
-        }
-
-        /* Batch schedule: wrap date on tiny screens */
-        .iup-schedule-row {
-          display: grid;
-          grid-template-columns: 1fr auto;
-          padding: 10px 14px;
-          gap: 10px;
-          align-items: center;
-        }
-        @media (max-width: 420px) {
-          .iup-schedule-row { grid-template-columns: 1fr; gap: 3px; }
-          .iup-schedule-date { text-align: left !important; font-size: 14px !important; }
-        }
-
-        /* Tuition table overflow */
-        .iup-tuition-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-        /* Career grid */
-        .iup-career-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0;
-          background: var(--white);
-          box-shadow: var(--shadow-sm);
-        }
-        @media (max-width: 1024px) {
-          .iup-career-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 640px) {
-          .iup-career-grid { grid-template-columns: 1fr; }
-        }
-
-        /* Download buttons wrap */
-        .iup-downloads { display: flex; gap: 10px; flex-wrap: wrap; }
-
-        /* CTA banner responsive */
-        .iup-cta-banner { padding: 40px 48px; }
-        @media (max-width: 768px) {
-          .iup-cta-banner { padding: 24px 20px !important; }
-          .iup-cta-banner-label { font-size: 14px !important; }
-          .iup-cta-banner-title { font-size: 16px !important; }
-          .iup-cta-banner-btn { font-size: 14px !important; padding: 13px 22px !important; }
-        }
-      ` }} />
-
-      {/* ── Breadcrumb ── */}
+    <div className="iup">
       <Breadcrumb
         items={[
           { label: t("academics.iup.kicker"), page: "academics" },
@@ -495,196 +202,119 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
       <SubNav tabs={SUB_TABS} prefix="iup-" />
 
-      {/* ════════════════════════════════
-          1. OVERVIEW
-      ════════════════════════════════ */}
+      {/* 1. Ringkasan */}
       <section id="iup-overview" className="gd-page-section">
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.iup.overview.kicker")}</p>
-          <h2 className="gd-section-title">{t("academics.iup.overview.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="iup-stat-strip">
-            {(tr<{ label: string; value: string }[]>("academics.iup.overview.stats", [])).map((item) => (
-              <div key={item.label} style={{ background: "var(--white)", padding: "22px 12px", textAlign: "center" as const }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 2.2vw, 16px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "5px" }}>{item.value}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--gray-600)" }}>{item.label}</span>
-              </div>
-            ))}
+          <SectionHead kicker={t("academics.iup.overview.kicker")} title={t("academics.iup.overview.title")} />
+          <div className="iup-two iup-intro">
+            <p className="iup-text">{t("academics.iup.overview.bodyPre")}</p>
+            <p className="iup-text">{t("academics.iup.overview.bodyPost")}</p>
           </div>
 
-          {/* ── Apply Now CTA banner — ENLARGED for desktop ── */}
-          <div className="iup-cta-banner" style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "24px",
-            
-            background: "var(--navy)",
-            marginBottom: "40px",
-            flexWrap: "wrap" as const,
-          }}>
-            <div style={{ flex: 1, minWidth: "200px" }}>
-              <p className="iup-cta-banner-label" style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "6px" }}>
-                {t("academics.iup.overview.batchBanner.label")}
-              </p>
-              <p className="iup-cta-banner-title" style={{ fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3 }}>
-                {t("academics.iup.overview.batchBanner.title")}
-              </p>
-            </div>
-            <button
-              className="gd-pill gd-pill--orange iup-cta-banner-btn"
-              onClick={() => {
-                window.open("https://admission.itb.ac.id/registration/international", "_blank", "noreferrer");
-              }}
+          <Facts items={tr<Fact[]>("academics.iup.overview.stats", [])} />
 
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-                fontFamily: "var(--font-body)",
-                fontSize: "16px",
-                fontWeight: 700,
-                padding: "16px 34px",
-                flexShrink: 0,
-              }}
-            >
-              {t("academics.iup.overview.batchBanner.btn")}
-              <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "16px", height: "16px" }}>
-                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
-            </button>
-          </div>
-
-          <div className="iup-two-col">
+          <div className="iup-banner">
             <div>
-              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
-                {t("academics.iup.overview.bodyPre")}
-              </p>
-              <p style={{ fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "16px", fontFamily: "var(--font-body)" }}>
-                {t("academics.iup.overview.bodyPost")}
-              </p>
+              <p className="iup-banner-label">{t("academics.iup.overview.batchBanner.label")}</p>
+              <p className="iup-banner-title">{t("academics.iup.overview.batchBanner.title")}</p>
             </div>
-            <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-              {HIGHLIGHTS.map((h) => (
-                <div key={h.title} style={{ overflow: "hidden", display: "flex", gap: "14px", alignItems: "flex-start", background: "var(--off-white)", boxShadow: "var(--shadow-sm)", padding: "16px 18px" }}>
-                  <div style={{ flexShrink: 0, color: h.color, marginTop: "2px" }}>{h.icon}</div>
-                  <div>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{h.title}</strong>
-                    <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", lineHeight: 1.65, color: "var(--gray-600)", margin: 0 }}>{h.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <a href={APPLY_URL} target="_blank" rel="noreferrer" className="gd-pill gd-pill--orange iup-apply">
+              {t("academics.iup.overview.batchBanner.btn")} <ArrowRight />
+            </a>
           </div>
+
+          <ul className="iup-highlights">
+            {tr<{ title: string; desc: string }[]>("academics.iup.overview.highlights", []).map((h, i) => (
+              <li key={h.title}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={HIGHLIGHT_ICONS[i]} /></svg>
+                <div>
+                  <h3>{h.title}</h3>
+                  <p>{h.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          2. ADMISSION TIMELINE
-      ════════════════════════════════ */}
+      {/* 2. Jadwal seleksi */}
       <section id="iup-timeline" className="gd-page-section-alt">
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.iup.timeline.kicker")}</p>
-          <h2 className="gd-section-title">{t("academics.iup.timeline.title")}</h2>
-          <div className="gd-section-divider" />
-          <AdmissionTimeline />
+          <SectionHead kicker={t("academics.iup.timeline.kicker")} title={t("academics.iup.timeline.title")} />
+          <div className="iup-two iup-timeline">
+            <div>
+              <h3 className="iup-subhead">{t("academics.iup.timeline.selectionKicker")}</h3>
+              <ol className="iup-steps">
+                {tr<{ step: string; label: string }[]>("academics.iup.timeline.steps", []).map((s) => (
+                  <li key={s.step}><span>{s.step}</span>{s.label}</li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h3 className="iup-subhead">
+                {t("academics.iup.timeline.batchKicker")}
+                <span>{t("academics.iup.timeline.batchLabel")} 3, 2026</span>
+              </h3>
+              <table className="iup-table iup-table--dates">
+                <thead>
+                  <tr><th>{t("academics.iup.timeline.activityHeader")}</th><th>{t("academics.iup.timeline.dateHeader")}</th></tr>
+                </thead>
+                <tbody>
+                  {tr<{ activity: string; date: string }[]>("academics.iup.timeline.schedule", []).map((row) => (
+                    <tr key={row.activity}><td>{row.activity}</td><td>{row.date}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="iup-note">{t("academics.iup.timeline.note")}</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          3. TUITION
-      ════════════════════════════════ */}
+      {/* 3. Biaya */}
       <section id="iup-tuition" className="gd-page-section">
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.iup.tuition.kicker")}</p>
-          <h2 className="gd-section-title">{t("academics.iup.tuition.title")}</h2>
-          <div className="gd-section-divider" />
-
-
-          <div className="iup-tuition-scroll" style={{ marginBottom: "12px" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "460px" }}>
-              <thead>
-                <tr style={{ background: "var(--navy)" }}>
-                  {(tr<string[]>("academics.iup.tuition.headers", [])).map((h) => (
-                    <th key={h} style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "rgba(255,255,255,0.7)", padding: "14px 16px", textAlign: "left" as const, borderBottom: "2px solid var(--orange)" }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {(tr<string[][]>("academics.iup.tuition.rows", [])).map((row, ri) => (
-                  <tr key={ri} style={{ background: "var(--white)" }}>
-                    {row.map((cell, ci) => (
-                      <td key={ci} style={{ fontFamily: "var(--font-body)", fontSize: ci < 2 ? "14px" : "15px", fontWeight: ci === 1 ? 400 : 700, color: ci === 1 ? "var(--gray-600)" : "var(--navy)", padding: "18px 16px",  }}>{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", fontStyle: "italic" as const, marginTop: "8px" }}>
-            {t("academics.iup.tuition.note")}
-          </p>
+          <SectionHead kicker={t("academics.iup.tuition.kicker")} title={t("academics.iup.tuition.title")} />
+          <table className="iup-table iup-table--tuition">
+            <thead>
+              <tr>{tuitionHeaders.map((h) => <th key={h}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {tr<string[][]>("academics.iup.tuition.rows", []).map((row) => (
+                <tr key={row[0]}>{row.map((cell, i) => <td key={cell} data-label={tuitionHeaders[i]}>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="iup-note">{t("academics.iup.tuition.note")}</p>
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          4. ADMISSION
-      ════════════════════════════════ */}
+      {/* 4. Syarat pendaftaran */}
       <section id="iup-admission" className="gd-page-section-alt">
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.iup.admission.kicker")}</p>
-          <h2 className="gd-section-title">{t("academics.iup.admission.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="iup-two-col">
-            {/* Requirements list */}
-            <div>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
-                {t("academics.iup.admission.body")}
-              </p>
-              <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-                {ADMISSION_REQS.map((r, i) => (
-                  <div key={i} className="iup-req-row">
-                    <div className="iup-req-label">{r.label}</div>
-                    <div className="iup-req-value">{r.value}</div>
-                  </div>
-                ))}
+          <SectionHead kicker={t("academics.iup.admission.kicker")} title={t("academics.iup.admission.title")} />
+          <p className="iup-text iup-lead">{t("academics.iup.admission.body")}</p>
+          <div className="iup-admission">
+            <dl className="iup-reqs">
+              {tr<Fact[]>("academics.iup.admission.reqs", []).map((r) => (
+                <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>
+              ))}
+            </dl>
+            <div className="iup-side">
+              <div className="iup-cta">
+                <p className="iup-banner-label">{t("academics.iup.admission.ctaKicker")}</p>
+                <h3>{t("academics.iup.admission.ctaTitle")}</h3>
+                <p>{t("academics.iup.admission.ctaBody")}</p>
+                <a href={APPLY_URL} target="_blank" rel="noreferrer" className="gd-pill gd-pill--orange iup-apply">
+                  {t("academics.iup.admission.ctaBtn")} <ArrowRight />
+                </a>
               </div>
-            </div>
-
-            {/* CTA box */}
-            <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
-              <div style={{ background: "var(--navy)", padding: "32px", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, backgroundImage: `url("data:Image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cg stroke='rgba(255%2C255%2C255%2C0.065)' stroke-width='1' fill='none'%3E%3Cpath d='M-20%2C320 Q80%2C275 180%2C295 Q280%2C315 380%2C270 Q480%2C225 580%2C250 Q650%2C265 720%2C240'/%3E%3Cpath d='M-20%2C290 Q80%2C242 180%2C264 Q280%2C286 380%2C238 Q480%2C190 580%2C216 Q650%2C233 720%2C206'/%3E%3Cpath d='M-20%2C260 Q80%2C209 180%2C233 Q280%2C257 380%2C206 Q480%2C155 580%2C182 Q650%2C200 720%2C172'/%3E%3Cpath d='M-20%2C230 Q80%2C176 180%2C202 Q280%2C228 380%2C174 Q480%2C120 580%2C148 Q650%2C168 720%2C138'/%3E%3Cpath d='M-20%2C200 Q80%2C143 180%2C171 Q280%2C199 380%2C142 Q480%2C85 580%2C114 Q650%2C136 720%2C104'/%3E%3Cpath d='M-20%2C170 Q80%2C110 180%2C140 Q280%2C170 380%2C110 Q480%2C50 580%2C80 Q650%2C104 720%2C70'/%3E%3C/g%3E%3C/svg%3E")`, backgroundSize: "700px 400px", pointerEvents: "none" }} />
-                <div style={{ position: "relative", zIndex: 1 }}>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.iup.admission.ctaKicker")}</p>
-                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.iup.admission.ctaTitle")}</h3>
-                  <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.75, color: "rgba(255,255,255,0.8)", marginBottom: "22px" }}>
-                    {t("academics.iup.admission.ctaBody")}
-                  </p>
-                  <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
-                    <a href="https://admission.itb.ac.id/registration/international" target="_blank" rel="noreferrer"
-                      className="gd-pill gd-pill--orange"
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, padding: "14px 16px" }}>
-                      {t("academics.iup.admission.ctaBtn")}
-                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px", flexShrink: 0, marginLeft: "8px" }}><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Downloads */}
-              <div style={{ overflow: "hidden", background: "var(--white)", boxShadow: "var(--shadow-sm)", padding: "18px" }}>
-                <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--blue)", marginBottom: "10px" }}>{t("academics.iup.admission.downloadsKicker")}</p>
-                <div className="iup-downloads">
-                  {[
-                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/Geodesy-Handbook.pdf", label: t("academics.iup.admission.downloads.0.label") },
-                    { href: "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf", label: t("academics.iup.admission.downloads.1.label") },
-                  ].map((dl) => (
-                    <a key={dl.label} href={dl.href} target="_blank" rel="noreferrer"
-                      className="gd-pill gd-pill--soft"
-                      style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, boxShadow: "var(--shadow-sm)", padding: "6px 10px" }}>
-                      <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "14px", height: "14px" }}><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
+              <div className="iup-downloads">
+                <h3>{t("academics.iup.admission.downloadsKicker")}</h3>
+                <div>
+                  {downloads.map((dl, i) => (
+                    <a key={dl.label} href={DOWNLOAD_URLS[i]} target="_blank" rel="noreferrer" className="gd-pill gd-pill--soft iup-apply">
+                      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
                       {dl.label}
                     </a>
                   ))}
@@ -695,111 +325,69 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          5. INTERNATIONAL PARTNERS
-      ════════════════════════════════ */}
+      {/* 5. Universitas mitra */}
       <section id="iup-partners" className="gd-page-section">
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.iup.partners.kicker")}</p>
-          <h2 className="gd-section-title">{t("academics.iup.partners.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="iup-partner-logo-strip">
-            {PARTNERS.map((p) => <PartnerLogoItem key={p.abbr} p={p} />)}
-          </div>
-
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "8px", maxWidth: "720px" }}>
-            {t("academics.iup.partners.body")}
-          </p>
-
-          <div style={{ display: "flex", flexDirection: "column" as const, gap: "8px" }}>
-            {PARTNERS.map((p) => <PartnerCard key={p.abbr} partner={p} />)}
+          <SectionHead kicker={t("academics.iup.partners.kicker")} title={t("academics.iup.partners.title")} />
+          <p className="iup-text iup-lead">{t("academics.iup.partners.body")}</p>
+          <ul className="iup-logos">
+            {partners.map((p) => (
+              <li key={p.abbr}>
+                <img src={imgUrl(PARTNERS_VISUAL[p.abbr].logo)} alt="" />
+                <strong>{p.abbr}</strong>
+                <span>{p.country}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="iup-acc-list">
+            {partners.map((p) => <PartnerCard key={p.abbr} partner={p} />)}
           </div>
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          6. LEARNING EXPERIENCE
-      ════════════════════════════════ */}
+      {/* 6. Pengalaman belajar */}
       <section id="iup-learning" className="gd-page-section-alt">
         <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.iup.learning.kicker")}</p>
-          <h2 className="gd-section-title">{t("academics.iup.learning.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <div className="iup-two-col">
-            <div>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.85, color: "var(--gray-600)", marginBottom: "24px" }}>
-                {t("academics.iup.learning.body")}
-              </p>
-              {(tr<{ title: string; desc: string }[]>("academics.iup.learning.methods", [])).map((item, i) => (
-                <div key={i} style={{ display: "flex", gap: "14px", alignItems: "flex-start", padding: "16px 0",  }}>
-                  <div style={{ borderRadius: "50%", flexShrink: 0, width: "32px", height: "32px", background: "var(--orange)", color: "var(--white)", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
-                  <div>
-                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "4px" }}>{item.title}</strong>
-                    <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.7, color: "var(--gray-600)" }}>{item.desc}</p>
-                  </div>
+          <SectionHead kicker={t("academics.iup.learning.kicker")} title={t("academics.iup.learning.title")} />
+          <p className="iup-text iup-lead">{t("academics.iup.learning.body")}</p>
+          <ol className="iup-methods">
+            {tr<{ title: string; desc: string }[]>("academics.iup.learning.methods", []).map((m, i) => (
+              <li key={m.title}>
+                <span className="iup-num">{i + 1}</span>
+                <div>
+                  <h3>{m.title}</h3>
+                  <p>{m.desc}</p>
                 </div>
-              ))}
-            </div>
-
-            <div>
-              <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 700, color: "var(--orange)", marginBottom: "14px" }}>{t("academics.iup.learning.fieldCoursesKicker")}</div>
-              {FIELD_COURSES.map((fc, i) => (
-                <div key={i} style={{ overflow: "hidden", background: "var(--off-white)", boxShadow: "var(--shadow-sm)", padding: "16px 18px", marginBottom: "8px" }}>
-                  <strong style={{ fontFamily: "var(--font-body)", fontSize: "15px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "10px" }}>{fc.title}</strong>
-                  {fc.items.map((item, j) => (
-                    <div key={j} style={{ display: "flex", gap: "8px", alignItems: "flex-start", marginBottom: "6px" }}>
-                      <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", lineHeight: 1.5 }}>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          7. CURRICULUM
-      ════════════════════════════════ */}
-      <section id="iup-curriculum" className="gd-page-section">
-        <div className="gd-container">
-          <p className="gd-section-kicker">{t("academics.iup.curriculum.kicker")}</p>
-          <h2 className="gd-section-title">{t("academics.iup.curriculum.title")}</h2>
-          <div className="gd-section-divider" />
-
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "12px", maxWidth: "720px" }}>
-            {t("academics.iup.curriculum.body")}
-          </p>
-
-          <div className="iup-credit-strip">
-            {(tr<{ label: string; value: string }[]>("academics.iup.curriculum.credits", [])).map((item) => (
-              <div key={item.label} style={{ background: "var(--white)", padding: "14px 10px", textAlign: "center" as const }}>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 2.2vw, 14px)", fontWeight: 700, color: "var(--orange)", display: "block", marginBottom: "4px" }}>{item.value}</span>
-                <span style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)" }}>{item.label}</span>
+              </li>
+            ))}
+          </ol>
+          <h3 className="iup-subhead">{t("academics.iup.learning.fieldCoursesKicker")}</h3>
+          <div className="iup-fields">
+            {tr<{ title: string; items: string[] }[]>("academics.iup.learning.fieldCourses", []).map((fc) => (
+              <div key={fc.title}>
+                <h4>{fc.title}</h4>
+                <ul>{fc.items.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
             ))}
           </div>
-
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--gray-600)", fontStyle: "italic" as const, marginBottom: "20px", maxWidth: "720px" }}>
-            {t("academics.iup.curriculum.note")}
-          </p>
-
-          <div style={{ display: "flex", flexDirection: "column" as const }}>
-            {SEMESTERS.map((sem) => <SemesterRow key={sem.sem} semester={sem} />)}
-          </div>
         </div>
       </section>
 
-      {/* ── Back button ── */}
-      <div className="gd-page-section" style={{ paddingTop: "24px", paddingBottom: "48px" }}>
+      {/* 7. Kurikulum */}
+      <section id="iup-curriculum" className="gd-page-section">
         <div className="gd-container">
-          <button className="gd-btn gd-btn--outline" onClick={() => onNavigate("academics")}>
+          <SectionHead kicker={t("academics.iup.curriculum.kicker")} title={t("academics.iup.curriculum.title")} />
+          <p className="iup-text iup-lead">{t("academics.iup.curriculum.body")}</p>
+          <Facts items={tr<Fact[]>("academics.iup.curriculum.credits", [])} />
+          <p className="iup-note iup-note--gap">{t("academics.iup.curriculum.note")}</p>
+          <div className="iup-acc-list">
+            {tr<Semester[]>("academics.iup.curriculum.semesters", []).map((s) => <SemesterRow key={s.sem} semester={s} />)}
+          </div>
+          <button className="gd-btn gd-btn--outline iup-back" onClick={() => onNavigate("academics")}>
             ← {t("academics.tableLabels.backToAcademics")}
           </button>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

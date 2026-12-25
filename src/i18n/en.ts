@@ -1117,6 +1117,39 @@ const en = {
         exchangeTiming: "Exchange Timing",
         tuitionLabel: "Tuition:",
         semester78: "Semester 7 or 8",
+        photosLabel: "Photos from",
+        prevPhoto: "Previous photo",
+        nextPhoto: "Next photo",
+        // Urutan keterangan sama dengan urutan foto di InternationalUndergraduatePage.tsx
+        photoCaptions: {
+          TUM: [
+            "A lecture at the Technical University of Munich",
+            "Welcome sign at TUM's main campus in Munich",
+            "At the TUM building on Arcisstraße 21, Munich",
+            "Exploring Munich during the exchange semester",
+            "ITB students together during their exchange in Germany",
+          ],
+          TUHH: [
+            "International students on a trip to Lübeck organised by TUHH",
+            "The main building of TUHH in Hamburg",
+            "Hamburg City Hall",
+            "The Holstentor gate in Lübeck",
+          ],
+          HCU: [
+            "Pramuka Field Work 2025, a collaborative mission of ITB and HCU in the Thousand Islands",
+            "Flying a drone over Pramuka Island",
+            "Preparing data at the field station",
+            "Monitoring survey data on board",
+            "Setting up a drone before a flight",
+            "The ITB and HCU team working on the survey boat",
+          ],
+          UTM: [
+            "Digital Photogrammetry Lab at UTM",
+            "Industrial Survey practicum at UTM",
+            "Exchange students on a trip to Melaka",
+            "Visiting the Negeri Sembilan Museum",
+          ],
+        },
         list: IUP_PARTNERS_EN,
       },
       // Learning

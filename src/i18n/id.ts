@@ -1118,6 +1118,39 @@ const id = {
         exchangeTiming: "Waktu Studi Luar Negeri",
         tuitionLabel: "Biaya Kuliah:",
         semester78: "Semester 7 atau 8",
+        photosLabel: "Foto dari",
+        prevPhoto: "Foto sebelumnya",
+        nextPhoto: "Foto berikutnya",
+        // Urutan keterangan sama dengan urutan foto di InternationalUndergraduatePage.tsx
+        photoCaptions: {
+          TUM: [
+            "Suasana kuliah di Technical University of Munich",
+            "Papan selamat datang di kampus utama TUM, Munich",
+            "Di gedung TUM, Arcisstraße 21, Munich",
+            "Menjelajahi Munich selama semester pertukaran",
+            "Mahasiswa ITB bersama selama pertukaran di Jerman",
+          ],
+          TUHH: [
+            "Mahasiswa internasional dalam kunjungan ke Lübeck yang diadakan TUHH",
+            "Gedung utama TUHH di Hamburg",
+            "Balai Kota Hamburg",
+            "Gerbang Holstentor di Lübeck",
+          ],
+          HCU: [
+            "Pramuka Field Work 2025, misi kolaborasi ITB dan HCU di Kepulauan Seribu",
+            "Menerbangkan drone di Pulau Pramuka",
+            "Menyiapkan data di pos lapangan",
+            "Memantau data survei di atas kapal",
+            "Menyiapkan drone sebelum terbang",
+            "Tim ITB dan HCU bekerja di kapal survei",
+          ],
+          UTM: [
+            "Laboratorium Fotogrametri Digital di UTM",
+            "Praktikum Survei Industri di UTM",
+            "Mahasiswa pertukaran dalam kunjungan ke Melaka",
+            "Kunjungan ke Museum Negeri Sembilan",
+          ],
+        },
         list: IUP_PARTNERS_ID,
       },
       // Learning

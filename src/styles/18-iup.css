@@ -1,0 +1,183 @@
+/* ================================================================
+   HALAMAN IUP (.iup-*) dan SLIDE FOTO (.pc-*)
+   Kartu mengikuti halaman lain: sudut 14px, tanpa bayangan, biru dan oranye saja.
+   ================================================================ */
+.iup .gd-page-section, .iup .gd-page-section-alt { padding: 88px 0; }
+.iup :is(ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+.iup .iup-text { font-size: 18px; line-height: 1.65; color: var(--gray-800); text-wrap: pretty; }
+.iup-lead { max-width: 760px; }
+.iup-two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.iup-subhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 20px; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--navy-dark); }
+.iup-subhead span { font-size: 16px; font-weight: 600; color: var(--blue); }
+.iup .iup-note { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--gray-600); text-wrap: pretty; }
+.iup .iup-note--gap { margin: 0 0 24px; }
+.iup-apply { display: inline-flex; align-items: center; gap: 10px; padding: 13px 28px; font-size: 16px; font-weight: 700; }
+.iup-apply svg { width: 16px; height: 16px; flex-shrink: 0; }
+.iup-num { flex-shrink: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--navy-dark); color: var(--white); font-size: 17px; font-weight: 700; }
+
+/* Ringkasan */
+.iup-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-radius: 14px; background: var(--off-white); padding: 28px 24px; }
+.iup .iup-facts { margin: 36px 0 24px; padding: 28px 24px; }
+.iup-facts > div { display: flex; flex-direction: column-reverse; gap: 4px; text-align: center; }
+.iup-facts dd { font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--navy-dark); }
+.iup-facts dt { font-size: 16px; font-weight: 500; color: var(--gray-800); }
+.iup-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 32px 40px; border-radius: 14px; background: var(--navy-dark); }
+.iup .iup-banner-label { font-size: 16px; font-weight: 600; line-height: 1.4; color: #ff9a6b; }
+.iup .iup-banner-title { margin-top: 4px; font-size: 22px; font-weight: 700; line-height: 1.35; color: var(--white); }
+.iup-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.iup .iup-highlights { margin-top: 24px; }
+.iup-highlights li { display: flex; gap: 18px; padding: 28px 30px; border-radius: 14px; background: var(--off-white); }
+.iup-highlights svg { flex-shrink: 0; width: 26px; height: 26px; margin-top: 1px; color: var(--blue); }
+.iup :is(.iup-highlights, .iup-methods) h3 { font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--navy-dark); }
+.iup :is(.iup-highlights, .iup-methods) p { margin-top: 6px; font-size: 17px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
+
+/* Jadwal dan tabel */
+.iup-timeline > div { display: flex; flex-direction: column; }
+.iup-timeline { grid-template-columns: 1fr 1.15fr; gap: 40px; }
+.iup-steps { flex: 1; display: grid; gap: 12px; }
+.iup-steps li { display: grid; grid-template-columns: 76px 1fr; align-items: center; padding: 17px 24px; border-radius: 14px; background: var(--white); font-size: 17px; line-height: 1.45; color: var(--gray-800); }
+.iup-steps span { font-weight: 700; color: var(--blue); }
+.iup-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; background: var(--off-white); font-size: 17px; line-height: 1.4; color: var(--gray-800); }
+.gd-page-section-alt .iup-table { background: var(--white); }
+.iup-table :is(th, td) { padding: 13px 24px; text-align: left; }
+.iup-table th { background: var(--navy-dark); color: var(--white); font-size: 16px; font-weight: 600; }
+.iup-table tbody tr:nth-child(even) { background: rgba(11,36,71,0.035); }
+.iup-table--dates :is(th, td):last-child { text-align: right; }
+.iup-table--dates td:last-child { white-space: nowrap; font-weight: 600; color: var(--navy-dark); }
+.iup-table--tuition td { padding: 22px 24px; }
+.iup-table--tuition td:not(:nth-child(2)) { font-weight: 700; color: var(--navy-dark); }
+
+/* Syarat pendaftaran */
+.iup-admission { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; margin-top: 32px; }
+.iup-reqs { display: grid; border-radius: 14px; background: var(--white); }
+.iup .iup-reqs { padding: 14px 32px; }
+.iup-reqs > div { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center; padding: 14px 0; font-size: 17px; line-height: 1.5; }
+.iup-reqs dt { font-weight: 700; color: var(--navy-dark); }
+.iup-reqs dd { color: var(--gray-800); text-wrap: pretty; }
+.iup-side { display: flex; flex-direction: column; gap: 24px; }
+.iup-cta { flex: 1; padding: 32px 36px; border-radius: 14px; background: var(--navy-dark); }
+.iup-cta h3 { margin-top: 6px; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--white); }
+.iup .iup-cta p:not(.iup-banner-label) { margin: 12px 0 22px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.88); text-wrap: pretty; }
+.iup-downloads { padding: 26px 36px 30px; border-radius: 14px; background: var(--white); }
+.iup-downloads h3 { font-size: 20px; font-weight: 700; color: var(--navy-dark); }
+.iup-downloads > div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.iup-downloads .iup-apply { padding: 10px 20px; }
+
+/* Universitas mitra */
+.iup-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.iup .iup-logos { margin: 32px 0 24px; }
+.iup-logos li { display: flex; flex-direction: column; align-items: center; padding: 8px; font-size: 16px; line-height: 1.45; color: var(--gray-800); }
+.iup-logos img { width: 110px; height: 60px; margin-bottom: 12px; object-fit: contain; }
+.iup-logos strong { font-size: 17px; color: var(--navy-dark); }
+.iup-acc-list { display: grid; gap: 14px; }
+.iup-acc { overflow: hidden; border-radius: 14px; background: var(--off-white); min-width: 0; }
+.iup-acc > button { display: flex; width: 100%; border: 0; background: none; text-align: left; font-family: inherit; color: inherit; cursor: pointer; transition: background var(--transition); }
+.iup-acc > button:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; border-radius: 14px; }
+.iup-chevron { flex-shrink: 0; width: 14px; height: 10px; color: var(--navy-dark); transition: transform var(--transition); }
+[aria-expanded="true"] > .iup-chevron { transform: rotate(180deg); }
+.iup-partner-head { align-items: center; gap: 26px; padding: 24px 30px; }
+.iup-partner-logo { flex-shrink: 0; display: grid; place-items: center; width: 112px; height: 76px; border-radius: 10px; background: var(--white); }
+.iup-partner-logo img { width: 84px; height: 48px; object-fit: contain; }
+.iup-partner-info { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.iup-partner-program { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--blue); }
+.iup-partner-name { font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--navy-dark); }
+.iup-partner-desc { font-size: 16px; line-height: 1.55; color: var(--gray-800); text-wrap: pretty; }
+.iup-partner-tuition { flex-shrink: 0; font-size: 16px; color: var(--gray-800); }
+.iup-partner-tuition strong { color: var(--navy-dark); }
+.iup-partner-body { padding: 8px 30px 34px; }
+.iup-partner-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 32px; }
+.iup :is(.iup-partner-cols, .iup-fields) h4 { margin-bottom: 12px; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--navy-dark); }
+.iup-partner-cols ul + h4 { margin-top: 22px; }
+.iup :is(.iup-partner-cols, .iup-fields) li { font-size: 16px; line-height: 1.5; color: var(--gray-800); text-wrap: pretty; }
+.iup :is(.iup-partner-cols, .iup-fields) li + li { margin-top: 9px; }
+
+/* Pengalaman belajar dan kurikulum */
+.iup-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; }
+.iup .iup-methods { margin: 36px 0 52px; }
+.iup-methods li { display: flex; gap: 20px; }
+.iup-methods h3 { padding-top: 5px; }
+.iup-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.iup-fields > div { padding: 28px 30px 30px; border-radius: 14px; background: var(--white); }
+.iup-sem-head { align-items: center; gap: 18px; padding: 16px 28px; }
+.iup-sem-name { flex: 1; display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; color: var(--navy-dark); }
+.iup-tag { padding: 3px 10px; border-radius: 999px; background: var(--blue); color: var(--white); font-size: 14px; font-weight: 600; }
+.iup-sem-count { font-size: 16px; font-weight: 500; color: var(--gray-800); }
+.iup-courses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 40px; }
+.iup .iup-courses { padding: 4px 28px 26px 84px; }
+.iup-courses li { font-size: 17px; line-height: 1.45; color: var(--gray-800); }
+.iup-back { margin-top: 48px; }
+
+/* Slide foto: tengah besar, kiri dan kanan mengintip */
+.pc-stage { position: relative; display: grid; justify-items: center; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pc-slide { grid-area: 1 / 1; width: min(var(--pc-w), 80%); overflow: hidden; border-radius: 14px; background: var(--navy-dark); transition: transform 480ms cubic-bezier(0.4,0,0.2,1); }
+.pc-slide img { display: block; width: 100%; height: auto; aspect-ratio: var(--pc-ratio); object-fit: cover; transition: opacity 480ms ease; }
+.pc-slide[data-pos="center"] { z-index: 3; }
+.pc-slide:is([data-pos="prev"], [data-pos="next"]) { z-index: 2; cursor: pointer; }
+.pc-slide:is([data-pos="prev"], [data-pos="next"]) img { opacity: 0.6; }
+.pc-slide:is([data-pos="prev"], [data-pos="next"]):hover img { opacity: 0.8; }
+.pc-slide[data-pos="prev"] { transform: translateX(-94%) scale(0.84); }
+.pc-slide[data-pos="next"] { transform: translateX(94%) scale(0.84); }
+.pc-slide[data-pos="hidden"] { z-index: 1; transform: scale(0.7); visibility: hidden; transition: transform 480ms cubic-bezier(0.4,0,0.2,1), visibility 0s 480ms; }
+.pc-bar { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 18px; }
+.pc-btn { flex-shrink: 0; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--navy-dark); color: var(--white); cursor: pointer; transition: background var(--transition), transform 120ms ease; }
+.pc-btn svg { width: 20px; height: 20px; }
+.pc-btn:active { transform: scale(0.92); }
+.pc-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@media (hover: hover) {
+  .pc-btn:hover { background: var(--blue); }
+  .iup-acc > button:hover { background: rgba(0,90,171,0.06); }
+}
+.iup .pc-caption, .pc-caption { flex: 0 1 460px; min-height: 3.1em; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--navy-dark); text-wrap: balance; }
+.pc-caption span { font-size: 15px; font-weight: 400; color: var(--gray-600); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1024px) {
+  .iup .gd-page-section, .iup .gd-page-section-alt { padding: 64px 0; }
+  .iup-two { gap: 32px; }
+  .iup-admission { grid-template-columns: 1fr; }
+  .iup-timeline { grid-template-columns: 1fr; }
+  .iup-fields { gap: 16px; }
+  .iup-partner-cols { gap: 24px; }
+  .iup-partner-head { gap: 20px; }
+}
+@media (max-width: 768px) {
+  .iup .gd-page-section, .iup .gd-page-section-alt { padding: 48px 0; }
+  .iup .iup-text { font-size: 17px; }
+  .iup-two, .iup-highlights, .iup-methods, .iup-fields, .iup-partner-cols, .iup-courses { grid-template-columns: 1fr; }
+  .iup-intro { gap: 14px; }
+  .iup-facts, .iup-logos { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .iup-facts dd { font-size: 19px; }
+  .iup-banner, .iup-cta { padding: 26px 24px; }
+  .iup-highlights, .iup-fields { gap: 14px; }
+  .iup-highlights li, .iup-fields > div, .iup-downloads { padding: 22px; }
+  .iup-methods { gap: 24px; }
+  .iup .iup-methods { margin: 28px 0 36px; }
+  .iup-steps li { grid-template-columns: 70px 1fr; padding: 14px 18px; font-size: 16px; }
+  .iup-table { font-size: 16px; }
+  .iup-table :is(th, td) { padding: 12px 16px; }
+  .iup-table--dates td:last-child { white-space: normal; }
+  .iup-table--tuition thead { display: none; }
+  .iup-table--tuition :is(tr, td) { display: block; }
+  .iup-table--tuition tr { padding: 10px 0; }
+  .iup-table--tuition td { padding: 9px 22px; }
+  .iup-table--tuition td::before { content: attr(data-label); display: block; font-size: 15px; font-weight: 500; color: var(--gray-600); }
+  .iup .iup-reqs { padding: 10px 22px; }
+  .iup-reqs > div { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
+  .iup-partner-head { position: relative; flex-wrap: wrap; gap: 14px; padding: 20px; }
+  .iup-partner-info { flex-basis: 100%; }
+  .iup-partner-name { font-size: 19px; }
+  .iup-partner-logo { width: 92px; height: 60px; }
+  .iup-partner-logo img { width: 70px; height: 40px; }
+  .iup-partner-head .iup-chevron { position: absolute; top: 45px; right: 22px; }
+  .iup-partner-body { padding: 0 20px 26px; }
+  .pc-stage { margin: 0 -20px; }
+  .pc-bar { gap: 12px; }
+  .iup .pc-caption { flex: 1; min-height: 5.8em; font-size: 16px; }
+  .iup-sem-head { gap: 12px; padding: 14px 16px; }
+  .iup-sem-name { gap: 8px; font-size: 17px; white-space: nowrap; }
+  .iup-sem-count { white-space: nowrap; }
+  .iup-tag { padding: 2px 8px; }
+  .iup .iup-courses { padding: 2px 20px 22px 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-slide, .pc-slide img, .iup-chevron { transition: none; }
+}
