@@ -524,6 +524,12 @@ const en = {
     instagram: {
       kicker: "@geodesigeomatika.itb",
       title: "Latest from Our Instagram",
+      post: "Instagram post",
+      more: "Read full caption",
+      less: "Show less",
+      open: "Open on Instagram",
+      prev: "Previous posts",
+      next: "Next posts",
       cta: "Follow on Instagram",
     },
     history: {

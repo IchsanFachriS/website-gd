@@ -526,6 +526,12 @@ const id = {
     instagram: {
       kicker: "@geodesigeomatika.itb",
       title: "Terbaru dari Instagram Kami",
+      post: "Postingan Instagram",
+      more: "Baca caption lengkap",
+      less: "Tutup caption",
+      open: "Buka di Instagram",
+      prev: "Postingan sebelumnya",
+      next: "Postingan berikutnya",
       cta: "Ikuti di Instagram",
     },
     history: {

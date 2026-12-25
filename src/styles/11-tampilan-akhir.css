@@ -113,13 +113,17 @@ body { font-size: 16px; }
 .gd-banner-pause svg { width: 32px; height: 32px; flex-shrink: 0; }
 
 /* ---- Beranda: tab + panel foto dan navy ---- */
-.gd-tabblock { padding: 26px 0 0; }
+.gd-tabblock { padding: 48px 0 0; }
 .gd-tabblock-tabs { background: none; }
 .gd-tabs-row { gap: 56px; }
 .gd-tab { font-family: var(--font-body); font-size: 20px; font-weight: 600; color: var(--navy-dark); border: none; border-top: 3px solid transparent; padding: 14px 0 16px; letter-spacing: 0; }
 .gd-tab:hover { color: var(--blue); }
 .gd-tab.active { color: var(--blue); border-top-color: var(--orange); }
-.gd-tabblock-layout { grid-template-columns: 1fr 1fr; min-height: 440px; max-width: 1152px; width: calc(100% - 48px); margin: 0 auto 72px; border-radius: 14px; overflow: hidden; }
+.gd-tabblock-layout { grid-template-columns: 1fr 1fr; min-height: 440px; max-width: 1152px; width: calc(100% - 48px); margin: 24px auto 72px; border-radius: 14px; overflow: hidden; }
+/* Lebar panel selalu sama dengan .gd-container */
+@media (min-width: 1400px) { .gd-tabblock-layout { max-width: 1272px; } }
+@media (max-width: 640px) { .gd-tabblock-layout { width: calc(100% - 32px); } }
+@media (max-width: 360px) { .gd-tabblock-layout { width: calc(100% - 24px); } }
 .gd-tabblock-img-col { width: 100%; padding: 0; min-height: 100%; }
 .gd-tabblock-text-col { background: var(--navy-dark); border: none; align-items: center; }
 .gd-tabblock-inner { padding: 48px 52px; }
@@ -135,14 +139,31 @@ body { font-size: 16px; }
 .gd-section-kicker { font-family: var(--font-body); font-size: 17px; font-weight: 600; color: var(--blue); }
 .gd-section-divider, .gd-tabblock-divider { height: 0; margin: 0 0 20px; }
 
-/* ---- Beranda: Instagram ---- */
-.gd-ig { padding: 80px 0; background: var(--off-white); }
-.gd-ig-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 660px); gap: 56px; align-items: center; }
-.gd-ig-intro .gd-section-title { margin-bottom: 28px; }
-.gd-ig-frame { height: 600px; background: var(--white); border-radius: 14px; overflow: hidden; }
-.gd-ig-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-@media (max-width: 1024px) { .gd-ig-layout { grid-template-columns: 1fr; gap: 32px; } }
-@media (max-width: 768px) { .gd-ig { padding: 56px 0; } .gd-ig-frame { height: 400px; } }
+/* ---- Beranda: postingan Instagram ---- */
+.gd-ig { padding: 88px 0; background: var(--off-white); }
+.gd-ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.gd-ig-head .gd-section-title { margin-bottom: 0; }
+.gd-ig-nav { display: flex; gap: 10px; flex-shrink: 0; }
+.gd-ig-nav button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: var(--white); transition: background var(--transition), opacity var(--transition); }
+.gd-ig-nav button:hover:not(:disabled) { background: var(--orange); }
+.gd-ig-nav button:disabled { opacity: 0.3; cursor: default; }
+.gd-ig-nav svg { width: 22px; height: 22px; }
+.gd-ig-track { display: flex; align-items: flex-start; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-bottom: 40px; padding: 0; list-style: none; }
+.gd-ig-track::-webkit-scrollbar { display: none; }
+.gd-ig-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; background: var(--white); border-radius: 12px; overflow: hidden; }
+.gd-ig-frame { position: relative; overflow: hidden; transition: height 0.4s cubic-bezier(0.4,0,0.2,1); }
+.gd-ig-frame iframe { position: relative; display: block; width: 100%; border: 0; }
+.gd-ig-frame.is-clipped::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(to top, var(--white), rgba(255,255,255,0)); pointer-events: none; }
+.gd-ig-loading { position: absolute; inset: 0; background: var(--blue-pale); }
+.gd-ig-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 14px 16px 16px; }
+.gd-ig-actions :is(a, button) { font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--blue); padding: 4px 0; }
+.gd-ig-actions :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1024px) { .gd-ig-card { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 768px) {
+  .gd-ig { padding: 56px 0; }
+  .gd-ig-card { flex-basis: min(100%, 400px); }
+  .gd-ig-nav button { width: 44px; height: 44px; }
+}
 
 /* ---- Sejarah: daftar buka-tutup ---- */
 .gd-history { padding: 96px 0; }
@@ -349,13 +370,13 @@ body { font-size: 16px; }
   .gd-banner-progress-wrap { display: none; }
   .gd-banner-pause { position: static; }
   .gd-banner-pause svg { width: 24px; height: 24px; }
-  .gd-tabblock { padding-top: 12px; }
+  .gd-tabblock { padding-top: 28px; }
   .gd-tabs-row { gap: 4px 26px; flex-wrap: wrap; }
   .gd-tab, .wiq-disc-tab { font-size: 18px; padding: 10px 0; }
   .gd-tabs-row { padding-bottom: 8px; }
   #root .wiq-disc-header { padding: 56px 16px 8px; }
   #root .wiq-inner { padding-inline: 16px; }
-  .gd-tabblock-layout { width: calc(100% - 32px); margin-bottom: 56px; }
+  .gd-tabblock-layout { margin: 12px auto 56px; }
   .gd-tabblock-img-col { padding-bottom: 75%; }
   .gd-tabblock-inner { padding: 32px 22px 36px; }
   .gd-tabblock-title { font-size: 26px; }
