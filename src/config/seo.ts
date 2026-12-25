@@ -121,8 +121,8 @@ const PAGE_SEO: Record<string, SEOData> = {
     path: "/contact-us",
   },
   "professional": {
-    title: "Program Profesi | Teknik Geodesi & Geomatika ITB",
-    description: "Program Profesi — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    title: "Program Profesi Insinyur | Teknik Geodesi & Geomatika ITB",
+    description: "Program Profesi Insinyur ITB: enam mata kuliah dengan total 24 SKS, dari etika profesi dan K3L sampai praktek keinsinyuran.",
     path: "/academics/professional",
   },
   "community-services": {
@@ -192,7 +192,7 @@ const PAGE_SEO: Record<string, SEOData> = {
  * Kalau isinya sudah ada, hapus kuncinya dari daftar ini.
  */
 const COMING_SOON = new Set([
-  "professional", "community-services", "publications", "laboratories", "collaboration",
+  "community-services", "publications", "laboratories", "collaboration",
   "student-organizations", "scholarships", "student-activities", "student-data",
   "announcements", "career-alumni", "student-facilities",
 ]);

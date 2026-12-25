@@ -973,6 +973,28 @@ const id = {
         portalBtn: "Portal Admisi Pascasarjana ITB",
       },
     },
+    // Sumber: https://six.itb.ac.id/pub/kur2024/900
+    professional: {
+      kicker: "Akademik",
+      title: "Program Profesi",
+      subtitle: "Program Profesi Insinyur, 24 SKS",
+      programTitle: "Program Profesi Insinyur",
+      body: "Program Profesi Insinyur ITB terdiri dari enam mata kuliah dengan total 24 SKS. Separuh dari SKS tersebut berasal dari Praktek Keinsinyuran.",
+      stats: [
+        { label: "Total SKS", value: "24" },
+        { label: "Mata Kuliah", value: "6" },
+      ],
+      coursesTitle: "Daftar Mata Kuliah",
+      sourceBtn: "Lihat di SIX ITB",
+      courses: [
+        { code: "PI5001", name: "Kode Etik dan Etika Profesi", credits: 2 },
+        { code: "PI5002", name: "Profesionalisme Keinsinyuran", credits: 2 },
+        { code: "PI5003", name: "Keamanan, Kesehatan, Keselamatan Kerja dan Lingkungan (K3L)", credits: 2 },
+        { code: "PI5004", name: "Praktek Keinsinyuran", credits: 12 },
+        { code: "PI5005", name: "Studi Kasus (Panduan, Perancangan dan Pengelolaan)", credits: 4 },
+        { code: "PI5006", name: "Seminar, Workshop, Diskusi", credits: 2 },
+      ],
+    },
     iup: {
       kicker: "Akademik",
       title: "Program Sarjana Internasional (IUP)",

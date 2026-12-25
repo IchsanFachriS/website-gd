@@ -972,6 +972,28 @@ const en = {
         portalBtn: "ITB Graduate Admission Portal",
       },
     },
+    // Sumber: https://six.itb.ac.id/pub/kur2024/900
+    professional: {
+      kicker: "Academics",
+      title: "Professional Program",
+      subtitle: "Engineers Professional Program, 24 Credits",
+      programTitle: "Engineers Professional Program",
+      body: "ITB's Engineers Professional Program consists of six courses totalling 24 credits. Half of those credits come from Engineering Practices.",
+      stats: [
+        { label: "Total Credits", value: "24" },
+        { label: "Courses", value: "6" },
+      ],
+      coursesTitle: "Course List",
+      sourceBtn: "View on SIX ITB",
+      courses: [
+        { code: "PI5001", name: "Code of Ethics and Professional Ethics", credits: 2 },
+        { code: "PI5002", name: "Engineering Professionalism", credits: 2 },
+        { code: "PI5003", name: "Security, Health, Safety and Environment", credits: 2 },
+        { code: "PI5004", name: "Engineering Practices", credits: 12 },
+        { code: "PI5005", name: "Case Study (Standards, Design and Management)", credits: 4 },
+        { code: "PI5006", name: "Seminars, Workshops, Discussions", credits: 2 },
+      ],
+    },
     iup: {
       kicker: "Academics",
       title: "International Undergraduate Program (IUP)",

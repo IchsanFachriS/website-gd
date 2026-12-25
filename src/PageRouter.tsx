@@ -11,6 +11,7 @@ const UndergraduatePage = lazy(() => import("@/pages/academics/UndergraduatePage
 const InternationalUndergraduatePage = lazy(() => import("@/pages/academics/InternationalUndergraduatePage").then((m) => ({ default: m.InternationalUndergraduatePage })));
 const MasterPage = lazy(() => import("@/pages/academics/MasterPage").then((m) => ({ default: m.MasterPage })));
 const DoctoralPage = lazy(() => import("@/pages/academics/DoctoralPage").then((m) => ({ default: m.DoctoralPage })));
+const ProfessionalPage = lazy(() => import("@/pages/academics/ProfessionalPage").then((m) => ({ default: m.ProfessionalPage })));
 const ResearchPage = lazy(() => import("@/pages/research/ResearchPage").then((m) => ({ default: m.ResearchPage })));
 const ResearchGroupsPage = lazy(() => import("@/pages/research/ResearchGroupsPage").then((m) => ({ default: m.ResearchGroupsPage })));
 const StudentAffairsPage = lazy(() => import("@/pages/student-affairs/StudentAffairsPage").then((m) => ({ default: m.StudentAffairsPage })));
@@ -63,9 +64,7 @@ export function PageRouter({
 
     case "professional-program":
     case "professional":
-      return (
-        <GenericPage title="Professional Program" parent="Academics" onNavigate={onNavigate} />
-      );
+      return <ProfessionalPage onNavigate={onNavigate} />;
 
     case "iup":
     case "international-undergraduate-program":
