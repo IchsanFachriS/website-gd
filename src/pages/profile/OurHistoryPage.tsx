@@ -56,14 +56,14 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
         }
         .history-timeline-dot {
           position: absolute;
-          left: -33px; top: 20px;
+          left: 10px; top: 20px;
           width: 10px; height: 10px;
           border-radius: 50%;
           background: var(--orange);
           border: 2px solid var(--orange);
         }
         @media (max-width: 640px) {
-          .history-timeline-dot { left: -28px; }
+          .history-timeline-dot { left: 7px; }
         }
       `}</style>
 
@@ -98,7 +98,7 @@ export function OurHistoryPage({ onNavigate }: PageProps) {
                 {stats.map((s) => (
                   <div key={s.label}>
                     <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(24px, 4vw, 34px)", fontWeight: 700, color: "var(--blue)", display: "block", lineHeight: 1 }}>{s.value}</span>
-                    <span style={{ fontFamily: "var(--font-display)", fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" as const, color: "var(--gray-400)", marginTop: "4px", display: "block" }}>{s.label}</span>
+                    <span style={{ fontFamily: "var(--font-display)", fontSize: "13px", color: "var(--gray-400)", marginTop: "4px", display: "block" }}>{s.label}</span>
                   </div>
                 ))}
               </div>

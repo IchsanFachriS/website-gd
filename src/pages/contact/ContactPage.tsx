@@ -65,7 +65,7 @@ function validate(form: FormState, t: (key: string) => string): FieldErrors {
 function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: string }) {
   return (
     <div
-      style={{
+      style={{ borderRadius: "16px",
         marginTop: "24px",
         position: "relative",
         overflow: "hidden",
@@ -75,7 +75,7 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
     >
       {/* Label strip at top */}
       <div
-        style={{
+        style={{ borderRadius: "20px 20px 0 0",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -99,10 +99,8 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
           <span
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "11px",
+              fontSize: "13px",
               fontWeight: 700,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
               color: "rgba(255,255,255,0.85)",
             }}
           >
@@ -339,7 +337,6 @@ export function ContactPage({ onNavigate }: PageProps) {
                         alignItems: "flex-start",
                         background: "rgba(239,68,68,0.08)",
                         border: "1px solid rgba(239,68,68,0.25)",
-                        borderLeft: "3px solid #ef4444",
                         padding: "12px 16px",
                         marginBottom: "20px",
                         borderRadius: "0 2px 2px 0",

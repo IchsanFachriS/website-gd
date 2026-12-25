@@ -133,7 +133,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
   }));
 
   return (
-    <main id="main-content" style={{ fontFamily: "'Inter', sans-serif", background: "#fff" }}>
+    <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -182,14 +182,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         @keyframes res-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .res-hero-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.22em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 700;
           color: var(--orange); margin-bottom: 16px;
           opacity: 0; animation: res-fade-up 0.7s ease 0.2s both;
         }
         .res-hero-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(40px, 5.5vw, 72px);
           font-weight: 800; color: #fff;
           line-height: 1.0; letter-spacing: -0.03em;
@@ -202,7 +201,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           font-weight: 300;
         }
         .res-hero-body {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 15px; line-height: 1.8;
           color: rgba(255,255,255,0.58); max-width: 420px;
           opacity: 0; animation: res-fade-up 0.8s ease 0.5s both;
@@ -223,14 +222,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-hero-stat:last-child { border-right: none; }
         .res-hero-stat-val {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 22px; font-weight: 700;
           color: var(--orange); line-height: 1;
         }
         .res-hero-stat-lbl {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px; font-weight: 600;
-          letter-spacing: 0.12em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 600;
           color: rgba(255,255,255,0.32); margin-top: 5px;
         }
         @keyframes res-fade-up {
@@ -248,7 +246,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
 
         /* ── RESEARCH GROUPS SELECTOR ── */
-        .res-groups-section { background: #f8f6f2; padding: 0; }
+        .res-groups-section { background: var(--off-white); padding: 0; }
         .res-groups-tabs {
           display: flex;
           background: var(--navy-dark, #111b36);
@@ -267,14 +265,13 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-groups-tab.active { border-bottom-color: var(--orange); background: rgba(255,255,255,0.04); }
         .res-groups-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .res-groups-tab-abbr {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.18em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 700;
           color: rgba(255,255,255,0.35); margin-bottom: 4px; text-align: left;
         }
         .res-groups-tab.active .res-groups-tab-abbr { color: var(--orange); }
         .res-groups-tab-name {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px; font-weight: 700;
           letter-spacing: 0.04em;
           color: rgba(255,255,255,0.6); text-align: left;
@@ -303,7 +300,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         .res-group-abbr-badge {
           position: absolute;
           top: 28px; left: 28px;
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 72px; font-weight: 800;
           color: rgba(255,255,255,0.1);
           line-height: 1; pointer-events: none; user-select: none;
@@ -312,22 +309,20 @@ export function ResearchPage({ onNavigate }: PageProps) {
           background: #fff; padding: 64px 60px;
           display: flex; flex-direction: column;
           justify-content: center;
-          border-left: 4px solid var(--orange);
         }
         .res-group-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.2em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-group-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(20px, 2.5vw, 30px);
           font-weight: 700; color: var(--navy);
           line-height: 1.2; margin-bottom: 4px;
         }
         .res-group-subtitle {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px; font-weight: 400;
           font-style: italic; color: rgba(26,40,77,0.45);
           margin-bottom: 24px;
@@ -337,7 +332,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           background: var(--orange); margin-bottom: 22px;
         }
         .res-group-desc {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 15px; line-height: 1.8;
           color: #5a5a5a; margin-bottom: 32px;
         }
@@ -349,21 +344,19 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-group-meta-item { display: flex; flex-direction: column; gap: 3px; }
         .res-group-meta-val {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 20px; font-weight: 700;
           color: var(--navy); letter-spacing: -0.01em;
         }
         .res-group-meta-lbl {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px; font-weight: 600;
-          letter-spacing: 0.12em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 600;
           color: #9a9a9a;
         }
         .res-group-cta {
           display: inline-flex; align-items: center; gap: 10px;
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
           color: var(--navy); background: none;
           border: 2px solid var(--navy);
           padding: 12px 24px; cursor: pointer;
@@ -386,29 +379,27 @@ export function ResearchPage({ onNavigate }: PageProps) {
           gap: 60px; align-items: end;
         }
         .res-labs-section-num {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 120px; font-weight: 800;
           color: rgba(26,40,77,0.05);
           line-height: 0.85; user-select: none;
         }
         .res-labs-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.2em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 700;
           color: var(--orange); margin-bottom: 10px;
         }
         .res-labs-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(28px, 3.5vw, 44px);
           font-weight: 800; color: var(--navy);
           line-height: 1.05; letter-spacing: -0.01em;
         }
         .res-labs-desc {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px; line-height: 1.8;
           color: #666; max-width: 400px;
           padding-left: 20px;
-          border-left: 2px solid var(--orange);
         }
         .res-labs-grid {
           display: grid;
@@ -428,21 +419,20 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-lab-card:hover {
           border-top-color: var(--orange);
-          background: #f8f6f2;
+          background: var(--off-white);
         }
         .res-lab-num {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 700;
           color: var(--orange);
         }
         .res-lab-name {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px; font-weight: 700;
           color: var(--navy); line-height: 1.35;
         }
         .res-lab-focus {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 12px; line-height: 1.65;
           color: #888;
           flex: 1;
@@ -481,20 +471,19 @@ export function ResearchPage({ onNavigate }: PageProps) {
           gap: 80px; align-items: center;
         }
         .res-cta-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.2em; text-transform: uppercase;
+          font-family: var(--font-body);
+          font-size: 13px; font-weight: 700;
           color: var(--orange); margin-bottom: 14px;
         }
         .res-cta-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(24px, 3vw, 40px);
           font-weight: 800; color: #fff;
           line-height: 1.15; letter-spacing: -0.01em;
           margin-bottom: 16px;
         }
         .res-cta-body {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px; line-height: 1.8;
           color: rgba(255,255,255,0.5); max-width: 480px;
         }
@@ -503,9 +492,8 @@ export function ResearchPage({ onNavigate }: PageProps) {
           gap: 12px; min-width: 200px;
         }
         .res-cta-btn-primary {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
           background: var(--orange); color: #fff;
           border: none; padding: 16px 28px;
           cursor: pointer; transition: background 0.2s;
@@ -513,9 +501,8 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-cta-btn-primary:hover { background: #e04500; }
         .res-cta-btn-secondary {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
           background: transparent; color: rgba(255,255,255,0.5);
           border: 1px solid rgba(255,255,255,0.2);
           padding: 16px 28px; cursor: pointer;
@@ -533,7 +520,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
           .res-hero-left { padding: 64px 40px; }
           .res-group-panel { grid-template-columns: 1fr; }
           .res-group-img { height: 320px; }
-          .res-group-content { padding: 48px 40px; border-left: none; border-top: 4px solid var(--orange); }
+          .res-group-content { padding: 48px 40px; border-left: none; border-top: none; }
           .res-labs-header-grid { grid-template-columns: 1fr; gap: 20px; }
           .res-labs-section-num { display: none; }
           .res-cta-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 40px; }

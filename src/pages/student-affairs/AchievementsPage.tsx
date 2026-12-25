@@ -33,12 +33,11 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
 
   return (
     <div
-      style={{
+      style={{ borderRadius: "16px",
         display: "flex",
         flexDirection: "column" as const,
         background: "var(--white, #fff)",
         border: "1px solid var(--gray-200)",
-        borderTop: `3px solid ${accent}`,
         overflow: "hidden",
         height: "100%",
       }}
@@ -56,12 +55,10 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
       <div style={{ padding: "20px", display: "flex", flexDirection: "column" as const, gap: "10px", flex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" as const }}>
           <span
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "10px",
+            style={{ borderRadius: "16px",
+              fontFamily: "var(--font-body)",
+              fontSize: "13px",
               fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase" as const,
               color: accent,
               background: "var(--off-white)",
               padding: "3px 8px",
@@ -71,11 +68,9 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
           </span>
           <span
             style={{
-              fontFamily: "Inter, sans-serif",
-              fontSize: "10px",
+              fontFamily: "var(--font-body)",
+              fontSize: "13px",
               fontWeight: 600,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase" as const,
               color: "var(--gray-400)",
             }}
           >
@@ -85,7 +80,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
 
         <h3
           style={{
-            fontFamily: "Inter, sans-serif",
+            fontFamily: "var(--font-body)",
             fontSize: "16px",
             fontWeight: 700,
             color: "var(--navy)",
@@ -99,7 +94,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
         {description && (
           <p
             style={{
-              fontFamily: "Inter, sans-serif",
+              fontFamily: "var(--font-body)",
               fontSize: "13px",
               lineHeight: 1.6,
               color: "var(--gray-600)",
@@ -112,10 +107,10 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
         )}
 
         <div style={{ marginTop: "auto", paddingTop: "10px", borderTop: "1px solid var(--gray-100)" }}>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", margin: 0 }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 700, color: "var(--navy)", margin: 0 }}>
             {item.studentName}
           </p>
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", color: "var(--gray-400)", margin: "2px 0 0" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "11px", color: "var(--gray-400)", margin: "2px 0 0" }}>
             {dateFormatted}
           </p>
           {item.sourceUrl && (
@@ -126,7 +121,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
               style={{
                 display: "inline-block",
                 marginTop: "8px",
-                fontFamily: "Inter, sans-serif",
+                fontFamily: "var(--font-body)",
                 fontSize: "12px",
                 fontWeight: 700,
                 color: accent,
@@ -143,7 +138,7 @@ function AchievementCard({ item, lang }: { item: Achievement; lang: "en" | "id" 
 
 function SkeletonCard() {
   return (
-    <div style={{ border: "1px solid var(--gray-200)", overflow: "hidden" }}>
+    <div style={{ borderRadius: "16px", border: "1px solid var(--gray-200)", overflow: "hidden" }}>
       <div style={{ width: "100%", aspectRatio: "16/9", background: "var(--gray-100, #f3f4f6)" }} />
       <div style={{ padding: "20px", display: "flex", flexDirection: "column" as const, gap: "10px" }}>
         <div style={{ width: "60%", height: "10px", background: "var(--gray-100, #f3f4f6)" }} />
@@ -216,7 +211,7 @@ export function AchievementsPage({ onNavigate }: PageProps) {
               <button
                 onClick={() => setActiveCategory(null)}
                 style={{
-                  fontFamily: "Inter, sans-serif",
+                  fontFamily: "var(--font-body)",
                   fontSize: "12px",
                   fontWeight: 700,
                   padding: "8px 14px",
@@ -233,7 +228,7 @@ export function AchievementsPage({ onNavigate }: PageProps) {
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
                   style={{
-                    fontFamily: "Inter, sans-serif",
+                    fontFamily: "var(--font-body)",
                     fontSize: "12px",
                     fontWeight: 700,
                     padding: "8px 14px",
@@ -260,7 +255,7 @@ export function AchievementsPage({ onNavigate }: PageProps) {
           {achievements !== null && achievements.length === 0 && (
             <p
               style={{
-                fontFamily: "Inter, sans-serif",
+                fontFamily: "var(--font-body)",
                 fontSize: "14px",
                 color: "var(--gray-400)",
                 textAlign: "center" as const,

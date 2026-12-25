@@ -77,7 +77,7 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
       <section className="gd-page-section">
         <div className="gd-container">
           <div
-            style={{
+            style={{ borderRadius: "16px",
               display: "flex",
               flexWrap: "wrap" as const,
               alignItems: "center",
@@ -88,10 +88,10 @@ export function StudentAffairsPage({ onNavigate }: PageProps) {
             }}
           >
             <div>
-              <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "8px" }}>
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--orange)", marginBottom: "8px" }}>
                 {t("studentAffairs.achievements.kicker")}
               </p>
-              <h2 style={{ fontFamily: "Inter, sans-serif", fontSize: "20px", fontWeight: 700, color: "var(--white)", margin: 0 }}>
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "20px", fontWeight: 700, color: "var(--white)", margin: 0 }}>
                 {t("studentAffairs.achievements.title")}
               </h2>
             </div>

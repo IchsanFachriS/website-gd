@@ -108,7 +108,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
   }));
 
   return (
-    <main id="main-content" style={{ fontFamily: "'Inter', sans-serif", background: "#fff" }}>
+    <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>
 
       {/* Injected styles */}
       <style>{`
@@ -158,18 +158,16 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         @keyframes acad-rule-in { from { width: 0; opacity: 0; } to { width: 48px; opacity: 1; } }
         .acad-hero-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 16px;
           opacity: 0;
           animation: acad-fade-up 0.7s ease 0.2s both;
         }
         .acad-hero-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(40px, 5.5vw, 72px);
           font-weight: 800;
           color: #fff;
@@ -185,7 +183,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           font-weight: 300;
         }
         .acad-hero-body {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 15px;
           line-height: 1.8;
           color: rgba(255,255,255,0.6);
@@ -213,7 +211,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
 
         /* ── PROGRAM SELECTOR ── */
         .acad-prog-section {
-          background: #f8f6f2;
+          background: var(--off-white);
           padding: 0;
         }
         .acad-prog-tabs {
@@ -239,18 +237,16 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         .acad-prog-tab.active { border-bottom-color: var(--orange); background: rgba(255,255,255,0.04); }
         .acad-prog-tab:hover:not(.active) { background: rgba(255,255,255,0.03); }
         .acad-prog-tab-level {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
           color: rgba(255,255,255,0.35);
           margin-bottom: 4px;
           text-align: left;
         }
         .acad-prog-tab.active .acad-prog-tab-level { color: var(--orange); }
         .acad-prog-tab-name {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px;
           font-weight: 700;
           letter-spacing: 0.04em;
@@ -285,7 +281,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           position: absolute;
           top: 28px;
           left: 28px;
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 80px;
           font-weight: 800;
           font-style: normal;
@@ -300,19 +296,16 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           display: flex;
           flex-direction: column;
           justify-content: center;
-          border-left: 4px solid var(--orange);
         }
         .acad-prog-abbr {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-prog-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(24px, 3vw, 36px);
           font-weight: 700;
           color: var(--navy);
@@ -320,7 +313,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           margin-bottom: 6px;
         }
         .acad-prog-subtitle {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px;
           font-weight: 400;
           font-style: italic;
@@ -333,7 +326,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           margin-bottom: 24px;
         }
         .acad-prog-desc {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 15px;
           line-height: 1.8;
           color: #5a5a5a;
@@ -349,29 +342,25 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-prog-meta-item { display: flex; flex-direction: column; gap: 3px; }
         .acad-prog-meta-val {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 18px;
           font-weight: 700;
           color: var(--navy);
           letter-spacing: -0.01em;
         }
         .acad-prog-meta-lbl {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px;
+          font-family: var(--font-body);
+          font-size: 13px;
           font-weight: 600;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
           color: #9a9a9a;
         }
         .acad-prog-cta {
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
           color: var(--navy);
           background: none;
           border: 2px solid var(--navy);
@@ -385,7 +374,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
 
         /* ── SPECIALIZATIONS ── */
         .acad-spec-section {
-          background: #f8f6f2;
+          background: var(--off-white);
           padding: 96px 0 0;
         }
         .acad-spec-header {
@@ -400,7 +389,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           align-items: end;
         }
         .acad-spec-section-num {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: 120px;
           font-weight: 800;
           font-style: normal;
@@ -409,16 +398,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           user-select: none;
         }
         .acad-spec-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 10px;
         }
         .acad-spec-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(28px, 3.5vw, 44px);
           font-weight: 800;
           color: var(--navy);
@@ -427,13 +414,12 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           margin-bottom: 0;
         }
         .acad-spec-desc {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px;
           line-height: 1.8;
           color: #666;
           max-width: 400px;
           padding-left: 20px;
-          border-left: 2px solid var(--orange);
         }
         /* masonry-ish: 3-col unequal grid */
         .acad-spec-grid {
@@ -490,17 +476,15 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           padding: 20px 24px 28px;
         }
         .acad-spec-code {
-          font-family: 'Inter', sans-serif;
-          font-size: 10px;
+          font-family: var(--font-body);
+          font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
           color: var(--orange);
           display: block;
           margin-bottom: 6px;
         }
         .acad-spec-name {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 16px;
           font-weight: 700;
           color: #fff;
@@ -509,7 +493,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           display: block;
         }
         .acad-spec-body {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 12px;
           line-height: 1.65;
           color: rgba(255,255,255,0.65);
@@ -556,16 +540,14 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           align-items: center;
         }
         .acad-cta-kicker {
-          font-family: 'Inter', sans-serif;
-          font-size: 11px;
+          font-family: var(--font-body);
+          font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
           color: var(--orange);
           margin-bottom: 14px;
         }
         .acad-cta-title {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-display);
           font-size: clamp(24px, 3vw, 40px);
           font-weight: 800;
           color: #fff;
@@ -574,7 +556,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           margin-bottom: 16px;
         }
         .acad-cta-body {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 14px;
           line-height: 1.8;
           color: rgba(255,255,255,0.5);
@@ -587,11 +569,9 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           min-width: 200px;
         }
         .acad-cta-btn-primary {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
           background: var(--orange);
           color: #fff;
           border: none;
@@ -604,11 +584,9 @@ export function AcademicsPage({ onNavigate }: PageProps) {
         }
         .acad-cta-btn-primary:hover { background: #e04500; }
         .acad-cta-btn-secondary {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-body);
           font-size: 13px;
           font-weight: 700;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
           background: transparent;
           color: rgba(255,255,255,0.5);
           border: 1px solid rgba(255,255,255,0.2);
@@ -626,7 +604,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
           .acad-hero-left { padding: 64px 40px; }
           .acad-prog-panel { grid-template-columns: 1fr; }
           .acad-prog-img { height: 320px; }
-          .acad-prog-content { padding: 48px 40px; border-left: none; border-top: 4px solid var(--orange); }
+          .acad-prog-content { padding: 48px 40px; border-left: none; border-top: none; }
           .acad-accred-grid { grid-template-columns: repeat(3, 1fr); }
           .acad-spec-header { padding: 0 40px 48px; }
           .acad-spec-header-grid { grid-template-columns: 1fr; gap: 20px; }

@@ -1,6 +1,4 @@
 /* Urutan impor PENTING: file di bawah menimpa aturan di atasnya. Jangan diurutkan ulang. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
-
 @import "./01-base.css";
 @import "./02-header.css";
 @import "./03-buttons-page-hero.css";
@@ -11,3 +9,4 @@
 @import "./08-research-groups.css";
 @import "./09-responsive.css";
 @import "./10-home-what-is.css";
+@import "./11-bentuk-luwes.css";

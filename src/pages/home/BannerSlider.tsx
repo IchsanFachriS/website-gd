@@ -140,24 +140,15 @@ function Slide({
             {/* Optional kicker label above title */}
             {kicker && (
               <p style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "12px",
+                fontFamily: "var(--font-body)",
+                fontSize: "16px",
                 fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: "var(--orange)",
+                color: "var(--white)",
                 marginBottom: "12px",
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
               }}>
-                <span style={{
-                  display: "inline-block",
-                  width: "20px",
-                  height: "2px",
-                  background: "var(--orange)",
-                  flexShrink: 0,
-                }} />
                 {kicker}
               </p>
             )}

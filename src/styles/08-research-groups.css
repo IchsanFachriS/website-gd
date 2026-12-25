@@ -84,10 +84,8 @@
 /* Abbreviation — styled like .gd-section-kicker */
 .rg-accordion-abbr {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--orange);
   display: block;
   transition: color var(--transition);

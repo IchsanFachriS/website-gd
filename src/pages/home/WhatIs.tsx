@@ -194,8 +194,6 @@ function AlumniSlider() {
             <p className="alumni-angkatan" style={{
               fontFamily: "var(--font-display)",
               fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
               color: "var(--orange)",
               marginBottom: "4px",
             }}>
@@ -318,9 +316,8 @@ const IUP_HIGHLIGHTS = [
 // ── Batch 2 registration banner ──────────────────────────────
 function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void }) {
   return (
-    <div style={{
+    <div style={{ borderRadius: "16px",
       background: "var(--navy)",
-      borderLeft: "3px solid var(--orange)",
       padding: "12px 16px",
       display: "flex",
       alignItems: "center",
@@ -330,8 +327,7 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
     }}>
       <div>
         <p style={{
-          fontFamily: "var(--font-display)", fontSize: "10px", fontWeight: 700,
-          letterSpacing: "0.14em", textTransform: "uppercase" as const,
+          fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
           color: "var(--orange)", marginBottom: "2px",
         }}>
           Batch 2 — Now Open
@@ -347,10 +343,9 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
         href="https://admission.itb.ac.id/registration/international"
         target="_blank"
         rel="noreferrer"
-        style={{
+        style={{ borderRadius: "999px",
           display: "inline-flex", alignItems: "center", gap: "6px",
-          fontFamily: "var(--font-display)", fontSize: "11px", fontWeight: 700,
-          letterSpacing: "0.08em", textTransform: "uppercase" as const,
+          fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
           color: "var(--white)", background: "var(--orange)",
           border: "none", padding: "8px 14px", textDecoration: "none",
           flexShrink: 0, cursor: "pointer",
@@ -488,15 +483,13 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
               {tab.showIUP && (
                 <button
                   onClick={() => onNavigate?.("iup")}
-                  style={{
+                  style={{ borderRadius: "999px",
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "8px",
                     fontFamily: "var(--font-display)",
                     fontSize: "13px",
                     fontWeight: 700,
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase" as const,
                     color: "var(--white)",
                     background: "var(--orange)",
                     border: "2px solid var(--orange)",
@@ -546,7 +539,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                 <div style={{ display: "flex", flexDirection: "column" as const, gap: "16px" }}>
 
                   {/* Stats strip — 4 cells */}
-                  <div style={{
+                  <div style={{ borderRadius: "16px", overflow: "hidden",
                     display: "grid",
                     gridTemplateColumns: "repeat(4, 1fr)",
                     gap: "2px",
@@ -565,8 +558,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                           letterSpacing: "-0.01em",
                         }}>{s.value}</span>
                         <span style={{
-                          fontFamily: "var(--font-display)", fontSize: "9px", fontWeight: 600,
-                          letterSpacing: "0.08em", textTransform: "uppercase" as const,
+                          fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 600,
                           color: "var(--gray-400)",
                         }}>{s.label}</span>
                       </div>
@@ -576,11 +568,10 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   {/* Highlights — 3 bullet rows */}
                   <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
                     {IUP_HIGHLIGHTS.map((h, i) => (
-                      <div key={i} style={{
+                      <div key={i} style={{ borderRadius: "16px", overflow: "hidden",
                         display: "flex", alignItems: "center", gap: "10px",
                         background: "var(--white)",
                         border: "1px solid var(--gray-200)",
-                        borderLeft: "3px solid var(--orange)",
                         padding: "9px 12px",
                       }}>
                         <span style={{ color: "var(--orange)", flexShrink: 0, display: "flex" }}>{h.icon}</span>
@@ -599,11 +590,10 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" as const }}>
                     <button
                       onClick={() => onNavigate?.("iup")}
-                      style={{
+                      style={{ borderRadius: "999px",
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700,
-                        letterSpacing: "0.08em", textTransform: "uppercase" as const,
+                        fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
                         color: "var(--white)", background: "var(--navy)",
                         border: "2px solid var(--navy)",
                         padding: "11px 16px", cursor: "pointer",
@@ -629,11 +619,10 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       href="https://admission.itb.ac.id/registration/international"
                       target="_blank"
                       rel="noreferrer"
-                      style={{
+                      style={{ borderRadius: "999px",
                         flex: 1, minWidth: "120px",
                         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px",
-                        fontFamily: "var(--font-display)", fontSize: "12px", fontWeight: 700,
-                        letterSpacing: "0.08em", textTransform: "uppercase" as const,
+                        fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
                         color: "var(--white)", background: "var(--orange)",
                         border: "2px solid var(--orange)",
                         padding: "11px 16px", textDecoration: "none",

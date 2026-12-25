@@ -46,7 +46,7 @@ function SemesterBlock({ sem, courses, accentColor }: { sem: number; courses: Co
   const { t } = useLanguage();
   const total = courses.reduce((s, c) => s + c.credits, 0);
   return (
-    <div style={{ border: "1px solid var(--gray-200)", overflow: "hidden", background: "var(--white, #fff)" }}>
+    <div style={{ borderRadius: "16px", border: "1px solid var(--gray-200)", overflow: "hidden", background: "var(--white, #fff)" }}>
       {/* Header bar */}
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -55,11 +55,11 @@ function SemesterBlock({ sem, courses, accentColor }: { sem: number; courses: Co
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <CalendarIcon color={accentColor} />
-          <span style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--navy)", letterSpacing: "0.02em" }}>
+          <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--navy)", letterSpacing: "0.02em" }}>
             {t("academics.tableLabels.semester")} {sem}
           </span>
         </div>
-        <span style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, color: accentColor }}>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: "11px", fontWeight: 700, color: accentColor }}>
           {total} {t("academics.tableLabels.credits")}
         </span>
       </div>
@@ -68,13 +68,13 @@ function SemesterBlock({ sem, courses, accentColor }: { sem: number; courses: Co
       <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
         <thead>
           <tr style={{ borderBottom: "1px solid var(--gray-200)" }}>
-            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
+            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--gray-400)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
               {t("academics.tableLabels.code")}
             </th>
-            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", padding: "8px 14px" }}>
+            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--gray-400)", padding: "8px 14px" }}>
               {t("academics.tableLabels.course")}
             </th>
-            <th style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
+            <th style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--gray-400)", padding: "8px 14px", whiteSpace: "nowrap" as const }}>
               {t("academics.tableLabels.credits")}
             </th>
           </tr>
@@ -82,10 +82,10 @@ function SemesterBlock({ sem, courses, accentColor }: { sem: number; courses: Co
         <tbody>
           {courses.map((c, i) => (
             <tr key={`${c.code}-${i}`} style={{ borderBottom: i < courses.length - 1 ? "1px solid var(--gray-100)" : "none", background: i % 2 === 0 ? "transparent" : "rgba(0,0,0,0.015)" }}>
-              <td style={{ fontFamily: "Inter Mono, 'Courier New', monospace", fontSize: "11px", fontWeight: 600, color: accentColor, padding: "9px 14px", whiteSpace: "nowrap" as const }}>
+              <td style={{ fontFamily: "var(--font-body)", fontSize: "11px", fontWeight: 600, color: accentColor, padding: "9px 14px", whiteSpace: "nowrap" as const }}>
                 {c.code}
               </td>
-              <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
+              <td style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
                 {c.name}
                 {c.notes && c.notes.length > 0 && (
                   <sup style={{ color: accentColor, fontWeight: 700, marginLeft: "2px", fontSize: "10px" }}>
@@ -93,7 +93,7 @@ function SemesterBlock({ sem, courses, accentColor }: { sem: number; courses: Co
                   </sup>
                 )}
               </td>
-              <td style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
+              <td style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
                 {c.credits}
               </td>
             </tr>
@@ -124,8 +124,8 @@ function TrackSelector({
             onClick={() => onSelect(tk.id)}
             style={{
               display: "flex", alignItems: "center", gap: "8px",
-              fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700,
-              padding: "10px 16px",
+              fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700,
+              padding: "10px 18px", borderRadius: "999px",
               border: `1.5px solid ${isActive ? tk.color : "var(--gray-200)"}`,
               background: isActive ? tk.color : "var(--white, #fff)",
               color: isActive ? "var(--white, #fff)" : "var(--navy)",
@@ -146,13 +146,13 @@ function TrackSelector({
 function FootnoteLegend({ footnotes }: { footnotes: string[] }) {
   const { t } = useLanguage();
   return (
-    <div style={{ marginTop: "20px", padding: "16px 18px", background: "var(--off-white)", border: "1px solid var(--gray-200)" }}>
-      <p style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)", marginBottom: "10px" }}>
+    <div style={{ borderRadius: "16px", overflow: "hidden", marginTop: "20px", padding: "16px 18px", background: "var(--off-white)", border: "1px solid var(--gray-200)" }}>
+      <p style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--gray-400)", marginBottom: "10px" }}>
         {t("academics.master.footnoteLegendTitle")}
       </p>
       <div style={{ display: "flex", flexDirection: "column" as const, gap: "5px" }}>
         {footnotes.map((note, i) => (
-          <p key={i} style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-600)", lineHeight: 1.5 }}>
+          <p key={i} style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "var(--gray-600)", lineHeight: 1.5 }}>
             <span style={{ fontWeight: 700, color: "var(--navy)" }}>[{i + 1}]</span> {note}
           </p>
         ))}
@@ -165,20 +165,20 @@ function FootnoteLegend({ footnotes }: { footnotes: string[] }) {
 function CatalogTable({ items }: { items: CatalogItem[] }) {
   const { t } = useLanguage();
   return (
-    <div style={{ border: "1px solid var(--gray-200)", overflowX: "auto" as const }}>
+    <div style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--gray-200)", overflowX: "auto" as const }}>
       <table style={{ width: "100%", borderCollapse: "collapse" as const, minWidth: "560px" }}>
         <thead>
           <tr style={{ background: "var(--navy)" }}>
-            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
+            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
               {t("academics.tableLabels.code")}
             </th>
-            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px" }}>
+            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.6)", padding: "10px 14px" }}>
               {t("academics.tableLabels.course")}
             </th>
-            <th style={{ textAlign: "left" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
+            <th style={{ textAlign: "left" as const, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
               {t("academics.master.categoryHeader")}
             </th>
-            <th style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
+            <th style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "rgba(255,255,255,0.6)", padding: "10px 14px", whiteSpace: "nowrap" as const }}>
               {t("academics.tableLabels.credits")}
             </th>
           </tr>
@@ -186,16 +186,16 @@ function CatalogTable({ items }: { items: CatalogItem[] }) {
         <tbody>
           {items.map((c, i) => (
             <tr key={c.code} style={{ borderBottom: i < items.length - 1 ? "1px solid var(--gray-100)" : "none", background: i % 2 === 0 ? "var(--white)" : "var(--off-white)" }}>
-              <td style={{ fontFamily: "Inter Mono, 'Courier New', monospace", fontSize: "11px", fontWeight: 600, color: "var(--orange)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
+              <td style={{ fontFamily: "var(--font-body)", fontSize: "11px", fontWeight: 600, color: "var(--orange)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
                 {c.code}
               </td>
-              <td style={{ fontFamily: "Inter, sans-serif", fontSize: "13px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
+              <td style={{ fontFamily: "var(--font-body)", fontSize: "13px", color: "var(--navy)", padding: "9px 14px", lineHeight: 1.45 }}>
                 {c.name}
               </td>
-              <td style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", color: "var(--gray-400)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
+              <td style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "var(--gray-400)", padding: "9px 14px", whiteSpace: "nowrap" as const }}>
                 {c.category}
               </td>
-              <td style={{ textAlign: "center" as const, fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
+              <td style={{ textAlign: "center" as const, fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 700, color: "var(--navy)", padding: "9px 14px" }}>
                 {c.credits}
               </td>
             </tr>
@@ -235,7 +235,7 @@ export function MasterPage({ onNavigate }: PageProps) {
   };
 
   return (
-    <div style={{ fontFamily: "Inter, sans-serif" }}>
+    <div style={{ fontFamily: "var(--font-body)" }}>
       <style>{`
         .s2-sem-grid {
           display: grid;
@@ -282,11 +282,9 @@ export function MasterPage({ onNavigate }: PageProps) {
                 onClick={() => scrollTo(tab.id)}
                 style={{
                   flexShrink: 0,
-                  fontFamily: "Inter, sans-serif",
+                  fontFamily: "var(--font-body)",
                   fontSize: "13px",
                   fontWeight: 600,
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase" as const,
                   color: activeTab === tab.id ? "var(--white)" : "rgba(255,255,255,0.55)",
                   padding: "16px 24px",
                   background: "none",
@@ -313,7 +311,7 @@ export function MasterPage({ onNavigate }: PageProps) {
           <h2 className="gd-section-title">{t("academics.master.overview.title")}</h2>
           <div className="gd-section-divider" />
 
-          <div className="s2-stats-grid" style={{
+          <div className="s2-stats-grid" style={{ borderRadius: "16px", overflow: "hidden",
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
             gap: "1px",
@@ -323,17 +321,17 @@ export function MasterPage({ onNavigate }: PageProps) {
           }}>
             {OVERVIEW_STATS.map((item) => (
               <div key={item.label} style={{ background: "var(--white)", padding: "20px 12px", textAlign: "center" as const }}>
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "clamp(14px, 2vw, 18px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "clamp(14px, 2vw, 18px)", fontWeight: 700, color: "var(--blue)", display: "block", marginBottom: "5px", letterSpacing: "-0.01em" }}>
                   {item.value}
                 </span>
-                <span style={{ fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: "var(--gray-400)" }}>
+                <span style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 600, color: "var(--gray-400)" }}>
                   {item.label}
                 </span>
               </div>
             ))}
           </div>
 
-          <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
+          <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", maxWidth: "780px" }}>
             {t("academics.master.overview.body")}
           </p>
         </div>
@@ -347,7 +345,7 @@ export function MasterPage({ onNavigate }: PageProps) {
           <div className="gd-section-divider" />
           <p
             style={{
-              fontFamily: "Inter, sans-serif",
+              fontFamily: "var(--font-body)",
               fontSize: "14px",
               color: "var(--gray-600)",
               lineHeight: 1.75,
@@ -362,7 +360,7 @@ export function MasterPage({ onNavigate }: PageProps) {
 
           {track && (
             <>
-              <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "16px", fontWeight: 700, color: track.color, marginBottom: "16px" }}>
+              <h3 style={{ fontFamily: "var(--font-body)", fontSize: "16px", fontWeight: 700, color: track.color, marginBottom: "16px" }}>
                 {track.label}
               </h3>
 
@@ -391,7 +389,7 @@ export function MasterPage({ onNavigate }: PageProps) {
           <div className="gd-section-divider" />
           <p
             style={{
-              fontFamily: "Inter, sans-serif",
+              fontFamily: "var(--font-body)",
               fontSize: "14px",
               color: "var(--gray-600)",
               lineHeight: 1.75,
@@ -416,26 +414,26 @@ export function MasterPage({ onNavigate }: PageProps) {
 
           <div className="s2-two-col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "56px", alignItems: "start" }}>
             <div>
-              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
+              <p style={{ fontSize: "15px", lineHeight: 1.8, color: "var(--gray-600)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
                 {t("academics.master.admission.body")}
               </p>
-              <div style={{ display: "flex", flexDirection: "column" as const, gap: "2px" }}>
+              <div style={{ display: "flex", flexDirection: "column" as const, gap: "10px" }}>
                 {ADMISSION_REQS.map((item) => (
-                  <div key={item.label} style={{ background: "var(--white)", border: "1px solid var(--gray-200)", borderLeft: "3px solid var(--navy)", padding: "12px 16px" }}>
-                    <strong style={{ fontFamily: "Inter, sans-serif", fontSize: "12px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
-                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "Inter, sans-serif" }}>{item.value}</p>
+                  <div key={item.label} style={{ borderRadius: "16px", overflow: "hidden", background: "var(--white)", border: "1px solid var(--gray-200)", padding: "12px 16px" }}>
+                    <strong style={{ fontFamily: "var(--font-body)", fontSize: "12px", fontWeight: 700, color: "var(--navy)", display: "block", marginBottom: "3px" }}>{item.label}</strong>
+                    <p style={{ fontSize: "13px", lineHeight: 1.6, color: "var(--gray-600)", fontFamily: "var(--font-body)" }}>{item.value}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <div style={{ background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
+              <div style={{ borderRadius: "24px", background: "var(--navy)", padding: "36px", position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "40px 40px", pointerEvents: "none" }} />
                 <div style={{ position: "relative", zIndex: 1 }}>
-                  <div style={{ fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" as const, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.master.admission.portalKicker")}</div>
-                  <h3 style={{ fontFamily: "Inter, sans-serif", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.master.admission.portalTitle")}</h3>
-                  <p style={{ fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "24px", fontFamily: "Inter, sans-serif" }}>
+                  <div style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "var(--orange)", marginBottom: "12px" }}>{t("academics.master.admission.portalKicker")}</div>
+                  <h3 style={{ fontFamily: "var(--font-body)", fontSize: "18px", fontWeight: 700, color: "var(--white)", lineHeight: 1.3, marginBottom: "12px" }}>{t("academics.master.admission.portalTitle")}</h3>
+                  <p style={{ fontSize: "14px", lineHeight: 1.75, color: "rgba(255,255,255,0.65)", marginBottom: "24px", fontFamily: "var(--font-body)" }}>
                     {t("academics.master.admission.portalBody")}
                   </p>
                   <a href="https://admission.itb.ac.id/id/program/pascasarjana" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary" style={{ display: "inline-flex", width: "100%", justifyContent: "center" }}>

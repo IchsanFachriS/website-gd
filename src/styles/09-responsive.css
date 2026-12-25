@@ -158,7 +158,7 @@ img, video, canvas, svg { max-width: 100%; }
   .gd-history-stats { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; padding-top: 24px; }
   .gd-timeline-item { padding-left: 40px; }
   .gd-timeline-year { font-size: 17px; min-width: 54px; }
-  .gd-timeline-dot  { left: -29px; }
+  .gd-timeline-dot  { left: 10px; }
 }
  
 @media (max-width: 480px) {

@@ -43,7 +43,7 @@ function AccredBadge({ href, src, alt, fallbackText, title }: {
     <a href={href} target="_blank" rel="noreferrer" title={title}
       style={{
         display: "flex", alignItems: "center", justifyContent: "center",
-        width: "72px", height: "52px", padding: "8px",
+        width: "72px", height: "52px", padding: "8px", borderRadius: "12px",
         background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)",
         textDecoration: "none", transition: "background 0.2s, border-color 0.2s", flexShrink: 0,
       }}
@@ -159,8 +159,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </button>
             <div>
               <div style={{
-                fontFamily: "var(--font-display)", fontSize: "10px", fontWeight: 700,
-                letterSpacing: "0.14em", textTransform: "uppercase",
+                fontFamily: "var(--font-display)", fontSize: "13px", fontWeight: 700,
                 color: "rgba(255,255,255,0.3)", marginBottom: "8px",
               }}>
                 {t("footer.accreditation")}

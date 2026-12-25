@@ -40,8 +40,7 @@ function SectionLabel({ kicker, title, accent = "var(--orange)" }: {
   return (
     <div style={{ marginBottom: "28px" }}>
       <p style={{
-        fontFamily: "Inter, sans-serif", fontSize: "11px", fontWeight: 700,
-        letterSpacing: "0.18em", textTransform: "uppercase" as const,
+        fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700,
         color: accent, marginBottom: "8px",
       }}>{kicker}</p>
       <h2 style={{
@@ -49,7 +48,6 @@ function SectionLabel({ kicker, title, accent = "var(--orange)" }: {
         fontWeight: 700, color: "var(--navy)", lineHeight: 1.15,
         letterSpacing: "-0.01em",
       }}>{title}</h2>
-      <div style={{ width: "40px", height: "3px", background: accent, marginTop: "12px" }} />
     </div>
   );
 }
@@ -57,9 +55,9 @@ function SectionLabel({ kicker, title, accent = "var(--orange)" }: {
 function VisiBlock({ text }: { text: string }) {
   return (
     <div style={{
-      position: "relative", maxWidth: "860px",
+      position: "relative", maxWidth: "860px", borderRadius: "28px 100px 28px 28px",
       background: "var(--navy)", padding: "44px 52px",
-      borderLeft: "5px solid var(--orange)", overflow: "hidden",
+      overflow: "hidden",
     }}>
       {/* grid overlay */}
       <div style={{
@@ -88,20 +86,20 @@ function MisiBlock({ items, accent = "var(--blue)" }: { items: string[]; accent?
   return (
     <div style={{ maxWidth: "860px", display: "flex", flexDirection: "column" as const, gap: "10px" }}>
       {items.map((item, i) => (
-        <div key={i} style={{
+        <div key={i} style={{ borderRadius: "16px",
           display: "flex", gap: "16px", alignItems: "flex-start",
-          background: "var(--off-white)", borderLeft: `4px solid ${accent}`,
+          background: "var(--off-white)", 
           padding: "18px 22px",
         }}>
-          <div style={{
+          <div style={{ borderRadius: "50%",
             flexShrink: 0, width: "28px", height: "28px",
             background: accent, color: "#fff",
-            fontFamily: "Inter, sans-serif", fontSize: "13px", fontWeight: 700,
+            fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700,
             display: "flex", alignItems: "center", justifyContent: "center",
             marginTop: "1px",
           }}>{i + 1}</div>
           <p style={{
-            fontFamily: "Inter, sans-serif", fontSize: "15px",
+            fontFamily: "var(--font-body)", fontSize: "15px",
             lineHeight: 1.8, color: "var(--gray-600)", paddingTop: "3px",
           }}>{item}</p>
         </div>
@@ -114,24 +112,24 @@ function TujuanBlock({ items, intro }: { items: string[]; intro: string }) {
   return (
     <div style={{ maxWidth: "860px" }}>
       <p style={{
-        fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8,
+        fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.8,
         color: "var(--gray-600)", marginBottom: "24px",
       }}>{intro}</p>
       <div style={{ display: "flex", flexDirection: "column" as const, gap: "14px" }}>
         {items.map((obj, i) => (
-          <div key={i} style={{
+          <div key={i} style={{ borderRadius: "16px", overflow: "hidden",
             display: "flex", gap: "20px", alignItems: "flex-start",
             background: "#fff", border: "1px solid var(--gray-200)",
-            borderTop: "3px solid var(--orange)", padding: "24px 22px",
+            padding: "24px 22px",
           }}>
-            <div style={{
+            <div style={{ borderRadius: "50%",
               flexShrink: 0, width: "40px", height: "40px",
               background: "var(--orange)", color: "#fff",
               fontFamily: "var(--font-display)", fontSize: "18px", fontWeight: 700,
               display: "flex", alignItems: "center", justifyContent: "center",
             }}>{i + 1}</div>
             <p style={{
-              fontFamily: "Inter, sans-serif", fontSize: "15px",
+              fontFamily: "var(--font-body)", fontSize: "15px",
               lineHeight: 1.8, color: "var(--gray-600)", paddingTop: "8px",
             }}>{obj}</p>
           </div>
@@ -146,11 +144,11 @@ function TabHeader({ icon, title, subtitle, color }: {
   icon: React.ReactNode; title: string; subtitle: string; color: string;
 }) {
   return (
-    <div style={{
+    <div style={{ borderRadius: "16px", overflow: "hidden",
       display: "flex", alignItems: "center", gap: "20px",
       padding: "28px 32px",
       background: "var(--off-white)", border: "1px solid var(--gray-200)",
-      borderLeft: `6px solid ${color}`, marginBottom: "52px",
+      marginBottom: "52px",
     }}>
       <div style={{
         flexShrink: 0, width: "48px", height: "48px",
@@ -160,8 +158,7 @@ function TabHeader({ icon, title, subtitle, color }: {
       }}>{icon}</div>
       <div>
         <p style={{
-          fontFamily: "Inter, sans-serif", fontSize: "10px", fontWeight: 700,
-          letterSpacing: "0.16em", textTransform: "uppercase" as const,
+          fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700,
           color, marginBottom: "3px",
         }}>{subtitle}</p>
         <strong style={{
@@ -203,11 +200,11 @@ function FitbTab() {
       <SectionDivider />
 
       <div style={{ marginTop: "28px", maxWidth: "860px" }}>
-        <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer" style={{
+        <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer" style={{ borderRadius: "999px",
           display: "inline-flex", alignItems: "center", gap: "8px",
-          background: "#4a7c59", color: "#fff", fontFamily: "Inter, sans-serif",
-          fontSize: "12px", fontWeight: 700, letterSpacing: "0.1em",
-          textTransform: "uppercase" as const, padding: "12px 22px",
+          background: "#4a7c59", color: "#fff", fontFamily: "var(--font-body)",
+          fontSize: "13px", fontWeight: 700, 
+          padding: "12px 22px",
           textDecoration: "none", transition: "background 0.2s",
         }}
           onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = "#3a6249"}
@@ -247,11 +244,11 @@ function DeptTab() {
       <SectionDivider />
 
       <SectionLabel kicker={t("vmt.labels.misi")} title={t("profile.visionMission.mission.title")} />
-      <div style={{
+      <div style={{ borderRadius: "16px",
         background: "var(--off-white)", padding: "32px 36px",
-        borderLeft: "4px solid var(--blue)", maxWidth: "860px",
+        maxWidth: "860px",
       }}>
-        <p style={{ fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)" }}>
+        <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.85, color: "var(--gray-600)" }}>
           {t("profile.visionMission.mission.text")}
         </p>
       </div>
@@ -394,9 +391,8 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
                   onClick={() => scrollTo(tab.id)}
                   style={{
                     flexShrink: 0,
-                    fontFamily: "Inter, sans-serif", fontSize: "13px",
-                    fontWeight: 600, letterSpacing: "0.06em",
-                    textTransform: "uppercase" as const,
+                    fontFamily: "var(--font-body)", fontSize: "13px",
+                    fontWeight: 600, 
                     color: isActive ? "#fff" : "rgba(255,255,255,0.5)",
                     padding: "16px 24px", background: "none", border: "none",
                     borderBottom: isActive ? `3px solid ${accentMap[tab.id]}` : "3px solid transparent",
@@ -420,21 +416,18 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
 
       <section id="vmt-section-dept" style={{
         padding: "72px 0", background: "var(--off-white)",
-        borderTop: "3px solid var(--navy)",
       }}>
         <div className="gd-container"><DeptTab /></div>
       </section>
 
       <section id="vmt-section-master" style={{
         padding: "72px 0", background: "#fff",
-        borderTop: "3px solid var(--blue)",
       }}>
         <div className="gd-container"><MasterTab /></div>
       </section>
 
       <section id="vmt-section-doctor" style={{
         padding: "72px 0", background: "var(--off-white)",
-        borderTop: "3px solid var(--orange)",
       }}>
         <div className="gd-container"><DoctorTab /></div>
       </section>
