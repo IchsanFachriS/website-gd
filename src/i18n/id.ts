@@ -1198,7 +1198,7 @@ const id = {
       title: "Penelitian &",
       titleItalic: "Inovasi dalam",
       titleLine3: "Ilmu Geospasial",
-      body: "Meningkatkan pengetahuan geospasial Indonesia melalui empat kelompok keahlian kelas dunia, lima laboratorium mutakhir, dan penemuan interdisipliner selama puluhan tahun.",
+      body: "Meningkatkan pengetahuan geospasial Indonesia melalui empat kelompok keahlian kelas dunia, empat laboratorium mutakhir, dan penemuan interdisipliner selama puluhan tahun.",
       stats: {
         groups: "Kelompok Keahlian",
         labs: "Laboratorium",
@@ -1221,14 +1221,13 @@ const id = {
       kicker: "Infrastruktur",
       title: "Laboratorium",
       titleLine2: "Kami",
-      desc: "Lima laboratorium khusus yang dilengkapi instrumen mutakhir untuk pengukuran geodetik, pemrosesan data spasial, survei hidrografi, dan penelitian komputasional.",
+      desc: "Empat laboratorium khusus yang dilengkapi instrumen mutakhir untuk pengukuran geodetik, survei dan pemetaan, survei hidrografi, dan pemrosesan data spasial.",
       lab: "Lab",
       items: [
-        { name: "Laboratorium Geodesi",                          focus: "Pengukuran geodesi dasar, realisasi datum, pemrosesan GNSS" },
-        { name: "Laboratorium Survei & Kadaster",                focus: "Alat-alat survei tanah, pemetaan kadaster, survei batas hukum" },
-        { name: "Laboratorium Penginderaan Jauh & GIS",          focus: "Pemrosesan citra satelit, analisis GIS, basis data spasial" },
-        { name: "Laboratorium Survei dan Hidrografi Teknik",     focus: "Peralatan batimetri, alat pengukur pasang surut, instrumen pemetaan pesisir" },
-        { name: "Laboratorium Geodesi Komputasional",            focus: "Komputasi berkinerja tinggi, pengembangan algoritma geodesi, pemrosesan data" },
+        { name: "Laboratorium Geodesi", focus: "Pengukuran geodetik dasar, realisasi datum, pemrosesan GNSS" },
+        { name: "Laboratorium Survei dan Pemetaan", focus: "Peralatan survei untuk praktikum, penelitian, dan pemetaan lapangan" },
+        { name: "Laboratorium Hidrografi", focus: "Survei batimetri, pasang surut, dan pemetaan pesisir" },
+        { name: "Laboratorium Informasi Geospasial", focus: "Pemrosesan citra satelit, analisis SIG, basis data spasial" },
       ],
     },
     cta: {

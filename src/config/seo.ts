@@ -92,7 +92,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   research: {
     title: "Riset & Inovasi | Teknik Geodesi & Geomatika ITB",
     description:
-      "4 kelompok keahlian, 5 laboratorium, dan 40+ peneliti aktif. Riset geodesi, hidrografi, GIS, kadaster, dan teknologi geospasial kelas dunia.",
+      "4 kelompok keahlian, 4 laboratorium, dan 40+ peneliti aktif. Riset geodesi, hidrografi, GIS, kadaster, dan teknologi geospasial kelas dunia.",
     keywords:
       "riset geodesi ITB, penelitian geospasial, laboratorium geodesi, kelompok keahlian geodesi",
     path: "/research",

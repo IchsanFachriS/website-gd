@@ -101,9 +101,9 @@ const RESEARCH_GROUPS_BASE = [
   },
 ];
 
-const STATS_VALUES = ["4", "5", "40+", "200+"];
+const STATS_VALUES = ["4", "4", "40+", "200+"];
 const STATS_KEYS = ["groups", "labs", "researchers", "publications"] as const;
-const LAB_NUMS = ["I", "II", "III", "IV", "V"];
+const LAB_NUMS = ["I", "II", "III", "IV"];
 
 // ── Page ──────────────────────────────────────────────────────
 export function ResearchPage({ onNavigate }: PageProps) {
@@ -396,7 +396,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
         }
         .res-labs-grid {
           display: grid;
-          grid-template-columns: repeat(5, 1fr);
+          grid-template-columns: repeat(4, 1fr);
           gap: 2px;
           background: var(--gray-200);
           box-shadow: var(--shadow-sm);
@@ -505,7 +505,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
 
         /* ── RESPONSIVE ── */
         @media (max-width: 1100px) {
-          .res-labs-grid { grid-template-columns: repeat(3, 1fr); }
+          .res-labs-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 1024px) {
           .res-hero { grid-template-columns: 1fr; }

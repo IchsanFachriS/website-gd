@@ -1197,7 +1197,7 @@ const en = {
       title: "Research &",
       titleItalic: "Innovation in",
       titleLine3: "Geospatial Science",
-      body: "Advancing Indonesia's geospatial knowledge through four world-class research groups, five state-of-the-art laboratories, and decades of interdisciplinary discovery.",
+      body: "Advancing Indonesia's geospatial knowledge through four world-class research groups, four state-of-the-art laboratories, and decades of interdisciplinary discovery.",
       stats: {
         groups: "Research Groups",
         labs: "Laboratories",
@@ -1220,14 +1220,13 @@ const en = {
       kicker: "Infrastructure",
       title: "Our",
       titleLine2: "Laboratories",
-      desc: "Five specialized laboratories equipped with state-of-the-art instruments for geodetic measurement, spatial data processing, hydrographic surveying, and computational research.",
+      desc: "Four specialized laboratories equipped with state-of-the-art instruments for geodetic measurement, surveying and mapping, hydrographic surveying, and spatial data processing.",
       lab: "Lab",
       items: [
         { name: "Geodesy Laboratory", focus: "Fundamental geodetic measurements, datum realization, GNSS processing" },
-        { name: "Survey & Cadastre Laboratory", focus: "Land surveying instruments, cadastral mapping, legal boundary surveys" },
-        { name: "Remote Sensing & GIS Laboratory", focus: "Satellite image processing, GIS analysis, spatial databases" },
-        { name: "Survey & Engineering Hydrography Laboratory", focus: "Bathymetric equipment, tidal gauges, coastal mapping instruments" },
-        { name: "Computational Geodesy Laboratory", focus: "High-performance computing, geodetic algorithm development, data processing" },
+        { name: "Survey and Mapping Laboratory", focus: "Land surveying instruments for practicums, research, and field mapping" },
+        { name: "Hydrography Laboratory", focus: "Bathymetric surveys, tides, and coastal mapping" },
+        { name: "Geospatial Information Laboratory", focus: "Satellite image processing, GIS analysis, spatial databases" },
       ],
     },
     cta: {
