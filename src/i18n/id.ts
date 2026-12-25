@@ -1236,6 +1236,148 @@ const id = {
         },
       },
     },
+    laboratories: {
+      kicker: "Penelitian",
+      title: "Laboratorium",
+      subtitle: "Empat laboratorium untuk geodesi, survei, hidrografi, dan informasi geospasial.",
+      headLabel: "Kepala laboratorium",
+      newTab: "buka di tab baru",
+      items: [
+        {
+          id: "geodesy",
+          tab: "Geodesi",
+          name: "Laboratorium Geodesi",
+          focus: "Pengukuran geodetik dasar, realisasi datum, dan pemrosesan GNSS.",
+          head: "Dr. Heri Andreas, S.T., M.T.",
+          text: "Di dalam laboratorium ini berdiri pilar gayaberat utama, titik acuan untuk survei geodesi dan geofisika. ITB dan Badan Informasi Geospasial (BIG) mengamati gayaberat absolut di sana pada 30 Juni 2025 dengan gravimeter A10-049 milik BIG.",
+          image: "img/laboratories/geodesy.jpg",
+          alt: "Deretan alat stereoplotter di samping peta dinding Indonesia",
+          caption: "Alat stereoplotter di Laboratorium Geodesi. Foto: FITB ITB",
+          links: [
+            {
+              label: "Halaman FITB",
+              url: "https://fitb.itb.ac.id/lab-geodesi/",
+            },
+            {
+              label: "Pengamatan gayaberat absolut",
+              url: "https://fitb.itb.ac.id/2025/07/03/pengamatan-gayaberat-asbolut-di-laboratorium-geodesi-itb-kolaborasi-antara-itb-dan-badan-informasi-geospasial-big/",
+            },
+          ],
+        },
+        {
+          id: "survey",
+          tab: "Survei dan Pemetaan",
+          name: "Laboratorium Survei dan Pemetaan",
+          focus: "Peralatan survei untuk praktikum, penelitian, dan pemetaan lapangan.",
+          head: "Dr. Asep Yusup Saptari, S.T., M.Sc.",
+          text: "Pada Maret 2019 laboratorium ini ikut memasang dan mengukur jaring titik kontrol di ITB Jatinangor. Titik-titik itu dipakai untuk praktikum, penelitian, kalibrasi alat, dan pemetaan kampus.",
+          image: "img/laboratories/survey.jpg",
+          alt: "Lemari kaca berisi teodolit dan alat sipat datar",
+          caption: "Lemari peralatan di laboratorium. Foto: FITB ITB",
+          links: [
+            {
+              label: "Halaman FITB",
+              url: "https://fitb.itb.ac.id/lab-survey-dan-pemetaan/",
+            },
+            {
+              label: "Jaring kontrol Jatinangor",
+              url: "https://mapping.fitb.itb.ac.id/2019/03/21/pemasangan-dan-pengukuran-bm-jaring-kerangka-dasar-pemetaan-itb-jatinangor/",
+            },
+          ],
+        },
+        {
+          id: "hydrography",
+          tab: "Hidrografi",
+          name: "Laboratorium Hidrografi",
+          focus: "Survei batimetri, pasang surut, dan pemetaan pesisir.",
+          head: "Dr. Gabriella Alodia, S.T., M.Sc.",
+          text: "Pada April 2019 laboratorium ini memetakan dasar laut di sekitar Pulau Pramuka dengan multibeam echosounder dan menguji pengukuran pasang surut dari GNSS, bersama Laboratorium Survei dan Pemetaan serta Geotronix Indonesia.",
+          image: "img/laboratories/hydrography.jpg",
+          alt: "Tim penelitian di atas perahu di Pulau Pramuka",
+          caption: "Tim penelitian di Pulau Pramuka, April 2019. Foto: Laboratorium Survei dan Pemetaan",
+          links: [
+            {
+              label: "Halaman FITB",
+              url: "https://fitb.itb.ac.id/lab-hidrografi/",
+            },
+            {
+              label: "Penelitian di Pulau Pramuka",
+              url: "https://mapping.fitb.itb.ac.id/2019/05/17/penelitian-rtppp-tide-multibeam-echosounder-di-perairan-pulau-pramuka/",
+            },
+          ],
+        },
+        {
+          id: "geospatial",
+          tab: "Informasi Geospasial",
+          name: "Laboratorium Informasi Geospasial",
+          focus: "Pemrosesan citra satelit, analisis SIG, dan basis data spasial.",
+          head: "Miga Magenika Julian, S.T., M.T.",
+          text: "Bidang ini mengolah data seperti hasil survei LiDAR dengan UAV di ITB Jatinangor pada Juli 2019, yang dibuat untuk menyusun model medan dan permukaan bagi sistem informasi kampus.",
+          image: "img/laboratories/geospatial.jpg",
+          alt: "Dua orang menyiapkan drone untuk survei LiDAR",
+          caption: "Persiapan survei LiDAR dengan UAV di ITB Jatinangor, Juli 2019. Foto: Laboratorium Survei dan Pemetaan",
+          links: [
+            {
+              label: "Halaman FITB",
+              url: "https://fitb.itb.ac.id/lab-informasi-geospasial/",
+            },
+            {
+              label: "Survei LiDAR dengan UAV",
+              url: "https://mapping.fitb.itb.ac.id/2019/07/05/pengukuran-uav-lidar-di-kampus-itb-jatinangor/",
+            },
+          ],
+        },
+      ],
+      instruments: {
+        tab: "Peralatan",
+        title: "Peralatan Survei",
+        summary: "Peralatan yang tercatat di Laboratorium Survei dan Pemetaan.",
+        nameLabel: "Alat",
+        countLabel: "Jumlah",
+        items: [
+          {
+            name: "Sipat datar (waterpass)",
+            count: "75",
+          },
+          {
+            name: "Teodolit manual",
+            count: "50",
+          },
+          {
+            name: "Electronic total station",
+            count: "16",
+          },
+          {
+            name: "Teodolit digital",
+            count: "8",
+          },
+          {
+            name: "GNSS frekuensi ganda",
+            count: "6",
+          },
+          {
+            name: "Sipat datar digital",
+            count: "3",
+          },
+          {
+            name: "Peralatan hidrografi",
+            count: "3",
+          },
+        ],
+        photos: [
+          {
+            image: "img/laboratories/theodolites.jpg",
+            alt: "Teodolit berbagai ukuran di rak",
+          },
+          {
+            image: "img/laboratories/collection.jpg",
+            alt: "Teodolit oranye di depan koleksi alat",
+          },
+        ],
+        note: "Jumlah mengikuti situs laboratorium yang terakhir diperbarui tahun 2019. Foto: FITB ITB.",
+        source: "Lihat sumber",
+      },
+    },
     communityServices: {
       kicker: "Penelitian",
       title: "Pengabdian Masyarakat",
@@ -1411,6 +1553,143 @@ const id = {
         "Beasiswa Kemitraan Industri (BIG, BPN, Pertamina)",
         "Beasiswa Pemerintah LPDP (S2/S3)",
       ],
+    },
+    scholarshipsPage: {
+      title: "Beasiswa",
+      subtitle: "Dukungan biaya kuliah untuk mahasiswa Teknik Geodesi dan Geomatika, dari tahun pertama sampai program doktor.",
+      details: "Halaman resmi",
+      newTab: "buka di tab baru",
+      groups: [
+        {
+          id: "undergraduate",
+          tab: "Sarjana",
+          title: "Program Sarjana",
+          summary: "Bantuan berdasarkan kebutuhan dan beasiswa dari mitra ITB.",
+          items: [
+            {
+              name: "KIP Kuliah",
+              benefit: "Bantuan pemerintah untuk kuliah sarjana",
+              text: "Untuk mahasiswa baru dari keluarga dengan keterbatasan ekonomi. Daftar di situs KIP Kuliah saat mengikuti seleksi masuk perguruan tinggi.",
+              url: "https://kip-kuliah.kemdiktisaintek.go.id/",
+            },
+            {
+              name: "Beasiswa Dana Lestari FITB",
+              benefit: "Bantuan biaya pendidikan",
+              text: "Dari dana lestari fakultas kita, untuk mahasiswa yang terkendala biaya pendidikan.",
+              url: "https://finaid.itb.ac.id/id/program/beasiswa-dana-lestari-fitb-itb",
+            },
+            {
+              name: "Bantuan Ikatan Orangtua Mahasiswa (IOM)",
+              benefit: "Biaya UKT, biaya hidup, atau tugas akhir",
+              text: "Terbuka untuk mahasiswa S1 semua angkatan. Setiap mahasiswa boleh mendaftar satu dari tiga kategori.",
+              url: "https://kemahasiswaan.itb.ac.id/announcement/2714",
+            },
+            {
+              name: "Keringanan UKT",
+              benefit: "Penurunan UKT atau pembayaran dengan cicilan",
+              text: "Untuk mahasiswa yang kondisi ekonominya menyulitkan kelanjutan studi.",
+              url: "https://finaid.itb.ac.id/id/program",
+            },
+            {
+              name: "Beasiswa Mitra",
+              benefit: "Biaya UKT, biaya hidup, atau keduanya",
+              text: "Lebih dari 200 mitra pemerintah dan swasta mendukung mahasiswa ITB. Syaratnya berbeda untuk tiap beasiswa.",
+              url: "https://itb.ac.id/beasiswa",
+            },
+            {
+              name: "Mahasiswa Kerja",
+              benefit: "Honor atau fasilitas dari unit kerja",
+              text: "Kerja di lingkungan kampus, misalnya di perpustakaan, laboratorium, atau unit administrasi.",
+              url: "https://finaid.itb.ac.id/id/faq",
+            },
+          ],
+        },
+        {
+          id: "graduate",
+          tab: "Magister dan Doktor",
+          title: "Program Magister dan Doktor",
+          summary: "Pembebasan biaya kuliah dari ITB dan beasiswa dari lembaga pemerintah.",
+          items: [
+            {
+              name: "Kerja Sama FITB dan BIG",
+              benefit: "Biaya kuliah Magister Teknik Geodesi dan Geomatika",
+              text: "Kerja sama fakultas kita dengan Badan Informasi Geospasial (BIG), khusus untuk program magister kita.",
+              url: "https://finaid.itb.ac.id/id/program/kerma-pendidikan-fitb-badan-informasi-geospasial-big",
+            },
+            {
+              name: "LPDP",
+              benefit: "Beasiswa pemerintah untuk magister dan doktor",
+              text: "Untuk warga negara Indonesia. Cek dulu daftar program studi tujuan LPDP yang berlaku sebelum mendaftar.",
+              url: "https://finaid.itb.ac.id/id/program/lpdp",
+            },
+            {
+              name: "GTA 50",
+              benefit: "Potongan 50% biaya kuliah magister",
+              text: "Untuk lulusan sarjana ITB tiga tahun terakhir yang masuk program magister, dengan asistensi 4 jam per pekan.",
+              url: "https://kemahasiswaan.itb.ac.id/beasiswa-ganesha-talent-assistanship-gta",
+            },
+            {
+              name: "GTA 100",
+              benefit: "Bebas biaya kuliah magister",
+              text: "Untuk mahasiswa Program Penyatuan Sarjana dan Magister (PPSM) ITB, dengan asistensi 8 jam per pekan.",
+              url: "https://multisite.itb.ac.id/sps/gta/",
+            },
+            {
+              name: "GTA Research Group",
+              benefit: "Bebas biaya kuliah doktor",
+              text: "Untuk mahasiswa doktor dengan proposal penelitian dan rekomendasi kelompok keahlian, dengan asistensi 8 jam per pekan.",
+              url: "https://kemahasiswaan.itb.ac.id/beasiswa-ganesha-talent-assistanship-gta",
+            },
+            {
+              name: "GT International Fellowship",
+              benefit: "Potongan 50% untuk magister, bebas biaya untuk doktor",
+              text: "Untuk mahasiswa asing, sampai dua tahun untuk magister dan tiga tahun untuk doktor.",
+              url: "https://sagata.itb.ac.id/register",
+            },
+          ],
+        },
+      ],
+      apply: {
+        tab: "Cara Mendaftar",
+        title: "Cara Mendaftar",
+        steps: [
+          {
+            title: "Cari beasiswa yang dibuka",
+            text: "Jadwal berubah tiap semester. ITB FinAid menampilkan beasiswa yang sedang dibuka dan batas waktunya.",
+          },
+          {
+            title: "Siapkan dokumen",
+            text: "Banyak beasiswa meminta transkrip, KTM, kartu keluarga, dan surat keterangan penghasilan orang tua.",
+          },
+          {
+            title: "Daftar secara online",
+            text: "Sebagian besar beasiswa ITB didaftarkan lewat FinAid. GTA lewat sagata.itb.ac.id, sedangkan KIP Kuliah dan LPDP lewat situsnya sendiri.",
+          },
+        ],
+        button: "Buka ITB FinAid",
+        contactTitle: "Pertanyaan soal beasiswa",
+        contacts: [
+          {
+            label: "Beasiswa GTA",
+            value: "beasiswa@itb.ac.id",
+            href: "mailto:beasiswa@itb.ac.id",
+          },
+          {
+            label: "Direktorat Kemahasiswaan ITB",
+            value: "kemahasiswaan@itb.ac.id",
+            href: "mailto:kemahasiswaan@itb.ac.id",
+          },
+          {
+            label: "Telepon",
+            value: "(022) 2504814",
+            href: "tel:+62222504814",
+          },
+          {
+            label: "Loket layanan",
+            value: "Campus Center Barat, Senin sampai Jumat, 08.00⁠–⁠15.00",
+          },
+        ],
+      },
     },
     career: {
       kicker: "Pengembangan Karir",

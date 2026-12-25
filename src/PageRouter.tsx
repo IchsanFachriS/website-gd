@@ -15,8 +15,10 @@ const ProfessionalPage = lazy(() => import("@/pages/academics/ProfessionalPage")
 const ResearchPage = lazy(() => import("@/pages/research/ResearchPage").then((m) => ({ default: m.ResearchPage })));
 const ResearchGroupsPage = lazy(() => import("@/pages/research/ResearchGroupsPage").then((m) => ({ default: m.ResearchGroupsPage })));
 const CommunityServicesPage = lazy(() => import("@/pages/research/CommunityServicesPage").then((m) => ({ default: m.CommunityServicesPage })));
+const LaboratoriesPage = lazy(() => import("@/pages/research/LaboratoriesPage").then((m) => ({ default: m.LaboratoriesPage })));
 const StudentAffairsPage = lazy(() => import("@/pages/student-affairs/StudentAffairsPage").then((m) => ({ default: m.StudentAffairsPage })));
 const AchievementsPage = lazy(() => import("@/pages/student-affairs/AchievementsPage").then((m) => ({ default: m.AchievementsPage })));
+const ScholarshipsPage = lazy(() => import("@/pages/student-affairs/ScholarshipsPage").then((m) => ({ default: m.ScholarshipsPage })));
 const ContactPage = lazy(() => import("@/pages/contact/ContactPage").then((m) => ({ default: m.ContactPage })));
 
 /** Menentukan komponen untuk tiap kunci halaman. GenericPage = halaman "coming soon". */
@@ -87,9 +89,7 @@ export function PageRouter({
       );
 
     case "laboratories":
-      return (
-        <GenericPage title="Laboratories" parent="Research" onNavigate={onNavigate} />
-      );
+      return <LaboratoriesPage onNavigate={onNavigate} />;
 
     case "collaboration":
       return (
@@ -105,9 +105,7 @@ export function PageRouter({
       );
 
     case "scholarships":
-      return (
-        <GenericPage title="Scholarships" parent="Student Affairs" onNavigate={onNavigate} />
-      );
+      return <ScholarshipsPage onNavigate={onNavigate} />;
 
     case "student-achievements":
     case "students-achievements":

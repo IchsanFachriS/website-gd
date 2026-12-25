@@ -137,7 +137,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
   "laboratories": {
     title: "Laboratorium | Teknik Geodesi & Geomatika ITB",
-    description: "Laboratorium — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    description: "Empat laboratorium Teknik Geodesi dan Geomatika ITB: Geodesi, Survei dan Pemetaan, Hidrografi, serta Informasi Geospasial, lengkap dengan peralatannya.",
     path: "/research/laboratories",
   },
   "collaboration": {
@@ -152,7 +152,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
   "scholarships": {
     title: "Beasiswa | Teknik Geodesi & Geomatika ITB",
-    description: "Beasiswa — Departemen Teknik Geodesi dan Geomatika, FITB, Institut Teknologi Bandung.",
+    description: "Beasiswa untuk mahasiswa Teknik Geodesi dan Geomatika ITB: KIP Kuliah, bantuan UKT, GTA, LPDP, dan kerja sama BIG, beserta cara mendaftar.",
     path: "/student-affairs/scholarships",
   },
   "student-achievements": {
@@ -192,8 +192,8 @@ const PAGE_SEO: Record<string, SEOData> = {
  * Kalau isinya sudah ada, hapus kuncinya dari daftar ini.
  */
 const COMING_SOON = new Set([
-  "publications", "laboratories", "collaboration",
-  "student-organizations", "scholarships", "student-activities", "student-data",
+  "publications", "collaboration",
+  "student-organizations", "student-activities", "student-data",
   "announcements", "career-alumni", "student-facilities",
 ]);
 

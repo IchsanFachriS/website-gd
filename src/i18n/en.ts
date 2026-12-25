@@ -1235,6 +1235,148 @@ const en = {
         },
       },
     },
+    laboratories: {
+      kicker: "Research",
+      title: "Laboratories",
+      subtitle: "Four laboratories for geodesy, surveying, hydrography, and geospatial information.",
+      headLabel: "Head of laboratory",
+      newTab: "opens in a new tab",
+      items: [
+        {
+          id: "geodesy",
+          tab: "Geodesy",
+          name: "Geodesy Laboratory",
+          focus: "Fundamental geodetic measurements, datum realization, and GNSS processing.",
+          head: "Dr. Heri Andreas, S.T., M.T.",
+          text: "The laboratory houses a main gravity pillar, a reference point for geodetic and geophysical surveys. ITB and the Geospatial Information Agency (BIG) observed absolute gravity there on 30 June 2025 with BIG's A10-049 gravimeter.",
+          image: "img/laboratories/geodesy.jpg",
+          alt: "Rows of stereoplotters beside a wall map of Indonesia",
+          caption: "Stereoplotters in the Geodesy Laboratory. Photo: FITB ITB",
+          links: [
+            {
+              label: "FITB page",
+              url: "https://fitb.itb.ac.id/lab-geodesi/",
+            },
+            {
+              label: "Absolute gravity observation",
+              url: "https://fitb.itb.ac.id/2025/07/03/pengamatan-gayaberat-asbolut-di-laboratorium-geodesi-itb-kolaborasi-antara-itb-dan-badan-informasi-geospasial-big/",
+            },
+          ],
+        },
+        {
+          id: "survey",
+          tab: "Survey and Mapping",
+          name: "Survey and Mapping Laboratory",
+          focus: "Land surveying instruments for practicums, research, and field mapping.",
+          head: "Dr. Asep Yusup Saptari, S.T., M.Sc.",
+          text: "In March 2019 the laboratory helped set up and measure the control point network at ITB Jatinangor. The points serve practicums, research, instrument calibration, and campus mapping.",
+          image: "img/laboratories/survey.jpg",
+          alt: "Glass cabinets filled with theodolites and levels",
+          caption: "Instrument cabinets in the laboratory. Photo: FITB ITB",
+          links: [
+            {
+              label: "FITB page",
+              url: "https://fitb.itb.ac.id/lab-survey-dan-pemetaan/",
+            },
+            {
+              label: "Jatinangor control network",
+              url: "https://mapping.fitb.itb.ac.id/2019/03/21/pemasangan-dan-pengukuran-bm-jaring-kerangka-dasar-pemetaan-itb-jatinangor/",
+            },
+          ],
+        },
+        {
+          id: "hydrography",
+          tab: "Hydrography",
+          name: "Hydrography Laboratory",
+          focus: "Bathymetric surveys, tides, and coastal mapping.",
+          head: "Dr. Gabriella Alodia, S.T., M.Sc.",
+          text: "In April 2019 the laboratory mapped the seafloor around Pramuka Island with a multibeam echosounder and tested tide measurement from GNSS, together with the Survey and Mapping Laboratory and Geotronix Indonesia.",
+          image: "img/laboratories/hydrography.jpg",
+          alt: "The research team on a boat near Pramuka Island",
+          caption: "The research team at Pramuka Island, April 2019. Photo: Survey and Mapping Laboratory",
+          links: [
+            {
+              label: "FITB page",
+              url: "https://fitb.itb.ac.id/lab-hidrografi/",
+            },
+            {
+              label: "Pramuka Island research",
+              url: "https://mapping.fitb.itb.ac.id/2019/05/17/penelitian-rtppp-tide-multibeam-echosounder-di-perairan-pulau-pramuka/",
+            },
+          ],
+        },
+        {
+          id: "geospatial",
+          tab: "Geospatial Information",
+          name: "Geospatial Information Laboratory",
+          focus: "Satellite image processing, GIS analysis, and spatial databases.",
+          head: "Miga Magenika Julian, S.T., M.T.",
+          text: "Work in this field draws on data such as the UAV LiDAR survey of ITB Jatinangor in July 2019, made to build terrain and surface models for a campus information system.",
+          image: "img/laboratories/geospatial.jpg",
+          alt: "Two people preparing a multirotor drone for a LiDAR survey",
+          caption: "Preparing the UAV LiDAR survey at ITB Jatinangor, July 2019. Photo: Survey and Mapping Laboratory",
+          links: [
+            {
+              label: "FITB page",
+              url: "https://fitb.itb.ac.id/lab-informasi-geospasial/",
+            },
+            {
+              label: "UAV LiDAR survey",
+              url: "https://mapping.fitb.itb.ac.id/2019/07/05/pengukuran-uav-lidar-di-kampus-itb-jatinangor/",
+            },
+          ],
+        },
+      ],
+      instruments: {
+        tab: "Instruments",
+        title: "Survey Instruments",
+        summary: "Instruments listed by the Survey and Mapping Laboratory.",
+        nameLabel: "Instrument",
+        countLabel: "Units",
+        items: [
+          {
+            name: "Level",
+            count: "75",
+          },
+          {
+            name: "Manual theodolite",
+            count: "50",
+          },
+          {
+            name: "Electronic total station",
+            count: "16",
+          },
+          {
+            name: "Digital theodolite",
+            count: "8",
+          },
+          {
+            name: "Dual-frequency GNSS receiver",
+            count: "6",
+          },
+          {
+            name: "Digital level",
+            count: "3",
+          },
+          {
+            name: "Hydrographic equipment",
+            count: "3",
+          },
+        ],
+        photos: [
+          {
+            image: "img/laboratories/theodolites.jpg",
+            alt: "Theodolites of different sizes on a shelf",
+          },
+          {
+            image: "img/laboratories/collection.jpg",
+            alt: "An orange theodolite in front of the instrument collection",
+          },
+        ],
+        note: "Quantities follow the laboratory's website, last updated in 2019. Photos: FITB ITB.",
+        source: "View source",
+      },
+    },
     communityServices: {
       kicker: "Research",
       title: "Community Services",
@@ -1410,6 +1552,143 @@ const en = {
         "Industry Partnership Scholarships (BIG, BPN, Pertamina)",
         "LPDP Government Scholarship (S2/S3)",
       ],
+    },
+    scholarshipsPage: {
+      title: "Scholarships",
+      subtitle: "Financial support for Geodesy and Geomatics Engineering students, from the first year to doctoral study.",
+      details: "Official page",
+      newTab: "opens in a new tab",
+      groups: [
+        {
+          id: "undergraduate",
+          tab: "Undergraduate",
+          title: "Undergraduate",
+          summary: "Aid based on need and scholarships from ITB's partners.",
+          items: [
+            {
+              name: "KIP Kuliah",
+              benefit: "Government support for undergraduate study",
+              text: "For new students from families with limited means. Register on the KIP Kuliah site when you apply for university admission.",
+              url: "https://kip-kuliah.kemdiktisaintek.go.id/",
+            },
+            {
+              name: "FITB Endowment Scholarship",
+              benefit: "Help with tuition",
+              text: "From our faculty's endowment fund, for students who have difficulty paying tuition.",
+              url: "https://finaid.itb.ac.id/id/program/beasiswa-dana-lestari-fitb-itb",
+            },
+            {
+              name: "ITB Parents' Association (IOM) Aid",
+              benefit: "Tuition, living costs, or final project",
+              text: "Open to undergraduates of every intake. Each student may apply for one of the three categories.",
+              url: "https://kemahasiswaan.itb.ac.id/announcement/2714",
+            },
+            {
+              name: "Tuition (UKT) Relief",
+              benefit: "Lower tuition or payment in installments",
+              text: "For students whose family finances make it hard to continue their studies.",
+              url: "https://finaid.itb.ac.id/id/program",
+            },
+            {
+              name: "Partner Scholarships",
+              benefit: "Tuition, living costs, or both",
+              text: "More than 200 government and private partners support ITB students. Requirements differ for each scholarship.",
+              url: "https://itb.ac.id/beasiswa",
+            },
+            {
+              name: "Student Employment",
+              benefit: "Pay or facilities from the work unit",
+              text: "Part-time work on campus, for example in the library, a laboratory, or an administrative office.",
+              url: "https://finaid.itb.ac.id/id/faq",
+            },
+          ],
+        },
+        {
+          id: "graduate",
+          tab: "Master's and Doctoral",
+          title: "Master's and Doctoral",
+          summary: "Tuition waivers from ITB and scholarships from government institutions.",
+          items: [
+            {
+              name: "FITB and BIG Partnership",
+              benefit: "Tuition for the Master's in Geodesy and Geomatics",
+              text: "A partnership between our faculty and the Geospatial Information Agency (BIG), specifically for our master's program.",
+              url: "https://finaid.itb.ac.id/id/program/kerma-pendidikan-fitb-badan-informasi-geospasial-big",
+            },
+            {
+              name: "LPDP",
+              benefit: "Government scholarship for master's and doctoral study",
+              text: "For Indonesian citizens. Check LPDP's current list of eligible programs before you apply.",
+              url: "https://finaid.itb.ac.id/id/program/lpdp",
+            },
+            {
+              name: "GTA 50",
+              benefit: "50% off master's tuition",
+              text: "For ITB graduates of the last three years who start a master's program, with 4 hours of assistantship a week.",
+              url: "https://kemahasiswaan.itb.ac.id/beasiswa-ganesha-talent-assistanship-gta",
+            },
+            {
+              name: "GTA 100",
+              benefit: "Full master's tuition waiver",
+              text: "For students in ITB's combined bachelor's and master's track (PPSM), with 8 hours of assistantship a week.",
+              url: "https://multisite.itb.ac.id/sps/gta/",
+            },
+            {
+              name: "GTA Research Group",
+              benefit: "Full doctoral tuition waiver",
+              text: "For doctoral students with a research proposal and a recommendation from a research group, with 8 hours of assistantship a week.",
+              url: "https://kemahasiswaan.itb.ac.id/beasiswa-ganesha-talent-assistanship-gta",
+            },
+            {
+              name: "GT International Fellowship",
+              benefit: "50% off master's or full doctoral tuition",
+              text: "For international students, up to two years for a master's degree and three years for a doctorate.",
+              url: "https://sagata.itb.ac.id/register",
+            },
+          ],
+        },
+      ],
+      apply: {
+        tab: "How to Apply",
+        title: "How to Apply",
+        steps: [
+          {
+            title: "Find an open scholarship",
+            text: "Schedules change every semester. ITB FinAid shows which scholarships are open and until when.",
+          },
+          {
+            title: "Prepare your documents",
+            text: "Many scholarships ask for a transcript, student card, family card, and proof of your parents' income.",
+          },
+          {
+            title: "Apply online",
+            text: "Most ITB scholarships are submitted through FinAid. GTA uses sagata.itb.ac.id, while KIP Kuliah and LPDP use their own sites.",
+          },
+        ],
+        button: "Open ITB FinAid",
+        contactTitle: "Questions about scholarships",
+        contacts: [
+          {
+            label: "GTA scholarships",
+            value: "beasiswa@itb.ac.id",
+            href: "mailto:beasiswa@itb.ac.id",
+          },
+          {
+            label: "ITB Student Affairs",
+            value: "kemahasiswaan@itb.ac.id",
+            href: "mailto:kemahasiswaan@itb.ac.id",
+          },
+          {
+            label: "Phone",
+            value: "(022) 2504814",
+            href: "tel:+62222504814",
+          },
+          {
+            label: "Service counter",
+            value: "Campus Center Barat, Monday to Friday, 08.00⁠–⁠15.00",
+          },
+        ],
+      },
     },
     career: {
       kicker: "Career Development",
