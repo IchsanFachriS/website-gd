@@ -1,8 +1,9 @@
 /* ================================================================
    HALAMAN PROGRAM PROFESI: ringkasan program lalu satu tabel mata kuliah.
    ================================================================ */
+.pro-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: center; }
 .pro-body { max-width: 720px; margin-top: 16px; font-size: 18px; line-height: 1.65; color: var(--gray-800); text-wrap: pretty; }
-.pro-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 720px; margin-top: 36px; }
+.pro-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
 .pro-stats > div { padding: 28px 32px; border-radius: 14px; background: var(--off-white); }
 .pro-stats dt { font-size: 16px; font-weight: 500; color: var(--blue); }
 .pro-stats dd { margin: 4px 0 0; font-size: 26px; font-weight: 700; font-style: italic; line-height: 1.25; color: var(--navy-dark); }
@@ -17,9 +18,10 @@
 .pro-table tfoot :is(th, td) { width: auto; font-size: 18px; font-weight: 700; color: var(--navy-dark); background: var(--gray-100); }
 .pro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
+@media (max-width: 900px) { .pro-intro { grid-template-columns: 1fr; } }
 @media (max-width: 768px) {
   .pro-body { font-size: 17px; }
-  .pro-stats { gap: 10px; margin-top: 28px; }
+  .pro-stats { gap: 10px; }
   .pro-stats > div { padding: 18px 16px; }
   .pro-stats dt { font-size: 15px; }
   .pro-stats dd { font-size: 20px; }

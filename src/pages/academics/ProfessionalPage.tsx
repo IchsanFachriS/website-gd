@@ -27,9 +27,11 @@ export function ProfessionalPage({ onNavigate }: PageProps) {
       />
 
       <section className="gd-page-section">
-        <div className="gd-container">
-          <h2 className="gd-section-title">{t("academics.professional.programTitle")}</h2>
-          <p className="pro-body">{t("academics.professional.body")}</p>
+        <div className="gd-container pro-intro">
+          <div>
+            <h2 className="gd-section-title">{t("academics.professional.programTitle")}</h2>
+            <p className="pro-body">{t("academics.professional.body")}</p>
+          </div>
           <dl className="pro-stats">
             {stats.map((item) => (
               <div key={item.label}>
