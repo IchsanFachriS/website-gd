@@ -3,21 +3,6 @@ import { currentPath } from "@/utils/currentPath";
 import { useLanguage } from "@/i18n";
 import { PageLink } from "./PageLink";
 
-/** Foto di belakang judul halaman, menurut bagian terakhir alamatnya. */
-const HERO_PHOTOS: Record<string, string> = {
-  "undergraduate-s1":     "img/what-is/what-is-4.jpg",
-  "master-s2":            "img/what-is/what-is-3.JPG",
-  "doctoral-s3":          "img/banner/banner-iup-3.jpg",
-  "iup":                  "img/banner/banner-iup-1.jpg",
-  "research-groups":      "img/banner/banner-4.jpg",
-  "laboratories":         "img/banner/banner-3.png",
-  "our-history":          "img/banner/banner-2.jpeg",
-  "vision-mission":       "img/what-is/what-is-5.jpg",
-  "student-affairs":      "img/banner/banner-5.jpg",
-  "student-achievements": "img/banner/banner-1.png",
-};
-const DEFAULT_HERO_PHOTO = "img/what-is/what-is-1.jpg";
-
 export interface PageProps {
   onNavigate: (page: string) => void;
 }
@@ -31,8 +16,10 @@ export function PageHero({
   title: string;
   subtitle?: string;
 }) {
+  const { tr } = useLanguage();
   const slug = currentPath().split("/").filter(Boolean).pop() ?? "";
-  const photo = imgUrl(HERO_PHOTOS[slug] ?? DEFAULT_HERO_PHOTO);
+  const photos = tr<Record<string, string>>("site.hero", {});
+  const photo = imgUrl(photos[slug] || photos.default);
 
   return (
     <section className="gd-page-hero">

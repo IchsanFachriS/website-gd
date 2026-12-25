@@ -4,15 +4,12 @@
 
 | Yang diubah | Tempatnya |
 |---|---|
-| Banner, prestasi mahasiswa, kelompok keahlian dan dosen | Panel admin di [gd.fitb.itb.ac.id/admin](https://gd.fitb.itb.ac.id/admin), tanpa mengubah kode |
-| Teks halaman | `src/i18n/en.ts` **dan** `src/i18n/id.ts` |
-| Nama menu | bagian `nav` di kedua file `src/i18n` |
+| Isi situs: teks, foto, banner, alumni, dosen, mata kuliah, jadwal, prestasi, beasiswa, kontak, tautan | Panel admin di [gd.fitb.itb.ac.id/admin](https://gd.fitb.itb.ac.id/admin), tanpa mengubah kode |
+| Isi bawaan (dipakai selama belum diubah dari admin) | `src/i18n/en.ts` **dan** `src/i18n/id.ts`; foto, tautan, dan alumni di `src/config/siteContent.ts` |
 | Susunan menu | `src/config/navigation.ts` |
 | Judul dan deskripsi di Google | `src/config/seo.ts` |
 | Halaman "coming soon" yang isinya sudah siap | hapus dari daftar `COMING_SOON` di `src/config/seo.ts`, supaya masuk Google dan sitemap |
 | `robots.txt` | `public/robots.txt` (`sitemap.xml` dibuat otomatis saat build) |
-| Data alumni di home | `ALUMNI` di `src/pages/home/WhatIs.tsx` |
-| Postingan Instagram di home | tempel tautan postingan di baris paling atas `src/config/instagram.ts` |
 | Menu dan tautan di footer | `src/components/layout/Footer.tsx` |
 | Tampilan satu halaman | `src/pages/<menu>/` |
 | Warna dan font | `src/styles/01-base.css` |
@@ -68,13 +65,16 @@ Kalau situs tidak berubah:
 - Dua foto hanya ada di server, tidak di repo ini: `img/kk/dosen-srig/srig-2.png` dan `img/alumni/alumni-10.jpeg`. Jangan dihapus dari server.
 - Kecilkan gambar sebelum ditambahkan, idealnya di bawah 300 KB.
 
-## Prestasi mahasiswa
+## Panel admin
 
-Halaman Student Achievements menampilkan data dari admin lebih dulu, lalu daftar awal di `src/pages/student-affairs/achievementsBaseline.ts` (fotonya di `public/img/achievements/`).
-
-- Menambah prestasi: isi lewat admin seperti biasa.
-- Mengganti prestasi dari daftar awal: masukkan di admin dengan tautan sumber yang sama, versi admin yang akan tampil.
-- Menghapus prestasi dari daftar awal: hapus barisnya di file tersebut.
+- Menu di sisi kiri mengikuti susunan halaman situs. Tiap halaman punya "Teks halaman" dan daftar yang bisa ditambah, diubah, diurutkan, disembunyikan, atau dihapus.
+- Perubahan langsung tampil di situs, tanpa push dan tanpa build.
+- Salah ubah? Buka **Pengaturan > Riwayat perubahan**, lalu tekan **Pulihkan**.
+- Isi dari admin **menimpa** isi bawaan di kode. Bagian yang pernah diubah lewat admin tidak akan ikut berubah kalau kodenya diubah, kecuali dikembalikan dulu ke isi bawaan.
+- Judul dan deskripsi di Google tetap diatur di `src/config/seo.ts`.
+- Halaman tambahan yang sudah diisi dari admin langsung tampil, tetapi baru masuk Google setelah dihapus dari `COMING_SOON` di `src/config/seo.ts`.
+- Daftar isi bawaan (`content-defaults.json`) dibuat otomatis saat build dan dibaca oleh admin.
+- Kode admin ada di folder `server/` pada server, tidak di repo ini, dan tidak ikut deploy otomatis.
 
 ## Yang tidak boleh masuk repo
 

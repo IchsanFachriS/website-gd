@@ -6,91 +6,15 @@ interface WhatIsSectionProps {
   onNavigate?: (page: string) => void;
 }
 
-const ALUMNI = [
-  {
-    name: "Nabilah Ari Rizky",
-    angkatan: "Angkatan 2020",
-    perusahaan: "McDermott International",
-    jabatan: "Dimensional Control Tech",
-    photo: "img/alumni/alumni-10.jpeg",
-  },
-  {
-    name: "Aditya Kurnia Utama",
-    angkatan: "Angkatan 2018",
-    perusahaan: "PT Freeport Indonesia",
-    jabatan: "Survey Underground Expansion Engineer",
-    photo: "img/alumni/alumni-1.jpeg",
-  },
-  {
-    name: "Zulfia Tri Tungga Dewi",
-    angkatan: "Angkatan 2021",
-    perusahaan: "Direktorat Pengendalian Kerusakan Lahan, Kementerian Lingkungan Hidup",
-    jabatan: "GIS Analyst",
-    photo: "img/alumni/alumni-2.jpeg",
-  },
-  {
-    name: "Wanda Putri",
-    angkatan: "Angkatan 2020",
-    perusahaan: "Java Offshore",
-    jabatan: "Offshore Surveyor",
-    photo: "img/alumni/alumni-3.jpeg",
-  },
-  {
-    name: "Alqinthara Nuraghnia",
-    angkatan: "Angkatan 2016",
-    perusahaan: "Kementerian PPN/Bappenas",
-    jabatan: "Perencana Ahli Pratama",
-    photo: "img/alumni/alumni-9.jpeg",
-  },
-  {
-    name: "Rahmat Alqadri",
-    angkatan: "Angkatan 2021",
-    perusahaan: "Xiaomi Indonesia",
-    jabatan: "Management Trainee",
-    photo: "img/alumni/alumni-4.jpeg",
-  },
-  {
-    name: "Albert Kristiawan Lim",
-    angkatan: "Angkatan 2020",
-    perusahaan: "Subsea 7",
-    jabatan: "Associate Surveyor",
-    photo: "img/alumni/alumni-6.jpeg",
-  },
-  {
-    name: "Wilma Fitri",
-    angkatan: "Angkatan 2011",
-    perusahaan: "Badan Informasi Geospasial (BIG)",
-    jabatan: "Ina-CORS Station Monitoring",
-    photo: "img/alumni/alumni-11.jpeg",
-  },
-  {
-    name: "Arshel Rianggara Yavasena",
-    angkatan: "Angkatan 2020",
-    perusahaan: "TSS Ocean",
-    jabatan: "Cable Surveyor / Cable Engineer",
-    photo: "img/alumni/alumni-5.jpeg",
-  },
-  {
-    name: "Indira Classica Putri",
-    angkatan: "Angkatan 2021",
-    perusahaan: "PT Pertamina Hulu Rokan",
-    jabatan: "GIS Engineer",
-    photo: "img/alumni/alumni-7.jpeg",
-  },
-  {
-    name: "Muhammad Adrian Lubis",
-    angkatan: "Angkatan 2021",
-    perusahaan: "DeepOcean APAC",
-    jabatan: "Hydrographic Surveyor",
-    photo: "img/alumni/alumni-8.jpeg",
-  },
-];
+interface Alumni { name: string; angkatan: string; perusahaan: string; jabatan: string; photo: string }
 
 function AlumniSlider() {
+  const { tr } = useLanguage();
+  const list = tr<Alumni[]>("site.alumni", []);
   const [current, setCurrent] = useState(0);
   const [imgErrors, setImgErrors] = useState<Record<number, boolean>>({});
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const total = ALUMNI.length;
+  const total = list.length;
 
   const next = useCallback(() => setCurrent(c => (c + 1) % total), [total]);
   const prev = useCallback(() => setCurrent(c => (c - 1 + total) % total), [total]);
@@ -102,7 +26,7 @@ function AlumniSlider() {
 
   const stopAuto = () => { if (intervalRef.current) clearInterval(intervalRef.current); };
 
-  const alumni = ALUMNI[current];
+  const alumni = list[current % total];
   const initials = alumni.name
     .replace(/(Ir\.|Dr\.|Prof\.|S\.T\.|M\.T\.|M\.Sc\.|Ph\.D\.)\s*/gi, "")
     .split(" ")
@@ -251,54 +175,26 @@ function AlumniSlider() {
   );
 }
 
-// ── IUP Partner logos (inline, no external deps) ──────────────
-const IUP_PARTNERS = [
-  { name: "Technical University of Munich", country: "Germany",  logo: "img/partner/tum-germany.svg" },
-  { name: "Technische Universität Hamburg", country: "Germany",  logo: "img/partner/tuhh-germany.png" },
-  { name: "HafenCity Universität Hamburg", country: "Germany",  logo: "img/partner/hcu-germany.svg" },
-  { name: "Universiti Teknologi Malaysia", country: "Malaysia", logo: "img/partner/utm-malaysia.png" },
-];
-
-const IUP_STATS = [
-  { value: "144", label: "Credits" },
-  { value: "100%",  label: "English" },
-  { value: "ASIIN", label: "Accredited" },
-  { value: "4",   label: "Partner Univ." },
-];
-
-const IUP_HIGHLIGHTS = [
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-        style={{ width: "16px", height: "16px", flexShrink: 0 }}>
-        <circle cx="12" cy="12" r="10" />
-        <path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" />
-      </svg>
-    ),
-    text: "Min. 1 semester international exchange",
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-        style={{ width: "16px", height: "16px", flexShrink: 0 }}>
-        <path strokeLinecap="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-      </svg>
-    ),
-    text: "ASIIN internationally accredited",
-  },
-  {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-        style={{ width: "16px", height: "16px", flexShrink: 0 }}>
-        <path strokeLinecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-      </svg>
-    ),
-    text: "Fast-track to Master's via IBMP",
-  },
+// Ikon untuk tiga keunggulan IUP, menurut urutannya
+const IUP_ICONS = [
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+    style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+    <circle cx="12" cy="12" r="10" />
+    <path strokeLinecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" />
+  </svg>,
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+    style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+    <path strokeLinecap="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+  </svg>,
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+    style={{ width: "16px", height: "16px", flexShrink: 0 }}>
+    <path strokeLinecap="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+  </svg>,
 ];
 
 // ── Batch 2 registration banner ──────────────────────────────
-function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void }) {
+function IUPBatchBanner() {
+  const { t } = useLanguage();
   return (
     <div style={{ 
       background: "rgba(255,255,255,0.08)",
@@ -314,17 +210,17 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
           fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
           color: "var(--orange)", marginBottom: "2px",
         }}>
-          Batch 2: Now Open
+          {t("home.iup.batchLabel")}
         </p>
         <p style={{
           fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 700,
           color: "rgba(255,255,255,0.9)", lineHeight: 1.3,
         }}>
-          Registration: Apr 13 – May 15, 2026
+          {t("home.iup.batchTitle")}
         </p>
       </div>
       <a
-        href="https://admission.itb.ac.id/registration/international"
+        href={t("site.links.admissionIup")}
         target="_blank"
         rel="noreferrer"
         className="gd-pill gd-pill--orange"
@@ -334,7 +230,8 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
           flexShrink: 0,
         }}
       >
-        Apply Now
+
+                      {t("home.iup.apply")}
         <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "18px", height: "18px" }}>
           <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
         </svg>
@@ -343,24 +240,20 @@ function IUPBatchBanner({ onNavigate }: { onNavigate?: (page: string) => void })
   );
 }
 
-const TAB_IMAGES = [
-  { image: "img/what-is/what-is-1.jpg",  imageAlt: "Geodetic survey instrument on mountain" },
-  { image: "img/what-is/what-is-2.JPG",  imageAlt: "Satellite imagery of Earth from orbit" },
-  { image: null,                           imageAlt: "Alumni career showcase" },
-  { image: "img/what-is/what-is-4.jpg",  imageAlt: "Drone survey over landscape" },
-  { image: "img/banner/banner-iup-2.jpg", imageAlt: "International Undergraduate Program IUP ITB" },
-];
+interface Tab { label: string; title: string; body: string; image: string; alt: string }
+interface Partner { abbr: string; name: string; country: string; logo: string }
 
 export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
   const [active, setActive] = useState(2);
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
+  const hasAlumni = tr<Alumni[]>("site.alumni", []).length > 0;
+  const partners = tr<Partner[]>("academics.iup.partners.list", []);
+  const stats = tr<{ value: string; label: string }[]>("home.iup.stats", []);
+  const highlights = tr<{ text: string }[]>("home.iup.highlights", []);
 
-  const tabs = TAB_IMAGES.map((img, i) => ({
-    label:    t(`home.whatIs.tabs.${i}.label`),
-    title:    t(`home.whatIs.tabs.${i}.title`),
-    body:     t(`home.whatIs.tabs.${i}.body`),
-    image:    img.image,
-    imageAlt: img.imageAlt,
+  const tabs = tr<Tab[]>("home.whatIs.tabs", []).map((item, i) => ({
+    ...item,
+    imageAlt: item.alt,
     links: i === 3
       ? [{ label: t("home.whatIs.researchGroups"), href: "research-groups" }]
       : undefined,
@@ -398,7 +291,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
           <div className="gd-tabblock-img-col">
             <div className="gd-tabblock-imgwrap">
               {active === 2 ? (
-                <AlumniSlider />
+                hasAlumni && <AlumniSlider />
               ) : tab.image ? (
                 <img
                   loading="lazy"
@@ -420,7 +313,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   }}>
                     {/* Partner logos strip */}
                     <ul className="gd-partners">
-                      {IUP_PARTNERS.map(p => (
+                      {partners.map(p => (
                         <li key={p.name}>
                           <img src={imgUrl(p.logo)} alt={p.name} loading="lazy" />
                           <span>{p.country}</span>
@@ -428,7 +321,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       ))}
                     </ul>
                     <p className="gd-partners-caption">
-                      Partner universities for exchange
+                      {t("home.iup.partnersCaption")}
                     </p>
                   </div>
                 </div>
@@ -489,12 +382,12 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   {/* Stats strip — 4 cells */}
                   <div style={{ overflow: "hidden",
                     display: "grid",
-                    gridTemplateColumns: "repeat(4, 1fr)",
+                    gridTemplateColumns: `repeat(${stats.length}, 1fr)`,
                     gap: "0",
                     background: "var(--white)",
                     boxShadow: "var(--shadow-sm)",
                   }}>
-                    {IUP_STATS.map(s => (
+                    {stats.map(s => (
                       <div key={s.label} style={{
                         background: "var(--white)",
                         padding: "12px 6px",
@@ -515,14 +408,14 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
 
                   {/* Highlights — 3 bullet rows */}
                   <div style={{ display: "flex", flexDirection: "column" as const, gap: "6px" }}>
-                    {IUP_HIGHLIGHTS.map((h, i) => (
+                    {highlights.map((h, i) => (
                       <div key={i} style={{ overflow: "hidden",
                         display: "flex", alignItems: "center", gap: "10px",
                         background: "var(--white)",
                         boxShadow: "var(--shadow-sm)",
                         padding: "9px 12px",
                       }}>
-                        <span style={{ color: "var(--orange)", flexShrink: 0, display: "flex" }}>{h.icon}</span>
+                        <span style={{ color: "var(--orange)", flexShrink: 0, display: "flex" }}>{IUP_ICONS[i % IUP_ICONS.length]}</span>
                         <span style={{
                           fontFamily: "var(--font-display)", fontSize: "14px",
                           fontWeight: 600, color: "var(--navy)", lineHeight: 1.4,
@@ -532,7 +425,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                   </div>
 
                   {/* Batch 2 banner */}
-                  <IUPBatchBanner onNavigate={onNavigate} />
+                  <IUPBatchBanner />
 
                   {/* CTA buttons */}
                   <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" as const }}>
@@ -552,7 +445,7 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                       </svg>
                     </button>
                     <a
-                      href="https://admission.itb.ac.id/registration/international"
+                      href={t("site.links.admissionIup")}
                       target="_blank"
                       rel="noreferrer"
                       className="gd-pill gd-pill--orange"
@@ -563,7 +456,8 @@ export function WhatIsSection({ onNavigate }: WhatIsSectionProps) {
                         padding: "16px 24px",
                       }}
                     >
-                      Apply Now
+
+                      {t("home.iup.apply")}
                       <svg viewBox="0 0 20 20" fill="currentColor" style={{ width: "12px", height: "12px", flexShrink: 0 }}>
                         <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
                       </svg>

@@ -1,6 +1,8 @@
 import { PageLink } from "./PageLink";
 import { Breadcrumb, PageHero } from "./PageShell";
 import type { PageProps } from "./PageShell";
+import { PageBlocks, type PageBlock } from "./PageBlocks";
+import { currentPath } from "@/utils/currentPath";
 import { useLanguage } from "@/i18n";
 
 interface GenericPageProps extends PageProps {
@@ -9,7 +11,9 @@ interface GenericPageProps extends PageProps {
 }
 
 export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
+  const slug = currentPath().split("/").filter(Boolean).pop() ?? "";
+  const blocks = tr<PageBlock[]>(`site.pages.${slug}`, []);
 
   const breadItems = parent
     ? [
@@ -23,7 +27,7 @@ export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
       <Breadcrumb items={breadItems} onNavigate={onNavigate} />
       <PageHero kicker={parent || t("generic.section")} title={title} />
 
-      <section className="gd-coming-soon">
+      {blocks.length > 0 ? <PageBlocks blocks={blocks} /> : <section className="gd-coming-soon">
         <div className="gd-container">
           <div className="gd-coming-soon-inner">
             <div className="gd-coming-soon-icon" aria-hidden="true">
@@ -43,7 +47,7 @@ export function GenericPage({ title, parent, onNavigate }: GenericPageProps) {
             </PageLink>
           </div>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

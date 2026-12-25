@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/i18n";
-import { INSTAGRAM_POSTS, INSTAGRAM_PROFILE } from "@/config/instagram";
 
 /** Tinggi kartu saat caption belum dibuka (px). */
 const COLLAPSED = 800;
@@ -52,7 +51,8 @@ function PostCard({ url, load, index }: { url: string; load: boolean; index: num
 }
 
 export function InstagramSection() {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
+  const posts = tr<{ url: string }[]>("site.instagramPosts", []);
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const [load, setLoad] = useState(false);
@@ -76,7 +76,7 @@ export function InstagramSection() {
     updateEdge();
     window.addEventListener("resize", updateEdge);
     return () => window.removeEventListener("resize", updateEdge);
-  }, []);
+  }, [posts.length]);
 
   const slide = (dir: 1 | -1) => {
     const el = track.current;
@@ -99,9 +99,9 @@ export function InstagramSection() {
           </div>
         </div>
         <ul className="gd-ig-track" ref={track} onScroll={updateEdge}>
-          {INSTAGRAM_POSTS.map((url, i) => <PostCard key={url} url={cleanUrl(url)} load={load} index={i} />)}
+          {posts.map(({ url }, i) => <PostCard key={url} url={cleanUrl(url)} load={load} index={i} />)}
         </ul>
-        <a className="gd-btn gd-btn--primary" href={INSTAGRAM_PROFILE} target="_blank" rel="noreferrer">
+        <a className="gd-btn gd-btn--primary" href={t("site.contact.instagram")} target="_blank" rel="noreferrer">
           {t("home.instagram.cta")}
         </a>
       </div>

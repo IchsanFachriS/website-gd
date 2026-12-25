@@ -60,72 +60,29 @@ function Reveal({
 }
 
 // ── Data ──────────────────────────────────────────────────────
-// Official group names and visual data stay fixed across languages;
-// the "focus" description is translated via research.groups.descriptions.
-const RESEARCH_GROUPS_BASE = [
-  {
-    id: "srig",
-    name: "Sains Rekayasa dan Inovasi Geodesi",
-    shortName: "Geodesy Science & Innovation",
-    image: imgUrl("img/kk/srig.png"),
-    accent: "var(--navy)",
-    stat: "12",
-    anchor: "srig",
-  },
-  {
-    id: "stig",
-    name: "Sains dan Teknologi Informasi Geografis",
-    shortName: "Geographic Information Science & Technology",
-    image: imgUrl("img/kk/stig.png"),
-    accent: "var(--blue)",
-    stat: "8",
-    anchor: "stig",
-  },
-  {
-    id: "hidro",
-    name: "Hidrografi",
-    shortName: "Hydrography",
-    image: imgUrl("img/kk/hidro.png"),
-    accent: "#0e7490",
-    stat: "9",
-    anchor: "hidro",
-  },
-  {
-    id: "siska",
-    name: "Sistem Spasial dan Kadaster",
-    shortName: "Spatial Systems & Cadastre",
-    image: imgUrl("img/kk/siska.png"),
-    accent: "#4a7c59",
-    stat: "9",
-    anchor: "siska",
-  },
-];
+interface GroupCard { id: string; name: string; shortName: string; image: string; stat: string; focus: string }
 
-const STATS_VALUES = ["4", "4", "40+", "200+"];
 const STATS_KEYS = ["groups", "labs", "researchers", "publications"] as const;
-const LAB_NUMS = ["I", "II", "III", "IV"];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
 // ── Page ──────────────────────────────────────────────────────
 export function ResearchPage({ onNavigate }: PageProps) {
-  const { t, lang } = useLanguage();
+  const { t, tr, lang } = useLanguage();
   const [activeGroup, setActiveGroup] = useState(0);
 
-  const RESEARCH_GROUPS = RESEARCH_GROUPS_BASE.map((g) => ({
+  const RESEARCH_GROUPS = tr<GroupCard[]>("research.groups.items", []).map((g) => ({
     ...g,
-    focus: t(`research.groups.descriptions.${g.id}`),
+    image: imgUrl(g.image),
     statLabel: t("research.groups.lecturers"),
   }));
 
-  const STATS = STATS_KEYS.map((key, i) => ({
-    value: STATS_VALUES[i],
+  const STATS = STATS_KEYS.map((key) => ({
+    value: t(`research.hero.statValues.${key}`),
     label: t(`research.hero.stats.${key}`),
   }));
 
-  const LABS = LAB_NUMS.map((num, i) => ({
-    num,
-    name: t(`research.labs.items.${i}.name`),
-    focus: t(`research.labs.items.${i}.focus`),
-  }));
+  const LABS = tr<{ name: string; focus: string }[]>("research.labs.items", [])
+    .map((lab, i) => ({ ...lab, num: ROMAN[i] ?? String(i + 1) }));
 
   return (
     <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>
@@ -612,7 +569,7 @@ export function ResearchPage({ onNavigate }: PageProps) {
                     onNavigate("research-groups");
                     // give time for navigation, then scroll to anchor
                     setTimeout(() => {
-                      const el = document.getElementById(`rg-${g.anchor}`);
+                      const el = document.getElementById(`rg-${g.id}`);
                       if (el) {
                         const top = el.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 1024 ? 80 : 140);
                         window.scrollTo({ top, behavior: "smooth" });

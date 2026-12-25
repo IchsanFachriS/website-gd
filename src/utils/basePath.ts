@@ -22,6 +22,8 @@ export const BASE = import.meta.env.BASE_URL as string;
  * @param path - path relatif dari folder public, e.g. 'img/logo.png'
  */
 export function imgUrl(path: string): string {
+  // Foto dari luar situs dipakai apa adanya
+  if (/^https?:\/\//.test(path)) return path;
   // Hindari double-slash
   const p = path.startsWith('/') ? path.slice(1) : path;
   return `${BASE}${p}`;

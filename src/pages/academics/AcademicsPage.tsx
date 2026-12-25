@@ -56,41 +56,30 @@ function Reveal({
 const PROGRAMS_VISUAL = [
   {
     level: "S1",
-    image: "https://images.unsplash.com/photo-1620121692029-d088224ddc74?w=1400&q=90",
     accent: "var(--orange)",
     page: "undergraduate-program-s1",
   },
   {
     level: "S2",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=90",
     accent: "var(--blue)",
     page: "graduate-program-s2",
   },
   {
     level: "S3",
-    image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90",
     accent: "var(--navy)",
     page: "doctoral-program-s3",
   },
 ];
 
-const SPECIALIZATIONS_IMG = [
-  "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=900&q=85",
-  "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=900&q=85",
-  "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900&q=85",
-  "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85",
-  "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900&q=85",
-  "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=900&q=85",
-];
-
 // ── Page ─────────────────────────────────────────────────────
 export function AcademicsPage({ onNavigate }: PageProps) {
-  const { t, lang } = useLanguage();
+  const { t, tr, lang } = useLanguage();
   const [activeProgram, setActiveProgram] = useState(0);
 
   const PROGRAM_KEYS = ["s1", "s2", "s3"] as const;
   const programs = PROGRAM_KEYS.map((key, i) => ({
     ...PROGRAMS_VISUAL[i],
+    image: imgUrl(t(`academics.programs.${key}.image`)),
     abbr: t(`academics.programs.${key}.abbr`),
     name: t(`academics.programs.${key}.name`),
     subtitle: t(`academics.programs.${key}.subtitle`),
@@ -101,11 +90,8 @@ export function AcademicsPage({ onNavigate }: PageProps) {
     statLabel: t(`academics.programs.${key}.statLabel`),
   }));
 
-  const specializations = SPECIALIZATIONS_IMG.map((img, i) => ({
-    img,
-    title: t(`academics.specializations.items.${i}.title`),
-    body: t(`academics.specializations.items.${i}.body`),
-  }));
+  const specializations = tr<{ title: string; body: string; image: string }[]>("academics.specializations.items", [])
+    .map((s) => ({ ...s, img: imgUrl(s.image) }));
 
   return (
     <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>
@@ -767,7 +753,7 @@ export function AcademicsPage({ onNavigate }: PageProps) {
             <Reveal dir="right">
               <div className="acad-cta-btns">
                 <a
-                  href="https://admission.itb.ac.id"
+                  href={t("site.links.admission")}
                   target="_blank"
                   rel="noreferrer"
                   className="acad-cta-btn-primary"

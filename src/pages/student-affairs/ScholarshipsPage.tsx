@@ -10,8 +10,6 @@ interface Group { id: string; tab: string; title: string; summary: string; items
 interface Step { title: string; text: string }
 interface Contact { label: string; value: string; href?: string }
 
-const FINAID_URL = "https://finaid.itb.ac.id/id/beasiswa";
-
 export function ScholarshipsPage({ onNavigate }: PageProps) {
   const { t, tr } = useLanguage();
   const p = "studentAffairs.scholarshipsPage";
@@ -74,7 +72,7 @@ export function ScholarshipsPage({ onNavigate }: PageProps) {
                 </li>
               ))}
             </ol>
-            <a className="gd-btn gd-btn--primary" href={FINAID_URL} target="_blank" rel="noopener noreferrer" aria-label={`${t(`${p}.apply.button`)} (${newTab})`}>
+            <a className="gd-btn gd-btn--primary" href={t("site.links.scholarships")} target="_blank" rel="noopener noreferrer" aria-label={`${t(`${p}.apply.button`)} (${newTab})`}>
               {t(`${p}.apply.button`)}
             </a>
           </div>

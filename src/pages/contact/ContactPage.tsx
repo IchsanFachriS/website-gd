@@ -7,6 +7,7 @@ import emailjs from "@emailjs/browser";
 import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID } from "@/config/emailjs";
+import { ContactLink } from "@/components/shared/ContactLink";
 import { useLanguage } from "@/i18n";
 
 interface FormState {
@@ -62,7 +63,7 @@ function validate(form: FormState, t: (key: string) => string): FieldErrors {
 }
 
 // ── Google Maps Embed ─────────────────────────────────────────
-function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: string }) {
+function GoogleMapEmbed({ mapLabel, mapTitle, mapUrl }: { mapLabel: string; mapTitle: string; mapUrl: string }) {
   return (
     <div
       style={{ 
@@ -111,7 +112,7 @@ function GoogleMapEmbed({ mapLabel, mapTitle }: { mapLabel: string; mapTitle: st
       {/* Actual iframe embed */}
       <iframe
         title={mapTitle}
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d993.5273325!2d107.6120229!3d-6.8903077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7c9e6514aa7%3A0xc410c08405a0eade!2sDepartment%20of%20Geodesy%20and%20Geomatics%20Engineering%20ITB!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid"
+        src={mapUrl}
         width="100%"
         height="280"
         style={{
@@ -226,8 +227,8 @@ export function ContactPage({ onNavigate }: PageProps) {
                     <path strokeLinecap="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.948V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                   <div>
-                    <a href="tel:+62222530701"><span className="gd-line">(022)-2530701</span></a><br />
-                    <a href="tel:+62222530702"><span className="gd-line">(022)-2530702</span></a>
+                    <ContactLink value={t("site.contact.phone1")} /><br />
+                    <ContactLink value={t("site.contact.phone2")} />
                   </div>
                 </div>
 
@@ -235,7 +236,7 @@ export function ContactPage({ onNavigate }: PageProps) {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path strokeLinecap="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  <a href="mailto:geodesigeomatikaitb@gmail.com"><span className="gd-line">geodesigeomatikaitb@gmail.com</span></a>
+                  <ContactLink value={t("site.contact.email")} />
                 </div>
 
                 <div className="gd-contact-row">
@@ -247,7 +248,7 @@ export function ContactPage({ onNavigate }: PageProps) {
               </address>
 
               {/* ── Google Maps embed ── */}
-              <GoogleMapEmbed mapLabel={t("contact.mapLabel")} mapTitle={t("contact.mapTitle")} />
+              <GoogleMapEmbed mapLabel={t("contact.mapLabel")} mapTitle={t("contact.mapTitle")} mapUrl={t("site.contact.mapUrl")} />
             </div>
 
 

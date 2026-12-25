@@ -172,12 +172,12 @@ export function Topbar() {
             <li>
               <LangSwitcher />
             </li>
-            <li><a href="https://www.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.itbWebsite")}</span></a></li>
-            <li><a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">FITB</span></a></li>
+            <li><a href={t("site.links.itb")} target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.itbWebsite")}</span></a></li>
+            <li><a href={t("site.links.fitb")} target="_blank" rel="noreferrer"><span className="gd-line">FITB</span></a></li>
             <li><a href={pageUrl("student-affairs")}><span className="gd-line">{t("nav.mahasiswa")}</span></a></li>
-            <li><a href="https://digilib.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.library")}</span></a></li>
+            <li><a href={t("site.links.library")} target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.library")}</span></a></li>
             <li className="gd-topbar-admission">
-              <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-topbar-admission-link">
+              <a href={t("site.links.admission")} target="_blank" rel="noreferrer" className="gd-topbar-admission-link">
                 {t("nav.admission")}
               </a>
             </li>
@@ -378,12 +378,12 @@ export function Navbar({ onNavigate }: HeaderProps) {
             </nav>
 
             <div className="gd-mobile-aux">
-              <a href="https://www.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.itbWebsite")}</span></a>
-              <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer"><span className="gd-line">FITB</span></a>
+              <a href={t("site.links.itb")} target="_blank" rel="noreferrer"><span className="gd-line">{t("nav.itbWebsite")}</span></a>
+              <a href={t("site.links.fitb")} target="_blank" rel="noreferrer"><span className="gd-line">FITB</span></a>
               <PageLink page="student-affairs" onGo={() => { window.history.pushState(null, "", pageUrl("student-affairs")); onNavigate("student-affairs"); setMobileOpen(false); }}>
                 {t("nav.mahasiswa")}
               </PageLink>
-              <a href="https://admission.itb.ac.id" target="_blank" rel="noreferrer" className="gd-mobile-admission">
+              <a href={t("site.links.admission")} target="_blank" rel="noreferrer" className="gd-mobile-admission">
                 {t("nav.admission")}
               </a>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", paddingTop: "4px" }}>

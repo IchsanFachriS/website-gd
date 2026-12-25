@@ -94,7 +94,7 @@ export function VisionMissionPage({ onNavigate }: PageProps) {
         <Panel kicker={t("vmt.labels.misi")} title={t("vmt.fitb.misiTitle")}>
           <PointList items={list("vmt.fitb.misi")} />
         </Panel>
-        <a href="https://fitb.itb.ac.id" target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary vm-link">
+        <a href={t("site.links.fitb")} target="_blank" rel="noreferrer" className="gd-btn gd-btn--primary vm-link">
           {t("vmt.fitb.link")}
         </a>
       </Section>

@@ -137,7 +137,7 @@ export function UndergraduatePage({ onNavigate }: PageProps) {
               title: t("academics.undergraduate.admission.portalTitle"),
               body: t("academics.undergraduate.admission.portalBody"),
               button: t("academics.undergraduate.admission.portalBtn"),
-              href: "https://admission.itb.ac.id",
+              href: t("site.links.admission"),
             }}
             aside={
               <div className="prog-note">

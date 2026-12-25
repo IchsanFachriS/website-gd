@@ -1,5 +1,7 @@
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, useCallback, type ReactNode } from "react";
 import en from "./en";
+import { setPath, withSiteContent } from "@/config/siteContent";
+import { cachedContent, fetchContent, type ContentOverrides } from "@/services/contentApi";
 
 export type Lang = "en" | "id";
 
@@ -48,13 +50,40 @@ type Dictionary = Record<string, unknown>;
 
 // Situs dibuka dalam bahasa Inggris. Teks Indonesia menyusul setelah halaman tampil,
 // supaya tidak memperlambat kunjungan pertama.
-const loadIndonesian = (): Promise<Dictionary> => import("./id").then((m) => m.default);
+const loadIndonesian = (): Promise<Dictionary> => import("./id").then((m) => withSiteContent(m.default, "id"));
+
+const english = withSiteContent(en, "en");
+
+/** Memasang isi dari admin. Yang jenisnya tidak cocok dengan isi bawaan dilewati, supaya halaman tidak rusak. */
+function applyOverrides(dict: Dictionary, overrides?: Record<string, unknown>): Dictionary {
+  const kind = (v: unknown) => (Array.isArray(v) ? "array" : typeof v);
+  return Object.entries(overrides ?? {}).reduce((out, [key, value]) => {
+    const base = lookupRaw(dict, key);
+    const fits = value != null && (base === undefined ? key.startsWith("site.") : kind(base) === kind(value));
+    return fits ? setPath(out, key, value) : out;
+  }, dict);
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   const [indonesian, setIndonesian] = useState<Dictionary | null>(null);
-  const dictionary: Dictionary = lang === "id" && indonesian ? indonesian : en;
+  const [overrides, setOverrides] = useState<ContentOverrides | null>(null);
+  const useIndonesian = lang === "id" && indonesian !== null;
+  const dictionary = useMemo(
+    () => applyOverrides(useIndonesian ? indonesian! : english, overrides?.[useIndonesian ? "id" : "en"]),
+    [useIndonesian, indonesian, overrides]
+  );
+
+  useEffect(() => {
+    let active = true;
+    const cached = cachedContent();
+    if (cached) setOverrides(cached);
+    fetchContent().then((fresh) => {
+      if (active && fresh && JSON.stringify(fresh) !== JSON.stringify(cached)) setOverrides(fresh);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const preload = () => { loadIndonesian().then(setIndonesian).catch(() => {}); };

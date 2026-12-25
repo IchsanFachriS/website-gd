@@ -102,7 +102,7 @@ export function DoctoralPage({ onNavigate }: PageProps) {
               title: t("academics.doctoral.admission.portalTitle"),
               body: t("academics.doctoral.admission.portalBody"),
               button: t("academics.doctoral.admission.portalBtn"),
-              href: "https://usm.itb.ac.id",
+              href: t("site.links.admissionDoctoral"),
             }}
           >
             <RequirementList items={ADMISSION_REQS} />

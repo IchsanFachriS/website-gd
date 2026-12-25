@@ -54,56 +54,42 @@ function Reveal({
 
 // ── Visual-only data (images, colors) — text comes from translations ──
 const STATS_KEYS = ["established", "alumni", "groups", "accred"] as const;
-const STATS_VALUES = ["1950", "3000+", "4", "ASIIN"];
 
 const PILLARS_VISUAL = [
-  { num: "01", img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=90", accent: "#FD5308" },
-  { num: "02", img: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1400&q=90", accent: "#1A52A0" },
-];
-
-const APPLICATIONS_VISUAL = [
-  { img: imgUrl("img/what-is/what-is-6.jpg") },
-  { img: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=85" },
-  { img: imgUrl("img/what-is/what-is-5.jpg") },
-  { img: imgUrl("img/what-is/what-is-3.JPG") },
-  { img: imgUrl("img/what-is/what-is-7.jpg") },
-  { img: imgUrl("img/banner/banner-5.jpg") },
+  { num: "01", accent: "#FD5308" },
+  { num: "02", accent: "#1A52A0" },
 ];
 
 // ── Page ──────────────────────────────────────────────────
 export function WhatIsGeodesyPage({ onNavigate }: PageProps) {
-  const { t, lang } = useLanguage();
+  const { t, tr } = useLanguage();
   const [hovApp, setHovApp]   = useState<number | null>(null);
   const [pillActive, setPillActive] = useState(0);
 
-  const STATS = STATS_KEYS.map((key, i) => ({
-    value: key === "alumni" ? (lang === "id" ? "3.000+" : "3,000+") : STATS_VALUES[i],
+  const STATS = STATS_KEYS.map((key) => ({
+    value: t(`profile.whatIsGeodesy.statValues.${key}`),
     label: t(`profile.whatIsGeodesy.stats.${key}`),
   }));
 
   const PILLARS = [
     {
       ...PILLARS_VISUAL[0],
+      img: imgUrl(t("profile.whatIsGeodesy.disciplines.geodesy.image")),
       title: t("profile.whatIsGeodesy.disciplines.geodesy.title"),
       sub: t("profile.whatIsGeodesy.disciplines.geodesy.sub"),
       body: t("profile.whatIsGeodesy.disciplines.geodesy.body"),
     },
     {
       ...PILLARS_VISUAL[1],
+      img: imgUrl(t("profile.whatIsGeodesy.disciplines.geomatics.image")),
       title: t("profile.whatIsGeodesy.disciplines.geomatics.title"),
       sub: t("profile.whatIsGeodesy.disciplines.geomatics.sub"),
       body: t("profile.whatIsGeodesy.disciplines.geomatics.body"),
     },
   ];
 
-  const applicationItems: { title: string; desc: string }[] = Array.from(
-    { length: 6 },
-    (_, i) => ({
-      title: t(`profile.whatIsGeodesy.applications.items.${i}.title`),
-      desc: t(`profile.whatIsGeodesy.applications.items.${i}.desc`),
-    })
-  );
-  const APPLICATIONS = APPLICATIONS_VISUAL.map((v, i) => ({ ...v, ...applicationItems[i] }));
+  const APPLICATIONS = tr<{ title: string; desc: string; image: string }[]>("profile.whatIsGeodesy.applications.items", [])
+    .map((a) => ({ ...a, img: imgUrl(a.image) }));
 
   return (
     <main id="main-content" style={{ fontFamily: "var(--font-body)", background: "#fff" }}>

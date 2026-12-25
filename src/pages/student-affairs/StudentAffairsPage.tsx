@@ -2,19 +2,11 @@ import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
 
-const SCHOLARSHIP_COUNT = 5;
-const EMPLOYER_COUNT = 6;
-
 export function StudentAffairsPage({ onNavigate }: PageProps) {
-  const { t } = useLanguage();
+  const { t, tr } = useLanguage();
 
-  const scholarships = Array.from({ length: SCHOLARSHIP_COUNT }, (_, i) =>
-    t(`studentAffairs.scholarships.items.${i}`)
-  );
-
-  const employers = Array.from({ length: EMPLOYER_COUNT }, (_, i) =>
-    t(`studentAffairs.career.employers.${i}`)
-  );
+  const scholarships = tr<string[]>("studentAffairs.scholarships.items", []);
+  const employers = tr<string[]>("studentAffairs.career.employers", []);
 
   return (
     <div>

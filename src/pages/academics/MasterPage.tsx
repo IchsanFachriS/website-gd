@@ -129,7 +129,7 @@ export function MasterPage({ onNavigate }: PageProps) {
               title: t("academics.master.admission.portalTitle"),
               body: t("academics.master.admission.portalBody"),
               button: t("academics.master.admission.portalBtn"),
-              href: "https://admission.itb.ac.id/id/program/pascasarjana",
+              href: t("site.links.admissionMaster"),
             }}
           >
             <RequirementList items={ADMISSION_REQS} />

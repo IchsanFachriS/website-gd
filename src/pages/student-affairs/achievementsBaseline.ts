@@ -1,18 +1,35 @@
-// Prestasi awal untuk halaman Student Achievements, diambil dari berita resmi ITB dan FITB yang ditautkan.
-// Data dari admin tampil lebih dulu. Kalau admin memasukkan prestasi dengan tautan sumber yang sama,
-// versi admin menggantikan versi di sini. Urutan: terbaru dulu.
-import type { Achievement } from "@/services/achievementsApi";
+// Prestasi bawaan untuk halaman Student Achievements, dari berita resmi ITB dan FITB yang ditautkan.
+// Setelah daftarnya diubah di admin, versi admin yang tampil. Urutan: terbaru dulu.
 
-export interface AchievementItem extends Pick<Achievement, "title" | "description" | "studentName" | "category" | "achievementDate" | "imageUrl" | "sourceUrl"> {
-  id: string | number;
-  /** null = sumbernya tidak menyebut tingkat lomba */
-  level: Achievement["level"] | null;
-  /** true = tanggal lombanya tidak disebut, yang dipakai tanggal terbit beritanya */
-  datePublished?: boolean;
+export interface AchievementItem {
+  id: string;
+  title: string;
+  description: string;
+  studentName: string;
+  category: string;
+  /** Kosong = sumbernya tidak menyebut tingkat lomba */
+  level: string;
+  date: string;
+  /** Tanggal lombanya tidak disebut, yang dipakai tanggal terbit beritanya */
+  datePublished: boolean;
+  image: string;
+  url: string;
 }
 
-/** imageUrl di sini relatif terhadap folder public */
-export const ACHIEVEMENTS_BASELINE: AchievementItem[] = [
+interface Baseline {
+  id: string;
+  title: { en: string; id: string };
+  description: { en: string; id: string };
+  studentName: string;
+  category: string;
+  level: string | null;
+  achievementDate: string;
+  datePublished?: boolean;
+  imageUrl: string | null;
+  sourceUrl: string;
+}
+
+const ACHIEVEMENTS: Baseline[] = [
   {
     id: "webgis-mapid-2026",
     title: { en: "2nd place, MAPID WebGIS Competition 2026", id: "Juara 2 WebGIS Competition 2026 MAPID" },
@@ -350,3 +367,18 @@ export const ACHIEVEMENTS_BASELINE: AchievementItem[] = [
     sourceUrl: "https://itb.ac.id/berita/mahasiswa-teknik-geodesi-dan-geomatika-itb-juara-di-kompetisi-pemetaan-internasional/58341",
   },
 ];
+
+export function achievementsFor(lang: "en" | "id"): AchievementItem[] {
+  return ACHIEVEMENTS.map((a) => ({
+    id: a.id,
+    title: a.title[lang],
+    description: a.description[lang],
+    studentName: a.studentName,
+    category: a.category,
+    level: a.level ?? "",
+    date: a.achievementDate,
+    datePublished: !!a.datePublished,
+    image: a.imageUrl ?? "",
+    url: a.sourceUrl,
+  }));
+}

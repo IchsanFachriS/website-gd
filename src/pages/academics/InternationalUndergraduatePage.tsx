@@ -6,36 +6,12 @@ import type { PageProps } from "@/components/shared/PageShell";
 import { imgUrl } from "@/utils/basePath";
 import { useLanguage } from "@/i18n";
 
-const APPLY_URL = "https://admission.itb.ac.id/registration/international";
-
-// ── Universitas mitra: logo dan foto saja; teksnya dari terjemahan ──
-// Foto: laporan mahasiswa pertukaran (TUM, TUHH, UTM) dan dokumentasi Pramuka Field Work 2025 (HCU).
-interface PartnerVisual {
-  logo: string;
-  photo: { width: number; height: number; maxWidth: number };
-  files: string[];
-}
-const PARTNERS_VISUAL: Record<string, PartnerVisual> = {
-  TUM: {
-    logo: "img/partner/tum-germany.svg",
-    photo: { width: 780, height: 1040, maxWidth: 350 },
-    files: ["lecture-hall", "campus-sign", "arcisstrasse", "munich", "students-lake"],
-  },
-  TUHH: {
-    logo: "img/partner/tuhh-germany.png",
-    photo: { width: 1120, height: 840, maxWidth: 580 },
-    files: ["luebeck-group", "main-building", "hamburg-city-hall", "holstentor"],
-  },
-  HCU: {
-    logo: "img/partner/hcu-germany.svg",
-    photo: { width: 1200, height: 800, maxWidth: 640 },
-    files: ["group", "drone-takeoff", "ground-station", "survey-computers", "drone-check", "boat-team"],
-  },
-  UTM: {
-    logo: "img/partner/utm-malaysia.png",
-    photo: { width: 1400, height: 700, maxWidth: 720 },
-    files: ["photogrammetry-lab", "industrial-survey", "melaka", "negeri-sembilan-museum"],
-  },
+// Bentuk foto mitra: perbandingan lebar dan tinggi, serta lebar maksimalnya
+const PHOTO_SHAPES: Record<string, { width: number; height: number; maxWidth: number }> = {
+  "3:4": { width: 780, height: 1040, maxWidth: 350 },
+  "4:3": { width: 1120, height: 840, maxWidth: 580 },
+  "3:2": { width: 1200, height: 800, maxWidth: 640 },
+  "2:1": { width: 1400, height: 700, maxWidth: 720 },
 };
 
 const HIGHLIGHT_ICONS = [
@@ -50,6 +26,7 @@ interface Semester { sem: number; courses: string[]; }
 interface Partner {
   abbr: string; name: string; country: string; program: string; desc: string;
   tuition: string; living: string; sample: string[]; social: string[]; cost: string;
+  logo: string; photoShape: string; photos: { image: string; caption: string }[];
 }
 
 function Chevron() {
@@ -115,19 +92,14 @@ function SemesterRow({ semester }: { semester: Semester }) {
 }
 
 function PartnerCard({ partner }: { partner: Partner }) {
-  const { t, tr } = useLanguage();
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const visual = PARTNERS_VISUAL[partner.abbr];
-  const captions = tr<string[]>(`academics.iup.partners.photoCaptions.${partner.abbr}`, []);
-  const photos = visual.files.map((file, i) => ({
-    src: `img/iup/${partner.abbr.toLowerCase()}/${file}.jpg`,
-    caption: captions[i] ?? partner.name,
-  }));
+  const photos = partner.photos.map((p) => ({ src: p.image, caption: p.caption || partner.name }));
 
   return (
     <div className="iup-acc">
       <button type="button" className="iup-partner-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="iup-partner-logo"><img src={imgUrl(visual.logo)} alt={`${partner.abbr} logo`} /></span>
+        <span className="iup-partner-logo"><img src={imgUrl(partner.logo)} alt={`${partner.abbr} logo`} /></span>
         <span className="iup-partner-info">
           <span className="iup-partner-program">{partner.country}, {partner.program}</span>
           <span className="iup-partner-name">{partner.name}</span>
@@ -139,13 +111,13 @@ function PartnerCard({ partner }: { partner: Partner }) {
 
       {open && (
         <div className="iup-partner-body">
-          <PhotoCarousel
+          {photos.length > 0 && <PhotoCarousel
             photos={photos}
-            {...visual.photo}
+            {...(PHOTO_SHAPES[partner.photoShape] ?? PHOTO_SHAPES["3:2"])}
             label={`${t("academics.iup.partners.photosLabel")} ${partner.name}`}
             prevLabel={t("academics.iup.partners.prevPhoto")}
             nextLabel={t("academics.iup.partners.nextPhoto")}
-          />
+          />}
           <div className="iup-partner-cols">
             <div>
               <h4>{t("academics.iup.partners.sampleCourses")}</h4>
@@ -179,11 +151,8 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
 
   const tuitionHeaders = tr<string[]>("academics.iup.tuition.headers", []);
   const partners = tr<Partner[]>("academics.iup.partners.list", []);
-  const downloads = tr<{ label: string }[]>("academics.iup.admission.downloads", []);
-  const DOWNLOAD_URLS = [
-    "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/Geodesy-Handbook.pdf",
-    "https://fitb.itb.ac.id/wp-content/uploads/sites/5/2026/02/flyer-iup-2025.pdf",
-  ];
+  const downloads = tr<{ label: string; url: string }[]>("academics.iup.admission.downloads", []);
+  const applyUrl = t("site.links.admissionIup");
 
   return (
     <div className="iup">
@@ -218,7 +187,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
               <p className="iup-banner-label">{t("academics.iup.overview.batchBanner.label")}</p>
               <p className="iup-banner-title">{t("academics.iup.overview.batchBanner.title")}</p>
             </div>
-            <a href={APPLY_URL} target="_blank" rel="noreferrer" className="gd-pill gd-pill--orange iup-apply">
+            <a href={applyUrl} target="_blank" rel="noreferrer" className="gd-pill gd-pill--orange iup-apply">
               {t("academics.iup.overview.batchBanner.btn")} <ArrowRight />
             </a>
           </div>
@@ -226,7 +195,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           <ul className="iup-highlights">
             {tr<{ title: string; desc: string }[]>("academics.iup.overview.highlights", []).map((h, i) => (
               <li key={h.title}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={HIGHLIGHT_ICONS[i]} /></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={HIGHLIGHT_ICONS[i % HIGHLIGHT_ICONS.length]} /></svg>
                 <div>
                   <h3>{h.title}</h3>
                   <p>{h.desc}</p>
@@ -305,15 +274,15 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
                 <p className="iup-banner-label">{t("academics.iup.admission.ctaKicker")}</p>
                 <h3>{t("academics.iup.admission.ctaTitle")}</h3>
                 <p>{t("academics.iup.admission.ctaBody")}</p>
-                <a href={APPLY_URL} target="_blank" rel="noreferrer" className="gd-pill gd-pill--orange iup-apply">
+                <a href={applyUrl} target="_blank" rel="noreferrer" className="gd-pill gd-pill--orange iup-apply">
                   {t("academics.iup.admission.ctaBtn")} <ArrowRight />
                 </a>
               </div>
               <div className="iup-downloads">
                 <h3>{t("academics.iup.admission.downloadsKicker")}</h3>
                 <div>
-                  {downloads.map((dl, i) => (
-                    <a key={dl.label} href={DOWNLOAD_URLS[i]} target="_blank" rel="noreferrer" className="gd-pill gd-pill--soft iup-apply">
+                  {downloads.map((dl) => (
+                    <a key={dl.label} href={dl.url} target="_blank" rel="noreferrer" className="gd-pill gd-pill--soft iup-apply">
                       <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
                       {dl.label}
                     </a>
@@ -333,7 +302,7 @@ export function InternationalUndergraduatePage({ onNavigate }: PageProps) {
           <ul className="iup-logos">
             {partners.map((p) => (
               <li key={p.abbr}>
-                <img src={imgUrl(PARTNERS_VISUAL[p.abbr].logo)} alt="" />
+                <img src={imgUrl(p.logo)} alt="" />
                 <strong>{p.abbr}</strong>
                 <span>{p.country}</span>
               </li>

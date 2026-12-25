@@ -2,22 +2,15 @@ import { Breadcrumb, PageHero } from "@/components/shared/PageShell";
 import type { PageProps } from "@/components/shared/PageShell";
 import { useLanguage } from "@/i18n";
 
-const TIMELINE_COUNT = 6;
-
 export function OurHistoryPage({ onNavigate }: PageProps) {
-  const { t, lang } = useLanguage();
+  const { t, tr } = useLanguage();
 
-  const timeline = Array.from({ length: TIMELINE_COUNT }, (_, i) => ({
-    year: t(`profile.ourHistory.timeline.${i}.year`),
-    event: t(`profile.ourHistory.timeline.${i}.event`),
+  const timeline = tr<{ year: string; event: string }[]>("profile.ourHistory.timeline", []);
+
+  const stats = ["founded", "years", "alumni", "groups"].map((key) => ({
+    value: t(`profile.ourHistory.statValues.${key}`),
+    label: t(`profile.ourHistory.stats.${key}`),
   }));
-
-  const stats = [
-    { value: "1950",    label: t("profile.ourHistory.stats.founded") },
-    { value: "75+",     label: t("profile.ourHistory.stats.years") },
-    { value: lang === "id" ? "3.000+" : "3,000+", label: t("profile.ourHistory.stats.alumni") },
-    { value: "4",       label: t("profile.ourHistory.stats.groups") },
-  ];
 
   return (
     <div>
