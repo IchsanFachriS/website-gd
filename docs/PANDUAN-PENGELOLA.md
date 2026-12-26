@@ -73,6 +73,7 @@ Kalau situs tidak berubah:
 - Isi dari admin **menimpa** isi bawaan di kode. Bagian yang pernah diubah lewat admin tidak akan ikut berubah kalau kodenya diubah, kecuali dikembalikan dulu ke isi bawaan.
 - Judul dan deskripsi di Google tetap diatur di `src/config/seo.ts`.
 - Halaman tambahan yang sudah diisi dari admin langsung tampil, tetapi baru masuk Google setelah dihapus dari `COMING_SOON` di `src/config/seo.ts`.
+- Teks dari admin langsung tampil di situs. GitHub Actions memeriksanya sekitar tiap 30 menit dan menanam teks terbaru ke HTML, supaya pengunjung baru dan Google juga langsung menerimanya. Kalau jadwalnya dimatikan GitHub karena repo lama tidak aktif, nyalakan lagi di tab Actions.
 - Daftar isi bawaan (`content-defaults.json`) dibuat otomatis saat build dan dibaca oleh admin.
 - Kode admin ada di folder `server/` pada server, tidak di repo ini, dan tidak ikut deploy otomatis.
 

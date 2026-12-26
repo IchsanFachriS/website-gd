@@ -1,7 +1,7 @@
 import { createContext, startTransition, useContext, useEffect, useMemo, useState, useCallback, type ReactNode } from "react";
 import en from "./en";
 import { setPath, withSiteContent } from "@/config/siteContent";
-import { cachedContent, fetchContent, type ContentOverrides } from "@/services/contentApi";
+import { fetchContent, initialContent, type ContentOverrides } from "@/services/contentApi";
 
 export type Lang = "en" | "id";
 
@@ -68,7 +68,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   const [indonesian, setIndonesian] = useState<Dictionary | null>(null);
-  const [overrides, setOverrides] = useState<ContentOverrides | null>(null);
+  const [overrides, setOverrides] = useState<ContentOverrides | null>(initialContent);
   const useIndonesian = lang === "id" && indonesian !== null;
   const dictionary = useMemo(
     () => applyOverrides(useIndonesian ? indonesian! : english, overrides?.[useIndonesian ? "id" : "en"]),
@@ -77,12 +77,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    // startTransition: halaman yang masih disiapkan React diselesaikan dulu, tidak digambar ulang dari nol
-    const apply = (v: ContentOverrides) => startTransition(() => setOverrides(v));
-    const cached = cachedContent();
-    if (cached) apply(cached);
     fetchContent().then((fresh) => {
-      if (active && fresh && JSON.stringify(fresh) !== JSON.stringify(cached)) apply(fresh);
+      // startTransition: halaman yang masih disiapkan React diselesaikan dulu, tidak digambar ulang dari nol
+      if (active && fresh && JSON.stringify(fresh) !== JSON.stringify(initialContent())) {
+        startTransition(() => setOverrides(fresh));
+      }
     });
     return () => { active = false; };
   }, []);

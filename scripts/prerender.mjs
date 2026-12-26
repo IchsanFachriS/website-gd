@@ -1,6 +1,6 @@
 // Dijalankan sesudah "vite build". Menulis satu file HTML per halaman (judul, deskripsi, dan isi
 // lengkap) plus sitemap.xml, supaya mesin pencari tidak menerima HTML yang sama di semua alamat.
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -28,13 +28,55 @@ const EARLY_BANNERS = `<script>
     </script>
   </head>`;
 
-for (const { key, path: url } of PRERENDER_PAGES) {
+// Isi dari admin ({"data":{"en":{},"id":{}}}), diunduh workflow sebelum build. Ditanam ke HTML
+// supaya pengunjung dan Google langsung menerima teks terbaru. Tanpa file ini dipakai isi bawaan.
+let content = null, builtAt = 0;
+if (process.env.CONTENT_JSON) {
+  try {
+    content = JSON.parse(await readFile(process.env.CONTENT_JSON, "utf8")).data;
+    builtAt = Math.round((await stat(process.env.CONTENT_JSON)).mtimeMs);
+  } catch (e) { console.warn(`Isi admin tidak terbaca, dipakai isi bawaan: ${e.message}`); }
+}
+
+// Kalau browser menyimpan isi admin yang lebih baru dari HTML ini, HTML lama disembunyikan
+// sebentar dan halaman digambar langsung dengan isi baru (src/main.tsx).
+const contentScript = (used) => `<script>
+      window.gdContent = ${JSON.stringify(used).replace(/</g, "\\u003c")};
+      try {
+        var c = JSON.parse(localStorage.getItem("gd-content"));
+        if (c && c.t > ${used ? builtAt : 0} && c.data && JSON.stringify(c.data) !== JSON.stringify(window.gdContent || { en: {}, id: {} })) {
+          window.gdContent = c.data;
+          window.gdNewer = true;
+          document.documentElement.classList.add("gd-newer");
+          setTimeout(function () { document.documentElement.classList.remove("gd-newer"); }, 4000);
+        }
+      } catch (e) {}
+    </script>
+    <style>.gd-newer #root { visibility: hidden; }</style>
+  </head>`;
+
+async function renderPage(url, used) {
+  globalThis.gdContent = used;
   const body = await render(url);
   if (!body.includes("<h1")) throw new Error(`Halaman ${url} tidak punya <h1>`);
+  return body;
+}
+
+for (const { key, path: url } of PRERENDER_PAGES) {
+  let used = content, body;
+  try {
+    body = await renderPage(url, used);
+  } catch (e) {
+    if (!used) throw e;
+    // Isi admin yang bermasalah tidak boleh menghentikan deploy
+    console.warn(`::warning::${url || "/"} dibuat dengan isi bawaan: ${e.message}`);
+    body = await renderPage(url, used = null);
+  }
   const html = template
     .replace(HEAD, () => getHeadHtml(key))
     .replace(ROOT, () => `<div id="root" data-page="${key}">${body}</div>`);
-  const page = key === "home" ? html.replace("</head>", () => EARLY_BANNERS) : html;
+  const withContent = html.replace("</head>", () => contentScript(used));
+  const page = key === "home" ? withContent.replace("</head>", () => EARLY_BANNERS) : withContent;
   const dir = path.join(out, url);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "index.html"), page);

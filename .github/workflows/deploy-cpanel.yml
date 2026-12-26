@@ -8,6 +8,9 @@ on:
   push:
     branches: [main]
     paths-ignore: ['**.md']
+  # Memeriksa isi panel admin. Build hanya dijalankan kalau isinya berubah.
+  schedule:
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,18 +26,45 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Isi admin ditanam ke HTML. Kalau situs tidak terjangkau, dipakai salinan dari deploy terakhir.
+      - name: Ambil isi dari panel admin
+        id: content
+        env:
+          CONTENT_URL: https://gd.fitb.itb.ac.id/server/api/content.php
+        run: |
+          new="$RUNNER_TEMP/content-new.json"; old="$RUNNER_TEMP/content-old.json"
+          valid() { jq -e '(.data.en | type == "object") and (.data.id | type == "object")' "$1" >/dev/null 2>&1; }
+          git fetch --depth 1 origin deploy && git show FETCH_HEAD:content.json > "$old" 2>/dev/null || true
+          curl -fsS -m 30 --retry 3 --retry-all-errors "$CONTENT_URL" -o "$new" || true
+          if valid "$new"; then
+            file="$new"
+          else
+            echo "::warning::Isi admin tidak bisa diambil dari situs"
+            file="$old"
+          fi
+          build=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && { [ "$file" = "$old" ] || cmp -s "$new" "$old"; }; then
+            build=false
+          fi
+          valid "$file" && echo "CONTENT_JSON=$file" >> "$GITHUB_ENV"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-node@v4
+        if: steps.content.outputs.build == 'true'
         with:
           node-version: 20
           cache: npm
 
       - run: npm ci
+        if: steps.content.outputs.build == 'true'
 
       - name: Build (tsc + vite)
+        if: steps.content.outputs.build == 'true'
         run: npm run build
 
       # Riwayat branch dipertahankan supaya server hanya mengunduh yang berubah.
       - name: Simpan hasil build ke branch deploy
+        if: steps.content.outputs.build == 'true'
         run: |
           out="$RUNNER_TEMP/deploy"
           if git fetch --depth 1 origin deploy; then
@@ -47,6 +77,7 @@ jobs:
           mkdir -p "$out/site"
           cp -R dist/. "$out/site/"
           cp scripts/cpanel-deploy.sh "$out/"
+          if [ -n "${CONTENT_JSON:-}" ]; then cp "$CONTENT_JSON" "$out/content.json"; fi
           cd "$out"
           git add -A
           git diff --cached --quiet && { echo "Tidak ada perubahan"; exit 0; }

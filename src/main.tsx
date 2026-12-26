@@ -20,10 +20,12 @@ const root = document.getElementById("root")!;
 const app = <StrictMode><App /></StrictMode>;
 
 // HTML hasil build sudah berisi halamannya: React tinggal melanjutkan. Kalau alamatnya
-// tidak punya HTML sendiri (server mengirim HTML beranda), halaman digambar dari awal.
-if (root.dataset.page && root.dataset.page === resolvePageFromPathname(window.location.pathname)) {
+// tidak punya HTML sendiri (server mengirim HTML beranda), halaman digambar dari awal. Begitu juga
+// kalau isi admin sudah lebih baru dari HTML-nya (gdNewer, dipasang skrip di <head>).
+if (!window.gdNewer && root.dataset.page && root.dataset.page === resolvePageFromPathname(window.location.pathname)) {
   hydrateRoot(root, app);
 } else {
   root.textContent = "";
+  document.documentElement.classList.remove("gd-newer");
   createRoot(root).render(app);
 }
