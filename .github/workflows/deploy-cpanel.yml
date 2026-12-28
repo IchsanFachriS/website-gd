@@ -30,23 +30,27 @@ jobs:
       - name: Ambil isi dari panel admin
         id: content
         env:
-          CONTENT_URL: https://gd.fitb.itb.ac.id/server/api/content.php
+          API: https://gd.fitb.itb.ac.id/server/api
         run: |
-          new="$RUNNER_TEMP/content-new.json"; old="$RUNNER_TEMP/content-old.json"
-          valid() { jq -e '(.data.en | type == "object") and (.data.id | type == "object")' "$1" >/dev/null 2>&1; }
-          git fetch --depth 1 origin deploy && git show FETCH_HEAD:content.json > "$old" 2>/dev/null || true
-          curl -fsS -m 30 --retry 3 --retry-all-errors "$CONTENT_URL" -o "$new" || true
-          if valid "$new"; then
-            file="$new"
-          else
-            echo "::warning::Isi admin tidak bisa diambil dari situs"
-            file="$old"
-          fi
+          git fetch --depth 1 origin deploy || true
           build=true
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && { [ "$file" = "$old" ] || cmp -s "$new" "$old"; }; then
-            build=false
-          fi
-          valid "$file" && echo "CONTENT_JSON=$file" >> "$GITHUB_ENV"
+          [ "$GITHUB_EVENT_NAME" = schedule ] && build=false
+          # ambil <nama file> <alamat> <variabel untuk build> <pemeriksaan jq>
+          ambil() {
+            new="$RUNNER_TEMP/new-$1"; old="$RUNNER_TEMP/old-$1"
+            git show "FETCH_HEAD:$1" > "$old" 2>/dev/null || true
+            curl -fsS -m 30 --retry 3 --retry-all-errors "$API/$2" -o "$new" || true
+            if jq -e "$4" "$new" >/dev/null 2>&1; then
+              cmp -s "$new" "$old" || build=true
+              file="$new"
+            else
+              echo "::warning::$2 tidak bisa diambil dari situs"
+              file="$old"
+            fi
+            if jq -e "$4" "$file" >/dev/null 2>&1; then echo "$3=$file" >> "$GITHUB_ENV"; fi
+          }
+          ambil content.json content.php CONTENT_JSON '(.data.en | type == "object") and (.data.id | type == "object")'
+          ambil groups.json research_groups.php GROUPS_JSON '.data | type == "array" and length > 0'
           echo "build=$build" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
@@ -78,6 +82,7 @@ jobs:
           cp -R dist/. "$out/site/"
           cp scripts/cpanel-deploy.sh "$out/"
           if [ -n "${CONTENT_JSON:-}" ]; then cp "$CONTENT_JSON" "$out/content.json"; fi
+          if [ -n "${GROUPS_JSON:-}" ]; then cp "$GROUPS_JSON" "$out/groups.json"; fi
           cd "$out"
           git add -A
           git diff --cached --quiet && { echo "Tidak ada perubahan"; exit 0; }

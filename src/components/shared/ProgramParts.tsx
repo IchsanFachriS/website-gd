@@ -104,7 +104,7 @@ export function SemesterAccordion({
         <span className="prog-acc-credits">{sumCredits(courses)} {t("academics.tableLabels.credits")}</span>
         <Chevron />
       </button>
-      {open && <CourseTable courses={courses} total={total} />}
+      <div hidden={!open}><CourseTable courses={courses} total={total} /></div>
     </div>
   );
 }

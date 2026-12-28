@@ -33,3 +33,4 @@
   .ach-grid { grid-template-columns: 1fr; gap: 16px; }
   .ach-body { padding: 20px 22px 24px; }
 }
+.ach-card[hidden] { display: none; }

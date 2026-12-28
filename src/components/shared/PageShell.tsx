@@ -11,13 +11,16 @@ export function PageHero({
   kicker,
   title,
   subtitle,
+  photoKey,
 }: {
   kicker: string;
   title: string;
   subtitle?: string;
+  /** Foto halaman lain, kalau halaman ini tidak punya foto sendiri */
+  photoKey?: string;
 }) {
   const { tr } = useLanguage();
-  const slug = currentPath().split("/").filter(Boolean).pop() ?? "";
+  const slug = photoKey ?? currentPath().split("/").filter(Boolean).pop() ?? "";
   const photos = tr<Record<string, string>>("site.hero", {});
   const photo = imgUrl(photos[slug] || photos.default);
 

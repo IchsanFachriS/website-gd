@@ -1247,6 +1247,12 @@ const id = {
       aboutKicker: "Tentang Kelompok Keahlian",
       researchKicker: "Bidang Penelitian",
       lecturersKicker: "Dosen",
+      lecturerKicker: "Dosen",
+      lecturerText: "{name} adalah dosen Teknik Geodesi dan Geomatika Institut Teknologi Bandung (ITB) dan anggota {group}.",
+      viewGroup: "Lihat kelompok keahlian",
+      groupAreas: "Bidang Riset Kelompok",
+      otherLecturers: "Dosen Lain di Kelompok Ini",
+      allGroups: "Semua kelompok keahlian",
       groups: {
         srig: {
           fullName: "Kelompok Keahlian Sains Rekayasa dan Inovasi Geodesi",

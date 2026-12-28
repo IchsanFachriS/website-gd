@@ -82,11 +82,11 @@ function SemesterRow({ semester }: { semester: Semester }) {
         <span className="iup-sem-count">{semester.courses.length} {t("academics.iup.curriculum.coursesLabel")}</span>
         <Chevron />
       </button>
-      {open && (
+      <div hidden={!open}>
         <ul className="iup-courses">
           {semester.courses.map((name) => <li key={name}>{name}</li>)}
         </ul>
-      )}
+      </div>
     </div>
   );
 }
@@ -109,9 +109,10 @@ function PartnerCard({ partner }: { partner: Partner }) {
         <Chevron />
       </button>
 
-      {open && (
+      {/* Teksnya selalu ada di HTML supaya terbaca Google; fotonya baru diunduh saat dibuka */}
+      <div hidden={!open}>
         <div className="iup-partner-body">
-          {photos.length > 0 && <PhotoCarousel
+          {open && photos.length > 0 && <PhotoCarousel
             photos={photos}
             {...(PHOTO_SHAPES[partner.photoShape] ?? PHOTO_SHAPES["3:2"])}
             label={`${t("academics.iup.partners.photosLabel")} ${partner.name}`}
@@ -138,7 +139,7 @@ function PartnerCard({ partner }: { partner: Partner }) {
             </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

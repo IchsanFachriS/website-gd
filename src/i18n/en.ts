@@ -1246,6 +1246,12 @@ const en = {
       aboutKicker: "About the Research Group",
       researchKicker: "Research Areas",
       lecturersKicker: "Lecturers",
+      lecturerKicker: "Lecturer",
+      lecturerText: "{name} is a lecturer in Geodesy and Geomatics Engineering at Institut Teknologi Bandung (ITB) and a member of the {group}.",
+      viewGroup: "View research group",
+      groupAreas: "Research Areas of the Group",
+      otherLecturers: "Other Lecturers in the Group",
+      allGroups: "All research groups",
       groups: {
         srig: {
           fullName: "Geodesy Engineering Science and Innovation Research Group",

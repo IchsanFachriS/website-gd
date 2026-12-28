@@ -1,7 +1,8 @@
 #!/bin/sh
 # Dijalankan oleh Cron Jobs cPanel dari branch "deploy".
 # Menyalin site/ ke public_html, hanya jika ada commit baru.
-# Tidak pernah menghapus file di server, dan tidak menyentuh .htaccess atau server/.
+# Tidak menyentuh .htaccess atau server/. Yang dihapus hanya halaman kelompok keahlian dan dosen
+# yang sudah tidak ada di admin.
 set -eu
 umask 022
 
@@ -25,6 +26,16 @@ for item in "$SRC"/site/*; do
   esac
   cp -R "$item" "$DEST/"
 done
+
+# Halaman dosen (dan kelompok) yang sudah dihapus di admin tidak boleh tertinggal.
+G=research/research-groups
+if [ -f "$SRC/site/$G/index.html" ]; then
+  for page in "$DEST/$G"/*/*/index.html "$DEST/$G"/*/index.html; do
+    [ -f "$page" ] && [ ! -f "$SRC/site/${page#"$DEST/"}" ] || continue
+    rm -f "$page"
+    rmdir "${page%/index.html}" 2>/dev/null || true
+  done
+fi
 
 # index.html terakhir, supaya tidak pernah menunjuk ke asset yang belum tersalin.
 cp "$SRC/site/index.html" "$DEST/index.html.new"

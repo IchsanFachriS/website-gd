@@ -8,7 +8,7 @@ import { achievementsFor, type AchievementItem } from "./achievementsBaseline";
 
 const PAGE_SIZE = 12;
 
-function AchievementCard({ item }: { item: AchievementItem }) {
+function AchievementCard({ item, hidden }: { item: AchievementItem; hidden: boolean }) {
   const { t, tr, lang } = useLanguage();
   const { title, description } = item;
   const levels = tr<Record<string, string>>("studentAffairs.achievements.levels", {});
@@ -19,9 +19,9 @@ function AchievementCard({ item }: { item: AchievementItem }) {
   );
 
   return (
-    <li className="ach-card">
+    <li className="ach-card" hidden={hidden}>
       {item.image && (
-        <img className="ach-photo" src={imgUrl(item.image)} alt="" width={800} height={450} loading="lazy" decoding="async" />
+        <img className="ach-photo" src={imgUrl(item.image)} alt={title} width={800} height={450} loading="lazy" decoding="async" />
       )}
       <div className="ach-body">
         <p className="ach-level">
@@ -97,8 +97,9 @@ export function AchievementsPage({ onNavigate }: PageProps) {
           )}
 
           <ul className="ach-grid">
-            {filtered.slice(0, limit).map((item) => (
-              <AchievementCard key={`${item.id}${item.url}${item.title}`} item={item} />
+            {/* Semua prestasi ada di HTML supaya terbaca Google; sisanya muncul lewat tombol di bawah */}
+            {filtered.map((item, i) => (
+              <AchievementCard key={`${item.id}${item.url}${item.title}`} item={item} hidden={i >= limit} />
             ))}
           </ul>
 

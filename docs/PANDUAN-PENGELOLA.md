@@ -74,6 +74,7 @@ Kalau situs tidak berubah:
 - Judul dan deskripsi di Google tetap diatur di `src/config/seo.ts`.
 - Halaman tambahan yang sudah diisi dari admin langsung tampil, tetapi baru masuk Google setelah dihapus dari `COMING_SOON` di `src/config/seo.ts`.
 - Teks dari admin langsung tampil di situs. GitHub Actions memeriksanya sekitar tiap 30 menit dan menanam teks terbaru ke HTML, supaya pengunjung baru dan Google juga langsung menerimanya. Kalau jadwalnya dimatikan GitHub karena repo lama tidak aktif, nyalakan lagi di tab Actions.
+- Tiap kelompok keahlian dan tiap dosen punya halaman sendiri (`/research/research-groups/...`), dibuat otomatis dari data kelompok keahlian di admin. Dosen baru mendapat halaman, dan halaman dosen yang dihapus ikut hilang, pada pemeriksaan berikutnya. Judul dan deskripsi untuk Google ada di `src/config/seo.ts`.
 - Daftar isi bawaan (`content-defaults.json`) dibuat otomatis saat build dan dibaca oleh admin.
 - Kode admin ada di folder `server/` pada server, tidak di repo ini, dan tidak ikut deploy otomatis.
 

@@ -1,3 +1,4 @@
+import { GROUP_PREFIX } from "@/config/researchGroups";
 import { BASE, pageUrl } from "@/utils/basePath";
 
 /** Kunci halaman -> alamat URL. Beberapa kunci adalah alias untuk halaman yang sama. */
@@ -42,6 +43,7 @@ const PAGE_URL_MAP: Record<string, string> = {
 export function getUrlForPage(page: string): string {
   const path = PAGE_URL_MAP[page];
   if (path !== undefined) return pageUrl(path);
+  if (page.startsWith(GROUP_PREFIX)) return pageUrl(`research/${page}`);
   return pageUrl(page);
 }
 
@@ -61,6 +63,8 @@ export function resolvePageFromPathname(pathname: string): string {
   clean = clean.replace(/^\//, "").replace(/\/$/, "");
   if (!clean) return "home";
   if (PROFILE_CHILD_PATHS.includes(clean)) return clean;
+  // Halaman kelompok keahlian dan dosen: kuncinya alamat lengkap setelah "research/"
+  if (clean.startsWith(`research/${GROUP_PREFIX}`)) return clean.slice("research/".length);
   const segments = clean.split("/");
   return segments[segments.length - 1] || "home";
 }

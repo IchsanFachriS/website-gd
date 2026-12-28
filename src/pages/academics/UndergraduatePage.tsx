@@ -21,7 +21,7 @@ function SpecializationCard({ pkg }: { pkg: PackageItem }) {
         </span>
         <Chevron />
       </button>
-      {open && <CourseTable courses={pkg.courses} />}
+      <div hidden={!open}><CourseTable courses={pkg.courses} /></div>
     </div>
   );
 }

@@ -336,3 +336,18 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ── Halaman kelompok dan halaman dosen ──────────────────────── */
+.rg-detail { display: grid; gap: 48px; }
+.gd-page-section .rg-detail .rg-focus-item { background: var(--off-white); }
+a.rg-lecturer-card { color: inherit; text-decoration: none; }
+.rg-profile { display: flex; align-items: center; gap: 40px; }
+.rg-profile .rg-lecturer-photo { width: 200px; height: 200px; }
+.rg-profile .rg-lecturer-initials { font-size: 52px; }
+.rg-profile .gd-btn { margin-top: 24px; }
+
+@media (max-width: 640px) {
+  .rg-detail { gap: 36px; }
+  .rg-profile { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .rg-profile .rg-lecturer-photo { width: 144px; height: 144px; }
+}

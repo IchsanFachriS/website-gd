@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 process.env.NODE_ENV = "production";
 const out = path.resolve(process.argv[2] ?? "dist");
 const ssr = path.resolve(process.argv[3] ?? "dist-ssr");
-const { render, getContentDefaults, getHeadHtml, getSitemap, PRERENDER_PAGES } =
+const { render, getContentDefaults, getHeadHtml, getSitemap, getPrerenderPages } =
   await import(pathToFileURL(path.join(ssr, "entry-server.js")).href);
 
 const template = await readFile(path.join(out, "index.html"), "utf8");
@@ -38,6 +38,21 @@ if (process.env.CONTENT_JSON) {
   } catch (e) { console.warn(`Isi admin tidak terbaca, dipakai isi bawaan: ${e.message}`); }
 }
 
+// Kelompok keahlian dan dosen dari admin ({"data":[...]}): satu halaman per kelompok dan per dosen.
+if (process.env.GROUPS_JSON) {
+  try {
+    const groups = JSON.parse(await readFile(process.env.GROUPS_JSON, "utf8")).data;
+    const text = (v) => typeof v === "string" && v.trim() !== "";
+    const valid = Array.isArray(groups) && groups.length > 0 && groups.every((g) =>
+      text(g.slug) && text(g.nameId) && text(g.fullName?.en) && typeof g.intro?.en === "string" &&
+      Array.isArray(g.focusAreas) && Array.isArray(g.lecturers) && g.lecturers.every((l) => text(l.name)));
+    if (!valid) throw new Error("bentuk datanya tidak dikenal");
+    globalThis.gdGroups = groups;
+  } catch (e) { console.warn(`::warning::Kelompok keahlian dipakai yang bawaan: ${e.message}`); }
+}
+const groupsScript = () => `<script>window.gdGroups = ${JSON.stringify(globalThis.gdGroups).replace(/</g, "\\u003c")};</script>
+  </head>`;
+
 // Kalau browser menyimpan isi admin yang lebih baru dari HTML ini, HTML lama disembunyikan
 // sebentar dan halaman digambar langsung dengan isi baru (src/main.tsx).
 const contentScript = (used) => `<script>
@@ -62,7 +77,8 @@ async function renderPage(url, used) {
   return body;
 }
 
-for (const { key, path: url } of PRERENDER_PAGES) {
+const pages = getPrerenderPages();
+for (const { key, path: url } of pages) {
   let used = content, body;
   try {
     body = await renderPage(url, used);
@@ -75,7 +91,8 @@ for (const { key, path: url } of PRERENDER_PAGES) {
   const html = template
     .replace(HEAD, () => getHeadHtml(key))
     .replace(ROOT, () => `<div id="root" data-page="${key}">${body}</div>`);
-  const withContent = html.replace("</head>", () => contentScript(used));
+  let withContent = html.replace("</head>", () => contentScript(used));
+  if (globalThis.gdGroups && key.startsWith("research-groups")) withContent = withContent.replace("</head>", groupsScript);
   const page = key === "home" ? withContent.replace("</head>", () => EARLY_BANNERS) : withContent;
   const dir = path.join(out, url);
   await mkdir(dir, { recursive: true });
@@ -88,4 +105,4 @@ const images = (await readdir(path.join(out, "img"), { recursive: true }))
   .map((f) => `img/${f.split(path.sep).join("/")}`).sort();
 await writeFile(path.join(out, "content-defaults.json"), JSON.stringify({ ...getContentDefaults(), images }));
 await rm(ssr, { recursive: true, force: true });
-console.log(`${PRERENDER_PAGES.length} halaman HTML dan sitemap.xml selesai ditulis`);
+console.log(`${pages.length} halaman HTML dan sitemap.xml selesai ditulis`);

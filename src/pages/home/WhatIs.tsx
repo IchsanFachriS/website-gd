@@ -144,6 +144,11 @@ function AlumniSlider() {
           </div>
         </div>
 
+        {/* Alumni lain di slider ini, supaya namanya juga terbaca Google */}
+        <ul hidden>
+          {list.map((a) => <li key={a.name}>{a.name}, {a.angkatan}, {a.jabatan}, {a.perusahaan}</li>)}
+        </ul>
+
         {/* Prev / Next */}
         {(["prev", "next"] as const).map(dir => (
           <button key={dir} className="gd-ripple"

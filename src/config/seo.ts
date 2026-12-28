@@ -9,9 +9,11 @@ interface SEOData {
   description: string;
   keywords?: string;
   path: string;
-  type?: "website" | "article";
+  type?: "website" | "article" | "profile";
+  image?: string;
 }
 
+import { findGroupPage, GROUP_PREFIX, groupKey, knownGroups, lecturerKey, plainName } from "@/config/researchGroups";
 import { getUrlForPage, resolvePageFromPathname } from "@/config/routes";
 
 const SITE_NAME = "Teknik Geodesi & Geomatika | FITB ITB";
@@ -98,9 +100,9 @@ const PAGE_SEO: Record<string, SEOData> = {
     path: "/research",
   },
   "research-groups": {
-    title: "Kelompok Keahlian | Teknik Geodesi & Geomatika ITB",
+    title: "Dosen & Kelompok Keahlian | Teknik Geodesi & Geomatika ITB",
     description:
-      "Geodesi, Informasi Geografis, Hidrografi, serta Sistem Spasial dan Kadaster: empat kelompok keahlian yang mendorong riset geospasial kelas dunia di Teknik Geodesi ITB.",
+      "Daftar dosen Teknik Geodesi dan Geomatika ITB menurut kelompok keahlian: Geodesi, Informasi Geografis, Hidrografi, serta Sistem Spasial dan Kadaster.",
     keywords:
       "kelompok keahlian geodesi ITB, informasi geografis, hidrografi, kadaster, dosen geodesi ITB",
     path: "/research/research-groups",
@@ -157,7 +159,7 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
   "student-achievements": {
     title: "Prestasi Mahasiswa | Teknik Geodesi & Geomatika ITB",
-    description: "Prestasi mahasiswa Teknik Geodesi dan Geomatika ITB: juara lomba WebGIS, kartografi, karya tulis ilmiah, dan ajang invensi internasional.",
+    description: "Prestasi mahasiswa Teknik Geodesi dan Geomatika ITB: juara WebGIS MAPID, Geography Days UI, SIGMA, CARDECO, IEEE ICARES, dan ajang invensi internasional, lengkap dengan nama mahasiswanya.",
     path: "/student-affairs/student-achievements",
   },
   "student-activities": {
@@ -197,8 +199,37 @@ const COMING_SOON = new Set([
   "announcements", "career-alumni", "student-facilities",
 ]);
 
-/** Semua halaman yang ditulis menjadi file HTML saat build. */
-export const PRERENDER_PAGES = Object.entries(PAGE_SEO).map(([key, seo]) => ({ key, path: seo.path }));
+/** Judul dan deskripsi halaman kelompok keahlian atau dosen. null = kuncinya tidak dikenal. */
+function getGroupSeo(key: string): SEOData | null {
+  const found = findGroupPage(key, knownGroups());
+  if (!found) return null;
+  const { group, lecturer } = found;
+  const path = `/research/${key}`;
+  if (lecturer) {
+    const image = (lecturer as { imagePath: string | null }).imagePath;
+    return {
+      title: `${lecturer.name} | Dosen Geodesi ITB`,
+      description: `${lecturer.name}, dosen Teknik Geodesi dan Geomatika Institut Teknologi Bandung (ITB), anggota Kelompok Keahlian ${group.nameId}.`,
+      keywords: `${plainName(lecturer.name)}, ${plainName(lecturer.name)} ITB, dosen geodesi ITB, ${group.nameId}`,
+      path, type: "profile",
+      image: image ? (/^https?:/.test(image) ? image : `${BASE_URL}/${encodeURI(image)}`) : undefined,
+    };
+  }
+  return {
+    title: `Kelompok Keahlian ${group.nameId} | Geodesi ITB`,
+    description: `Kelompok Keahlian ${group.nameId}, Teknik Geodesi dan Geomatika ITB. Dosen: ${group.lecturers.map((l) => plainName(l.name)).join(", ")}.`,
+    keywords: `kelompok keahlian ${group.nameId}, KK ${group.nameId} ITB, riset ${group.nameId}, dosen geodesi ITB`,
+    path,
+  };
+}
+
+const getSeo = (key: string): SEOData => PAGE_SEO[key] ?? getGroupSeo(key) ?? PAGE_SEO.home;
+
+/** Semua halaman yang ditulis menjadi file HTML saat build, termasuk satu per kelompok keahlian dan dosen. */
+export function getPrerenderPages(): { key: string; path: string }[] {
+  const groupPages = knownGroups().flatMap((g) => [groupKey(g), ...g.lecturers.map((l) => lecturerKey(g, l.name))]);
+  return [...new Set([...Object.keys(PAGE_SEO), ...groupPages])].map((key) => ({ key, path: getSeo(key).path }));
+}
 
 /** Alamat resmi: selalu diakhiri "/", karena tiap halaman adalah folder berisi index.html. */
 const canonicalUrl = (path: string) => `${BASE_URL}${path}`.replace(/\/*$/, "/");
@@ -206,6 +237,7 @@ const canonicalUrl = (path: string) => `${BASE_URL}${path}`.replace(/\/*$/, "/")
 /** Kunci alias (misalnya "students-data") disamakan dengan kunci utamanya. */
 function resolveKey(pageKey: string): string {
   if (PAGE_SEO[pageKey]) return pageKey;
+  if (pageKey.startsWith(GROUP_PREFIX)) return getGroupSeo(pageKey) ? pageKey : "research-groups";
   const main = resolvePageFromPathname(getUrlForPage(pageKey));
   return PAGE_SEO[main] ? main : "home";
 }
@@ -214,7 +246,8 @@ interface HeadTag { attr: "name" | "property"; key: string; value: string }
 
 function getHead(pageKey: string) {
   const key = resolveKey(pageKey);
-  const seo = PAGE_SEO[key];
+  const seo = getSeo(key);
+  const image = seo.image ?? DEFAULT_IMAGE;
   const url = canonicalUrl(seo.path);
   const name = (k: string, value: string): HeadTag => ({ attr: "name", key: k, value });
   const property = (k: string, value: string): HeadTag => ({ attr: "property", key: k, value });
@@ -233,14 +266,13 @@ function getHead(pageKey: string) {
       property("og:title", seo.title),
       property("og:description", seo.description),
       property("og:url", url),
-      property("og:image", DEFAULT_IMAGE),
-      property("og:image:width", "1024"),
-      property("og:image:height", "576"),
+      property("og:image", image),
+      ...(seo.image ? [] : [property("og:image:width", "1024"), property("og:image:height", "576")]),
       property("og:locale", "id_ID"),
-      name("twitter:card", "summary_large_image"),
+      name("twitter:card", seo.image ? "summary" : "summary_large_image"),
       name("twitter:title", seo.title),
       name("twitter:description", seo.description),
-      name("twitter:image", DEFAULT_IMAGE),
+      name("twitter:image", image),
     ],
     jsonLd: getJsonLd(key, seo),
   };
@@ -261,7 +293,7 @@ export function getHeadHtml(pageKey: string): string {
 }
 
 export function getSitemap(): string {
-  const urls = PRERENDER_PAGES
+  const urls = getPrerenderPages()
     .filter(({ key }) => !COMING_SOON.has(key))
     .map(({ path }) => `  <url><loc>${canonicalUrl(path)}</loc></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
@@ -379,12 +411,58 @@ function getJsonLd(pageKey: string, seo: SEOData): string {
     }
   }
 
+  const found = findGroupPage(pageKey, knownGroups());
+  if (found) schemas.push(getGroupSchema(found, seo));
+  if (pageKey === "research-groups") {
+    schemas.push({
+      "@type": "ItemList",
+      name: "Dosen Teknik Geodesi dan Geomatika ITB",
+      itemListElement: knownGroups().flatMap((g) => g.lecturers.map((l) => ({ name: l.name, url: canonicalUrl(`/research/${lecturerKey(g, l.name)}`) })))
+        .map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
+    });
+  }
+
   // Course schema for academic pages
   if (["undergraduate-s1", "master-s2", "doctoral-s3", "iup"].includes(pageKey)) {
     schemas.push(getCourseSchema(pageKey));
   }
 
   return JSON.stringify({ "@context": "https://schema.org", "@graph": schemas });
+}
+
+// ── Kelompok keahlian dan dosen ──────────────────────────────
+function getGroupSchema({ group, lecturer }: NonNullable<ReturnType<typeof findGroupPage>>, seo: SEOData): object {
+  const groupUrl = canonicalUrl(`/research/${groupKey(group)}`);
+  const organization = {
+    "@type": "ResearchOrganization",
+    "@id": `${groupUrl}#group`,
+    name: `Kelompok Keahlian ${group.nameId}`,
+    url: groupUrl,
+    parentOrganization: { "@id": `${BASE_URL}/#organization` },
+  };
+  if (!lecturer) {
+    return {
+      ...organization,
+      member: group.lecturers.map((l) => ({
+        "@type": "Person", name: plainName(l.name), url: canonicalUrl(`/research/${lecturerKey(group, l.name)}`),
+      })),
+    };
+  }
+  return {
+    "@type": "ProfilePage",
+    url: canonicalUrl(seo.path),
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${canonicalUrl(seo.path)}#person`,
+      name: plainName(lecturer.name),
+      alternateName: lecturer.name,
+      jobTitle: "Dosen",
+      url: canonicalUrl(seo.path),
+      ...(seo.image && { image: seo.image }),
+      worksFor: { "@id": `${BASE_URL}/#organization` },
+      memberOf: organization,
+    },
+  };
 }
 
 // ── Breadcrumb helper ────────────────────────────────────────
@@ -395,6 +473,17 @@ function getBreadcrumbs(
   const crumbs: { name: string; url: string }[] = [
     { name: "Home", url: canonicalUrl("/") },
   ];
+
+  const found = findGroupPage(pageKey, knownGroups());
+  if (found) {
+    crumbs.push(
+      { name: "Riset", url: canonicalUrl("/research") },
+      { name: "Kelompok Keahlian", url: canonicalUrl("/research/research-groups") },
+      { name: found.group.nameId, url: canonicalUrl(`/research/${groupKey(found.group)}`) },
+    );
+    if (found.lecturer) crumbs.push({ name: found.lecturer.name, url: canonicalUrl(seo.path) });
+    return crumbs;
+  }
 
   const parts = seo.path.split("/").filter(Boolean);
 
