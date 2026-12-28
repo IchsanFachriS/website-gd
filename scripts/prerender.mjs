@@ -28,6 +28,11 @@ const EARLY_BANNERS = `<script>
     </script>
   </head>`;
 
+// Halaman Indonesia butuh teks Indonesia sejak awal: diunduh bersamaan dengan JavaScript situs
+const idChunks = (await readdir(path.join(out, "assets"))).filter((f) => /^id-[\w-]+\.js$/.test(f));
+const base = template.match(/src="([^"]*)assets\/index-/)?.[1] ?? "/";
+const ID_PRELOAD = idChunks.length === 1 ? `<link rel="modulepreload" crossorigin href="${base}assets/${idChunks[0]}" />\n  ` : "";
+
 // Isi dari admin ({"data":{"en":{},"id":{}}}), diunduh workflow sebelum build. Ditanam ke HTML
 // supaya pengunjung dan Google langsung menerima teks terbaru. Tanpa file ini dipakai isi bawaan.
 let content = null, builtAt = 0;
@@ -78,7 +83,7 @@ async function renderPage(url, used) {
 }
 
 const pages = getPrerenderPages();
-for (const { key, path: url } of pages) {
+for (const { key, lang, path: url } of pages) {
   let used = content, body;
   try {
     body = await renderPage(url, used);
@@ -89,8 +94,10 @@ for (const { key, path: url } of pages) {
     body = await renderPage(url, used = null);
   }
   const html = template
-    .replace(HEAD, () => getHeadHtml(key))
-    .replace(ROOT, () => `<div id="root" data-page="${key}">${body}</div>`);
+    .replace(HEAD, () => getHeadHtml(key, lang))
+    .replace(ROOT, () => `<div id="root" data-page="${key}" data-lang="${lang}">${body}</div>`)
+    .replace('<html lang="en">', `<html lang="${lang}">`)
+    .replace("</head>", () => (lang === "id" ? ID_PRELOAD : "") + "</head>");
   let withContent = html.replace("</head>", () => contentScript(used));
   if (globalThis.gdGroups && key.startsWith("research-groups")) withContent = withContent.replace("</head>", groupsScript);
   const page = key === "home" ? withContent.replace("</head>", () => EARLY_BANNERS) : withContent;

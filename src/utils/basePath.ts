@@ -14,6 +14,8 @@
  *   pageUrl('')                → '/website-gd/'
  */
 
+import { currentLang, localizedPath } from "./currentPath";
+
 /** BASE_URL selalu diakhiri '/' oleh Vite */
 export const BASE = import.meta.env.BASE_URL as string;
 
@@ -30,12 +32,11 @@ export function imgUrl(path: string): string {
 }
 
 /**
- * Kembalikan URL path untuk navigasi browser (pushState)
+ * Kembalikan URL path untuk navigasi browser (pushState), dalam bahasa yang sedang tampil
  * @param path - halaman, e.g. 'academics' atau '' untuk home
  */
 export function pageUrl(path: string): string {
-  if (!path) return BASE;
   const p = path.startsWith('/') ? path.slice(1) : path;
   // Selalu diakhiri '/', sama dengan alamat resmi tiap halaman di server (folder berisi index.html)
-  return `${BASE}${p}`.replace(/\/*$/, '/');
+  return localizedPath(p, currentLang()).replace(/\/*$/, '/');
 }

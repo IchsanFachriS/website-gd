@@ -28,14 +28,14 @@ for item in "$SRC"/site/*; do
 done
 
 # Halaman dosen (dan kelompok) yang sudah dihapus di admin tidak boleh tertinggal.
-G=research/research-groups
-if [ -f "$SRC/site/$G/index.html" ]; then
+for G in research/research-groups id/research/research-groups; do
+  [ -f "$SRC/site/$G/index.html" ] || continue
   for page in "$DEST/$G"/*/*/index.html "$DEST/$G"/*/index.html; do
     [ -f "$page" ] && [ ! -f "$SRC/site/${page#"$DEST/"}" ] || continue
     rm -f "$page"
     rmdir "${page%/index.html}" 2>/dev/null || true
   done
-fi
+done
 
 # index.html terakhir, supaya tidak pernah menunjuk ke asset yang belum tersalin.
 cp "$SRC/site/index.html" "$DEST/index.html.new"

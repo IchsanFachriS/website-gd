@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
 import { getUrlForPage } from "@/config/routes";
+import { useLanguage } from "@/i18n";
 
 interface PageLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   page: string;
@@ -11,6 +12,7 @@ interface PageLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
  * tetapi klik biasa tetap berpindah halaman tanpa memuat ulang.
  */
 export function PageLink({ page, onGo, className = "", children, ...rest }: PageLinkProps) {
+  useLanguage(); // alamatnya ikut berganti saat bahasa diganti
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();

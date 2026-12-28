@@ -13,14 +13,18 @@ interface SEOData {
   image?: string;
 }
 
-import { findGroupPage, GROUP_PREFIX, groupKey, knownGroups, lecturerKey, plainName } from "@/config/researchGroups";
+import { type KnownGroup, findGroupPage, GROUP_PREFIX, groupKey, knownGroups, lecturerKey, plainName } from "@/config/researchGroups";
 import { getUrlForPage, resolvePageFromPathname } from "@/config/routes";
+import type { Lang } from "@/utils/currentPath";
 
-const SITE_NAME = "Teknik Geodesi & Geomatika | FITB ITB";
+const SITE_NAME: Record<Lang, string> = {
+  en: "Geodesy & Geomatics Engineering | FITB ITB",
+  id: "Teknik Geodesi & Geomatika | FITB ITB",
+};
 const BASE_URL = "https://gd.fitb.itb.ac.id";
 const DEFAULT_IMAGE = `${BASE_URL}/img/og-image.jpeg`;
 
-// ── Per-page SEO data ────────────────────────────────────────
+// ── Judul dan deskripsi tiap halaman: bahasa Indonesia (/id/...) di sini, bahasa Inggris di PAGE_SEO_EN ────────────────────────────────────────
 const PAGE_SEO: Record<string, SEOData> = {
   home: {
     title: "Teknik Geodesi & Geomatika | FITB — Institut Teknologi Bandung",
@@ -189,6 +193,139 @@ const PAGE_SEO: Record<string, SEOData> = {
   },
 };
 
+const PAGE_SEO_EN: Record<string, { title: string; description: string }> = {
+  "home": {
+    title: "Geodesy & Geomatics Engineering | FITB, Institut Teknologi Bandung",
+    description:
+      "Department of Geodesy and Geomatics Engineering, Faculty of Earth Sciences and Technology, Institut Teknologi Bandung (ITB). Education and research in geodesy, geomatics, and geospatial technology since 1950.",
+  },
+  "what-is-geodesy": {
+    title: "What Is Geodesy & Geomatics? | Geodesy ITB",
+    description:
+      "Learn about geodesy and geomatics, the disciplines that measure, model, and explain the shape of the Earth, navigation systems, and geospatial data.",
+  },
+  "our-history": {
+    title: "Our History | Geodesy & Geomatics Engineering ITB",
+    description:
+      "More than 75 years of geodesy education in Indonesia. Founded in 1950, Geodesy ITB is the oldest geodesy program in the country.",
+  },
+  "vision-mission": {
+    title: "Vision & Mission | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Vision and mission of the Department of Geodesy and Geomatics Engineering ITB in surveying, mapping, and geographic information.",
+  },
+  "academics": {
+    title: "Academic Programs | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Undergraduate, master's, doctoral, and International Undergraduate Program (IUP) in Geodesy and Geomatics at ITB. Accredited by ASIIN and rated Unggul by BAN-PT.",
+  },
+  "undergraduate-s1": {
+    title: "Undergraduate Program (S1) in Geodesy & Geomatics | ITB",
+    description:
+      "Four-year undergraduate program (144 credits) in Geodesy and Geomatics Engineering at ITB: curriculum, specializations, and admission.",
+  },
+  "master-s2": {
+    title: "Master's Program (S2) in Geodesy & Geomatics | ITB",
+    description:
+      "Master's program in Geodesy at ITB with four concentrations: Land Administration, Hydrography, Disaster Studies, and Geodetic Engineering.",
+  },
+  "doctoral-s3": {
+    title: "Doctoral Program (S3) in Geodesy & Geomatics | ITB",
+    description:
+      "Research-based doctoral program in Geodesy and Geomatics at ITB: curriculum, elective courses, and admission.",
+  },
+  "iup": {
+    title: "IUP Geodesy ITB: International Undergraduate Program in Geodesy & Geomatics",
+    description:
+      "International Undergraduate Program (IUP) in Geodesy and Geomatics Engineering at ITB. ASIIN-accredited, with one exchange semester at a partner university in Germany or Malaysia. See admission, tuition, and curriculum.",
+  },
+  "research": {
+    title: "Research & Innovation | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Four research groups and four laboratories at Geodesy ITB working on geodesy, hydrography, GIS, cadastre, and geospatial technology.",
+  },
+  "research-groups": {
+    title: "Lecturers & Research Groups | Geodesy & Geomatics ITB",
+    description:
+      "Lecturers of Geodesy and Geomatics Engineering ITB by research group: Geodesy, Geographic Information, Hydrography, and Spatial Systems and Cadastre.",
+  },
+  "student-affairs": {
+    title: "Student Affairs | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Scholarships, student achievements, and student life at Geodesy and Geomatics Engineering ITB.",
+  },
+  "contact-us": {
+    title: "Contact Us | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Contact the Department of Geodesy and Geomatics Engineering ITB: Labtek IX-C, Jl. Ganesha No. 10, Bandung 40132. Phone, email, and map.",
+  },
+  "professional": {
+    title: "Professional Engineer Program | Geodesy & Geomatics ITB",
+    description:
+      "Professional Engineer Program at ITB: six courses totaling 24 credits, from professional ethics and safety to engineering practice.",
+  },
+  "community-services": {
+    title: "Community Services | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Community service by Geodesy and Geomatics Engineering ITB: disaster preparedness, village mapping, and work in coastal areas and islands.",
+  },
+  "publications": {
+    title: "Publications | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Publications of the Department of Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+  "laboratories": {
+    title: "Laboratories | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Four laboratories at Geodesy and Geomatics Engineering ITB: Geodesy, Survey and Mapping, Hydrography, and Geospatial Information, with their instruments.",
+  },
+  "collaboration": {
+    title: "Collaboration | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Collaboration at the Department of Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+  "student-organizations": {
+    title: "Student Organizations | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Student organizations at Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+  "scholarships": {
+    title: "Scholarships | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Scholarships for Geodesy and Geomatics Engineering students at ITB: KIP Kuliah, tuition assistance, GTA, LPDP, and the BIG partnership, with how to apply.",
+  },
+  "student-achievements": {
+    title: "Student Achievements | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Awards won by Geodesy and Geomatics Engineering ITB students: MAPID WebGIS, Geography Days UI, SIGMA, CARDECO, IEEE ICARES, and international invention fairs.",
+  },
+  "student-activities": {
+    title: "Student Activities | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Student activities at Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+  "student-data": {
+    title: "Student Data | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Student data of Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+  "announcements": {
+    title: "Announcements | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Announcements from Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+  "career-alumni": {
+    title: "Career & Alumni | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Careers and alumni of Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+  "student-facilities": {
+    title: "Student Facilities | Geodesy & Geomatics Engineering ITB",
+    description:
+      "Student facilities at Geodesy and Geomatics Engineering, FITB, Institut Teknologi Bandung.",
+  },
+};
+
 /**
  * Halaman yang isinya masih "coming soon". Tidak dimasukkan ke Google dan sitemap dulu.
  * Kalau isinya sudah ada, hapus kuncinya dari daftar ini.
@@ -199,82 +336,113 @@ const COMING_SOON = new Set([
   "announcements", "career-alumni", "student-facilities",
 ]);
 
+const groupName = (group: KnownGroup, lang: Lang) =>
+  lang === "en" ? group.fullName?.en || group.nameId : `Kelompok Keahlian ${group.nameId}`;
+
 /** Judul dan deskripsi halaman kelompok keahlian atau dosen. null = kuncinya tidak dikenal. */
-function getGroupSeo(key: string): SEOData | null {
+function getGroupSeo(key: string, lang: Lang): SEOData | null {
   const found = findGroupPage(key, knownGroups());
   if (!found) return null;
   const { group, lecturer } = found;
   const path = `/research/${key}`;
+  const en = lang === "en";
   if (lecturer) {
     const image = (lecturer as { imagePath: string | null }).imagePath;
+    const plain = plainName(lecturer.name);
     return {
-      title: `${lecturer.name} | Dosen Geodesi ITB`,
-      description: `${lecturer.name}, dosen Teknik Geodesi dan Geomatika Institut Teknologi Bandung (ITB), anggota Kelompok Keahlian ${group.nameId}.`,
-      keywords: `${plainName(lecturer.name)}, ${plainName(lecturer.name)} ITB, dosen geodesi ITB, ${group.nameId}`,
+      title: `${lecturer.name} | ${en ? "Lecturer, Geodesy ITB" : "Dosen Geodesi ITB"}`,
+      description: en
+        ? `${lecturer.name} is a lecturer in Geodesy and Geomatics Engineering at Institut Teknologi Bandung (ITB), ${groupName(group, lang)}.`
+        : `${lecturer.name}, dosen Teknik Geodesi dan Geomatika Institut Teknologi Bandung (ITB), anggota ${groupName(group, lang)}.`,
+      keywords: en ? `${plain}, ${plain} ITB, geodesy lecturer ITB` : `${plain}, ${plain} ITB, dosen geodesi ITB, ${group.nameId}`,
       path, type: "profile",
       image: image ? (/^https?:/.test(image) ? image : `${BASE_URL}/${encodeURI(image)}`) : undefined,
     };
   }
+  const names = group.lecturers.map((l) => plainName(l.name)).join(", ");
   return {
-    title: `Kelompok Keahlian ${group.nameId} | Geodesi ITB`,
-    description: `Kelompok Keahlian ${group.nameId}, Teknik Geodesi dan Geomatika ITB. Dosen: ${group.lecturers.map((l) => plainName(l.name)).join(", ")}.`,
-    keywords: `kelompok keahlian ${group.nameId}, KK ${group.nameId} ITB, riset ${group.nameId}, dosen geodesi ITB`,
+    title: `${groupName(group, lang)} | ${en ? "Geodesy ITB" : "Geodesi ITB"}`,
+    description: en
+      ? `${groupName(group, lang)}, Geodesy and Geomatics Engineering ITB. Lecturers: ${names}.`
+      : `${groupName(group, lang)}, Teknik Geodesi dan Geomatika ITB. Dosen: ${names}.`,
+    keywords: en ? `${groupName(group, lang)}, geodesy research ITB` : `kelompok keahlian ${group.nameId}, KK ${group.nameId} ITB, riset ${group.nameId}, dosen geodesi ITB`,
     path,
   };
 }
 
-const getSeo = (key: string): SEOData => PAGE_SEO[key] ?? getGroupSeo(key) ?? PAGE_SEO.home;
+const EN_KEYWORDS = "geodesy, geomatics, ITB, FITB, Bandung, GIS, remote sensing, GNSS, photogrammetry, hydrography, geodesy ITB";
 
-/** Semua halaman yang ditulis menjadi file HTML saat build, termasuk satu per kelompok keahlian dan dosen. */
-export function getPrerenderPages(): { key: string; path: string }[] {
-  const groupPages = knownGroups().flatMap((g) => [groupKey(g), ...g.lecturers.map((l) => lecturerKey(g, l.name))]);
-  return [...new Set([...Object.keys(PAGE_SEO), ...groupPages])].map((key) => ({ key, path: getSeo(key).path }));
+function getSeo(key: string, lang: Lang): SEOData {
+  const page = PAGE_SEO[key];
+  if (!page) return getGroupSeo(key, lang) ?? getSeo("home", lang);
+  return lang === "id" ? page : { ...page, ...PAGE_SEO_EN[key], keywords: EN_KEYWORDS };
 }
 
+const LANGS: Lang[] = ["en", "id"];
+const getPageKeys = () => {
+  const groupPages = knownGroups().flatMap((g) => [groupKey(g), ...g.lecturers.map((l) => lecturerKey(g, l.name))]);
+  return [...new Set([...Object.keys(PAGE_SEO), ...groupPages])];
+};
+
+/** Semua halaman yang ditulis menjadi file HTML saat build, dalam dua bahasa, termasuk satu per kelompok keahlian dan dosen. */
+export function getPrerenderPages(): { key: string; lang: Lang; path: string }[] {
+  return LANGS.flatMap((lang) => getPageKeys().map((key) => ({ key, lang, path: langPath(getSeo(key, lang).path, lang) })));
+}
+
+const langPath = (path: string, lang: Lang) => (lang === "id" ? `/id${path}` : path);
+
 /** Alamat resmi: selalu diakhiri "/", karena tiap halaman adalah folder berisi index.html. */
-const canonicalUrl = (path: string) => `${BASE_URL}${path}`.replace(/\/*$/, "/");
+const canonicalUrl = (path: string, lang: Lang = "en") => `${BASE_URL}${langPath(path, lang)}`.replace(/\/*$/, "/");
+
+/** Alamat halaman yang sama dalam tiap bahasa. Pengunjung berbahasa lain diarahkan Google ke versi Inggris. */
+const getAlternates = (path: string) => [
+  ...LANGS.map((lang) => ({ hreflang: lang as string, href: canonicalUrl(path, lang) })),
+  { hreflang: "x-default", href: canonicalUrl(path) },
+];
 
 /** Kunci alias (misalnya "students-data") disamakan dengan kunci utamanya. */
 function resolveKey(pageKey: string): string {
   if (PAGE_SEO[pageKey]) return pageKey;
-  if (pageKey.startsWith(GROUP_PREFIX)) return getGroupSeo(pageKey) ? pageKey : "research-groups";
+  if (pageKey.startsWith(GROUP_PREFIX)) return findGroupPage(pageKey, knownGroups()) ? pageKey : "research-groups";
   const main = resolvePageFromPathname(getUrlForPage(pageKey));
   return PAGE_SEO[main] ? main : "home";
 }
 
 interface HeadTag { attr: "name" | "property"; key: string; value: string }
 
-function getHead(pageKey: string) {
+function getHead(pageKey: string, lang: Lang) {
   const key = resolveKey(pageKey);
-  const seo = getSeo(key);
+  const seo = getSeo(key, lang);
   const image = seo.image ?? DEFAULT_IMAGE;
-  const url = canonicalUrl(seo.path);
+  const url = canonicalUrl(seo.path, lang);
   const name = (k: string, value: string): HeadTag => ({ attr: "name", key: k, value });
   const property = (k: string, value: string): HeadTag => ({ attr: "property", key: k, value });
 
   return {
     title: seo.title,
     canonical: url,
+    alternates: getAlternates(seo.path),
     tags: [
       name("description", seo.description),
-      name("keywords", seo.keywords || PAGE_SEO.home.keywords || ""),
+      name("keywords", seo.keywords || getSeo("home", lang).keywords || ""),
       name("robots", COMING_SOON.has(key)
         ? "noindex, follow"
         : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"),
       property("og:type", seo.type || "website"),
-      property("og:site_name", SITE_NAME),
+      property("og:site_name", SITE_NAME[lang]),
       property("og:title", seo.title),
       property("og:description", seo.description),
       property("og:url", url),
       property("og:image", image),
       ...(seo.image ? [] : [property("og:image:width", "1024"), property("og:image:height", "576")]),
-      property("og:locale", "id_ID"),
+      property("og:locale", lang === "id" ? "id_ID" : "en_US"),
+      property("og:locale:alternate", lang === "id" ? "en_US" : "id_ID"),
       name("twitter:card", seo.image ? "summary" : "summary_large_image"),
       name("twitter:title", seo.title),
       name("twitter:description", seo.description),
       name("twitter:image", image),
     ],
-    jsonLd: getJsonLd(key, seo),
+    jsonLd: getJsonLd(key, seo, lang),
   };
 }
 
@@ -282,28 +450,39 @@ function getHead(pageKey: string) {
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function getHeadHtml(pageKey: string): string {
-  const head = getHead(pageKey);
+export function getHeadHtml(pageKey: string, lang: Lang): string {
+  const head = getHead(pageKey, lang);
   return [
     `<title>${escapeHtml(head.title)}</title>`,
     `<link rel="canonical" href="${head.canonical}" />`,
+    ...head.alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`),
     ...head.tags.map((t) => `<meta ${t.attr}="${t.key}" content="${escapeHtml(t.value)}" />`),
     `<script type="application/ld+json" data-seo="jsonld">${head.jsonLd.replace(/</g, "\\u003c")}</script>`,
   ].join("\n    ");
 }
 
 export function getSitemap(): string {
-  const urls = getPrerenderPages()
-    .filter(({ key }) => !COMING_SOON.has(key))
-    .map(({ path }) => `  <url><loc>${canonicalUrl(path)}</loc></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  const urls = getPageKeys().filter((key) => !COMING_SOON.has(key)).flatMap((key) => {
+    const { path } = getSeo(key, "en");
+    const links = getAlternates(path).map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`).join("");
+    return LANGS.map((lang) => `  <url><loc>${canonicalUrl(path, lang)}</loc>${links}</url>`);
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 // ── Di browser: diperbarui saat pindah halaman ───────────────
-export function updateSEO(pageKey: string): void {
-  const head = getHead(pageKey);
+export function updateSEO(pageKey: string, lang: Lang): void {
+  const head = getHead(pageKey, lang);
   document.title = head.title;
   setLink("canonical", head.canonical);
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  for (const a of head.alternates) {
+    const link = document.createElement("link");
+    link.rel = "alternate";
+    link.hreflang = a.hreflang;
+    link.href = a.href;
+    document.head.appendChild(link);
+  }
   for (const t of head.tags) setMeta(t.key, t.value, t.attr);
 
   document.querySelector('script[data-seo="jsonld"]')?.remove();
@@ -347,18 +526,20 @@ function setLink(rel: string, href: string): void {
 }
 
 // ── JSON-LD Structured Data ──────────────────────────────────
-function getJsonLd(pageKey: string, seo: SEOData): string {
+function getJsonLd(pageKey: string, seo: SEOData, lang: Lang): string {
   const schemas: object[] = [];
 
   // Organization schema (always)
   schemas.push({
     "@type": "EducationalOrganization",
     "@id": `${BASE_URL}/#organization`,
-    name: "Departemen Teknik Geodesi dan Geomatika ITB",
-    alternateName: "Department of Geodesy and Geomatics Engineering ITB",
+    name: lang === "id" ? "Departemen Teknik Geodesi dan Geomatika ITB" : "Department of Geodesy and Geomatics Engineering ITB",
+    alternateName: lang === "id" ? "Department of Geodesy and Geomatics Engineering ITB" : "Departemen Teknik Geodesi dan Geomatika ITB",
     url: BASE_URL,
     logo: `${BASE_URL}/img/logo.png`,
-    description: "Departemen Teknik Geodesi dan Geomatika, Fakultas Ilmu dan Teknologi Kebumian, Institut Teknologi Bandung",
+    description: lang === "id"
+      ? "Departemen Teknik Geodesi dan Geomatika, Fakultas Ilmu dan Teknologi Kebumian, Institut Teknologi Bandung"
+      : "Department of Geodesy and Geomatics Engineering, Faculty of Earth Sciences and Technology, Institut Teknologi Bandung",
     foundingDate: "1950",
     parentOrganization: {
       "@type": "CollegeOrUniversity",
@@ -390,14 +571,15 @@ function getJsonLd(pageKey: string, seo: SEOData): string {
   if (pageKey === "home") {
     schemas.push({
       "@type": "WebSite",
-      name: SITE_NAME,
-      url: BASE_URL,
+      name: SITE_NAME[lang],
+      url: canonicalUrl("/", lang),
+      inLanguage: lang,
     });
   }
 
   // BreadcrumbList for non-home pages
   if (pageKey !== "home") {
-    const breadcrumbs = getBreadcrumbs(pageKey, seo);
+    const breadcrumbs = getBreadcrumbs(pageKey, seo, lang);
     if (breadcrumbs.length > 0) {
       schemas.push({
         "@type": "BreadcrumbList",
@@ -412,52 +594,53 @@ function getJsonLd(pageKey: string, seo: SEOData): string {
   }
 
   const found = findGroupPage(pageKey, knownGroups());
-  if (found) schemas.push(getGroupSchema(found, seo));
+  if (found) schemas.push(getGroupSchema(found, seo, lang));
   if (pageKey === "research-groups") {
     schemas.push({
       "@type": "ItemList",
-      name: "Dosen Teknik Geodesi dan Geomatika ITB",
-      itemListElement: knownGroups().flatMap((g) => g.lecturers.map((l) => ({ name: l.name, url: canonicalUrl(`/research/${lecturerKey(g, l.name)}`) })))
+      name: lang === "id" ? "Dosen Teknik Geodesi dan Geomatika ITB" : "Lecturers of Geodesy and Geomatics Engineering ITB",
+      itemListElement: knownGroups().flatMap((g) => g.lecturers.map((l) => ({ name: l.name, url: canonicalUrl(`/research/${lecturerKey(g, l.name)}`, lang) })))
         .map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
     });
   }
 
   // Course schema for academic pages
   if (["undergraduate-s1", "master-s2", "doctoral-s3", "iup"].includes(pageKey)) {
-    schemas.push(getCourseSchema(pageKey));
+    schemas.push(getCourseSchema(pageKey, lang));
   }
 
   return JSON.stringify({ "@context": "https://schema.org", "@graph": schemas });
 }
 
 // ── Kelompok keahlian dan dosen ──────────────────────────────
-function getGroupSchema({ group, lecturer }: NonNullable<ReturnType<typeof findGroupPage>>, seo: SEOData): object {
-  const groupUrl = canonicalUrl(`/research/${groupKey(group)}`);
+function getGroupSchema({ group, lecturer }: { group: KnownGroup; lecturer: { name: string } | null }, seo: SEOData, lang: Lang): object {
+  // "@id" sama di kedua bahasa, supaya Google tahu orang dan kelompoknya sama
+  const groupPath = `/research/${groupKey(group)}`;
   const organization = {
     "@type": "ResearchOrganization",
-    "@id": `${groupUrl}#group`,
-    name: `Kelompok Keahlian ${group.nameId}`,
-    url: groupUrl,
+    "@id": `${canonicalUrl(groupPath)}#group`,
+    name: groupName(group, lang),
+    url: canonicalUrl(groupPath, lang),
     parentOrganization: { "@id": `${BASE_URL}/#organization` },
   };
   if (!lecturer) {
     return {
       ...organization,
       member: group.lecturers.map((l) => ({
-        "@type": "Person", name: plainName(l.name), url: canonicalUrl(`/research/${lecturerKey(group, l.name)}`),
+        "@type": "Person", name: plainName(l.name), url: canonicalUrl(`/research/${lecturerKey(group, l.name)}`, lang),
       })),
     };
   }
   return {
     "@type": "ProfilePage",
-    url: canonicalUrl(seo.path),
+    url: canonicalUrl(seo.path, lang),
     mainEntity: {
       "@type": "Person",
       "@id": `${canonicalUrl(seo.path)}#person`,
       name: plainName(lecturer.name),
       alternateName: lecturer.name,
-      jobTitle: "Dosen",
-      url: canonicalUrl(seo.path),
+      jobTitle: lang === "id" ? "Dosen" : "Lecturer",
+      url: canonicalUrl(seo.path, lang),
       ...(seo.image && { image: seo.image }),
       worksFor: { "@id": `${BASE_URL}/#organization` },
       memberOf: organization,
@@ -468,41 +651,43 @@ function getGroupSchema({ group, lecturer }: NonNullable<ReturnType<typeof findG
 // ── Breadcrumb helper ────────────────────────────────────────
 function getBreadcrumbs(
   pageKey: string,
-  seo: SEOData
+  seo: SEOData,
+  lang: Lang
 ): { name: string; url: string }[] {
+  const id = lang === "id";
   const crumbs: { name: string; url: string }[] = [
-    { name: "Home", url: canonicalUrl("/") },
+    { name: id ? "Beranda" : "Home", url: canonicalUrl("/", lang) },
   ];
 
   const found = findGroupPage(pageKey, knownGroups());
   if (found) {
     crumbs.push(
-      { name: "Riset", url: canonicalUrl("/research") },
-      { name: "Kelompok Keahlian", url: canonicalUrl("/research/research-groups") },
-      { name: found.group.nameId, url: canonicalUrl(`/research/${groupKey(found.group)}`) },
+      { name: id ? "Riset" : "Research", url: canonicalUrl("/research", lang) },
+      { name: id ? "Kelompok Keahlian" : "Research Groups", url: canonicalUrl("/research/research-groups", lang) },
+      { name: groupName(found.group, lang), url: canonicalUrl(`/research/${groupKey(found.group)}`, lang) },
     );
-    if (found.lecturer) crumbs.push({ name: found.lecturer.name, url: canonicalUrl(seo.path) });
+    if (found.lecturer) crumbs.push({ name: found.lecturer.name, url: canonicalUrl(seo.path, lang) });
     return crumbs;
   }
 
   const parts = seo.path.split("/").filter(Boolean);
 
   if (parts.length === 1) {
-    crumbs.push({ name: seo.title.split("|")[0].trim(), url: canonicalUrl(seo.path) });
+    crumbs.push({ name: seo.title.split("|")[0].trim(), url: canonicalUrl(seo.path, lang) });
   } else if (parts.length === 2) {
     // Parent
     const parentMap: Record<string, string> = {
-      academics: "Program Akademik",
-      research: "Riset",
-      "student-affairs": "Kemahasiswaan",
+      academics: id ? "Program Akademik" : "Academic Programs",
+      research: id ? "Riset" : "Research",
+      "student-affairs": id ? "Kemahasiswaan" : "Student Affairs",
     };
     crumbs.push({
       name: parentMap[parts[0]] || parts[0],
-      url: canonicalUrl(`/${parts[0]}`),
+      url: canonicalUrl(`/${parts[0]}`, lang),
     });
     crumbs.push({
       name: seo.title.split("|")[0].trim(),
-      url: canonicalUrl(seo.path),
+      url: canonicalUrl(seo.path, lang),
     });
   }
 
@@ -510,7 +695,14 @@ function getBreadcrumbs(
 }
 
 // ── Course schema for academic programs ──────────────────────
-function getCourseSchema(pageKey: string): object {
+const COURSES_EN: Record<string, { name: string; description: string }> = {
+  "undergraduate-s1": { name: "Undergraduate Program in Geodesy and Geomatics Engineering", description: "Four-year undergraduate program (144 credits) in Geodesy and Geomatics Engineering" },
+  "master-s2": { name: "Master's Program in Geodesy and Geomatics Engineering", description: "Two-year master's program with four concentrations" },
+  "doctoral-s3": { name: "Doctoral Program in Geodesy and Geomatics Engineering", description: "Research-based doctoral program in geodesy and geomatics" },
+  iup: { name: "International Undergraduate Program in Geodesy and Geomatics Engineering (IUP GD ITB)", description: "International undergraduate program in Geodesy and Geomatics Engineering at ITB, open to Indonesian and international students, with one exchange semester at a partner university: TUM, TUHH, or HCU Hamburg in Germany, or UTM Malaysia. ASIIN-accredited." },
+};
+
+function getCourseSchema(pageKey: string, lang: Lang): object {
   const courses: Record<string, object> = {
     "undergraduate-s1": {
       "@type": "Course",
@@ -560,7 +752,7 @@ function getCourseSchema(pageKey: string): object {
       timeRequired: "P4Y",
       inLanguage: "en",
       availableLanguage: "en",
-      url: canonicalUrl("/academics/iup"),
+      url: canonicalUrl("/academics/iup", lang),
       courseCode: "IUP-GD-ITB",
       teaches: [
         "Geodesy",
@@ -576,7 +768,7 @@ function getCourseSchema(pageKey: string): object {
         "@type": "Offer",
         price: "30000000",
         priceCurrency: "IDR",
-        description: "UKT per semester — IUP Geodesi dan Geomatika ITB",
+        description: lang === "id" ? "UKT per semester, IUP Geodesi dan Geomatika ITB" : "Tuition per semester, IUP Geodesy and Geomatics ITB",
       },
       hasCourseInstance: {
         "@type": "CourseInstance",
@@ -598,5 +790,5 @@ function getCourseSchema(pageKey: string): object {
     },
   };
 
-  return courses[pageKey] || {};
+  return { ...courses[pageKey], ...(lang === "en" && COURSES_EN[pageKey]) };
 }

@@ -1,5 +1,6 @@
 import { GROUP_PREFIX } from "@/config/researchGroups";
-import { BASE, pageUrl } from "@/utils/basePath";
+import { pageUrl } from "@/utils/basePath";
+import { pathWithoutLang } from "@/utils/currentPath";
 
 /** Kunci halaman -> alamat URL. Beberapa kunci adalah alias untuk halaman yang sama. */
 const PAGE_URL_MAP: Record<string, string> = {
@@ -55,12 +56,7 @@ const PROFILE_CHILD_PATHS = [
 
 /** Alamat URL -> kunci halaman (bagian terakhir dari alamat). */
 export function resolvePageFromPathname(pathname: string): string {
-  const base = BASE.endsWith("/") ? BASE.slice(0, -1) : BASE;
-  let clean = pathname;
-  if (base && clean.startsWith(base)) {
-    clean = clean.slice(base.length);
-  }
-  clean = clean.replace(/^\//, "").replace(/\/$/, "");
+  const clean = pathWithoutLang(pathname).replace(/\/$/, "");
   if (!clean) return "home";
   if (PROFILE_CHILD_PATHS.includes(clean)) return clean;
   // Halaman kelompok keahlian dan dosen: kuncinya alamat lengkap setelah "research/"

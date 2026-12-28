@@ -1,9 +1,10 @@
 import { createContext, startTransition, useContext, useEffect, useMemo, useState, useCallback, type ReactNode } from "react";
 import en from "./en";
 import { setPath, withSiteContent } from "@/config/siteContent";
+import { currentLang, localizedPath, pathWithoutLang, type Lang } from "@/utils/currentPath";
 import { fetchContent, initialContent, type ContentOverrides } from "@/services/contentApi";
 
-export type Lang = "en" | "id";
+export type { Lang };
 
 interface LanguageContextType {
   lang: Lang;
@@ -48,9 +49,16 @@ function lookupRaw(obj: Record<string, unknown>, key: string): unknown {
 
 type Dictionary = Record<string, unknown>;
 
-// Situs dibuka dalam bahasa Inggris. Teks Indonesia menyusul setelah halaman tampil,
-// supaya tidak memperlambat kunjungan pertama.
-const loadIndonesian = (): Promise<Dictionary> => import("./id").then((m) => withSiteContent(m.default, "id"));
+// Bahasa mengikuti alamat: "/..." Inggris, "/id/..." Indonesia. Di halaman Inggris, teks Indonesia
+// menyusul setelah halaman tampil, supaya tidak memperlambat kunjungan pertama.
+let loaded: Dictionary | null = null;
+const loadIndonesian = async (): Promise<Dictionary> =>
+  (loaded ??= withSiteContent((await import("./id")).default, "id"));
+
+/** Dipanggil sebelum halaman digambar (build dan browser), supaya halaman Indonesia langsung berbahasa Indonesia. */
+export async function prepareLanguage(): Promise<void> {
+  if (currentLang() === "id") await loadIndonesian();
+}
 
 const english = withSiteContent(en, "en");
 
@@ -65,9 +73,9 @@ function applyOverrides(dict: Dictionary, overrides?: Record<string, unknown>): 
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>(() => currentLang());
 
-  const [indonesian, setIndonesian] = useState<Dictionary | null>(null);
+  const [indonesian, setIndonesian] = useState<Dictionary | null>(() => loaded);
   const [overrides, setOverrides] = useState<ContentOverrides | null>(initialContent);
   const useIndonesian = lang === "id" && indonesian !== null;
   const dictionary = useMemo(
@@ -93,7 +101,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("load", preload);
   }, []);
 
-  const setLang = useCallback(async (l: Lang) => {
+  const showLang = useCallback(async (l: Lang, before?: () => void) => {
     if (l === "id") {
       try {
         setIndonesian(await loadIndonesian());
@@ -101,9 +109,25 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         return; // gagal diunduh: tetap di bahasa sekarang, bisa dicoba lagi
       }
     }
+    before?.();
     setLangState(l);
     document.documentElement.lang = l;
   }, []);
+
+  // Alamat diganti lebih dulu, karena tautan di halaman mengikuti alamat
+  const setLang = useCallback((l: Lang) => {
+    showLang(l, () => {
+      const { search, hash } = window.location;
+      window.history.pushState(null, "", localizedPath(pathWithoutLang(), l) + search + hash);
+    });
+  }, [showLang]);
+
+  // Tombol kembali/maju bisa berpindah bahasa
+  useEffect(() => {
+    const onPop = () => { showLang(currentLang()); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [showLang]);
 
   const t = useCallback(
     (key: string) => lookup(dictionary, key),

@@ -5,11 +5,12 @@ import { Footer } from "@/components/layout/Footer";
 import { getUrlForPage, resolvePageFromPathname } from "@/config/routes";
 import { updateSEO } from "@/config/seo";
 import { currentPath } from "@/utils/currentPath";
-import { LanguageProvider } from "@/i18n";
+import { LanguageProvider, useLanguage } from "@/i18n";
 import { PageRouter } from "./PageRouter";
 
 // ── Inner App (inside LanguageProvider) ───────────────────────
 function AppInner() {
+  const { lang } = useLanguage();
   const [currentPage, setCurrentPage] = useState(() =>
     resolvePageFromPathname(currentPath())
   );
@@ -24,7 +25,7 @@ function AppInner() {
   };
 
   // Judul dan meta selalu mengikuti halaman yang sedang tampil
-  useEffect(() => { updateSEO(currentPage); }, [currentPage]);
+  useEffect(() => { updateSEO(currentPage, lang); }, [currentPage, lang]);
 
   return (
     <>

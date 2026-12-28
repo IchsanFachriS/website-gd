@@ -1,2 +1,2 @@
-export { LanguageProvider, useLanguage } from "./LanguageContext";
+export { LanguageProvider, prepareLanguage, useLanguage } from "./LanguageContext";
 export type { Lang } from "./LanguageContext";
